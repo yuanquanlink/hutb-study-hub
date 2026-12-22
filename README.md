@@ -1,5 +1,7 @@
 # HUTB Study Hub · 计算机课程单页复习站合集
 
+[![Stars](https://img.shields.io/github/stars/yuanquanlink/hutb-study-hub?style=flat-square&color=f59e0b)](https://github.com/yuanquanlink/hutb-study-hub/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE) [![Issues](https://img.shields.io/github/issues/yuanquanlink/hutb-study-hub?style=flat-square&color=3b82f6)](https://github.com/yuanquanlink/hutb-study-hub/issues) [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=flat-square)](https://yuanquanlink.github.io/hutb-study-hub/)
+
 > 9 standalone, zero-dependency interactive HTML study & quiz sites for Computer Science, Math, Physics, and AI learning — ready to use online via GitHub Pages.
 
 **[在线打开 Live Site](https://yuanquanlink.github.io/hutb-study-hub/)**
