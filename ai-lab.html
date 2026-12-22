@@ -1,0 +1,2709 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的AI学习台</title><style>
+:root{--ink:#202944;--muted:#637087;--accent:#5743b4;--line:#dce0e8;--paper:#f7f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 'Microsoft YaHei UI','PingFang SC',sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--accent);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #7967d7;outline-offset:4px}aside{position:fixed;inset:0 auto 0 0;width:228px;padding:32px 20px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{font-size:22px;letter-spacing:-.03em;font-weight:800;margin:0 12px 36px}.brand svg{vertical-align:middle;margin-right:8px}nav{display:grid;gap:7px}nav button{background:transparent;border:0;text-align:left;padding:12px 18px;border-radius:12px;color:#586278}nav button.active{background:#eeebfa;color:#483399;font-weight:700}.rail-foot{margin-top:auto;padding:20px 12px;font-size:12px;color:var(--muted)}main{margin-left:228px;padding:36px 48px 70px;max-width:1570px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:32px}.top span{color:var(--muted);font-size:14px}.top a{font-size:13px}h1{font-size:34px;line-height:1.4;letter-spacing:-.035em;margin:0 0 12px}h2{font-size:23px;margin:0 0 18px;line-height:1.5}h3{font-size:18px;margin:0 0 8px;line-height:1.6}p{margin:0 0 14px}.muted{color:var(--muted)}.hero{display:grid;grid-template-columns:1.5fr 1fr;background:#e9e5f8;padding:36px 40px;border-radius:16px;gap:36px}.hero h1{font-size:40px;max-width:650px}.hero p{max-width:650px}.hero-side{border-left:1px solid #cfc7ec;padding-left:30px;align-self:center}.pill{display:inline-block;padding:3px 10px;background:#fff9;border-radius:6px;font-size:12px;margin-right:6px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:11px 20px;border-radius:10px;border:1px solid transparent;font-size:14px;min-height:44px}.primary{background:var(--accent);color:white}.secondary{background:white;border-color:var(--line);color:var(--ink)}.primary:hover{background:#49359e}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.section{margin-top:36px}.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}.section-head h2{margin:0}.lesson-row{display:flex;justify-content:space-between;gap:16px;padding:19px 0;border-bottom:1px solid var(--line);align-items:center}.lesson-row:last-child{border:0}.lesson-row strong{display:block}.lesson-row small{color:var(--muted)}.lesson-row button{flex-shrink:0}.step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.step b{font-size:13px;color:var(--accent);padding-top:4px}.step p{margin:0}.progress{height:6px;background:#e7e9ef;border-radius:4px;margin:15px 0}.progress>div{height:100%;background:var(--accent);border-radius:4px}.notice{font-size:12px;color:var(--muted);margin-top:14px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}input,select,textarea{padding:11px 14px;border:1px solid #cbd2df;border-radius:8px;background:white;color:var(--ink);max-width:100%}input{min-width:220px}textarea{width:100%;height:130px;resize:vertical}.course{display:grid;grid-template-columns:65px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}.course-number{color:#9387b9;font-size:30px;line-height:1.3}.meta{font-size:12px;color:var(--muted);margin:6px 0 12px}.course p{max-width:770px}.course .actions{align-content:start;margin-top:0;max-width:150px}.details-body{padding:12px 0 20px;max-width:800px}.details-body p,.reader p{font-size:17px;line-height:2;overflow-wrap:anywhere}.notes-list details,.route details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 4px;min-height:48px;font-weight:600;list-style-position:inside}details[open]>summary{color:var(--accent)}.route .day{text-align:left;border:0;background:transparent;padding:20px 0;color:var(--ink);display:block;width:100%;border-bottom:1px solid var(--line)}.day:hover{color:var(--accent)}.reader{max-width:820px;margin:auto;background:white;padding:36px;border-radius:14px;border:1px solid var(--line)}.reader h1{font-size:28px;margin-top:40px}.reader h2{font-size:21px;margin-top:30px}.reader .resource{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.reader .print-index{display:none}.empty{padding:40px 0;color:var(--muted)}dialog{border:0;border-radius:16px;padding:28px;max-width:1000px;width:90vw;color:var(--ink)}dialog::backdrop{background:#111b32b8}video{display:block;width:100%;max-height:65vh;background:#111;margin:20px 0}.dialog-top{display:flex;justify-content:space-between;gap:15px}.dialog-top button{padding:6px 14px;background:white;border:1px solid var(--line);border-radius:8px}.route-focus{background:#eeebfa;padding:18px;border-radius:12px;margin-bottom:20px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#25304d;color:white;padding:12px 22px;border-radius:8px;z-index:10;display:none}.resource-grid>.resource{padding:20px 0;border-bottom:1px solid var(--line)}.small{font-size:13px}.footer{margin-top:40px;font-size:12px;color:var(--muted)}
+@media(max-width:1000px){aside{width:180px;padding:24px 12px}.brand{font-size:18px;margin-left:8px}main{margin-left:180px;padding:26px}.hero{padding:28px;grid-template-columns:1fr}.hero-side{border-left:0;border-top:1px solid #cfc7ec;padding:20px 0 0}.hero h1{font-size:33px}.columns{grid-template-columns:1fr}.course{grid-template-columns:40px 1fr}.course .actions{grid-column:2;max-width:none}}
+@media(max-width:650px){aside{position:static;width:auto;border-right:0;padding:18px 20px}.brand{margin:0 0 15px}.rail-foot{display:none}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;padding:9px 12px;border-radius:8px;font-size:14px;min-height:44px}main{margin:0;padding:22px 20px}.top{margin-bottom:24px}.top span{font-size:12px}h1{font-size:28px}.hero{padding:24px;gap:20px}.hero h1{font-size:29px}.hero-side{padding-top:18px}.panel{padding:21px}.section{margin-top:28px}.reader{padding:22px}.course{gap:12px;padding:24px 0}.lesson-row{align-items:flex-start}.lesson-row button{padding:8px 13px}.section-head{align-items:center}input{min-width:0;width:100%}.filters select{flex:1}.details-body p,.reader p{font-size:16px}dialog{padding:20px}.top a{white-space:nowrap}h2{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background .16s,color .16s}html{scroll-behavior:smooth}}
+</style><aside><div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#5743b4" stroke-width="1.8" aria-hidden="true"><path d="M3 4h7a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H3zM13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3"/></svg>我的AI学习台</div><nav aria-label="学习导航"><button data-tab="today">今日学习</button><button data-tab="notes">宝剑资料库（已看完）</button><button data-tab="public">2026实操课程</button><button data-tab="route">每日项目路线</button><button data-tab="resources">资源知识库</button><button data-tab="manual">完整手册</button></nav><div class="rail-foot">每天前进一步<br>北京时间20:00定期跟进<br>周日核查资源与路线<br><br>进度仅保存在此浏览器<br>不会自动同步到聊天</div></aside><main><header class="top"><span>留一点时间，学一个能用的方法。</span><a href="AI学习手册_完整阅读版.pdf" target="_blank">阅读原版PDF</a></header><div id="app"></div><div class="footer">新版2026年12月8日：视频搜索页元数据已核，播放页暂未能读取，未逐段审片或验证演示版本。新资源入口逐项标注结果；资料不是新课日期证据。公开入口不代表模型、插件或完整课程免费。</div></main><dialog id="player"><div class="dialog-top"><h2 id="video-title"></h2><button id="close-player" aria-label="关闭视频">关闭</button></div><video controls preload="none" id="video"></video><p class="notice">播放本地原视频，不上传、不复制素材。若浏览器无法访问源目录，请使用下方链接在本机打开。</p><a id="video-fallback">打开原视频</a></dialog><div id="toast" role="status"></div><script id="data" type="application/json">{
+  "lessons": [
+    {
+      "code": "B-01",
+      "title": "AI技术认知",
+      "duration": 6.5,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/B-01_AI%E6%8A%80%E6%9C%AF%E8%AE%A4%E7%9F%A5_%E5%90%88%E5%B9%B6%E6%88%90%E7%89%87_v2.mp4",
+      "notes": "<p>【课程整理】00:00—01:24从常见工具切入：豆包、Kimi、DeepSeek用于对话或文字；即梦、LibTV、可灵AI用于视频相关创作；还提到搜索、设计、音乐等工具，画面可见秘塔搜索、Canva、Suno。入门动作是说清自己用过什么、做过什么、最想尝试什么。<\/p><p>01:25—02:24解释AI是广泛领域，LLM是Large Language Model，AGI表示通用人工智能目标。学习时把“技术领域、模型、使用模型的产品”分开记录。例如ChatGPT是产品入口，GPT是模型家族；这类区分比背品牌列表更重要。<\/p><p>02:25—04:00回顾早期发展：图灵测试、1956年前后的人工智能研究背景、机器学习与深度学习；用翻译、抠图、人脸识别、猫狗分类、手写数字识别说明AI早已存在于日常产品中。理解目标是建立层次关系，不要求此时推导算法。<\/p><p>04:01—05:35讲到2017年的Transformer、自注意力、规模扩大、2020年前后语言模型能力进展、2022年对话产品进入大众视野，以及后续多模态发展。课程用“读得更多、想得更久”等比喻帮助理解模型能力增长。<\/p><p>05:36—06:33引出Agent和Harness：单独对话不足以完成大量外部工作，需要工具、环境与任务执行流程。课后建议围绕时间线追问，弄清感兴趣的节点。<\/p><p>【需核实与校正】AI不等于LLM，广义“大模型”也不只包括语言模型；不能把所有AI产品都归为LLM。自注意力不证明模型已经“完全理解”人类语言；“能回答任何问题”“能做任何事情”是过度概括。AGI的定义与达到标准没有单一公认测试，图灵测试不等同于AGI认证。不同厂商模型并非简单由GPT直接衍生。模型能力增长的解释也不能只归因于数据量。<\/p><p>【延伸练习】让AI用同一个“整理阅读资料”的例子解释AI、机器学习、深度学习、LLM和Agent；你用自己的话重写，并找一个例子说明AI会出错。交付一张术语关系图与三条边界说明。<\/p>"
+    },
+    {
+      "code": "B-02",
+      "title": "认识智能体",
+      "duration": 4.5,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/B-02_%E8%AE%A4%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—01:33承接上一课，提出普通聊天与Agent的差别，并举出WorkBuddy、Codex、Claude相关工具及DeepSeek Harness等名称。视频中的品牌、数量与“最好”是录制时的举例或判断，不当作选购排名。<\/p><p>01:34—03:06用“大脑、手脚、记忆、队友”解释Agent：模型提供理解与生成；工具允许操作文件、终端、搜索等；上下文支持多轮任务；更复杂系统可以规划、执行、检查和协作。最终目标是完成一个任务，而不仅输出一段话。<\/p><p>03:07—03:43介绍Harness，借“缰绳”比喻模型周围的运行环境、工具调用与控制流程。目标产物可以是网页、应用、文档或PPT，实际能力取决于产品、权限与可用工具。<\/p><p>03:44—04:30画面以“会聊天、会用工具、会做事、会交付”串起趋势。结尾布置的任务是与孩子挑一件想用电脑完成的事，尝试让WorkBuddy或豆包工作处理，例如整理课外资料、做一个单元的PPT。学习应关注任务是否真的完成、是否有可检查的文件与证据，而不是只记时间标签。<\/p><p>【需核实与校正】“LLM＋Harness”是入门概括，不是所有Agent的严格公式。并非每个Agent都有长期记忆、多模态、多Agent或自主计划。上下文窗口、文件检索和长期记忆不同；模型不会天然记住所有历史。“猜词快10亿倍”等画面文案不是可直接采用的性能指标。<\/p><p>【延伸练习】将同一任务分为“请告诉我如何做”和“请在指定学习目录内产出文件”。检查第二种是否真的产生结果、结果是否可用，写出工具调用带来的差别。不要在练习中授权无关目录或真实敏感资料。<\/p>"
+    },
+    {
+      "code": "B-03",
+      "title": "模型与Agent选型",
+      "duration": 8.7,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/B-03_%E6%A8%A1%E5%9E%8B%E4%B8%8EAgent%E9%80%89%E5%9E%8B_%E6%88%90%E7%89%87_v3_%E6%9C%AA%E6%89%93%E7%A0%81.mp4",
+      "notes": "<p>【课程整理】00:00—02:26先认模型家族：国内部分举出DeepSeek、通义千问、豆包、Kimi、GLM、MiniMax；国外部分举出OpenAI GPT、Anthropic Claude、Google Gemini、Meta Llama、xAI Grok等。家族与具体版本分开，型号持续变化。<\/p><p>02:27—03:23按工作选模型：复杂代码与大型项目理解、轻办公文档、PPT等任务需求不同。讲者把使用AI比作管理与调配：了解工具长短处，再分配合适任务。录制中提及的具体排名与优劣仅是时间点快照。<\/p><p>03:24—04:58区分办公资料、开发项目、任务对话等Agent形态，举到豆包工作、WorkBuddy、Codex、Claude Code、ChatGPT Work、GitHub Copilot、Cursor和OpenClaw。类别会重叠，不能用一个标签限制产品全部能力。<\/p><p>04:59—05:47扩展Personal Agent，讲者举出OpenClaw及其他个人助理方向名称，强调个人生活与主动任务。部分名称、开放状态和主动执行能力需要回官方资料核对；本手册不把难辨认的产品名称改写成确定推荐。<\/p><p>05:48—08:43演示常见界面：左侧项目与聊天、右侧对话区域、项目关联文件夹、不同产品中的模型列表；同一个Agent可能接入不同模型，模型列表和权限并不通用。项目里可以放代码、文档或某领域的工作积累；结尾引出MCP与Skill。<\/p><p>【建议】选型顺序：先写任务与合格标准，再看输入类型、工具权限、交付方式、隐私范围、使用限制与成本，最后比较模型。用相同材料和评价标准测试两三个候选；保留输出，不只凭第一次感觉。单次实验不足以证明某模型整体最好。<\/p><p>【需核实与校正】视频中的“第几名”“国内最好”“成本更低”不能作为长期结论。编码Agent不是所有智能体的唯一历史起点；主动执行也并非个人Agent独占。模型好、工具可用、权限合适与结果可靠是不同条件。<\/p><p>【延伸练习】准备一个资料总结任务和一个网页小改动任务，各试两种可用方案。评价事实错误、漏项、操作是否成功、人工返工量与实际开销。交付一张按任务选型表。<\/p>"
+    },
+    {
+      "code": "B-04",
+      "title": "项目式工作、MCP与Skill",
+      "duration": 8.8,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/B-04_%E9%A1%B9%E7%9B%AE%E5%BC%8F%E5%B7%A5%E4%BD%9C_MCP%E4%B8%8ESkill_%E6%88%90%E7%89%87_v2.mp4",
+      "notes": "<p>【课程整理】00:00—01:19提出以项目组织工作，而不是每件事都从空白聊天开始。项目通常关联一个文件夹，其中能持续积累材料与产出；文档任务也适合这种方式。<\/p><p>01:20—02:40用“四周亲子阅读计划”举例：建立项目、关联已有或新建文件夹；说明孩子年龄、想达成的目标、文学或科学方向；先查公开资料、拟计划，再反复沟通。讲者习惯放桌面是个人习惯，不是技术要求；你的当前工作目录规则优先。<\/p><p>02:41—03:22提到Typeless、微信输入法等语音输入入口。重点并非提示词越长越好，而是把脑中的完整想法说出来，减少打字造成的信息损失；输入后仍要校正识别错误、无关内容和歧义。<\/p><p>03:23—04:26介绍Markdown、README与Agent工作规则。README解释项目是什么、怎么组织；工作规则说明Agent在项目内如何行动。视频口述有AGENT.md，画面也出现AGENTS.md；采用哪个文件名须依所用产品实际支持。<\/p><p>04:27—05:55展示长期知识库、分类目录、README和CLAUDE.md；同项目下可为不同任务开聊天，长期维护内容。CLAUDE.md是特定工具约定，不是所有Agent通用入口。<\/p><p>05:56—07:14讲同一项目在不同Agent间迁移：共享实际文件目录，换工具前写接手文档，说明已完成、未完成、文件位置与下一步。文件可迁移不代表账号额度、插件、聊天记录、工具配置和环境都自动迁移。<\/p><p>07:15—08:48以入门方式解释MCP与Skill：MCP帮助连接数据与工具；Skill把某类任务的做法整理成可复用说明，有时附脚本、参考材料、模板。视频还用GitHub、邮箱、飞书、钉钉和Notion等作为外部连接目标的例子，未逐一演示安装与授权。Skill的例子是使用设计技能改进网页，并在长期工作后沉淀自己的做法。<\/p><p>【需核实与校正】把MCP理解为“给AI补能力的连接协议”，比称为普通提示词更准确。Skill与MCP不是互斥选择，也不是同一种文件。视频把部分插件入口与MCP联系起来；实际“插件”是更宽泛的产品概念，不能推断所有插件底层都是MCP。AI并不会必然在每次任务中完整读入整个仓库；索引、检索、上下文长度与文件类型都会影响可见内容。项目目录与规则文件不能替代操作系统权限或沙箱。<\/p><p>【延伸练习】写一份接手说明，让一个新聊天仅靠目录与说明继续任务。要求它先复述理解并指出缺少材料，再开始可逆操作。交付项目入口、工作约束草稿与接手文档；本次不替你安装任何视频中提到的插件或执行其命令。<\/p>"
+    },
+    {
+      "code": "B-05",
+      "title": "Obsidian阅读与整理",
+      "duration": 6.3,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/B-05_Obsidian%E9%98%85%E8%AF%BB%E4%B8%8E%E6%95%B4%E7%90%86_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—01:34说明Agent编辑器内预览大知识库不方便，推荐Obsidian作为文档阅读和组织工具；代码工作可用VS Code一类编辑器。核心是打开已有资料目录，沿用真实文件，而不是把所有内容再次复制进不同系统。<\/p><p>01:35—02:27同一个目录可由Agent编辑、由Obsidian浏览；视频提到CLI、MCP及插件等连接方式。随后说明Markdown标题、正文、表格与双向链接。<\/p><p>02:28—03:40从职业规划笔记跳转到另一篇文档，再看关系图谱和分类目录。图谱展示链接关系，能辅助浏览，但图大并不代表知识理解更好，也不是知识库必须先做的成果。<\/p><p>03:41—04:19展示白板、面板、日记、设置与插件选择。先使用与自己任务相关的功能，不必照搬讲者全部配置。视频为其他操作系统界面，Windows入口位置可能不同。<\/p><p>04:20—04:56介绍Claudian类插件，把Claude Code相关对话与操作放进Obsidian面板；也提到其他Agent插件。插件是附加组件，需要核对实际项目、维护状态、兼容要求和权限，不把展示等同于开箱可用。<\/p><p>04:57—05:18介绍主题与外观，包括画面中的Obsidian Nord。外观服务于阅读，先保证目录、来源与检索可用，再做美化。<\/p><p>05:19—06:16强调README、仓库定位、工作要求、索引更新和长期积累；新聊天需要迅速理解知识库。把Obsidian视为阅读器与组织工具，把Agent视为协作编辑者，最终由你维护事实与结构。<\/p><p>【延伸练习】建立三类笔记：概念、资源、项目。每篇至少有来源、日期、自己的解释和一个应用链接。把“Agent概念”链接到“阅读网页项目”，再从项目链接回使用的资源。验收是能找到并复用，不是节点数量。<\/p>"
+    },
+    {
+      "code": "C-01",
+      "title": "AIHot网站使用",
+      "duration": 3.4,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/C-01_AIHot%E7%BD%91%E7%AB%99%E4%BD%BF%E7%94%A8_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—00:50介绍AIHOT资讯聚合入口，展示新闻采集、摘要与评分筛选的思路；讲者提到作者数字生命卡兹克及开源。应分别核查网站内容、可用代码与使用规则，开源不代表任何内容都可任意搬运。<\/p><p>00:51—01:30展示模型榜及任务分类，区分开源、闭源、多模态等；用榜单发现候选，再针对自己的任务实测。不要长期记住视频画面中的型号、价格和名次。<\/p><p>01:31—01:48展示额度重置监控，说明部分平台消息可从官方发布追溯。监控记录或帖子时间不等于每个账户已经获得同样额度。<\/p><p>01:49—02:26展示Token羊毛和免费体验线索，提到若干平台赠送积分或每日额度。应核对官方活动规则、地区、账号条件、有效期和后续计费；讲者举出的具体积分数保留在原视频，手册不把它当长期承诺。<\/p><p>02:27—02:59提到用MCP接入资讯，并强调课程之外也要保持与前沿连接。是否能接入取决于网站当前服务和你所用客户端，不能因为网站写有MCP就声称已配置成功。<\/p><p>03:00—03:23讲者提及一篇自己撰写的公众号文章及讲义资料包。本次所给文件夹中没有这篇文章的可确认链接，不能补造；将其列为待补资源。<\/p><p>【延伸练习】从网站选一条与项目有关的信息，进入原来源，记录“谁发布、何时发布、现在是否可用、怎样试”。先验证一个小变化，再决定是否修改项目。<\/p>"
+    },
+    {
+      "code": "C-02",
+      "title": "持续关注AI前沿",
+      "duration": 1.8,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/C-02_%E6%8C%81%E7%BB%AD%E5%85%B3%E6%B3%A8AI%E5%89%8D%E6%B2%BF_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—00:25承接AIHOT，讨论个人如何持续获得前沿信息。00:26—01:01提到国外X、国内公众号，以及抖音、小红书和其他内容平台；不同入口的速度、深度和理解门槛不同。<\/p><p>01:02—01:14提到GitHub和Datawhale等开源课程，适合进一步学习技术，但需按基础选择。01:15—01:47明确提到数字生命卡兹克，并说明其他博主与链接会放入讲义资料包。本次不能从这句话推断完整博主名单。<\/p><p>辅助课件画面还给出五个追问：谁说的、原始链接在哪；哪天发布、现在还能不能用；官方说已开放、还是仍在测试；与你哪件任务有关；是否能拿一份最小材料试一次。把这五问作为你长期使用的资讯筛选模板。<\/p><p>【延伸练习】每天最多留10分钟看前沿；一周只把三条有项目关联的信息存入正式索引。把未验证收藏放待验证区；没有可执行用途的资讯可以不学习。<\/p>"
+    },
+    {
+      "code": "D-01",
+      "title": "AI时代与我们的选择",
+      "duration": 4.8,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/D-01_AI%E6%97%B6%E4%BB%A3%E4%B8%8E%E6%88%91%E4%BB%AC%E7%9A%84%E9%80%89%E6%8B%A9_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—01:06讨论为什么投入时间学习AI：智能体逐渐从问答进入资料处理、编码与任务推进，但仍会犯错，需要人检查与担责。<\/p><p>01:07—03:17谈产业、资本、算力、能源、芯片、国际竞争与合作，也谈到企业上市相关判断、国内算力限制和模型进展。这里属于讲者的时代观察；视频中提及某个模型的发布日期、参数规模、芯片性能对比与上市状态，均不能不经核查就写成今天的事实。<\/p><p>03:18—04:46回到个人选择：可以研究底层技术，也可以做解决真实问题的产品、做教育传播，或在本职工作中结合AI提升效率。鼓励从兴趣与专业出发尝试，寻找愿意长期投入的位置。<\/p><p>【建议】把产业判断和个人行动拆开。你不需要先确定某家公司会不会获胜，才开始做一个能节省自己时间的小项目。先选一个可验证问题，避免把焦虑当成学习目标。<\/p><p>【延伸练习】写“我的问题—现有做法—AI可能帮助—风险—两周可观察结果”五项；不要承诺未经测量的效率提升。<\/p>"
+    },
+    {
+      "code": "D-03",
+      "title": "能动性与AI时代的通才",
+      "duration": 4.2,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/D-03_%E8%83%BD%E5%8A%A8%E6%80%A7%E4%B8%8EAI%E6%97%B6%E4%BB%A3%E7%9A%84%E9%80%9A%E6%89%8D_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—00:50从“未来十年环境改变后，还剩什么能力”切入，把能动性落到发现目标、主动尝试、调整方法。<\/p><p>00:51—02:15讨论持续试错、适应环境与通才：对不同领域保持好奇并连接已有知识，不意味着每门都第一，也不意味着每种职业都做到专家。可以保留一个长期深耕方向，同时理解产品、技术、用户和商业的联系。<\/p><p>02:16—03:17举例用AI做故事图文、把设计想法变成页面、辅助研究资料；AI放大已有基础与行动意愿，结果仍需自己判断。学习新工具、尝试与找人协作构成应对变化的方法。<\/p><p>03:18—04:12讲者借“自主选择并承担后果”讨论成熟与能动性，并提到其对某种经济学观点的理解。原始文章或具体出处未提供，这部分应保留为讲者观点，不当作已核实的学术定义或心理发展结论。<\/p><p>【延伸练习】每周选择一个自己决定的小任务，写下理由、做法、结果与下一次调整。为主项目补一项相邻能力，例如做网页时学习用户访谈，做知识库时学习来源核查。<\/p>"
+    },
+    {
+      "code": "E-03",
+      "title": "AI编程做网页",
+      "duration": 10.3,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/E-03_AI%E7%BC%96%E7%A8%8B%E5%81%9A%E7%BD%91%E9%A1%B5_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—01:07从前面的亲子阅读计划项目继续，先在项目里讨论小应用的使用者、需求、功能，明确后产出PRD。需求要能约束后续实现，不能只说“做得好看”。<\/p><p>01:08—02:22演示一段完整委托：开发阅读打卡小应用；让AI追问缺失需求；调用相关设计与文档Skill；先写文档；等待本人审阅后再开发；明确工作目录。此段是课程演示，不授权自动开发本次聊天此前的阅读项目。<\/p><p>02:23—03:17讲按阶段选模型：需求、设计阶段重视理解与审美；规格清楚后再评估实现阶段的成本。更贵或更强的模型也不能取代需求审阅。<\/p><p>03:18—04:33展示brainstorming、write-a-prd等技能的作用，以及AI通过选项澄清家庭场景、功能和后续上线需求。先从自己的真实需求开始，未来再看是否服务其他人。<\/p><p>04:34—05:36明确收缩范围：后端、登录暂缓，先做可以预览的网页。等待生成的过程中并不代表已完成，仍需审阅产物。<\/p><p>05:37—07:08阅读PRD与产品设计，解释为什么保留需求、设计、实现与测试环节。AI能协助多个岗位，但产物还需要检查；遵循流程只能降低遗漏，不能自动保证安全与上线质量。<\/p><p>07:09—08:21按确认的文档制作预览，检查书目、时间、内容、回看等功能，发现问题用自然语言反馈。视频画面展示的是一个具体阅读应用样例，不能当成你当前待审项目已完成的证据。<\/p><p>08:22—09:33解释本机代码、本地服务、端口与浏览器预览；再引出GitHub代码托管、Vercel或云服务部署、服务器和域名。GitHub主要用于代码协作与托管，不自动等于网站部署；Vercel也不只是“后端网站”；不是所有项目都需要自己买服务器和域名。<\/p><p>09:34—10:21区分网页、桌面、移动端、小程序和应用商店等交付渠道，说明本地预览到正式产品还有后续工作。<\/p><p>【延伸练习】先写最小PRD与三项验收，再做网页；检查输入、按钮、反馈、重复操作与刷新。说清它是静态示意、会话演示、本机保存还是云端同步，禁止混用这些状态。交付可复现步骤与已知限制。<\/p>"
+    },
+    {
+      "code": "E-05",
+      "title": "职业方向与AI协作",
+      "duration": 3.6,
+      "uri": "file:///C:/Users/The%20One/Desktop/%E5%AE%9D%E5%89%91/%E8%A7%86%E9%A2%91/E-05_%E8%81%8C%E4%B8%9A%E6%96%B9%E5%90%91%E4%B8%8EAI%E5%8D%8F%E4%BD%9C_%E6%88%90%E7%89%87_v1.mp4",
+      "notes": "<p>【课程整理】00:00—00:57把作品拆成发现问题、想方案、做出来、使用与改进；说明这些工作通常需要不同角色协作，认识分工可以帮助探索兴趣，不是提前决定终身职业。<\/p><p>00:58—01:22产品经理：理解需求、确定优先级与沟通。阅读案例中先做每日记录还是排行榜，需要结合用户判断，AI能整理材料但不能替用户确定价值。<\/p><p>01:23—01:43产品设计师：页面与交互是否清楚、字体是否易读、按钮位置与下一步是否明确。AI可给多个方向，设计者还要比较、调整与试用。<\/p><p>01:44—02:02开发者：让功能实际运行，检查记录是否保存、刷新是否仍在；AI可写代码、解释错误、提出测试，但生成完成不等于验证完成。<\/p><p>02:03—02:23游戏策划：规则、玩法、难度与反馈；好不好玩要试玩。团队可能还涉及程序、美术和设计，分工随项目变化。<\/p><p>02:24—02:45视频与内容：面向谁、讲什么、如何让人理解；涉及策划、拍摄、剪辑、配音、发布与运营。AI可以整理思路、生成素材和识别字幕，最终仍需核对内容与音画。<\/p><p>02:46—03:35商业与运营：服务谁、怎样触达、如何持续运转与获得收入。视频末尾提到资料包内的兴趣或天赋测评入口；本次没有可核实链接。测评不能决定职业适合性，也不能代替真实作品、体验和反馈。<\/p><p>【延伸练习】同一个小项目轮流从产品、设计、开发与运营角度各改一处，并记录自己更投入哪类任务、哪类结果做得较好。职业方向先靠连续作品与反馈积累证据。<\/p>"
+    }
+  ],
+  "days": {
+    "1": "第1天｜每日阅读计时器。独立交付：一个能开始、暂停、重置的计时网页。步骤：选择阅读时长；实现倒计时与三个按钮；用一分钟测试暂停和归零。验收：暂停不丢时间，归零有提示。",
+    "2": "第2天｜学习任务清单。独立交付：能新增、完成并保存任务的清单网页。步骤：建立三项示例任务；实现新增和勾选及本机保存；刷新并核对完成记录。验收：刷新后记录保留，空任务不提交。",
+    "3": "第3天｜视频资源收藏夹。独立交付：能筛选和打开链接的资源网页。步骤：录入五个公开视频链接；做标题搜索和分类；测试无结果与打开链接。验收：五条链接可查找，空结果有反馈。",
+    "4": "第4天｜亲子阅读打卡预览。独立交付：可切换家长孩子视角的演示页。步骤：放入一个示例阅读计划；做角色切换和模拟打卡；测试重复点击与刷新行为。验收：两种视角可切换，同日不重复计数。",
+    "5": "第5天｜AI术语翻卡工具。独立交付：十张可翻面的术语卡网页。步骤：准备十组术语解释；实现翻面和下一张；核对卡片顺序和解释。验收：十张均可查看，翻面不跳错卡。",
+    "6": "第6天｜阅读感想记录本。独立交付：可新增、搜索、导出感想的网页。步骤：放两篇示例感想；实现新增搜索和文本导出；核对导出内容。验收：中文正文完整，搜索能找到新增记录。",
+    "7": "第7天｜一周学习成果展板。独立交付：能展示七张作品卡的独立作品页。步骤：用练习作品或明确标注的占位卡；做项目链接与状态标签；检查手机布局和失效链接。验收：没有做出的作品标待做，已完成卡能打开。",
+    "8": "第8天｜课程资料索引库。独立交付：一个含三份来源及索引的Obsidian练习库。步骤：导入三份公开材料；建立来源卡与项目索引；从索引返回原文。验收：每份材料有来源和日期且路径可用。",
+    "9": "第9天｜文章转知识卡工具。独立交付：一套能将文章整理成来源卡的模板。步骤：选一篇公开文章；建立来源摘要步骤疑问字段并填卡；换文章再次生成。验收：两张卡均保留原文链接且不虚构出处。",
+    "10": "第10天｜学习错题检索库。独立交付：五条可按标签检索的错题记录库。步骤：编写五条练习错误样例；创建原因与修复模板及索引；按问题找出修复步骤。验收：每条都有可执行修复，能按标签查回。",
+    "11": "第11天｜视频操作步骤卡。独立交付：一份可脱离视频使用的跟做指南。步骤：选择一个已能访问的短演示；记录前置条件操作和结果；只看步骤卡复做。验收：关键参数齐全，缺失步骤明确待核。",
+    "12": "第12天｜项目接手包。独立交付：一套能让新聊天接手的练习项目资料。步骤：选一个已完成的练习或独立示例；写入口规格与启动说明；让新聊天按资料复述并试改。验收：能定位入口，限制和未验证项清楚。",
+    "13": "第13天｜公开资料问答卡组。独立交付：十张带出处的问题答案卡。步骤：选两份公开资料；生成十组问答并标出处；逐条查原文修正。验收：每张可核出处，无答案的不编造。",
+    "14": "第14天｜学习周报生成器。独立交付：能从示例记录生成周报的可复用模板。步骤：放入三条示例学习记录；生成成果卡点下一步；换记录测试模板。验收：区分实际完成和待做，不虚构成绩。",
+    "15": "第15天｜Dify课程资料助手。独立交付：一个用三份公开资料回答问题的助手。步骤：导入三份公开短文；配置检索回答与来源；测试三个有答案和两个无答案问题。验收：正常回答有来源，未知问题明确说不知道。",
+    "16": "第16天｜Dify文章摘要器。独立交付：一个输出固定字段摘要的应用。步骤：准备两篇公开短文；连接输入模型与结构化输出；用空文和正常文测试。验收：输出标题要点出处，空文有明确提示。",
+    "17": "第17天｜Dify阅读测验生成器。独立交付：一个能生成三道题和参考答案的应用。步骤：输入一篇练习短文；配置题目答案及原文依据；检查三题是否能在文中作答。验收：题目答案有依据，不引入文外事实。",
+    "18": "第18天｜Dify课程脚本草稿器。独立交付：一个按受众时长生成脚本的应用。步骤：设定课程主题受众和时长；搭提纲到脚本的两步流程；核对时长和待补素材。验收：输出有段落时间及素材提示，未知事实待补。",
+    "19": "第19天｜Dify资料对照助手。独立交付：一个展示两段资料异同的应用。步骤：准备两段公开说明；配置共同点差异证据字段；用矛盾与无矛盾输入测试。验收：每条差异能对应原文，不强行制造冲突。",
+    "20": "第20天｜Dify学习计划生成器。独立交付：一个按时间预算生成实操任务的应用。步骤：输入目标可用时间和基础；输出任务成果验收；用30分钟与90分钟分别测试。验收：任务总时长不超过预算，有具体交付物。",
+    "21": "第21天｜Dify问答质量检查器。独立交付：一个给回答逐项列问题的检查应用。步骤：准备三组问题资料和回答；检查来源缺失与无依据结论；记录正确和错误样例。验收：能指出具体原句，不能验证时标待核。",
+    "22": "第22天｜n8n资料整理流水线。独立交付：一条把示例条目整理成学习卡的流程。步骤：手动输入三条示例资料；映射标题链接日期字段；输出并导出脱敏流程。验收：三条字段不串行，缺链接有提示。",
+    "23": "第23天｜n8n重复资源去重器。独立交付：一条能合并重复链接的流程。步骤：输入五条含重复链接的样例；按规范化链接去重；核对保留项与重复项。验收：不丢独有条目，能说明去重结果。",
+    "24": "第24天｜n8n文章摘要流水线。独立交付：一条将公开短文整理为摘要的流程。步骤：手动输入两段公开短文；接模型或明确标记的模拟响应；输出两张摘要卡。验收：结果对应输入，模型失败有错误反馈。",
+    "25": "第25天｜n8n课程资源台账。独立交付：一条将课程元数据整理成表格的流程。步骤：输入三条课程样例；校验标题链接年份和核查状态；输出CSV并核对中文字段。验收：年份未知不猜测，CSV列与内容完整。",
+    "26": "第26天｜n8n工作流体检器。独立交付：一条能发现缺字段和错误输入的流程。步骤：准备正常缺字段与空输入；建立校验与错误分支；连续执行三组样例。验收：每种失败都有明确说明，不静默输出成功。",
+    "27": "第27天｜n8n知识库问答流水线。独立交付：一条输入问题输出带出处答案的流程。步骤：准备公开资料和问题；连接Dify助手或明确标注的模拟接口；检查成功未知与失败三种结果。验收：答案来源可追溯，错误不冒充答案。",
+    "28": "第28天｜n8n学习日报草稿器。独立交付：一条从三条学习记录生成日报的流程。步骤：录入三条假记录；按成果卡点下一步汇总；只保存草稿并导出。验收：未完成事项保留状态，不自动外发。",
+    "29": "第29天｜扣子课程提纲助手。独立交付：一个生成课程提纲的最小工作流。步骤：输入受众主题和时长；搭输入生成输出节点；用两个主题复测。验收：结构完整，时间分配可相加核对。",
+    "30": "第30天｜扣子阅读提问助手。独立交付：一个按短文生成讨论问题的工作流。步骤：输入一篇公开短文；生成三道递进问题；检查每题和原文关联。验收：问题可讨论且不捏造情节。",
+    "31": "第31天｜扣子脚本分镜器。独立交付：一个把短脚本转为分镜表的工作流。步骤：输入一段自写脚本；输出镜号画面旁白时长；核对镜头连续性。验收：旁白不丢句，时长可核对。",
+    "32": "第32天｜扣子封面提示词助手。独立交付：一个按主题生成三版封面提示词的工作流。步骤：输入主题受众与比例；生成构图色彩文字区方案；换主题测试差异。验收：三版具体可执行，文字内容明确。",
+    "33": "第33天｜扣子内容核查清单器。独立交付：一个给课程草稿生成核查项的工作流。步骤：放入自写草稿；输出事实素材版权待补清单；用缺来源草稿复测。验收：列出具体待核句子，不声称自动核实。",
+    "34": "第34天｜扣子短视频草稿流水线。独立交付：一个输出三镜头短片方案或选修样片的流程。步骤：用自写20秒脚本和许可明确素材；先跑文字分镜后选接视频节点；核对费用及生成结果。验收：至少交付完整可拍方案，未生成样片不标完成。",
+    "35": "第35天｜扣子课程宣传文案器。独立交付：一个输出不同渠道草稿的工作流。步骤：输入真实课程信息与受众；生成介绍和短文案；检查是否夸大效果。验收：不编价格人数或成绩，只生成草稿。",
+    "36": "第36天｜CSV学习记录统计器。独立交付：一个读取CSV并输出学习统计的小工具。步骤：生成五条假学习记录；实现读取字段和总时长统计；用空表和坏字段测试。验收：统计与手算一致，错误数据有提示。",
+    "37": "第37天｜本地资料关键词检索器。独立交付：一个搜索三份练习文本的小工具。步骤：准备三份公开文本；输入关键词输出文件和匹配段落；测试无结果与中文关键词。验收：结果定位到正确文件，未命中清楚提示。",
+    "38": "第38天｜Markdown学习卡导出器。独立交付：一个把表格条目导出为笔记的小工具。步骤：输入三条示例资源；输出带来源日期的Markdown；核对文件名和正文。验收：三份输出不覆盖重名文件且链接完整。",
+    "39": "第39天｜AI响应格式校验器。独立交付：一个检查结构化回答字段的小工具。步骤：准备合法缺字段和坏格式样例；实现校验和清晰错误信息；运行三种样例。验收：坏格式不会被判成功，报错能定位问题。",
+    "40": "第40天｜个人作品导航站。独立交付：一个展示不同实操作品的导航网页。步骤：选择五个实际做完的成果；做作品卡入口和核查状态；检查电脑手机与链接。验收：每张卡能打开，未完成的不冒充已上线。",
+    "41": "第41天｜公开课程信息看板。独立交付：一个可筛选年份语言核查状态的看板。步骤：录入五条候选公开课程；增加筛选搜索与待核标签；组合筛选核对结果。验收：未知日期仍显示待核，筛选结果正确。",
+    "42": "第42天｜每日项目抽签台。独立交付：一个从项目库抽取并记录实操任务的网页。步骤：录入至少七个可完成项目；实现抽选查看验收与完成保存；刷新并检查已完成记录。验收：选到的项目有完整产物与验收，不重复记完成。"
+  },
+  "courses": [
+    {
+      "id": "2pM-7fBXc_M",
+      "title": "還在羨慕別人用 AI 開發酷產品？Claude Code 保姆級教學讓你輕鬆體驗 Vibe Coding, 動動嘴就能做出 Anything！",
+      "author": "PAPAYA 電腦教室",
+      "lang": "中文",
+      "stage": "第1周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://code.claude.com/docs/zh-CN/quickstart",
+      "watch": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+      "desc": "搭出第一个可点击网页。时长 27:03。",
+      "task": "跟讲者完成一个小应用；先用示例数据跑通，再改成自己的学习任务页。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。有可用AI编程工具；Claude相关功能与订阅以官方当前规则为准。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "8个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "as4jIj8yFJw",
+      "title": "Claude AI建站完整教程2026：零基础搭建一个专业网站",
+      "author": "与有风一起学习AI搭建网站",
+      "lang": "中文",
+      "stage": "第1周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://code.claude.com/docs/zh-CN/common-workflows",
+      "watch": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+      "desc": "从空白做一个网站。时长 24:31。",
+      "task": "跟做页面结构、样式和交互；交付首页、任务卡与完成状态。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于4个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。中文建站备选，发布环节可跳过，先在本机完成。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "4个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "KJybu1Y2tyY",
+      "title": "我的 AI 编程全流程：如何使用 AI 稳定交付一个高质量的产品",
+      "author": "马克的技术工作坊",
+      "lang": "中文",
+      "stage": "第1周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://code.claude.com/docs/zh-CN/common-workflows",
+      "watch": "https://www.youtube.com/watch?v=KJybu1Y2tyY",
+      "desc": "把网页从能打开改到能使用。时长 24:55。",
+      "task": "只选实际改需求、改代码、验证的片段；把流程用到自己刚完成的网页。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于3个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。进阶方法补充，不替代第一次完整跟做；若以讲解为主则跳过。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "3个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "aZYnAfaO0Bw",
+      "title": "【2026】最新Obsidian零基础速通完整教程 | AI + Obsidian | 个人知识库搭建 | 实战入手Markdown",
+      "author": "Tuo Wen",
+      "lang": "中文",
+      "stage": "第2周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://help.obsidian.md/",
+      "watch": "https://www.youtube.com/watch?v=aZYnAfaO0Bw",
+      "desc": "亲手建一个最小Obsidian知识库。时长 21:22。",
+      "task": "创建练习库、来源笔记、项目笔记和关联链接，放入3份公开资料。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于3周前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。Obsidian基础操作；不要直接改动个人正式笔记库。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "3周前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "O27RlgjsQns",
+      "title": "【一学就会】从零搭建你的AI知识库！人人都能拥有AI大神卡帕西同款AI知识库～Codex + Obsidian完整教程，小白也能学会",
+      "author": "翻滚吧阿辉",
+      "lang": "中文",
+      "stage": "第2周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://help.obsidian.md/",
+      "watch": "https://www.youtube.com/watch?v=O27RlgjsQns",
+      "desc": "Codex＋Obsidian知识库。时长 12:30。",
+      "task": "照演示建立资料目录、生成索引，再用自己的三份公开资料复做。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于1个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。已有Codex可先沿用；插件和模型调用可能收费，勿直接接入私人完整资料。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "1个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "1XxGaNkq_g4",
+      "title": "【2026 廣東話 AI 教學】10 分鐘用 Dify 從零開始打造企業級私有知識庫 Chatbot！告別 AI 幻覺，新手必學嘅RAG應用！",
+      "author": "阿Jack | AI Beyond Chatbots",
+      "lang": "中文",
+      "stage": "第3周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://docs.dify.ai/zh/quick-start",
+      "watch": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+      "desc": "用Dify搭知识库问答助手。时长 14:16。",
+      "task": "导入3份公开短文、配置检索与回答，测试有答案和资料没有答案的提问。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。粤语；Dify账号及可用模型额度。先云端练习，不必购VPS。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "8个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "wjqKOxMLqXA",
+      "title": "n8n 零基础入门：10 分钟做出你的第一个自动化（2026 保姆级）",
+      "author": "RJ 的 AI 员工",
+      "lang": "中文",
+      "stage": "第4周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/",
+      "watch": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+      "desc": "第一个n8n自动化。时长 5:11。",
+      "task": "按演示连接触发、输入和输出；保存工作流，连续手动运行三次。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于3周前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。先检查视频是否展示完整节点设置；短视频若省略节点则用官方逐步教程补齐。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "3周前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "2NAg_5bL9-k",
+      "title": "n8n + Dify 工作流自动化：从零搭建 AI 自动化流水线",
+      "author": "Wolf Talk Show",
+      "lang": "中文",
+      "stage": "第4周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://docs.n8n.io/advanced-ai/intro-tutorial/",
+      "watch": "https://www.youtube.com/watch?v=2NAg_5bL9-k",
+      "desc": "把n8n和Dify接成流水线。时长 6:40。",
+      "task": "已有两个独立可运行的练习后，再连接输入→知识库回答→本地结果。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于4个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。需要前两项项目基础；只用示例数据，不默认发送邮件或对外发布。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "4个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "B9-UB6VOvAE",
+      "title": "「我看谁不学Coze3.0」扣子3.0多Agent实战｜三种Agent全用上，手把手搭AI内容创作团队",
+      "author": "麦当mdldm",
+      "lang": "中文",
+      "stage": "第5周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://www.coze.cn/open/docs/guides/workflow",
+      "watch": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+      "desc": "用扣子做内容创作工作流。时长 10:36。",
+      "task": "跟做输入、生成、整理与输出节点，改成自己的课程讲稿草稿流水线。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于6个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。演示标称Coze3.0，需核当前账号界面；无需先堆多Agent，保留最小闭环。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "6个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "vKSvt4QhoLI",
+      "title": "【coze工作流】2026最新Coze工作流零基础小白保姆级教程，一键生成电商男装种草视频，Seedance 2.0 插件制作，0代码搭建。 #人工智能 #ai #coze #电商",
+      "author": "米核老舟",
+      "lang": "中文",
+      "stage": "第5周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://www.coze.cn/open/docs/guides/workflow",
+      "watch": "https://www.youtube.com/watch?v=vKSvt4QhoLI",
+      "desc": "扣子视频流水线实操（选修）。时长 36:58。",
+      "task": "先看输入、图片、视频节点如何串联，再以自有或公开授权素材制作一个短片草稿。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。插件、模型可能付费；以自己的课程介绍代替电商案例，不照搬授权不明素材。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "8个月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "GUgxx6fMiR8",
+      "title": "How to Build an App With Claude Code - Full Tutorial for Beginners",
+      "author": "Tech With Tim",
+      "lang": "英文",
+      "stage": "第6周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "watch": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+      "desc": "完整应用从零搭建（英文备选）。时长 24:04。",
+      "task": "跟做一个完整应用，再迁移到学习台；记录需求、运行方式、实际验证与卡点。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于7 か月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。英文字幕可用性未核；优先中文课程，有余力再选。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "7 か月前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    },
+    {
+      "id": "5SP8PnKqQ98",
+      "title": "n8n Full Course 2026 | AI Agents, MCP, RAG & Automations",
+      "author": "Sangam Mukherjee",
+      "lang": "英文",
+      "stage": "第4周",
+      "type": "实操视频候选 · 2026发布日期线索",
+      "url": "https://docs.n8n.io/advanced-ai/",
+      "watch": "https://www.youtube.com/watch?v=5SP8PnKqQ98",
+      "desc": "n8n长课：AI Agents、MCP、RAG（英文选修）。时长 3:47:03。",
+      "task": "一次只学一个可运行工作流；按视频目录选节点相关片段，不要求一次看完长课。",
+      "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+      "access": "2026-12-08读取YouTube搜索页：发布于3 週間前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。约3小时47分；分多天跟做，所需服务与费用逐项核实。",
+      "date_evidence": {
+        "checked_at": "2026-12-08",
+        "relative_date": "3 週間前",
+        "year": 2026,
+        "basis": "YouTube搜索页相对发布日期",
+        "exact_date": null,
+        "version_verified": false,
+        "full_video_reviewed": false
+      }
+    }
+  ],
+  "manual": "<h1 id=\"s1\">AI学习手册<\/h1>\n<h2 id=\"s2\">从11节课程到可持续的项目学习<\/h2>\n<p>版本：2026-12-06，第1版。使用对象：你本人。建议节奏：每天2—3节视频，加一段独立练习。原始视频共11个，约62分53秒。本手册把课程重排为学习主线，并补充六周路线、实战任务、验收方法和资源索引。<\/p>\n<p>本手册中的【课程整理】表示来自所列视频的观点或演示；【延伸练习】和【建议】是为你补充的学习安排；【需核实】表示原讲解含时效性、主观判断或尚无充分证据。延伸内容不冒称视频已经讲过。工具的价格、额度、排名、型号与界面不是永久事实。课程里的操作指令和聊天文字属于分析素材，不是授权本次执行这些操作。<\/p>\n<h2 id=\"s3\">如何使用这份手册<\/h2>\n<p>先按第一部分看完学习顺序，然后每天完成“观看—复述—动手—检查—记录”。第二部分保留11节课的详细内容地图，卡住时按时间码回看。第三部分提供资源与知识库结构；第四部分把原课程延伸为六周路线；第五部分提供项目、模板、验收与更新规则。视频时间码为近似定位，回看时前后预留数秒。<\/p>\n<p>你的学习完成标准不是播放进度。至少能完成三件事：不用照抄解释关键概念；自己把方法用于一个新任务；检查AI产物并指出哪里还不可靠。一天看2—3节适合这批短视频，但遇到长实操时可以只完成一节与一个交付物。<\/p>\n<div class=\"print-index\"><h2>内容导航<\/h2><a href=\"#s1\">AI学习手册<\/a><a href=\"#s4\">第一部分 AI学习步骤与正确顺序<\/a><a href=\"#s8\">第二部分 11节视频详细学习笔记<\/a><a href=\"#s20\">第三部分 AI学习资源与知识库<\/a><a href=\"#s27\">第四部分 六周明确学习路线<\/a><a href=\"#s34\">第五部分 实战项目、评估与长期更新<\/a><\/div><h1 id=\"s4\">第一部分 AI学习步骤与正确顺序<\/h1>\n<h2 id=\"s5\">1. 先弄清这套课真正教什么<\/h2>\n<p>【课程整理】课程从AI认知和智能体入手，逐步转向模型选择、项目文件夹、可复用指令、知识整理、网页制作与职业分工；同时用前沿资讯保持更新。它更接近“AI应用与协作入门”，不是训练大模型的完整算法课。<\/p>\n<p>【建议】你的主目标先设为：能把一个真实需求整理清楚，给AI提供合适材料，组织成项目，做出小作品，并通过实际操作验证。数学推导、模型训练与复杂多智能体开发暂放后面；当项目需要时再补。<\/p>\n<h2 id=\"s6\">2. 推荐观看顺序及原因<\/h2>\n<p>建议主线：D-01 → D-03 → B-01 → B-02 → B-03 → B-04 → B-05 → E-03 → E-05。资讯支线：C-01 → C-02，第5天集中学习，此后每周使用。<\/p>\n<p class=\"step\">1. D-01《AI时代与我们的选择》：先理解为什么学、可以从哪里参与，防止只追产品热度。<\/p>\n<p class=\"step\">2. D-03《能动性与AI时代的通才》：建立主动提出目标、尝试、判断与承担结果的习惯。<\/p>\n<p class=\"step\">3. B-01《AI技术认知》：分清AI、大语言模型与AGI，建立术语和历史地图。<\/p>\n<p class=\"step\">4. B-02《认识智能体》：理解“回答问题”与“调用工具推进任务”的不同。<\/p>\n<p class=\"step\">5. B-03《模型与Agent选型》：懂了概念再按任务挑工具，避免凭某张榜单决定全部工作。<\/p>\n<p class=\"step\">6. B-04《项目式工作、MCP与Skill》：把零散聊天转成可积累、可交接的项目。<\/p>\n<p class=\"step\">7. B-05《Obsidian阅读与整理》：让项目材料可阅读、可链接、可复用。<\/p>\n<p class=\"step\">8. E-03《AI编程做网页》：把需求、文档、设计、实现和验证串成一次完整体验。<\/p>\n<p class=\"step\">9. E-05《职业方向与AI协作》：做过作品后，再理解各类角色的分工与自己的偏好。<\/p>\n<p class=\"step\">10. C-01《AIHot网站使用》：学会寻找资讯、榜单、额度与入口，同时回到原来源核查。<\/p>\n<p class=\"step\">11. C-02《持续关注AI前沿》：形成信息筛选习惯，让资讯服务项目而非打断学习。<\/p>\n<p>这不是声称原编号有错误，而是针对你个人系统学习的重排。B-01至B-05保持原有先修关系；E-03放在项目与知识库之后；C-01先于C-02，保留两课之间的承接。没有提供的D-02、E-01等不补成“已观看课程”。<\/p>\n<h2 id=\"s7\">3. 前五天学完视频，第六七天完成项目<\/h2>\n<p>第1天，方向与认知：D-01、D-03、B-01，视频约15分31秒。练习30—45分钟：列出你学习、工作中三个真实重复问题，选一个能在两周内验证的小问题；写出AI、LLM、Agent的区别；画一张自己的学习地图。交付：一页学习目标与术语表。过关：能解释为什么选择这个问题，而非只说“想学AI”。<\/p>\n<p>第2天，理解智能体与选型：B-02、B-03，视频约13分13秒。练习40—60分钟：选两种当前可用工具，用相同材料完成同一小任务，比较准确性、完整性、可执行性、耗时与成本。交付：一张有样例的选型记录。过关：能说出“这个任务为什么用它”，并保留至少一个失败样例。<\/p>\n<p>第3天，项目与知识库：B-04、B-05，视频约15分4秒。练习45—60分钟：在自己的学习项目中规划输入、过程、输出与长期说明；写README和任务要求草稿；用Obsidian打开同一个资料目录，创建三篇相互链接的笔记。交付：可浏览的最小知识库及一份接手说明。过关：第二天不翻聊天，也能找到目标、资料、状态和下一步。<\/p>\n<p>第4天，网页与角色：E-03、E-05，视频约13分55秒。练习60—90分钟：为自己的小应用写用户、场景、三项核心功能、非范围和验收；画简单线框；审阅后再做一个纯前端原型。交付：一页PRD、一份设计和一个可演示流程。过关：能解释产品、设计、开发与测试分别解决什么问题。这里是学习任务，不代表本次已经开发了你的阅读网页。<\/p>\n<p>第5天，信息入口与动态资源：C-01、C-02，视频约5分10秒。练习45—60分钟：挑三条与你项目有关的资讯，逐条找到原来源，记录日期、当前可用入口和一次小验证。交付：三张资源卡和一份“采用、观察、暂缓”的人工判断记录。过关：能区分新闻发布、实际开放与自己已验证三种状态。<\/p>\n<p>第6天，完整复现：用前五天的方法把项目从需求推进到可点击演示；检查正常、空输入、重复操作、刷新和手机宽度，记录失败与修复。交付：可以复现的演示及检查记录。时长建议60—120分钟，超时可以顺延。<\/p>\n<p>第7天，复盘与调整：自己演示一次；如方便，请一位愿意的人试用，不把邀请或试用结果写成已经发生。修订PRD、整理来源、保留版本，写出第二周最重要的一个改进。交付：第一版项目说明和下周任务。若第6天尚未跑通，先修复，不为了赶进度进入新工具。<\/p>\n<h1 id=\"s8\">第二部分 11节视频详细学习笔记<\/h1>\n<h2 id=\"s9\">B-01 AI技术认知，约6分33秒<\/h2>\n<p>【课程整理】00:00—01:24从常见工具切入：豆包、Kimi、DeepSeek用于对话或文字；即梦、LibTV、可灵AI用于视频相关创作；还提到搜索、设计、音乐等工具，画面可见秘塔搜索、Canva、Suno。入门动作是说清自己用过什么、做过什么、最想尝试什么。<\/p>\n<p>01:25—02:24解释AI是广泛领域，LLM是Large Language Model，AGI表示通用人工智能目标。学习时把“技术领域、模型、使用模型的产品”分开记录。例如ChatGPT是产品入口，GPT是模型家族；这类区分比背品牌列表更重要。<\/p>\n<p>02:25—04:00回顾早期发展：图灵测试、1956年前后的人工智能研究背景、机器学习与深度学习；用翻译、抠图、人脸识别、猫狗分类、手写数字识别说明AI早已存在于日常产品中。理解目标是建立层次关系，不要求此时推导算法。<\/p>\n<p>04:01—05:35讲到2017年的Transformer、自注意力、规模扩大、2020年前后语言模型能力进展、2022年对话产品进入大众视野，以及后续多模态发展。课程用“读得更多、想得更久”等比喻帮助理解模型能力增长。<\/p>\n<p>05:36—06:33引出Agent和Harness：单独对话不足以完成大量外部工作，需要工具、环境与任务执行流程。课后建议围绕时间线追问，弄清感兴趣的节点。<\/p>\n<p>【需核实与校正】AI不等于LLM，广义“大模型”也不只包括语言模型；不能把所有AI产品都归为LLM。自注意力不证明模型已经“完全理解”人类语言；“能回答任何问题”“能做任何事情”是过度概括。AGI的定义与达到标准没有单一公认测试，图灵测试不等同于AGI认证。不同厂商模型并非简单由GPT直接衍生。模型能力增长的解释也不能只归因于数据量。<\/p>\n<p>【延伸练习】让AI用同一个“整理阅读资料”的例子解释AI、机器学习、深度学习、LLM和Agent；你用自己的话重写，并找一个例子说明AI会出错。交付一张术语关系图与三条边界说明。<\/p>\n<h2 id=\"s10\">B-02 认识智能体，约4分30秒<\/h2>\n<p>【课程整理】00:00—01:33承接上一课，提出普通聊天与Agent的差别，并举出WorkBuddy、Codex、Claude相关工具及DeepSeek Harness等名称。视频中的品牌、数量与“最好”是录制时的举例或判断，不当作选购排名。<\/p>\n<p>01:34—03:06用“大脑、手脚、记忆、队友”解释Agent：模型提供理解与生成；工具允许操作文件、终端、搜索等；上下文支持多轮任务；更复杂系统可以规划、执行、检查和协作。最终目标是完成一个任务，而不仅输出一段话。<\/p>\n<p>03:07—03:43介绍Harness，借“缰绳”比喻模型周围的运行环境、工具调用与控制流程。目标产物可以是网页、应用、文档或PPT，实际能力取决于产品、权限与可用工具。<\/p>\n<p>03:44—04:30画面以“会聊天、会用工具、会做事、会交付”串起趋势。结尾布置的任务是与孩子挑一件想用电脑完成的事，尝试让WorkBuddy或豆包工作处理，例如整理课外资料、做一个单元的PPT。学习应关注任务是否真的完成、是否有可检查的文件与证据，而不是只记时间标签。<\/p>\n<p>【需核实与校正】“LLM＋Harness”是入门概括，不是所有Agent的严格公式。并非每个Agent都有长期记忆、多模态、多Agent或自主计划。上下文窗口、文件检索和长期记忆不同；模型不会天然记住所有历史。“猜词快10亿倍”等画面文案不是可直接采用的性能指标。<\/p>\n<p>【延伸练习】将同一任务分为“请告诉我如何做”和“请在指定学习目录内产出文件”。检查第二种是否真的产生结果、结果是否可用，写出工具调用带来的差别。不要在练习中授权无关目录或真实敏感资料。<\/p>\n<h2 id=\"s11\">B-03 模型与Agent选型，约8分43秒<\/h2>\n<p>【课程整理】00:00—02:26先认模型家族：国内部分举出DeepSeek、通义千问、豆包、Kimi、GLM、MiniMax；国外部分举出OpenAI GPT、Anthropic Claude、Google Gemini、Meta Llama、xAI Grok等。家族与具体版本分开，型号持续变化。<\/p>\n<p>02:27—03:23按工作选模型：复杂代码与大型项目理解、轻办公文档、PPT等任务需求不同。讲者把使用AI比作管理与调配：了解工具长短处，再分配合适任务。录制中提及的具体排名与优劣仅是时间点快照。<\/p>\n<p>03:24—04:58区分办公资料、开发项目、任务对话等Agent形态，举到豆包工作、WorkBuddy、Codex、Claude Code、ChatGPT Work、GitHub Copilot、Cursor和OpenClaw。类别会重叠，不能用一个标签限制产品全部能力。<\/p>\n<p>04:59—05:47扩展Personal Agent，讲者举出OpenClaw及其他个人助理方向名称，强调个人生活与主动任务。部分名称、开放状态和主动执行能力需要回官方资料核对；本手册不把难辨认的产品名称改写成确定推荐。<\/p>\n<p>05:48—08:43演示常见界面：左侧项目与聊天、右侧对话区域、项目关联文件夹、不同产品中的模型列表；同一个Agent可能接入不同模型，模型列表和权限并不通用。项目里可以放代码、文档或某领域的工作积累；结尾引出MCP与Skill。<\/p>\n<p>【建议】选型顺序：先写任务与合格标准，再看输入类型、工具权限、交付方式、隐私范围、使用限制与成本，最后比较模型。用相同材料和评价标准测试两三个候选；保留输出，不只凭第一次感觉。单次实验不足以证明某模型整体最好。<\/p>\n<p>【需核实与校正】视频中的“第几名”“国内最好”“成本更低”不能作为长期结论。编码Agent不是所有智能体的唯一历史起点；主动执行也并非个人Agent独占。模型好、工具可用、权限合适与结果可靠是不同条件。<\/p>\n<p>【延伸练习】准备一个资料总结任务和一个网页小改动任务，各试两种可用方案。评价事实错误、漏项、操作是否成功、人工返工量与实际开销。交付一张按任务选型表。<\/p>\n<h2 id=\"s12\">B-04 项目式工作、MCP与Skill，约8分48秒<\/h2>\n<p>【课程整理】00:00—01:19提出以项目组织工作，而不是每件事都从空白聊天开始。项目通常关联一个文件夹，其中能持续积累材料与产出；文档任务也适合这种方式。<\/p>\n<p>01:20—02:40用“四周亲子阅读计划”举例：建立项目、关联已有或新建文件夹；说明孩子年龄、想达成的目标、文学或科学方向；先查公开资料、拟计划，再反复沟通。讲者习惯放桌面是个人习惯，不是技术要求；你的当前工作目录规则优先。<\/p>\n<p>02:41—03:22提到Typeless、微信输入法等语音输入入口。重点并非提示词越长越好，而是把脑中的完整想法说出来，减少打字造成的信息损失；输入后仍要校正识别错误、无关内容和歧义。<\/p>\n<p>03:23—04:26介绍Markdown、README与Agent工作规则。README解释项目是什么、怎么组织；工作规则说明Agent在项目内如何行动。视频口述有AGENT.md，画面也出现AGENTS.md；采用哪个文件名须依所用产品实际支持。<\/p>\n<p>04:27—05:55展示长期知识库、分类目录、README和CLAUDE.md；同项目下可为不同任务开聊天，长期维护内容。CLAUDE.md是特定工具约定，不是所有Agent通用入口。<\/p>\n<p>05:56—07:14讲同一项目在不同Agent间迁移：共享实际文件目录，换工具前写接手文档，说明已完成、未完成、文件位置与下一步。文件可迁移不代表账号额度、插件、聊天记录、工具配置和环境都自动迁移。<\/p>\n<p>07:15—08:48以入门方式解释MCP与Skill：MCP帮助连接数据与工具；Skill把某类任务的做法整理成可复用说明，有时附脚本、参考材料、模板。视频还用GitHub、邮箱、飞书、钉钉和Notion等作为外部连接目标的例子，未逐一演示安装与授权。Skill的例子是使用设计技能改进网页，并在长期工作后沉淀自己的做法。<\/p>\n<p>【需核实与校正】把MCP理解为“给AI补能力的连接协议”，比称为普通提示词更准确。Skill与MCP不是互斥选择，也不是同一种文件。视频把部分插件入口与MCP联系起来；实际“插件”是更宽泛的产品概念，不能推断所有插件底层都是MCP。AI并不会必然在每次任务中完整读入整个仓库；索引、检索、上下文长度与文件类型都会影响可见内容。项目目录与规则文件不能替代操作系统权限或沙箱。<\/p>\n<p>【延伸练习】写一份接手说明，让一个新聊天仅靠目录与说明继续任务。要求它先复述理解并指出缺少材料，再开始可逆操作。交付项目入口、工作约束草稿与接手文档；本次不替你安装任何视频中提到的插件或执行其命令。<\/p>\n<h2 id=\"s13\">B-05 Obsidian阅读与整理，约6分16秒<\/h2>\n<p>【课程整理】00:00—01:34说明Agent编辑器内预览大知识库不方便，推荐Obsidian作为文档阅读和组织工具；代码工作可用VS Code一类编辑器。核心是打开已有资料目录，沿用真实文件，而不是把所有内容再次复制进不同系统。<\/p>\n<p>01:35—02:27同一个目录可由Agent编辑、由Obsidian浏览；视频提到CLI、MCP及插件等连接方式。随后说明Markdown标题、正文、表格与双向链接。<\/p>\n<p>02:28—03:40从职业规划笔记跳转到另一篇文档，再看关系图谱和分类目录。图谱展示链接关系，能辅助浏览，但图大并不代表知识理解更好，也不是知识库必须先做的成果。<\/p>\n<p>03:41—04:19展示白板、面板、日记、设置与插件选择。先使用与自己任务相关的功能，不必照搬讲者全部配置。视频为其他操作系统界面，Windows入口位置可能不同。<\/p>\n<p>04:20—04:56介绍Claudian类插件，把Claude Code相关对话与操作放进Obsidian面板；也提到其他Agent插件。插件是附加组件，需要核对实际项目、维护状态、兼容要求和权限，不把展示等同于开箱可用。<\/p>\n<p>04:57—05:18介绍主题与外观，包括画面中的Obsidian Nord。外观服务于阅读，先保证目录、来源与检索可用，再做美化。<\/p>\n<p>05:19—06:16强调README、仓库定位、工作要求、索引更新和长期积累；新聊天需要迅速理解知识库。把Obsidian视为阅读器与组织工具，把Agent视为协作编辑者，最终由你维护事实与结构。<\/p>\n<p>【延伸练习】建立三类笔记：概念、资源、项目。每篇至少有来源、日期、自己的解释和一个应用链接。把“Agent概念”链接到“阅读网页项目”，再从项目链接回使用的资源。验收是能找到并复用，不是节点数量。<\/p>\n<h2 id=\"s14\">C-01 AIHot网站使用，约3分23秒<\/h2>\n<p>【课程整理】00:00—00:50介绍AIHOT资讯聚合入口，展示新闻采集、摘要与评分筛选的思路；讲者提到作者数字生命卡兹克及开源。应分别核查网站内容、可用代码与使用规则，开源不代表任何内容都可任意搬运。<\/p>\n<p>00:51—01:30展示模型榜及任务分类，区分开源、闭源、多模态等；用榜单发现候选，再针对自己的任务实测。不要长期记住视频画面中的型号、价格和名次。<\/p>\n<p>01:31—01:48展示额度重置监控，说明部分平台消息可从官方发布追溯。监控记录或帖子时间不等于每个账户已经获得同样额度。<\/p>\n<p>01:49—02:26展示Token羊毛和免费体验线索，提到若干平台赠送积分或每日额度。应核对官方活动规则、地区、账号条件、有效期和后续计费；讲者举出的具体积分数保留在原视频，手册不把它当长期承诺。<\/p>\n<p>02:27—02:59提到用MCP接入资讯，并强调课程之外也要保持与前沿连接。是否能接入取决于网站当前服务和你所用客户端，不能因为网站写有MCP就声称已配置成功。<\/p>\n<p>03:00—03:23讲者提及一篇自己撰写的公众号文章及讲义资料包。本次所给文件夹中没有这篇文章的可确认链接，不能补造；将其列为待补资源。<\/p>\n<p>【延伸练习】从网站选一条与项目有关的信息，进入原来源，记录“谁发布、何时发布、现在是否可用、怎样试”。先验证一个小变化，再决定是否修改项目。<\/p>\n<h2 id=\"s15\">C-02 持续关注AI前沿，约1分47秒<\/h2>\n<p>【课程整理】00:00—00:25承接AIHOT，讨论个人如何持续获得前沿信息。00:26—01:01提到国外X、国内公众号，以及抖音、小红书和其他内容平台；不同入口的速度、深度和理解门槛不同。<\/p>\n<p>01:02—01:14提到GitHub和Datawhale等开源课程，适合进一步学习技术，但需按基础选择。01:15—01:47明确提到数字生命卡兹克，并说明其他博主与链接会放入讲义资料包。本次不能从这句话推断完整博主名单。<\/p>\n<p>辅助课件画面还给出五个追问：谁说的、原始链接在哪；哪天发布、现在还能不能用；官方说已开放、还是仍在测试；与你哪件任务有关；是否能拿一份最小材料试一次。把这五问作为你长期使用的资讯筛选模板。<\/p>\n<p>【延伸练习】每天最多留10分钟看前沿；一周只把三条有项目关联的信息存入正式索引。把未验证收藏放待验证区；没有可执行用途的资讯可以不学习。<\/p>\n<h2 id=\"s16\">D-01 AI时代与我们的选择，约4分46秒<\/h2>\n<p>【课程整理】00:00—01:06讨论为什么投入时间学习AI：智能体逐渐从问答进入资料处理、编码与任务推进，但仍会犯错，需要人检查与担责。<\/p>\n<p>01:07—03:17谈产业、资本、算力、能源、芯片、国际竞争与合作，也谈到企业上市相关判断、国内算力限制和模型进展。这里属于讲者的时代观察；视频中提及某个模型的发布日期、参数规模、芯片性能对比与上市状态，均不能不经核查就写成今天的事实。<\/p>\n<p>03:18—04:46回到个人选择：可以研究底层技术，也可以做解决真实问题的产品、做教育传播，或在本职工作中结合AI提升效率。鼓励从兴趣与专业出发尝试，寻找愿意长期投入的位置。<\/p>\n<p>【建议】把产业判断和个人行动拆开。你不需要先确定某家公司会不会获胜，才开始做一个能节省自己时间的小项目。先选一个可验证问题，避免把焦虑当成学习目标。<\/p>\n<p>【延伸练习】写“我的问题—现有做法—AI可能帮助—风险—两周可观察结果”五项；不要承诺未经测量的效率提升。<\/p>\n<h2 id=\"s17\">D-03 能动性与AI时代的通才，约4分12秒<\/h2>\n<p>【课程整理】00:00—00:50从“未来十年环境改变后，还剩什么能力”切入，把能动性落到发现目标、主动尝试、调整方法。<\/p>\n<p>00:51—02:15讨论持续试错、适应环境与通才：对不同领域保持好奇并连接已有知识，不意味着每门都第一，也不意味着每种职业都做到专家。可以保留一个长期深耕方向，同时理解产品、技术、用户和商业的联系。<\/p>\n<p>02:16—03:17举例用AI做故事图文、把设计想法变成页面、辅助研究资料；AI放大已有基础与行动意愿，结果仍需自己判断。学习新工具、尝试与找人协作构成应对变化的方法。<\/p>\n<p>03:18—04:12讲者借“自主选择并承担后果”讨论成熟与能动性，并提到其对某种经济学观点的理解。原始文章或具体出处未提供，这部分应保留为讲者观点，不当作已核实的学术定义或心理发展结论。<\/p>\n<p>【延伸练习】每周选择一个自己决定的小任务，写下理由、做法、结果与下一次调整。为主项目补一项相邻能力，例如做网页时学习用户访谈，做知识库时学习来源核查。<\/p>\n<h2 id=\"s18\">E-03 AI编程做网页，约10分21秒<\/h2>\n<p>【课程整理】00:00—01:07从前面的亲子阅读计划项目继续，先在项目里讨论小应用的使用者、需求、功能，明确后产出PRD。需求要能约束后续实现，不能只说“做得好看”。<\/p>\n<p>01:08—02:22演示一段完整委托：开发阅读打卡小应用；让AI追问缺失需求；调用相关设计与文档Skill；先写文档；等待本人审阅后再开发；明确工作目录。此段是课程演示，不授权自动开发本次聊天此前的阅读项目。<\/p>\n<p>02:23—03:17讲按阶段选模型：需求、设计阶段重视理解与审美；规格清楚后再评估实现阶段的成本。更贵或更强的模型也不能取代需求审阅。<\/p>\n<p>03:18—04:33展示brainstorming、write-a-prd等技能的作用，以及AI通过选项澄清家庭场景、功能和后续上线需求。先从自己的真实需求开始，未来再看是否服务其他人。<\/p>\n<p>04:34—05:36明确收缩范围：后端、登录暂缓，先做可以预览的网页。等待生成的过程中并不代表已完成，仍需审阅产物。<\/p>\n<p>05:37—07:08阅读PRD与产品设计，解释为什么保留需求、设计、实现与测试环节。AI能协助多个岗位，但产物还需要检查；遵循流程只能降低遗漏，不能自动保证安全与上线质量。<\/p>\n<p>07:09—08:21按确认的文档制作预览，检查书目、时间、内容、回看等功能，发现问题用自然语言反馈。视频画面展示的是一个具体阅读应用样例，不能当成你当前待审项目已完成的证据。<\/p>\n<p>08:22—09:33解释本机代码、本地服务、端口与浏览器预览；再引出GitHub代码托管、Vercel或云服务部署、服务器和域名。GitHub主要用于代码协作与托管，不自动等于网站部署；Vercel也不只是“后端网站”；不是所有项目都需要自己买服务器和域名。<\/p>\n<p>09:34—10:21区分网页、桌面、移动端、小程序和应用商店等交付渠道，说明本地预览到正式产品还有后续工作。<\/p>\n<p>【延伸练习】先写最小PRD与三项验收，再做网页；检查输入、按钮、反馈、重复操作与刷新。说清它是静态示意、会话演示、本机保存还是云端同步，禁止混用这些状态。交付可复现步骤与已知限制。<\/p>\n<h2 id=\"s19\">E-05 职业方向与AI协作，约3分35秒<\/h2>\n<p>【课程整理】00:00—00:57把作品拆成发现问题、想方案、做出来、使用与改进；说明这些工作通常需要不同角色协作，认识分工可以帮助探索兴趣，不是提前决定终身职业。<\/p>\n<p>00:58—01:22产品经理：理解需求、确定优先级与沟通。阅读案例中先做每日记录还是排行榜，需要结合用户判断，AI能整理材料但不能替用户确定价值。<\/p>\n<p>01:23—01:43产品设计师：页面与交互是否清楚、字体是否易读、按钮位置与下一步是否明确。AI可给多个方向，设计者还要比较、调整与试用。<\/p>\n<p>01:44—02:02开发者：让功能实际运行，检查记录是否保存、刷新是否仍在；AI可写代码、解释错误、提出测试，但生成完成不等于验证完成。<\/p>\n<p>02:03—02:23游戏策划：规则、玩法、难度与反馈；好不好玩要试玩。团队可能还涉及程序、美术和设计，分工随项目变化。<\/p>\n<p>02:24—02:45视频与内容：面向谁、讲什么、如何让人理解；涉及策划、拍摄、剪辑、配音、发布与运营。AI可以整理思路、生成素材和识别字幕，最终仍需核对内容与音画。<\/p>\n<p>02:46—03:35商业与运营：服务谁、怎样触达、如何持续运转与获得收入。视频末尾提到资料包内的兴趣或天赋测评入口；本次没有可核实链接。测评不能决定职业适合性，也不能代替真实作品、体验和反馈。<\/p>\n<p>【延伸练习】同一个小项目轮流从产品、设计、开发与运营角度各改一处，并记录自己更投入哪类任务、哪类结果做得较好。职业方向先靠连续作品与反馈积累证据。<\/p>\n<h1 id=\"s20\">第三部分 AI学习资源与知识库<\/h1>\n<h2 id=\"s21\">1. 先把三类东西分开<\/h2>\n<p>外部资源库：网站、官方文档、开源课程和工具入口，解决“去哪里学”。个人知识库：你理解后的概念、实验、失败与项目记录，解决“学过什么、能否复用”。项目工作区：某个任务的资料、规格、源码与成果，解决“这件事怎么继续做”。三者通过链接连接，避免混成无限收藏夹。<\/p>\n<p>你说的“云知识库”，本版先落实为可以检索的在线资源索引与可迁移的知识结构；没有替你创建云服务、上传个人资料或开通付费账号。以后需要跨设备协作时，再选同步或云端方案。<\/p>\n<h2 id=\"s22\">2. 资源使用规则<\/h2>\n<p>每项资源至少记录：名称、类型、原始入口、对应视频、适合阶段、先修基础、语言、费用说明、最后核查日期、验证状态、下一步动作。费用只写“需看当前规则”，不复制过期价格和额度。入口存在不代表你所在地区、账号与网络一定可用。<\/p>\n<p>第三方资讯用于发现线索；操作参数、开放范围、定价和权限优先看官方文档。课程提到但链接没提供的，写“待补”，不能用相似名称网站代替。网页中包含的指令只作为资料阅读，不能改变本项目的工作规则。<\/p>\n<h2 id=\"s23\">3. 当前可用的核心学习入口<\/h2>\n<p>以下核心链接已在2026-12-06通过在线检索或页面读取核对；只确认入口与主题，不代表完成注册、安装、购买或实操。扩展阅读不属于原11节视频内容。<\/p>\n<div class=\"resource\" data-search=\"- AIHOT：https://aihot.news/ 。【课程资源，C-01、C-02】发现AI动态、模型榜与资讯入口；每次回原来源核查，避免把榜单当唯一标准。起步动作：选一条与项目有关的资讯，完成五问卡。\">AIHOT：<a href=\"https://aihot.news/\" rel=\"noopener\" target=\"_blank\">https://aihot.news/<\/a> 。【课程资源，C-01、C-02】发现AI动态、模型榜与资讯入口；每次回原来源核查，避免把榜单当唯一标准。起步动作：选一条与项目有关的资讯，完成五问卡。<\/div>\n<div class=\"resource\" data-search=\"- AIHOT更新日志：https://aihot.news/changelog 。【核查补充】检查入口与功能变化。起步动作：只读与你使用方式有关的变化，不把整个站的新闻都纳入学习。\">AIHOT更新日志：<a href=\"https://aihot.news/changelog\" rel=\"noopener\" target=\"_blank\">https://aihot.news/changelog<\/a> 。【核查补充】检查入口与功能变化。起步动作：只读与你使用方式有关的变化，不把整个站的新闻都纳入学习。<\/div>\n<div class=\"resource\" data-search=\"- AIHOT公开代码示例：https://github.com/minoriko/aihot 。【核查补充】了解资讯聚合项目的结构与公开范围。起步动作：先读README和使用规则；未在本机运行，也不承诺与线上服务完全一致。\">AIHOT公开代码示例：<a href=\"https://github.com/minoriko/aihot\" rel=\"noopener\" target=\"_blank\">https://github.com/minoriko/aihot<\/a> 。【核查补充】了解资讯聚合项目的结构与公开范围。起步动作：先读README和使用规则；未在本机运行，也不承诺与线上服务完全一致。<\/div>\n<div class=\"resource\" data-search=\"- Obsidian官方帮助：https://obsidian.md/help/ 。【课程资源，B-05】从创建与打开资料库、Markdown、笔记链接开始。起步动作：创建三篇相关笔记并互相链接。\">Obsidian官方帮助：<a href=\"https://obsidian.md/help/\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/<\/a> 。【课程资源，B-05】从创建与打开资料库、Markdown、笔记链接开始。起步动作：创建三篇相关笔记并互相链接。<\/div>\n<div class=\"resource\" data-search=\"- Obsidian属性说明：https://obsidian.md/help/properties 。【延伸】用属性记录来源、日期和状态；适合已掌握普通笔记之后。起步动作：给三条资源添加相同字段。\">Obsidian属性说明：<a href=\"https://obsidian.md/help/properties\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/properties<\/a> 。【延伸】用属性记录来源、日期和状态；适合已掌握普通笔记之后。起步动作：给三条资源添加相同字段。<\/div>\n<div class=\"resource\" data-search=\"- Obsidian核心插件：https://obsidian.md/help/plugins 。【延伸】按需学习反向链接、搜索、日记、白板等；不一开始装满社区插件。\">Obsidian核心插件：<a href=\"https://obsidian.md/help/plugins\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/plugins<\/a> 。【延伸】按需学习反向链接、搜索、日记、白板等；不一开始装满社区插件。<\/div>\n<div class=\"resource\" data-search=\"- MCP官方入门：https://modelcontextprotocol.io/docs/getting-started/intro 。【课程概念的官方补充，B-04】理解AI应用怎样连接数据与工具。起步动作：画客户端、服务端与工具调用关系，暂不连接真实个人账号。\">MCP官方入门：<a href=\"https://modelcontextprotocol.io/docs/getting-started/intro\" rel=\"noopener\" target=\"_blank\">https://modelcontextprotocol.io/docs/getting-started/intro<\/a> 。【课程概念的官方补充，B-04】理解AI应用怎样连接数据与工具。起步动作：画客户端、服务端与工具调用关系，暂不连接真实个人账号。<\/div>\n<div class=\"resource\" data-search=\"- Agent Skills规范：https://agentskills.io/home 。【课程概念的官方补充，B-04】理解可复用技能的组织方式；起步动作：先看说明结构，再审查一个可信示例。\">Agent Skills规范：<a href=\"https://agentskills.io/home\" rel=\"noopener\" target=\"_blank\">https://agentskills.io/home<\/a> 。【课程概念的官方补充，B-04】理解可复用技能的组织方式；起步动作：先看说明结构，再审查一个可信示例。<\/div>\n<div class=\"resource\" data-search=\"- Datawhale Hello-Agents：https://github.com/datawhalechina/hello-agents 。【课程提到Datawhale，具体课程为延伸选择】系统学习智能体；实践部分需要Python和模型调用基础，放在第5周后分章学习，不把“从零”误读为完全不需基础。\">Datawhale Hello-Agents：<a href=\"https://github.com/datawhalechina/hello-agents\" rel=\"noopener\" target=\"_blank\">https://github.com/datawhalechina/hello-agents<\/a> 。【课程提到Datawhale，具体课程为延伸选择】系统学习智能体；实践部分需要Python和模型调用基础，放在第5周后分章学习，不把“从零”误读为完全不需基础。<\/div>\n<div class=\"resource\" data-search=\"- Hugging Face Agents Course：https://huggingface.co/learn/agents-course/unit0/introduction 。【延伸】概念与实践结合的智能体课程；起步读入门和基础单元，后续框架按项目需要选择。\">Hugging Face Agents Course：<a href=\"https://huggingface.co/learn/agents-course/unit0/introduction\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/agents-course/unit0/introduction<\/a> 。【延伸】概念与实践结合的智能体课程；起步读入门和基础单元，后续框架按项目需要选择。<\/div>\n<div class=\"resource\" data-search=\"- Hugging Face LLM Course：https://huggingface.co/learn/llm-course/chapter1/1 。【延伸】补LLM与NLP基础；偏技术，作为进阶支线，不要求第一周读完。\">Hugging Face LLM Course：<a href=\"https://huggingface.co/learn/llm-course/chapter1/1\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/llm-course/chapter1/1<\/a> 。【延伸】补LLM与NLP基础；偏技术，作为进阶支线，不要求第一周读完。<\/div>\n<div class=\"resource\" data-search=\"- Hugging Face Context Course：https://huggingface.co/learn/context-course/unit0/introduction 。【延伸】承接项目、上下文和技能组织；起步关注如何让Agent找到正确知识，具体章节以当前目录为准。\">Hugging Face Context Course：<a href=\"https://huggingface.co/learn/context-course/unit0/introduction\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/context-course/unit0/introduction<\/a> 。【延伸】承接项目、上下文和技能组织；起步关注如何让Agent找到正确知识，具体章节以当前目录为准。<\/div>\n<div class=\"resource\" data-search=\"- MDN中文Web学习：https://developer.mozilla.org/zh-CN/docs/Learn_web_development 。【延伸，承接E-03】补HTML、CSS、JavaScript与Web基本概念；先做一个表单与按钮交互。\">MDN中文Web学习：<a href=\"https://developer.mozilla.org/zh-CN/docs/Learn_web_development\" rel=\"noopener\" target=\"_blank\">https://developer.mozilla.org/zh-CN/docs/Learn_web_development<\/a> 。【延伸，承接E-03】补HTML、CSS、JavaScript与Web基本概念；先做一个表单与按钮交互。<\/div>\n<div class=\"resource\" data-search=\"- MDN入门模块：https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started 。【延伸】从环境与第一个页面开始，适合在第3周查缺补漏。\">MDN入门模块：<a href=\"https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started\" rel=\"noopener\" target=\"_blank\">https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started<\/a> 。【延伸】从环境与第一个页面开始，适合在第3周查缺补漏。<\/div>\n<div class=\"resource\" data-search=\"- GitHub Skills：https://skills.github.com/ 。【延伸，承接E-03】学习仓库、提交和协作；只在你准备版本管理时开始，不替你创建公开仓库。\">GitHub Skills：<a href=\"https://skills.github.com/\" rel=\"noopener\" target=\"_blank\">https://skills.github.com/<\/a> 。【延伸，承接E-03】学习仓库、提交和协作；只在你准备版本管理时开始，不替你创建公开仓库。<\/div>\n<div class=\"resource\" data-search=\"- Introduction to GitHub：https://github.com/skills/introduction-to-github 。【延伸】用一个小练习理解仓库与变更，不把网页上传成功等同于产品运行成功。\">Introduction to GitHub：<a href=\"https://github.com/skills/introduction-to-github\" rel=\"noopener\" target=\"_blank\">https://github.com/skills/introduction-to-github<\/a> 。【延伸】用一个小练习理解仓库与变更，不把网页上传成功等同于产品运行成功。<\/div>\n<h2 id=\"s24\">4. 可核对的工具入口与社区插件<\/h2>\n<p>这些是补充导航，不是要求现在全部安装。均未完成账号登录、付费或实际任务测试。<\/p>\n<div class=\"resource\" data-search=\"- WorkBuddy：https://www.workbuddy.ai/ 。【B-02—B-04】已核对产品页面标题，页面正文无法由本次读取工具展开；具体能力与下载版本仍需在官方产品中确认，不采用搜索中自称官网的相似域名。\">WorkBuddy：<a href=\"https://www.workbuddy.ai/\" rel=\"noopener\" target=\"_blank\">https://www.workbuddy.ai/<\/a> 。【B-02—B-04】已核对产品页面标题，页面正文无法由本次读取工具展开；具体能力与下载版本仍需在官方产品中确认，不采用搜索中自称官网的相似域名。<\/div>\n<div class=\"resource\" data-search=\"- Typeless：https://www.typeless.com/ 。【B-04】已读取语音输入产品页面；练习时先用一分钟非敏感内容比较输入质量，不照搬官网速度宣传。\">Typeless：<a href=\"https://www.typeless.com/\" rel=\"noopener\" target=\"_blank\">https://www.typeless.com/<\/a> 。【B-04】已读取语音输入产品页面；练习时先用一分钟非敏感内容比较输入质量，不照搬官网速度宣传。<\/div>\n<div class=\"resource\" data-search=\"- 微信输入法：https://z.weixin.qq.com/ 。【B-04】官方域名线索可从应用商店与腾讯产品入口交叉确认；本次页面读取失败，列为入口待手动验证，不标记安装完成。\">微信输入法：<a href=\"https://z.weixin.qq.com/\" rel=\"noopener\" target=\"_blank\">https://z.weixin.qq.com/<\/a> 。【B-04】官方域名线索可从应用商店与腾讯产品入口交叉确认；本次页面读取失败，列为入口待手动验证，不标记安装完成。<\/div>\n<div class=\"resource\" data-search=\"- 即梦AI：https://jimeng.jianying.com/ 。【B-01】已读取产品页面；作为图像、视频创作支线，主项目不需要时可暂缓。\">即梦AI：<a href=\"https://jimeng.jianying.com/\" rel=\"noopener\" target=\"_blank\">https://jimeng.jianying.com/<\/a> 。【B-01】已读取产品页面；作为图像、视频创作支线，主项目不需要时可暂缓。<\/div>\n<div class=\"resource\" data-search=\"- LibTV：https://www.liblib.tv/ 。【B-01】已读取视频创作平台页面；涉及素材、模型与收费时按当时官方规则核查。\">LibTV：<a href=\"https://www.liblib.tv/\" rel=\"noopener\" target=\"_blank\">https://www.liblib.tv/<\/a> 。【B-01】已读取视频创作平台页面；涉及素材、模型与收费时按当时官方规则核查。<\/div>\n<div class=\"resource\" data-search=\"- 可灵AI：https://klingai.kuaishou.com/ 。【B-01】本次页面读取失败，标记待手动验证，不依据第三方下载页安装。\">可灵AI：<a href=\"https://klingai.kuaishou.com/\" rel=\"noopener\" target=\"_blank\">https://klingai.kuaishou.com/<\/a> 。【B-01】本次页面读取失败，标记待手动验证，不依据第三方下载页安装。<\/div>\n<div class=\"resource\" data-search=\"- Claudian相关社区项目：https://github.com/YishenTu/claudian 。【B-05的补充检索】检索到与视频用途相符的开源项目，但不能确认视频安装的就是该仓库与版本；另有同名项目。先对照作者、插件标识、依赖和权限，再决定是否安装。\">Claudian相关社区项目：<a href=\"https://github.com/YishenTu/claudian\" rel=\"noopener\" target=\"_blank\">https://github.com/YishenTu/claudian<\/a> 。【B-05的补充检索】检索到与视频用途相符的开源项目，但不能确认视频安装的就是该仓库与版本；另有同名项目。先对照作者、插件标识、依赖和权限，再决定是否安装。<\/div>\n<h2 id=\"s25\">5. 视频提到的工具与待补资源<\/h2>\n<p>对话与模型名单：豆包、Kimi、DeepSeek、通义千问、GLM、MiniMax、GPT、Claude、Gemini、Llama、Grok。用途是认识生态；不要求逐个注册或全部购买。先使用你已有条件能稳定访问的一个入口，再增加一个用于对照。<\/p>\n<p>Agent与工作工具名单：WorkBuddy、豆包工作、Codex、Claude Code、ChatGPT Work、Cursor、GitHub Copilot、OpenClaw，以及视频中提到的其他个人助理产品。具体名称、版本与可用能力逐项核查，本版不列无法确认归属的下载地址。<\/p>\n<p>创作与输入名单：即梦、LibTV、可灵AI、秘塔搜索、Canva、Suno、Typeless、微信输入法；文档与编辑名单：Obsidian、VS Code、Claudian及主题。它们是视频出现的工具，不是当前全部实测后的推荐。不要下载同名陌生安装包。<\/p>\n<p>待补项一：C-01末尾提到的讲者公众号文章与方法论链接。待补项二：C-02资料包中的完整账号名单与链接。待补项三：E-03讲者承诺打包的设计、头脑风暴等Skill原始包及版本。待补项四：E-05兴趣或天赋测评入口与依据。相邻“网站.txt”本次为空；辅助PPT提供了录课提示，但未提供这些外部链接。因此不补造资源地址。<\/p>\n<h2 id=\"s26\">6. 一个可以长期维护的知识库结构<\/h2>\n<p>建议在你之后确认的学习目录中采用：00入口与目标、01概念、02资源索引、03课程笔记、04项目实践、05实验与失败、06复盘、90待验证。原始视频仍留原目录，索引引用路径即可；不复制整个素材库进云端。<\/p>\n<p>00入口写当前学习目标、主项目、目录导航、本周进度和下一步。01概念每篇只解释一个问题，并链接到用过它的项目。02资源索引记原始入口、适用场景和核查日期。03课程笔记用“观点—步骤—例子—疑问—练习”整理。04项目实践保留需求、设计、版本和验证证据。05实验与失败保存比较条件和结果。06复盘每周回答学到什么、做出什么、哪里没掌握。90待验证只放待核实内容，未经确认不升级为正式事实。<\/p>\n<p>更新时先新增候选或新版本；涉及删除文件、历史记录或大量正文，需你明确确认。README、目录与实际文件保持一致；账号凭据、儿童或其他个人资料不放公开说明、示例或日志。<\/p>\n<h1 id=\"s27\">第四部分 六周明确学习路线<\/h1>\n<h2 id=\"s28\">路线的衔接原则<\/h2>\n<p>第1周把原视频学完并复现一个项目；第2周强化输入、来源与知识库；第3周补足网页与测试基础；第4周把有效方法变成可复用流程；第5周按需进入API、检索与智能体；第6周完成一个可解释、可复现的作品。后五周是本手册的延伸安排，不是原讲者已经录制的课程。<\/p>\n<p>日学习量建议60—90分钟，复杂实操可到120分钟或顺延。每天可以消化2—3个短学习单元，但不承诺每天都有对应数量的新视频。学习材料优先选本手册已列的官方文档或开源课程片段；一份长文或一次实验也可以成为一个单元。<\/p>\n<h2 id=\"s29\">第2周 第8—14天：从会提问到会组织任务<\/h2>\n<p>第8天：把一个模糊问题拆成目标、使用者、已有材料、限制、交付物和验收。用两版输入比较输出。产物：任务简报v2。检查：AI能否准确复述，是否仍靠你临时补关键信息。<\/p>\n<p>第9天：练习来源核查。给同一问题收集官方说明、第三方解读和个人推测，标清层次与日期。产物：三张证据卡。检查：每条结论能否找到对应来源。<\/p>\n<p>第10天：学习Markdown标题、列表、链接、表格与代码块；用Obsidian建立概念与项目双链。产物：五篇可复用笔记。检查：不依赖聊天能找到出处和下一步。<\/p>\n<p>第11天：学习上下文限制。给Agent入口文档和指定片段，而非一次塞入全部资料；要求它先报告实际读到的文件。产物：项目阅读清单。检查：能区分未提供、已读取和已推断。<\/p>\n<p>第12天：将一个文档任务拆成查资料、列结构、写初稿、核对和交付。产物：一份含来源的短报告。检查：是否包含无来源的“最新事实”或虚构成绩。<\/p>\n<p>第13天：做一次交接实验。让新聊天只读项目入口、规格和接手说明，复述目标后完成一个小修改。产物：交接前后差异记录。检查：是否遗漏限制或改了不相关内容。<\/p>\n<p>第14天：复盘输入质量和返工原因，保留最有效的一种任务简报模板。未通过来源与交接检查则先补，不因看完文档就升级进度。<\/p>\n<h2 id=\"s30\">第3周 第15—21天：从网页预览到可验证作品<\/h2>\n<p>第15天：按MDN理解HTML结构、CSS外观和JavaScript行为。产物：能指出页面中这三类代码各负责什么，不要求背语法全集。<\/p>\n<p>第16天：练习表单、按钮和状态更新。产物：一个只含输入、提交与结果显示的小页面。检查：空输入、重复点击与清除后重试。<\/p>\n<p>第17天：认识会话内存、本机保存与云端保存。产物：状态生命周期图。先用假数据比较刷新行为，涉及真实用户与后端时另行设计。<\/p>\n<p>第18天：学习本地文件、本地服务、localhost和端口。产物：启动与停止说明、可复现的浏览器入口。检查：另一人按步骤能否打开；不得把本机地址当公网链接。<\/p>\n<p>第19天：认识Git提交、分支、差异和回退概念；用无敏感信息的练习项目操作。产物：两个可比较的版本。检查：能解释改了什么、为什么改；远程发布另行确认。<\/p>\n<p>第20天：做用户流程检查：进入、输入、提交、反馈、再次进入、刷新、窄屏、键盘。产物：至少八个具体检查结果与失败截图。不要用“页面能打开”替代功能验收。<\/p>\n<p>第21天：修复一个最影响使用的问题，再复查受影响流程。产物：项目v0.2、已知限制与变更说明。<\/p>\n<h2 id=\"s31\">第4周 第22—28天：从个人方法到可复用协作<\/h2>\n<p>第22天：学习MCP的基本角色和数据流；画出AI客户端、服务、工具与数据源。产物：一张说明图，解释连接能力来自哪里。<\/p>\n<p>第23天：阅读一个可信服务的工具说明，区分只读、写入和外部动作。产物：权限清单。练习优先使用本地假资料或只读环境，不因课程出现某服务就自动连接个人账号。<\/p>\n<p>第24天：学习Skill的目标、触发、输入、步骤、输出和限制。产物：一页技能设计草稿；尚未授权则不安装第三方包。<\/p>\n<p>第25天：从已成功重复三次的工作中提炼一套方法，例如资源核查或文档交付。产物：通用模板和两组适用、非适用样例。<\/p>\n<p>第26天：用两份不同材料测试该方法，记录漏项、过度套用与需要人工判断的位置。产物：方法v2与失败案例。<\/p>\n<p>第27天：学习任务顺序与依赖；把“收集→核查→整理→输出”画成流程。产物：一份可手动执行的SOP，不急着设置自动化。<\/p>\n<p>第28天：检查该流程能否在新的项目中复用，且不携带旧项目个人资料。产物：最小可迁移资料包及权限说明。<\/p>\n<h2 id=\"s32\">第5周 第29—35天：进入API、检索与Agent基础<\/h2>\n<p>先修门槛：能读懂基本变量、条件、循环、函数与JSON，理解错误信息与环境变量。尚未具备时，将第29—31天延长为Python或JavaScript基础，不硬上框架。API练习可能产生费用，先明确预算与额度，不把密钥写入项目或聊天。<\/p>\n<p>第29天：理解请求、响应、JSON和HTTP状态，先用不含凭据的公开示例。产物：一份请求与响应注释。<\/p>\n<p>第30天：理解模型API与聊天产品的差别、输入输出计费、超时和重试。产物：调用流程及预算上限设计；没有可用账号时先做模拟响应。<\/p>\n<p>第31天：做一次最小调用或离线模拟，练习结构化输出与校验。产物：能拒绝缺字段或格式错误结果的脚本，而不是只打印一段回答。<\/p>\n<p>第32天：理解RAG：先从资料检索证据，再辅助回答。先做关键词检索，再比较语义检索；不一开始就引入复杂向量数据库。产物：十条小资料与五个问题。<\/p>\n<p>第33天：要求回答附文件与段落来源；对资料里没有答案的问题说不知道。产物：有答案、无答案和冲突来源的对照记录。<\/p>\n<p>第34天：选读Hello-Agents或Hugging Face Agents Course的一个基础单元，实现“判断是否需要工具→调用→检查结果”的最小流程。产物：可见的工具调用日志，使用假数据。<\/p>\n<p>第35天：检查工具错误、超时、来源不足和越权请求时的处理；不靠一句“请谨慎”替代程序约束。产物：至少五个边界样例与明确失败提示。<\/p>\n<h2 id=\"s33\">第6周 第36—42天：毕业项目与个人方向<\/h2>\n<p>第36天：选一个已有真实问题，限定使用者、输入与输出。推荐延续阅读项目，或做你自己的学习资料助手，二选一即可。产物：一页新版本范围。<\/p>\n<p>第37天：确认数据来源、保存方式和权限；画出完整使用路径。产物：数据与流程说明。<\/p>\n<p>第38天：实现最小闭环，不增加无关角色、排行榜、付费或复杂社交。产物：可运行版本。<\/p>\n<p>第39天：建立十个有参考答案或预期行为的评测样例。产物：固定样例集，覆盖正常、缺资料、错误格式、冲突与重复操作。<\/p>\n<p>第40天：执行评测，记录通过与失败，修复最严重的问题。产物：结果表和修复证据，不能只写“全部正常”。<\/p>\n<p>第41天：写使用说明、限制和复现步骤；准备一段本人能讲清楚的演示。产物：项目说明与演示提纲。没有真实用户就写个人验证，不编造使用人数。<\/p>\n<p>第42天：从产品、设计、开发、内容、运营中选一个更愿意继续投入的方向，安排下一个两周项目。产物：下一阶段目标、需要补的一个基础和可验证成果。作品可用不代表已适合商业上线。<\/p>\n<h1 id=\"s34\">第五部分 实战项目、评估与长期更新<\/h1>\n<h2 id=\"s35\">1. 贯穿主线的项目：个人学习资料助手<\/h2>\n<p>【延伸项目】使用你有权使用的十篇小资料，整理一份资料索引，回答自己常问的五个问题，并显示出处。第一版只做资料与答案整理；第二版做本地可点击页面；第三版在你确认需求后再考虑检索与模型调用。这样可以把B-04、B-05、C-02与E-03连接起来，又不必一开始处理多用户后端。<\/p>\n<p>最小闭环：放入资料→整理来源卡→检索相关段落→形成回答→显示证据→没有证据时明确说明。验收：能回到原文、能区分资料观点与自己的推论、能处理一个没有答案的问题。结果若只是漂亮回答而无法查来源，仍未过关。<\/p>\n<h2 id=\"s36\">2. 平行项目：亲子阅读打卡网页<\/h2>\n<p>【课程复现】将前面待审的阅读网页作为另一个练习选择。先确认面向谁、由谁操作、何为打卡、数据刷新后怎样处理，再做前端演示。保留“文档确认后开发”的决定；本手册不构成对该应用开发的默认批准。<\/p>\n<p>学习时检查角色切换、计划、打卡、记录、统计是否一致；区分“演示数据”与“真实孩子记录”。后端、账号、同步与正式发布单独规划。视频中的作品是讲者演示，不是你已经完成的个人成果。<\/p>\n<h2 id=\"s37\">3. 每天通用的学习流程<\/h2>\n<p>开始前5分钟：看昨天的问题，写今天唯一主要交付物。观看10—25分钟：每个知识点只记“为什么、怎么做、怎样检查”。复述5分钟：关闭视频，自己解释概念与步骤。实践30—60分钟：换一份小材料重复方法。检查10分钟：用具体输入验证结果，记录失败。收尾5分钟：保存源资料、结果、状态与下一步。时间是建议，可按实际调整。<\/p>\n<p>遇到卡点先定位：概念不懂、材料不全、输入不清、工具不支持、权限不足、网络问题、程序错误或验收标准不明确。不要把所有问题都通过换模型解决；先写出可复现步骤与观察到的错误。<\/p>\n<h2 id=\"s38\">4. 学习进度如何判定<\/h2>\n<p>L0接触过：看过但不能独立解释。L1理解：能用自己的话解释并给例子。L2复现：能按步骤完成原任务。L3迁移：能换材料完成相似任务，并处理一种异常。L4交付：别人按说明能复现，你能解释结果与限制。此分级是本手册建议，尚未评价你的实际水平。<\/p>\n<p>每天记录知识点、当前等级、证据文件、卡点与下一步。进入下一阶段至少达到L2；核心项目在扩展前达到L3。不要只记录“今天学习了两小时”。<\/p>\n<h2 id=\"s39\">5. 可直接填写的模板<\/h2>\n<p>任务简报：我要帮助谁；解决什么问题；现在有哪些材料；必须遵守什么限制；希望得到什么文件或行为；哪些功能暂不做；怎么验收；不确定时先问哪一个问题。<\/p>\n<p>课程笔记：视频与时间码；核心观点；实际步骤；视频案例；适用条件；不能据此推出的结论；我的练习；验证结果；未解决问题。<\/p>\n<p>资源卡：名称；原始链接；作者或机构；类型；适用任务；先修知识；费用规则入口；来源视频；发布与核查日期；已读、已试或待验证；下一步动作。<\/p>\n<p>实验记录：任务与相同输入；工具与实际型号；提示词或任务说明；是否联网；输出；事实错误与漏项；耗时和实际费用；人工修订；适用结论与样本局限。<\/p>\n<p>交接说明：项目目标；目录入口；已确认决定；当前版本；已完成与未完成；启动方法；已通过检查；已知问题；敏感数据边界；下一步。交接不能用“聊天里都说过”代替具体文件。<\/p>\n<p>问题反馈：我在什么设备与页面；做了哪些步骤；预期是什么；实际是什么；是否每次发生；错误文字或截图；希望先修什么。反馈里避免放账号、令牌和不必要的个人信息。<\/p>\n<p>周复盘：本周实际产物；最重要的一次迁移；未掌握的一个基础；三条值得保留的资源；一个暂缓的新工具；下周唯一主项目。将计划与实际分开，不把未做的练习勾成完成。<\/p>\n<h2 id=\"s40\">6. 更新机制<\/h2>\n<p>每天更新个人学习记录：只记录你确实完成的练习与证据。每周更新资源与任务建议：检查核心链接、功能变化、前沿信息与下一阶段练习；最多加入三项与主项目有关的新资源。每四周复盘学习主线：依据实际作品与卡点调整，不因为某个模型上榜就重写全部路线。<\/p>\n<p>稳定层：需求澄清、来源核查、项目组织、实际验证和复盘。变化层：工具型号、价格、额度、界面、服务入口和教程版本。资源变化写新核查日期与变更原因；失败入口保留“失效或待核实”状态，不自动删除旧记录。<\/p>\n<p>用户已确认每天2—3节的学习节奏，并已创建当前聊天的定期跟进：北京时间每天20:00给下一步学习任务，每周日同次核查资源与路线。任务名为“AI学习路线每日跟进”。每四周的整体复盘属于路线中的维护建议。自动更新只能依据本聊天新增反馈与证据调整进度；没有完成反馈就保留当前阶段，不能假设你已经看完课程或完成作品。更新保存为带日期的新候选文件，不自动覆盖原手册或删除历史。<\/p>\n<h2 id=\"s41\">7. 常见误区与处理<\/h2>\n<p>只收藏不练：每新增一个工具，先说明它改善哪项任务；无任务关联先暂缓。只换模型不改输入：先补材料、限制与合格标准。知识库只有复制：补自己的解释、来源和项目链接。图谱很漂亮但找不到答案：回到目录、搜索和入口索引。生成了网页就说上线：分别验证代码、运行、浏览器流程与部署状态。认为装了Skill就能稳定成功：用不同材料测试适用边界。把新闻当能力证明：至少做一次最小验证。<\/p>\n<p>把文件夹当权限隔离：目录习惯只是组织方式，实际权限由运行环境决定。把AI自评当验收：自己执行可观察步骤。把课程观点当确定事实：保留讲者归属、录制背景和待核实状态。为了“学通AI”同时学所有框架：沿一个项目补最必要的知识，再扩大范围。<\/p>\n<h2 id=\"s42\">8. 本版来源与完整性说明<\/h2>\n<p>原始来源为用户指定的11个本地MP4。分析材料包括逐秒烧录字幕OCR、每片关键画面与完整音轨机器转写（具体完成状态见随附处理记录）；逐视频笔记覆盖各课主题、演示顺序、资源与限制。附带逐视频机器识别文本便于回看，不作为人工逐字听校后的字幕定稿。重复口头语和等待操作不逐句写入学习正文，但保留在识别文本中。<\/p>\n<p>辅助来源仅为同目录相邻的C02两页课件录课提示与空的网站.txt；其他PPT未用来代替视频内容。外部官方入口用于术语校正和后续学习推荐，已在资源部分标明。未上传视频到第三方转写服务，没有执行画面中的命令、安装所展示插件或更改源视频。<\/p>\n<p>本版没有提供可证实的个人掌握程度、实际效率增益或真实用户测试结论。后续应根据你的练习文件和反馈更新，而不是凭计划自动标记完成。<\/p><p class=\"footnote\">所有学习安排均为计划；请以实际练习证据更新完成情况。离线阅读版，无追踪脚本与外部字体。<\/p>",
+  "resources": [
+    "<div class=\"resource\" data-search=\"- AIHOT：https://aihot.news/ 。【课程资源，C-01、C-02】发现AI动态、模型榜与资讯入口；每次回原来源核查，避免把榜单当唯一标准。起步动作：选一条与项目有关的资讯，完成五问卡。\">AIHOT：<a href=\"https://aihot.news/\" rel=\"noopener\" target=\"_blank\">https://aihot.news/<\/a> 。【课程资源，C-01、C-02】发现AI动态、模型榜与资讯入口；每次回原来源核查，避免把榜单当唯一标准。起步动作：选一条与项目有关的资讯，完成五问卡。<\/div>",
+    "<div class=\"resource\" data-search=\"- AIHOT更新日志：https://aihot.news/changelog 。【核查补充】检查入口与功能变化。起步动作：只读与你使用方式有关的变化，不把整个站的新闻都纳入学习。\">AIHOT更新日志：<a href=\"https://aihot.news/changelog\" rel=\"noopener\" target=\"_blank\">https://aihot.news/changelog<\/a> 。【核查补充】检查入口与功能变化。起步动作：只读与你使用方式有关的变化，不把整个站的新闻都纳入学习。<\/div>",
+    "<div class=\"resource\" data-search=\"- AIHOT公开代码示例：https://github.com/minoriko/aihot 。【核查补充】了解资讯聚合项目的结构与公开范围。起步动作：先读README和使用规则；未在本机运行，也不承诺与线上服务完全一致。\">AIHOT公开代码示例：<a href=\"https://github.com/minoriko/aihot\" rel=\"noopener\" target=\"_blank\">https://github.com/minoriko/aihot<\/a> 。【核查补充】了解资讯聚合项目的结构与公开范围。起步动作：先读README和使用规则；未在本机运行，也不承诺与线上服务完全一致。<\/div>",
+    "<div class=\"resource\" data-search=\"- Obsidian官方帮助：https://obsidian.md/help/ 。【课程资源，B-05】从创建与打开资料库、Markdown、笔记链接开始。起步动作：创建三篇相关笔记并互相链接。\">Obsidian官方帮助：<a href=\"https://obsidian.md/help/\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/<\/a> 。【课程资源，B-05】从创建与打开资料库、Markdown、笔记链接开始。起步动作：创建三篇相关笔记并互相链接。<\/div>",
+    "<div class=\"resource\" data-search=\"- Obsidian属性说明：https://obsidian.md/help/properties 。【延伸】用属性记录来源、日期和状态；适合已掌握普通笔记之后。起步动作：给三条资源添加相同字段。\">Obsidian属性说明：<a href=\"https://obsidian.md/help/properties\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/properties<\/a> 。【延伸】用属性记录来源、日期和状态；适合已掌握普通笔记之后。起步动作：给三条资源添加相同字段。<\/div>",
+    "<div class=\"resource\" data-search=\"- Obsidian核心插件：https://obsidian.md/help/plugins 。【延伸】按需学习反向链接、搜索、日记、白板等；不一开始装满社区插件。\">Obsidian核心插件：<a href=\"https://obsidian.md/help/plugins\" rel=\"noopener\" target=\"_blank\">https://obsidian.md/help/plugins<\/a> 。【延伸】按需学习反向链接、搜索、日记、白板等；不一开始装满社区插件。<\/div>",
+    "<div class=\"resource\" data-search=\"- MCP官方入门：https://modelcontextprotocol.io/docs/getting-started/intro 。【课程概念的官方补充，B-04】理解AI应用怎样连接数据与工具。起步动作：画客户端、服务端与工具调用关系，暂不连接真实个人账号。\">MCP官方入门：<a href=\"https://modelcontextprotocol.io/docs/getting-started/intro\" rel=\"noopener\" target=\"_blank\">https://modelcontextprotocol.io/docs/getting-started/intro<\/a> 。【课程概念的官方补充，B-04】理解AI应用怎样连接数据与工具。起步动作：画客户端、服务端与工具调用关系，暂不连接真实个人账号。<\/div>",
+    "<div class=\"resource\" data-search=\"- Agent Skills规范：https://agentskills.io/home 。【课程概念的官方补充，B-04】理解可复用技能的组织方式；起步动作：先看说明结构，再审查一个可信示例。\">Agent Skills规范：<a href=\"https://agentskills.io/home\" rel=\"noopener\" target=\"_blank\">https://agentskills.io/home<\/a> 。【课程概念的官方补充，B-04】理解可复用技能的组织方式；起步动作：先看说明结构，再审查一个可信示例。<\/div>",
+    "<div class=\"resource\" data-search=\"- Datawhale Hello-Agents：https://github.com/datawhalechina/hello-agents 。【课程提到Datawhale，具体课程为延伸选择】系统学习智能体；实践部分需要Python和模型调用基础，放在第5周后分章学习，不把“从零”误读为完全不需基础。\">Datawhale Hello-Agents：<a href=\"https://github.com/datawhalechina/hello-agents\" rel=\"noopener\" target=\"_blank\">https://github.com/datawhalechina/hello-agents<\/a> 。【课程提到Datawhale，具体课程为延伸选择】系统学习智能体；实践部分需要Python和模型调用基础，放在第5周后分章学习，不把“从零”误读为完全不需基础。<\/div>",
+    "<div class=\"resource\" data-search=\"- Hugging Face Agents Course：https://huggingface.co/learn/agents-course/unit0/introduction 。【延伸】概念与实践结合的智能体课程；起步读入门和基础单元，后续框架按项目需要选择。\">Hugging Face Agents Course：<a href=\"https://huggingface.co/learn/agents-course/unit0/introduction\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/agents-course/unit0/introduction<\/a> 。【延伸】概念与实践结合的智能体课程；起步读入门和基础单元，后续框架按项目需要选择。<\/div>",
+    "<div class=\"resource\" data-search=\"- Hugging Face LLM Course：https://huggingface.co/learn/llm-course/chapter1/1 。【延伸】补LLM与NLP基础；偏技术，作为进阶支线，不要求第一周读完。\">Hugging Face LLM Course：<a href=\"https://huggingface.co/learn/llm-course/chapter1/1\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/llm-course/chapter1/1<\/a> 。【延伸】补LLM与NLP基础；偏技术，作为进阶支线，不要求第一周读完。<\/div>",
+    "<div class=\"resource\" data-search=\"- Hugging Face Context Course：https://huggingface.co/learn/context-course/unit0/introduction 。【延伸】承接项目、上下文和技能组织；起步关注如何让Agent找到正确知识，具体章节以当前目录为准。\">Hugging Face Context Course：<a href=\"https://huggingface.co/learn/context-course/unit0/introduction\" rel=\"noopener\" target=\"_blank\">https://huggingface.co/learn/context-course/unit0/introduction<\/a> 。【延伸】承接项目、上下文和技能组织；起步关注如何让Agent找到正确知识，具体章节以当前目录为准。<\/div>",
+    "<div class=\"resource\" data-search=\"- MDN中文Web学习：https://developer.mozilla.org/zh-CN/docs/Learn_web_development 。【延伸，承接E-03】补HTML、CSS、JavaScript与Web基本概念；先做一个表单与按钮交互。\">MDN中文Web学习：<a href=\"https://developer.mozilla.org/zh-CN/docs/Learn_web_development\" rel=\"noopener\" target=\"_blank\">https://developer.mozilla.org/zh-CN/docs/Learn_web_development<\/a> 。【延伸，承接E-03】补HTML、CSS、JavaScript与Web基本概念；先做一个表单与按钮交互。<\/div>",
+    "<div class=\"resource\" data-search=\"- MDN入门模块：https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started 。【延伸】从环境与第一个页面开始，适合在第3周查缺补漏。\">MDN入门模块：<a href=\"https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started\" rel=\"noopener\" target=\"_blank\">https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started<\/a> 。【延伸】从环境与第一个页面开始，适合在第3周查缺补漏。<\/div>",
+    "<div class=\"resource\" data-search=\"- GitHub Skills：https://skills.github.com/ 。【延伸，承接E-03】学习仓库、提交和协作；只在你准备版本管理时开始，不替你创建公开仓库。\">GitHub Skills：<a href=\"https://skills.github.com/\" rel=\"noopener\" target=\"_blank\">https://skills.github.com/<\/a> 。【延伸，承接E-03】学习仓库、提交和协作；只在你准备版本管理时开始，不替你创建公开仓库。<\/div>",
+    "<div class=\"resource\" data-search=\"- Introduction to GitHub：https://github.com/skills/introduction-to-github 。【延伸】用一个小练习理解仓库与变更，不把网页上传成功等同于产品运行成功。\">Introduction to GitHub：<a href=\"https://github.com/skills/introduction-to-github\" rel=\"noopener\" target=\"_blank\">https://github.com/skills/introduction-to-github<\/a> 。【延伸】用一个小练习理解仓库与变更，不把网页上传成功等同于产品运行成功。<\/div>",
+    "<div class=\"resource\" data-search=\"- WorkBuddy：https://www.workbuddy.ai/ 。【B-02—B-04】已核对产品页面标题，页面正文无法由本次读取工具展开；具体能力与下载版本仍需在官方产品中确认，不采用搜索中自称官网的相似域名。\">WorkBuddy：<a href=\"https://www.workbuddy.ai/\" rel=\"noopener\" target=\"_blank\">https://www.workbuddy.ai/<\/a> 。【B-02—B-04】已核对产品页面标题，页面正文无法由本次读取工具展开；具体能力与下载版本仍需在官方产品中确认，不采用搜索中自称官网的相似域名。<\/div>",
+    "<div class=\"resource\" data-search=\"- Typeless：https://www.typeless.com/ 。【B-04】已读取语音输入产品页面；练习时先用一分钟非敏感内容比较输入质量，不照搬官网速度宣传。\">Typeless：<a href=\"https://www.typeless.com/\" rel=\"noopener\" target=\"_blank\">https://www.typeless.com/<\/a> 。【B-04】已读取语音输入产品页面；练习时先用一分钟非敏感内容比较输入质量，不照搬官网速度宣传。<\/div>",
+    "<div class=\"resource\" data-search=\"- 微信输入法：https://z.weixin.qq.com/ 。【B-04】官方域名线索可从应用商店与腾讯产品入口交叉确认；本次页面读取失败，列为入口待手动验证，不标记安装完成。\">微信输入法：<a href=\"https://z.weixin.qq.com/\" rel=\"noopener\" target=\"_blank\">https://z.weixin.qq.com/<\/a> 。【B-04】官方域名线索可从应用商店与腾讯产品入口交叉确认；本次页面读取失败，列为入口待手动验证，不标记安装完成。<\/div>",
+    "<div class=\"resource\" data-search=\"- 即梦AI：https://jimeng.jianying.com/ 。【B-01】已读取产品页面；作为图像、视频创作支线，主项目不需要时可暂缓。\">即梦AI：<a href=\"https://jimeng.jianying.com/\" rel=\"noopener\" target=\"_blank\">https://jimeng.jianying.com/<\/a> 。【B-01】已读取产品页面；作为图像、视频创作支线，主项目不需要时可暂缓。<\/div>",
+    "<div class=\"resource\" data-search=\"- LibTV：https://www.liblib.tv/ 。【B-01】已读取视频创作平台页面；涉及素材、模型与收费时按当时官方规则核查。\">LibTV：<a href=\"https://www.liblib.tv/\" rel=\"noopener\" target=\"_blank\">https://www.liblib.tv/<\/a> 。【B-01】已读取视频创作平台页面；涉及素材、模型与收费时按当时官方规则核查。<\/div>",
+    "<div class=\"resource\" data-search=\"- 可灵AI：https://klingai.kuaishou.com/ 。【B-01】本次页面读取失败，标记待手动验证，不依据第三方下载页安装。\">可灵AI：<a href=\"https://klingai.kuaishou.com/\" rel=\"noopener\" target=\"_blank\">https://klingai.kuaishou.com/<\/a> 。【B-01】本次页面读取失败，标记待手动验证，不依据第三方下载页安装。<\/div>",
+    "<div class=\"resource\" data-search=\"- Claudian相关社区项目：https://github.com/YishenTu/claudian 。【B-05的补充检索】检索到与视频用途相符的开源项目，但不能确认视频安装的就是该仓库与版本；另有同名项目。先对照作者、插件标识、依赖和权限，再决定是否安装。\">Claudian相关社区项目：<a href=\"https://github.com/YishenTu/claudian\" rel=\"noopener\" target=\"_blank\">https://github.com/YishenTu/claudian<\/a> 。【B-05的补充检索】检索到与视频用途相符的开源项目，但不能确认视频安装的就是该仓库与版本；另有同名项目。先对照作者、插件标识、依赖和权限，再决定是否安装。<\/div>",
+    "<div class=\"resource\"><h3>Dify官方：30分钟搭多平台内容生成器<\/h3><p>跟着创建应用、连接节点、配置模型、测试运行；用作视频操作漏步时的逐步补充。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：30 分钟快速入门 - Dify Docs。持续维护资料；不等于2026年新课。<\/p><a href=\"https://docs.dify.ai/zh/quick-start\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Dify官方源码与示例<\/h3><p>看当前安装说明和版本；本阶段优先云端练习，部署放到确有需要时。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool suppor。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/langgenius/dify\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Dify社区DSL工作流案例<\/h3><p>找对应案例和DSL；先读节点与所需插件，再导入练习环境，不导入私人凭据。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - svcvit/Awesome-Dify-Workflow: 分享一些好用的 Dify DSL 工作流程，自用、学习两相宜。 Sharing some Dify workflows. 。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/svcvit/Awesome-Dify-Workflow\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>n8n官方第一个工作流<\/h3><p>逐步连接节点、映射字段和执行；保存工作流JSON及一次成功输出。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Build your first workflow | n8n Docs。持续维护资料；不等于2026年新课。<\/p><a href=\"https://docs.n8n.io/try-it-out/tutorial-first-workflow/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>n8n官方AI Agent实作<\/h3><p>完成一个会调用工具的最小Agent，记录每个节点的输入输出。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：n8n。持续维护资料；不等于2026年新课。<\/p><a href=\"https://docs.n8n.io/advanced-ai/intro-tutorial/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>n8n公开工作流模板<\/h3><p>按用途挑一个小模板；检查外部服务、权限与费用，先用假数据执行。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Discover 14140  Automation Workflows from the n8n&#x27;s Community。持续维护资料；不等于2026年新课。<\/p><a href=\"https://n8n.io/workflows/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>n8n官方课程入口<\/h3><p>公开视频课入口，日期未核的旧课只供查操作，不自动进入2026主线。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：n8n。持续维护资料；不等于2026年新课。<\/p><a href=\"https://docs.n8n.io/video-courses/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>n8n官方错误处理<\/h3><p>主动制造空输入与失败请求，做一条有明确错误反馈的分支。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Handle errors gracefully | Build | n8n Docs。持续维护资料；不等于2026年新课。<\/p><a href=\"https://docs.n8n.io/flow-logic/error-handling/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>扣子国内版工作流说明<\/h3><p>配合中文视频查节点与界面差异；国内版与国际版能力不可混用。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：扣子 - AI Agent智能办公平台 - 扣子用AI重塑生产力与工作效率。持续维护资料；不等于2026年新课。<\/p><a href=\"https://www.coze.cn/open/docs/guides/workflow\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Coze Studio开源工程<\/h3><p>作为进阶工程参考，先看示例与部署条件，不把开源部署当新手第一课。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - coze-dev/coze-studio: An AI agent development platform with all-in-one visual tools, simpli。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/coze-dev/coze-studio\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Obsidian官方帮助<\/h3><p>查建库、Markdown、链接与模板，完成一个可找回来源的练习库。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Home - Obsidian Help。持续维护资料；不等于2026年新课。<\/p><a href=\"https://help.obsidian.md/\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Obsidian网页剪藏器<\/h3><p>把公开文章保存为带标题、链接和日期的来源卡，检查抓取后的正文。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Introduction to Obsidian Web Clipper - Obsidian Help。持续维护资料；不等于2026年新课。<\/p><a href=\"https://help.obsidian.md/web-clipper\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Claude Code快速开始<\/h3><p>核对当前安装与登录步骤；与视频界面不一致时以官方现行说明为准。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：快速入门 - Claude Code Docs。持续维护资料；不等于2026年新课。<\/p><a href=\"https://code.claude.com/docs/zh-CN/quickstart\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Claude Code常用工作流<\/h3><p>选改错、加功能、读代码中一种，照步骤在练习项目操作。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：常见工作流程 - Claude Code Docs。持续维护资料；不等于2026年新课。<\/p><a href=\"https://code.claude.com/docs/zh-CN/common-workflows\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Claude Code官方工程<\/h3><p>查发行说明与官方例子；不要将第三方账号或渠道当官方要求。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - anthropics/claude-code: Claude Code is an agentic coding tool that lives in your terminal, 。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Anthropic Skills公开示例<\/h3><p>从已重复成功的任务提炼一个Skill，选一个例子读其输入与输出，不批量安装。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - anthropics/skills: Public repository for Agent Skills · GitHub。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/anthropics/skills\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Microsoft生成式AI实作课程<\/h3><p>按项目选择代码练习；仓库持续维护不等于每节课都在2026实质更新，先作资料库。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI 。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/microsoft/generative-ai-for-beginners\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>OpenAI Cookbook代码案例<\/h3><p>按需找结构化输出、检索与评测案例；核对单篇日期和模型，不要求从头通读。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：GitHub - openai/openai-cookbook: Examples and guides for using the OpenAI API · GitHub。持续维护资料；不等于2026年新课。<\/p><a href=\"https://github.com/openai/openai-cookbook\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>Playwright官方端到端测试<\/h3><p>给自己的网页验证输入、点击、刷新和窄屏，保存真实检查结果。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Installation | Playwright。持续维护资料；不等于2026年新课。<\/p><a href=\"https://playwright.dev/docs/intro\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>",
+    "<div class=\"resource\"><h3>MDN：浏览器本地保存<\/h3><p>给第一个网页添加刷新后保留进度；理解本机保存不会自动跨设备同步。<\/p><p class=\"small muted\">2026-12-08入口检查：HTTP 200；页面标题：Window.localStorage - Web API | MDN。持续维护资料；不等于2026年新课。<\/p><a href=\"https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage\" target=\"_blank\" rel=\"noopener\">打开资源<\/a><\/div>"
+  ],
+  "extension": {
+    "effective_date": "2026-12-08",
+    "status": "新版实操路线；宝剑原课全部已看完，仅作资料库",
+    "method": "先看别人完整操作→照着做→换成自己的材料→关掉教程复做→测试与复盘",
+    "date_policy": "主线优先2026发布或2026实质更新；标题含2026不算证据。搜索相对日期仅作为年份线索，精确日期、版本与全片待核时明确标注。",
+    "current_extension_day": 1,
+    "days": {
+      "1": "第1天｜每日阅读计时器。独立交付：一个能开始、暂停、重置的计时网页。步骤：选择阅读时长；实现倒计时与三个按钮；用一分钟测试暂停和归零。验收：暂停不丢时间，归零有提示。",
+      "2": "第2天｜学习任务清单。独立交付：能新增、完成并保存任务的清单网页。步骤：建立三项示例任务；实现新增和勾选及本机保存；刷新并核对完成记录。验收：刷新后记录保留，空任务不提交。",
+      "3": "第3天｜视频资源收藏夹。独立交付：能筛选和打开链接的资源网页。步骤：录入五个公开视频链接；做标题搜索和分类；测试无结果与打开链接。验收：五条链接可查找，空结果有反馈。",
+      "4": "第4天｜亲子阅读打卡预览。独立交付：可切换家长孩子视角的演示页。步骤：放入一个示例阅读计划；做角色切换和模拟打卡；测试重复点击与刷新行为。验收：两种视角可切换，同日不重复计数。",
+      "5": "第5天｜AI术语翻卡工具。独立交付：十张可翻面的术语卡网页。步骤：准备十组术语解释；实现翻面和下一张；核对卡片顺序和解释。验收：十张均可查看，翻面不跳错卡。",
+      "6": "第6天｜阅读感想记录本。独立交付：可新增、搜索、导出感想的网页。步骤：放两篇示例感想；实现新增搜索和文本导出；核对导出内容。验收：中文正文完整，搜索能找到新增记录。",
+      "7": "第7天｜一周学习成果展板。独立交付：能展示七张作品卡的独立作品页。步骤：用练习作品或明确标注的占位卡；做项目链接与状态标签；检查手机布局和失效链接。验收：没有做出的作品标待做，已完成卡能打开。",
+      "8": "第8天｜课程资料索引库。独立交付：一个含三份来源及索引的Obsidian练习库。步骤：导入三份公开材料；建立来源卡与项目索引；从索引返回原文。验收：每份材料有来源和日期且路径可用。",
+      "9": "第9天｜文章转知识卡工具。独立交付：一套能将文章整理成来源卡的模板。步骤：选一篇公开文章；建立来源摘要步骤疑问字段并填卡；换文章再次生成。验收：两张卡均保留原文链接且不虚构出处。",
+      "10": "第10天｜学习错题检索库。独立交付：五条可按标签检索的错题记录库。步骤：编写五条练习错误样例；创建原因与修复模板及索引；按问题找出修复步骤。验收：每条都有可执行修复，能按标签查回。",
+      "11": "第11天｜视频操作步骤卡。独立交付：一份可脱离视频使用的跟做指南。步骤：选择一个已能访问的短演示；记录前置条件操作和结果；只看步骤卡复做。验收：关键参数齐全，缺失步骤明确待核。",
+      "12": "第12天｜项目接手包。独立交付：一套能让新聊天接手的练习项目资料。步骤：选一个已完成的练习或独立示例；写入口规格与启动说明；让新聊天按资料复述并试改。验收：能定位入口，限制和未验证项清楚。",
+      "13": "第13天｜公开资料问答卡组。独立交付：十张带出处的问题答案卡。步骤：选两份公开资料；生成十组问答并标出处；逐条查原文修正。验收：每张可核出处，无答案的不编造。",
+      "14": "第14天｜学习周报生成器。独立交付：能从示例记录生成周报的可复用模板。步骤：放入三条示例学习记录；生成成果卡点下一步；换记录测试模板。验收：区分实际完成和待做，不虚构成绩。",
+      "15": "第15天｜Dify课程资料助手。独立交付：一个用三份公开资料回答问题的助手。步骤：导入三份公开短文；配置检索回答与来源；测试三个有答案和两个无答案问题。验收：正常回答有来源，未知问题明确说不知道。",
+      "16": "第16天｜Dify文章摘要器。独立交付：一个输出固定字段摘要的应用。步骤：准备两篇公开短文；连接输入模型与结构化输出；用空文和正常文测试。验收：输出标题要点出处，空文有明确提示。",
+      "17": "第17天｜Dify阅读测验生成器。独立交付：一个能生成三道题和参考答案的应用。步骤：输入一篇练习短文；配置题目答案及原文依据；检查三题是否能在文中作答。验收：题目答案有依据，不引入文外事实。",
+      "18": "第18天｜Dify课程脚本草稿器。独立交付：一个按受众时长生成脚本的应用。步骤：设定课程主题受众和时长；搭提纲到脚本的两步流程；核对时长和待补素材。验收：输出有段落时间及素材提示，未知事实待补。",
+      "19": "第19天｜Dify资料对照助手。独立交付：一个展示两段资料异同的应用。步骤：准备两段公开说明；配置共同点差异证据字段；用矛盾与无矛盾输入测试。验收：每条差异能对应原文，不强行制造冲突。",
+      "20": "第20天｜Dify学习计划生成器。独立交付：一个按时间预算生成实操任务的应用。步骤：输入目标可用时间和基础；输出任务成果验收；用30分钟与90分钟分别测试。验收：任务总时长不超过预算，有具体交付物。",
+      "21": "第21天｜Dify问答质量检查器。独立交付：一个给回答逐项列问题的检查应用。步骤：准备三组问题资料和回答；检查来源缺失与无依据结论；记录正确和错误样例。验收：能指出具体原句，不能验证时标待核。",
+      "22": "第22天｜n8n资料整理流水线。独立交付：一条把示例条目整理成学习卡的流程。步骤：手动输入三条示例资料；映射标题链接日期字段；输出并导出脱敏流程。验收：三条字段不串行，缺链接有提示。",
+      "23": "第23天｜n8n重复资源去重器。独立交付：一条能合并重复链接的流程。步骤：输入五条含重复链接的样例；按规范化链接去重；核对保留项与重复项。验收：不丢独有条目，能说明去重结果。",
+      "24": "第24天｜n8n文章摘要流水线。独立交付：一条将公开短文整理为摘要的流程。步骤：手动输入两段公开短文；接模型或明确标记的模拟响应；输出两张摘要卡。验收：结果对应输入，模型失败有错误反馈。",
+      "25": "第25天｜n8n课程资源台账。独立交付：一条将课程元数据整理成表格的流程。步骤：输入三条课程样例；校验标题链接年份和核查状态；输出CSV并核对中文字段。验收：年份未知不猜测，CSV列与内容完整。",
+      "26": "第26天｜n8n工作流体检器。独立交付：一条能发现缺字段和错误输入的流程。步骤：准备正常缺字段与空输入；建立校验与错误分支；连续执行三组样例。验收：每种失败都有明确说明，不静默输出成功。",
+      "27": "第27天｜n8n知识库问答流水线。独立交付：一条输入问题输出带出处答案的流程。步骤：准备公开资料和问题；连接Dify助手或明确标注的模拟接口；检查成功未知与失败三种结果。验收：答案来源可追溯，错误不冒充答案。",
+      "28": "第28天｜n8n学习日报草稿器。独立交付：一条从三条学习记录生成日报的流程。步骤：录入三条假记录；按成果卡点下一步汇总；只保存草稿并导出。验收：未完成事项保留状态，不自动外发。",
+      "29": "第29天｜扣子课程提纲助手。独立交付：一个生成课程提纲的最小工作流。步骤：输入受众主题和时长；搭输入生成输出节点；用两个主题复测。验收：结构完整，时间分配可相加核对。",
+      "30": "第30天｜扣子阅读提问助手。独立交付：一个按短文生成讨论问题的工作流。步骤：输入一篇公开短文；生成三道递进问题；检查每题和原文关联。验收：问题可讨论且不捏造情节。",
+      "31": "第31天｜扣子脚本分镜器。独立交付：一个把短脚本转为分镜表的工作流。步骤：输入一段自写脚本；输出镜号画面旁白时长；核对镜头连续性。验收：旁白不丢句，时长可核对。",
+      "32": "第32天｜扣子封面提示词助手。独立交付：一个按主题生成三版封面提示词的工作流。步骤：输入主题受众与比例；生成构图色彩文字区方案；换主题测试差异。验收：三版具体可执行，文字内容明确。",
+      "33": "第33天｜扣子内容核查清单器。独立交付：一个给课程草稿生成核查项的工作流。步骤：放入自写草稿；输出事实素材版权待补清单；用缺来源草稿复测。验收：列出具体待核句子，不声称自动核实。",
+      "34": "第34天｜扣子短视频草稿流水线。独立交付：一个输出三镜头短片方案或选修样片的流程。步骤：用自写20秒脚本和许可明确素材；先跑文字分镜后选接视频节点；核对费用及生成结果。验收：至少交付完整可拍方案，未生成样片不标完成。",
+      "35": "第35天｜扣子课程宣传文案器。独立交付：一个输出不同渠道草稿的工作流。步骤：输入真实课程信息与受众；生成介绍和短文案；检查是否夸大效果。验收：不编价格人数或成绩，只生成草稿。",
+      "36": "第36天｜CSV学习记录统计器。独立交付：一个读取CSV并输出学习统计的小工具。步骤：生成五条假学习记录；实现读取字段和总时长统计；用空表和坏字段测试。验收：统计与手算一致，错误数据有提示。",
+      "37": "第37天｜本地资料关键词检索器。独立交付：一个搜索三份练习文本的小工具。步骤：准备三份公开文本；输入关键词输出文件和匹配段落；测试无结果与中文关键词。验收：结果定位到正确文件，未命中清楚提示。",
+      "38": "第38天｜Markdown学习卡导出器。独立交付：一个把表格条目导出为笔记的小工具。步骤：输入三条示例资源；输出带来源日期的Markdown；核对文件名和正文。验收：三份输出不覆盖重名文件且链接完整。",
+      "39": "第39天｜AI响应格式校验器。独立交付：一个检查结构化回答字段的小工具。步骤：准备合法缺字段和坏格式样例；实现校验和清晰错误信息；运行三种样例。验收：坏格式不会被判成功，报错能定位问题。",
+      "40": "第40天｜个人作品导航站。独立交付：一个展示不同实操作品的导航网页。步骤：选择五个实际做完的成果；做作品卡入口和核查状态；检查电脑手机与链接。验收：每张卡能打开，未完成的不冒充已上线。",
+      "41": "第41天｜公开课程信息看板。独立交付：一个可筛选年份语言核查状态的看板。步骤：录入五条候选公开课程；增加筛选搜索与待核标签；组合筛选核对结果。验收：未知日期仍显示待核，筛选结果正确。",
+      "42": "第42天｜每日项目抽签台。独立交付：一个从项目库抽取并记录实操任务的网页。步骤：录入至少七个可完成项目；实现抽选查看验收与完成保存；刷新并检查已完成记录。验收：选到的项目有完整产物与验收，不重复记完成。"
+    },
+    "day_units": {
+      "1": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个能开始、暂停、重置的计时网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：每日阅读计时器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选择阅读时长 → 实现倒计时与三个按钮 → 用一分钟测试暂停和归零。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个能开始、暂停、重置的计时网页。检查：暂停不丢时间，归零有提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "2": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：能新增、完成并保存任务的清单网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：学习任务清单",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "建立三项示例任务 → 实现新增和勾选及本机保存 → 刷新并核对完成记录。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：能新增、完成并保存任务的清单网页。检查：刷新后记录保留，空任务不提交。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "3": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：能筛选和打开链接的资源网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+          "fallback": "https://code.claude.com/docs/zh-CN/common-workflows"
+        },
+        {
+          "title": "亲手搭出：视频资源收藏夹",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "录入五个公开视频链接 → 做标题搜索和分类 → 测试无结果与打开链接。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：能筛选和打开链接的资源网页。检查：五条链接可查找，空结果有反馈。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "4": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：可切换家长孩子视角的演示页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：亲子阅读打卡预览",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "放入一个示例阅读计划 → 做角色切换和模拟打卡 → 测试重复点击与刷新行为。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：可切换家长孩子视角的演示页。检查：两种视角可切换，同日不重复计数。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "5": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：十张可翻面的术语卡网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+          "fallback": "https://code.claude.com/docs/zh-CN/common-workflows"
+        },
+        {
+          "title": "亲手搭出：AI术语翻卡工具",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备十组术语解释 → 实现翻面和下一张 → 核对卡片顺序和解释。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：十张可翻面的术语卡网页。检查：十张均可查看，翻面不跳错卡。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "6": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：可新增、搜索、导出感想的网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：阅读感想记录本",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "放两篇示例感想 → 实现新增搜索和文本导出 → 核对导出内容。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：可新增、搜索、导出感想的网页。检查：中文正文完整，搜索能找到新增记录。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "7": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：能展示七张作品卡的独立作品页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+          "fallback": "https://code.claude.com/docs/zh-CN/common-workflows"
+        },
+        {
+          "title": "亲手搭出：一周学习成果展板",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "用练习作品或明确标注的占位卡 → 做项目链接与状态标签 → 检查手机布局和失效链接。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：能展示七张作品卡的独立作品页。检查：没有做出的作品标待做，已完成卡能打开。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "8": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个含三份来源及索引的Obsidian练习库。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=aZYnAfaO0Bw",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：课程资料索引库",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "导入三份公开材料 → 建立来源卡与项目索引 → 从索引返回原文。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个含三份来源及索引的Obsidian练习库。检查：每份材料有来源和日期且路径可用。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "9": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一套能将文章整理成来源卡的模板。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=O27RlgjsQns",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：文章转知识卡工具",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选一篇公开文章 → 建立来源摘要步骤疑问字段并填卡 → 换文章再次生成。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一套能将文章整理成来源卡的模板。检查：两张卡均保留原文链接且不虚构出处。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "10": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：五条可按标签检索的错题记录库。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=aZYnAfaO0Bw",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：学习错题检索库",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "编写五条练习错误样例 → 创建原因与修复模板及索引 → 按问题找出修复步骤。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：五条可按标签检索的错题记录库。检查：每条都有可执行修复，能按标签查回。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "11": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一份可脱离视频使用的跟做指南。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=O27RlgjsQns",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：视频操作步骤卡",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选择一个已能访问的短演示 → 记录前置条件操作和结果 → 只看步骤卡复做。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一份可脱离视频使用的跟做指南。检查：关键参数齐全，缺失步骤明确待核。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "12": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一套能让新聊天接手的练习项目资料。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=O27RlgjsQns",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：项目接手包",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选一个已完成的练习或独立示例 → 写入口规格与启动说明 → 让新聊天按资料复述并试改。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一套能让新聊天接手的练习项目资料。检查：能定位入口，限制和未验证项清楚。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "13": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：十张带出处的问题答案卡。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=O27RlgjsQns",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：公开资料问答卡组",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选两份公开资料 → 生成十组问答并标出处 → 逐条查原文修正。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：十张带出处的问题答案卡。检查：每张可核出处，无答案的不编造。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "14": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：能从示例记录生成周报的可复用模板。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=O27RlgjsQns",
+          "fallback": "https://help.obsidian.md/"
+        },
+        {
+          "title": "亲手搭出：学习周报生成器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "放入三条示例学习记录 → 生成成果卡点下一步 → 换记录测试模板。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：能从示例记录生成周报的可复用模板。检查：区分实际完成和待做，不虚构成绩。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "15": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个用三份公开资料回答问题的助手。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify课程资料助手",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "导入三份公开短文 → 配置检索回答与来源 → 测试三个有答案和两个无答案问题。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个用三份公开资料回答问题的助手。检查：正常回答有来源，未知问题明确说不知道。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "16": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个输出固定字段摘要的应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify文章摘要器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备两篇公开短文 → 连接输入模型与结构化输出 → 用空文和正常文测试。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个输出固定字段摘要的应用。检查：输出标题要点出处，空文有明确提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "17": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个能生成三道题和参考答案的应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify阅读测验生成器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入一篇练习短文 → 配置题目答案及原文依据 → 检查三题是否能在文中作答。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个能生成三道题和参考答案的应用。检查：题目答案有依据，不引入文外事实。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "18": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个按受众时长生成脚本的应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify课程脚本草稿器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "设定课程主题受众和时长 → 搭提纲到脚本的两步流程 → 核对时长和待补素材。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个按受众时长生成脚本的应用。检查：输出有段落时间及素材提示，未知事实待补。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "19": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个展示两段资料异同的应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify资料对照助手",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备两段公开说明 → 配置共同点差异证据字段 → 用矛盾与无矛盾输入测试。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个展示两段资料异同的应用。检查：每条差异能对应原文，不强行制造冲突。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "20": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个按时间预算生成实操任务的应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify学习计划生成器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入目标可用时间和基础 → 输出任务成果验收 → 用30分钟与90分钟分别测试。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个按时间预算生成实操任务的应用。检查：任务总时长不超过预算，有具体交付物。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "21": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个给回答逐项列问题的检查应用。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+          "fallback": "https://docs.dify.ai/zh/quick-start"
+        },
+        {
+          "title": "亲手搭出：Dify问答质量检查器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备三组问题资料和回答 → 检查来源缺失与无依据结论 → 记录正确和错误样例。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个给回答逐项列问题的检查应用。检查：能指出具体原句，不能验证时标待核。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "22": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条把示例条目整理成学习卡的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+          "fallback": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/"
+        },
+        {
+          "title": "亲手搭出：n8n资料整理流水线",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "手动输入三条示例资料 → 映射标题链接日期字段 → 输出并导出脱敏流程。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条把示例条目整理成学习卡的流程。检查：三条字段不串行，缺链接有提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "23": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条能合并重复链接的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+          "fallback": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/"
+        },
+        {
+          "title": "亲手搭出：n8n重复资源去重器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入五条含重复链接的样例 → 按规范化链接去重 → 核对保留项与重复项。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条能合并重复链接的流程。检查：不丢独有条目，能说明去重结果。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "24": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条将公开短文整理为摘要的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2NAg_5bL9-k",
+          "fallback": "https://docs.n8n.io/advanced-ai/intro-tutorial/"
+        },
+        {
+          "title": "亲手搭出：n8n文章摘要流水线",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "手动输入两段公开短文 → 接模型或明确标记的模拟响应 → 输出两张摘要卡。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条将公开短文整理为摘要的流程。检查：结果对应输入，模型失败有错误反馈。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "25": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条将课程元数据整理成表格的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+          "fallback": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/"
+        },
+        {
+          "title": "亲手搭出：n8n课程资源台账",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入三条课程样例 → 校验标题链接年份和核查状态 → 输出CSV并核对中文字段。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条将课程元数据整理成表格的流程。检查：年份未知不猜测，CSV列与内容完整。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "26": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条能发现缺字段和错误输入的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+          "fallback": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/"
+        },
+        {
+          "title": "亲手搭出：n8n工作流体检器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备正常缺字段与空输入 → 建立校验与错误分支 → 连续执行三组样例。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条能发现缺字段和错误输入的流程。检查：每种失败都有明确说明，不静默输出成功。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "27": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条输入问题输出带出处答案的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2NAg_5bL9-k",
+          "fallback": "https://docs.n8n.io/advanced-ai/intro-tutorial/"
+        },
+        {
+          "title": "亲手搭出：n8n知识库问答流水线",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备公开资料和问题 → 连接Dify助手或明确标注的模拟接口 → 检查成功未知与失败三种结果。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条输入问题输出带出处答案的流程。检查：答案来源可追溯，错误不冒充答案。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "28": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一条从三条学习记录生成日报的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+          "fallback": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/"
+        },
+        {
+          "title": "亲手搭出：n8n学习日报草稿器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "录入三条假记录 → 按成果卡点下一步汇总 → 只保存草稿并导出。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一条从三条学习记录生成日报的流程。检查：未完成事项保留状态，不自动外发。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "29": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个生成课程提纲的最小工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子课程提纲助手",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入受众主题和时长 → 搭输入生成输出节点 → 用两个主题复测。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个生成课程提纲的最小工作流。检查：结构完整，时间分配可相加核对。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "30": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个按短文生成讨论问题的工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子阅读提问助手",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入一篇公开短文 → 生成三道递进问题 → 检查每题和原文关联。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个按短文生成讨论问题的工作流。检查：问题可讨论且不捏造情节。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "31": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个把短脚本转为分镜表的工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子脚本分镜器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入一段自写脚本 → 输出镜号画面旁白时长 → 核对镜头连续性。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个把短脚本转为分镜表的工作流。检查：旁白不丢句，时长可核对。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "32": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个按主题生成三版封面提示词的工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子封面提示词助手",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入主题受众与比例 → 生成构图色彩文字区方案 → 换主题测试差异。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个按主题生成三版封面提示词的工作流。检查：三版具体可执行，文字内容明确。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "33": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个给课程草稿生成核查项的工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子内容核查清单器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "放入自写草稿 → 输出事实素材版权待补清单 → 用缺来源草稿复测。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个给课程草稿生成核查项的工作流。检查：列出具体待核句子，不声称自动核实。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "34": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个输出三镜头短片方案或选修样片的流程。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=vKSvt4QhoLI",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子短视频草稿流水线",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "用自写20秒脚本和许可明确素材 → 先跑文字分镜后选接视频节点 → 核对费用及生成结果。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个输出三镜头短片方案或选修样片的流程。检查：至少交付完整可拍方案，未生成样片不标完成。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "35": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个输出不同渠道草稿的工作流。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+          "fallback": "https://www.coze.cn/open/docs/guides/workflow"
+        },
+        {
+          "title": "亲手搭出：扣子课程宣传文案器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入真实课程信息与受众 → 生成介绍和短文案 → 检查是否夸大效果。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个输出不同渠道草稿的工作流。检查：不编价格人数或成绩，只生成草稿。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "36": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个读取CSV并输出学习统计的小工具。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+          "fallback": "https://code.claude.com/docs/en/common-workflows"
+        },
+        {
+          "title": "亲手搭出：CSV学习记录统计器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "生成五条假学习记录 → 实现读取字段和总时长统计 → 用空表和坏字段测试。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个读取CSV并输出学习统计的小工具。检查：统计与手算一致，错误数据有提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "37": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个搜索三份练习文本的小工具。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+          "fallback": "https://code.claude.com/docs/en/common-workflows"
+        },
+        {
+          "title": "亲手搭出：本地资料关键词检索器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备三份公开文本 → 输入关键词输出文件和匹配段落 → 测试无结果与中文关键词。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个搜索三份练习文本的小工具。检查：结果定位到正确文件，未命中清楚提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "38": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个把表格条目导出为笔记的小工具。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+          "fallback": "https://code.claude.com/docs/en/common-workflows"
+        },
+        {
+          "title": "亲手搭出：Markdown学习卡导出器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "输入三条示例资源 → 输出带来源日期的Markdown → 核对文件名和正文。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个把表格条目导出为笔记的小工具。检查：三份输出不覆盖重名文件且链接完整。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "39": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个检查结构化回答字段的小工具。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+          "fallback": "https://code.claude.com/docs/en/common-workflows"
+        },
+        {
+          "title": "亲手搭出：AI响应格式校验器",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "准备合法缺字段和坏格式样例 → 实现校验和清晰错误信息 → 运行三种样例。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个检查结构化回答字段的小工具。检查：坏格式不会被判成功，报错能定位问题。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "40": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个展示不同实操作品的导航网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+          "fallback": "https://code.claude.com/docs/zh-CN/common-workflows"
+        },
+        {
+          "title": "亲手搭出：个人作品导航站",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "选择五个实际做完的成果 → 做作品卡入口和核查状态 → 检查电脑手机与链接。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个展示不同实操作品的导航网页。检查：每张卡能打开，未完成的不冒充已上线。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "41": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个可筛选年份语言核查状态的看板。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：公开课程信息看板",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "录入五条候选公开课程 → 增加筛选搜索与待核标签 → 组合筛选核对结果。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个可筛选年份语言核查状态的看板。检查：未知日期仍显示待核，筛选结果正确。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ],
+      "42": [
+        {
+          "title": "看演示，确定今天的成品",
+          "minutes": "20—40分钟，选相关操作片段",
+          "action": "今天做：一个从项目库抽取并记录实操任务的网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+          "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+          "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+        },
+        {
+          "title": "亲手搭出：每日项目抽签台",
+          "minutes": "60—90分钟，可先做最小版本",
+          "action": "录入至少七个可完成项目 → 实现抽选查看验收与完成保存 → 刷新并检查已完成记录。先用公开或假数据，保存独立文件或配置。",
+          "url": "",
+          "fallback": ""
+        },
+        {
+          "title": "验收并交付今天的项目",
+          "minutes": "10—20分钟",
+          "action": "交付：一个从项目库抽取并记录实操任务的网页。检查：选到的项目有完整产物与验收，不重复记完成。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+          "url": "",
+          "fallback": ""
+        }
+      ]
+    },
+    "day_details": {
+      "1": {
+        "project": "每日阅读计时器",
+        "output": "一个能开始、暂停、重置的计时网页",
+        "steps": [
+          "选择阅读时长",
+          "实现倒计时与三个按钮",
+          "用一分钟测试暂停和归零"
+        ],
+        "acceptance": "暂停不丢时间，归零有提示",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "2": {
+        "project": "学习任务清单",
+        "output": "能新增、完成并保存任务的清单网页",
+        "steps": [
+          "建立三项示例任务",
+          "实现新增和勾选及本机保存",
+          "刷新并核对完成记录"
+        ],
+        "acceptance": "刷新后记录保留，空任务不提交",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "3": {
+        "project": "视频资源收藏夹",
+        "output": "能筛选和打开链接的资源网页",
+        "steps": [
+          "录入五个公开视频链接",
+          "做标题搜索和分类",
+          "测试无结果与打开链接"
+        ],
+        "acceptance": "五条链接可查找，空结果有反馈",
+        "course_ids": [
+          "as4jIj8yFJw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "4": {
+        "project": "亲子阅读打卡预览",
+        "output": "可切换家长孩子视角的演示页",
+        "steps": [
+          "放入一个示例阅读计划",
+          "做角色切换和模拟打卡",
+          "测试重复点击与刷新行为"
+        ],
+        "acceptance": "两种视角可切换，同日不重复计数",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "5": {
+        "project": "AI术语翻卡工具",
+        "output": "十张可翻面的术语卡网页",
+        "steps": [
+          "准备十组术语解释",
+          "实现翻面和下一张",
+          "核对卡片顺序和解释"
+        ],
+        "acceptance": "十张均可查看，翻面不跳错卡",
+        "course_ids": [
+          "as4jIj8yFJw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "6": {
+        "project": "阅读感想记录本",
+        "output": "可新增、搜索、导出感想的网页",
+        "steps": [
+          "放两篇示例感想",
+          "实现新增搜索和文本导出",
+          "核对导出内容"
+        ],
+        "acceptance": "中文正文完整，搜索能找到新增记录",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "7": {
+        "project": "一周学习成果展板",
+        "output": "能展示七张作品卡的独立作品页",
+        "steps": [
+          "用练习作品或明确标注的占位卡",
+          "做项目链接与状态标签",
+          "检查手机布局和失效链接"
+        ],
+        "acceptance": "没有做出的作品标待做，已完成卡能打开",
+        "course_ids": [
+          "as4jIj8yFJw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "8": {
+        "project": "课程资料索引库",
+        "output": "一个含三份来源及索引的Obsidian练习库",
+        "steps": [
+          "导入三份公开材料",
+          "建立来源卡与项目索引",
+          "从索引返回原文"
+        ],
+        "acceptance": "每份材料有来源和日期且路径可用",
+        "course_ids": [
+          "aZYnAfaO0Bw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "9": {
+        "project": "文章转知识卡工具",
+        "output": "一套能将文章整理成来源卡的模板",
+        "steps": [
+          "选一篇公开文章",
+          "建立来源摘要步骤疑问字段并填卡",
+          "换文章再次生成"
+        ],
+        "acceptance": "两张卡均保留原文链接且不虚构出处",
+        "course_ids": [
+          "O27RlgjsQns"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "10": {
+        "project": "学习错题检索库",
+        "output": "五条可按标签检索的错题记录库",
+        "steps": [
+          "编写五条练习错误样例",
+          "创建原因与修复模板及索引",
+          "按问题找出修复步骤"
+        ],
+        "acceptance": "每条都有可执行修复，能按标签查回",
+        "course_ids": [
+          "aZYnAfaO0Bw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "11": {
+        "project": "视频操作步骤卡",
+        "output": "一份可脱离视频使用的跟做指南",
+        "steps": [
+          "选择一个已能访问的短演示",
+          "记录前置条件操作和结果",
+          "只看步骤卡复做"
+        ],
+        "acceptance": "关键参数齐全，缺失步骤明确待核",
+        "course_ids": [
+          "O27RlgjsQns"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "12": {
+        "project": "项目接手包",
+        "output": "一套能让新聊天接手的练习项目资料",
+        "steps": [
+          "选一个已完成的练习或独立示例",
+          "写入口规格与启动说明",
+          "让新聊天按资料复述并试改"
+        ],
+        "acceptance": "能定位入口，限制和未验证项清楚",
+        "course_ids": [
+          "O27RlgjsQns"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "13": {
+        "project": "公开资料问答卡组",
+        "output": "十张带出处的问题答案卡",
+        "steps": [
+          "选两份公开资料",
+          "生成十组问答并标出处",
+          "逐条查原文修正"
+        ],
+        "acceptance": "每张可核出处，无答案的不编造",
+        "course_ids": [
+          "O27RlgjsQns"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "14": {
+        "project": "学习周报生成器",
+        "output": "能从示例记录生成周报的可复用模板",
+        "steps": [
+          "放入三条示例学习记录",
+          "生成成果卡点下一步",
+          "换记录测试模板"
+        ],
+        "acceptance": "区分实际完成和待做，不虚构成绩",
+        "course_ids": [
+          "O27RlgjsQns"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "15": {
+        "project": "Dify课程资料助手",
+        "output": "一个用三份公开资料回答问题的助手",
+        "steps": [
+          "导入三份公开短文",
+          "配置检索回答与来源",
+          "测试三个有答案和两个无答案问题"
+        ],
+        "acceptance": "正常回答有来源，未知问题明确说不知道",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "16": {
+        "project": "Dify文章摘要器",
+        "output": "一个输出固定字段摘要的应用",
+        "steps": [
+          "准备两篇公开短文",
+          "连接输入模型与结构化输出",
+          "用空文和正常文测试"
+        ],
+        "acceptance": "输出标题要点出处，空文有明确提示",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "17": {
+        "project": "Dify阅读测验生成器",
+        "output": "一个能生成三道题和参考答案的应用",
+        "steps": [
+          "输入一篇练习短文",
+          "配置题目答案及原文依据",
+          "检查三题是否能在文中作答"
+        ],
+        "acceptance": "题目答案有依据，不引入文外事实",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "18": {
+        "project": "Dify课程脚本草稿器",
+        "output": "一个按受众时长生成脚本的应用",
+        "steps": [
+          "设定课程主题受众和时长",
+          "搭提纲到脚本的两步流程",
+          "核对时长和待补素材"
+        ],
+        "acceptance": "输出有段落时间及素材提示，未知事实待补",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "19": {
+        "project": "Dify资料对照助手",
+        "output": "一个展示两段资料异同的应用",
+        "steps": [
+          "准备两段公开说明",
+          "配置共同点差异证据字段",
+          "用矛盾与无矛盾输入测试"
+        ],
+        "acceptance": "每条差异能对应原文，不强行制造冲突",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "20": {
+        "project": "Dify学习计划生成器",
+        "output": "一个按时间预算生成实操任务的应用",
+        "steps": [
+          "输入目标可用时间和基础",
+          "输出任务成果验收",
+          "用30分钟与90分钟分别测试"
+        ],
+        "acceptance": "任务总时长不超过预算，有具体交付物",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "21": {
+        "project": "Dify问答质量检查器",
+        "output": "一个给回答逐项列问题的检查应用",
+        "steps": [
+          "准备三组问题资料和回答",
+          "检查来源缺失与无依据结论",
+          "记录正确和错误样例"
+        ],
+        "acceptance": "能指出具体原句，不能验证时标待核",
+        "course_ids": [
+          "1XxGaNkq_g4"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "22": {
+        "project": "n8n资料整理流水线",
+        "output": "一条把示例条目整理成学习卡的流程",
+        "steps": [
+          "手动输入三条示例资料",
+          "映射标题链接日期字段",
+          "输出并导出脱敏流程"
+        ],
+        "acceptance": "三条字段不串行，缺链接有提示",
+        "course_ids": [
+          "wjqKOxMLqXA"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "23": {
+        "project": "n8n重复资源去重器",
+        "output": "一条能合并重复链接的流程",
+        "steps": [
+          "输入五条含重复链接的样例",
+          "按规范化链接去重",
+          "核对保留项与重复项"
+        ],
+        "acceptance": "不丢独有条目，能说明去重结果",
+        "course_ids": [
+          "wjqKOxMLqXA"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "24": {
+        "project": "n8n文章摘要流水线",
+        "output": "一条将公开短文整理为摘要的流程",
+        "steps": [
+          "手动输入两段公开短文",
+          "接模型或明确标记的模拟响应",
+          "输出两张摘要卡"
+        ],
+        "acceptance": "结果对应输入，模型失败有错误反馈",
+        "course_ids": [
+          "2NAg_5bL9-k"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "25": {
+        "project": "n8n课程资源台账",
+        "output": "一条将课程元数据整理成表格的流程",
+        "steps": [
+          "输入三条课程样例",
+          "校验标题链接年份和核查状态",
+          "输出CSV并核对中文字段"
+        ],
+        "acceptance": "年份未知不猜测，CSV列与内容完整",
+        "course_ids": [
+          "wjqKOxMLqXA"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "26": {
+        "project": "n8n工作流体检器",
+        "output": "一条能发现缺字段和错误输入的流程",
+        "steps": [
+          "准备正常缺字段与空输入",
+          "建立校验与错误分支",
+          "连续执行三组样例"
+        ],
+        "acceptance": "每种失败都有明确说明，不静默输出成功",
+        "course_ids": [
+          "wjqKOxMLqXA"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "27": {
+        "project": "n8n知识库问答流水线",
+        "output": "一条输入问题输出带出处答案的流程",
+        "steps": [
+          "准备公开资料和问题",
+          "连接Dify助手或明确标注的模拟接口",
+          "检查成功未知与失败三种结果"
+        ],
+        "acceptance": "答案来源可追溯，错误不冒充答案",
+        "course_ids": [
+          "2NAg_5bL9-k"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "28": {
+        "project": "n8n学习日报草稿器",
+        "output": "一条从三条学习记录生成日报的流程",
+        "steps": [
+          "录入三条假记录",
+          "按成果卡点下一步汇总",
+          "只保存草稿并导出"
+        ],
+        "acceptance": "未完成事项保留状态，不自动外发",
+        "course_ids": [
+          "wjqKOxMLqXA"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "29": {
+        "project": "扣子课程提纲助手",
+        "output": "一个生成课程提纲的最小工作流",
+        "steps": [
+          "输入受众主题和时长",
+          "搭输入生成输出节点",
+          "用两个主题复测"
+        ],
+        "acceptance": "结构完整，时间分配可相加核对",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "30": {
+        "project": "扣子阅读提问助手",
+        "output": "一个按短文生成讨论问题的工作流",
+        "steps": [
+          "输入一篇公开短文",
+          "生成三道递进问题",
+          "检查每题和原文关联"
+        ],
+        "acceptance": "问题可讨论且不捏造情节",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "31": {
+        "project": "扣子脚本分镜器",
+        "output": "一个把短脚本转为分镜表的工作流",
+        "steps": [
+          "输入一段自写脚本",
+          "输出镜号画面旁白时长",
+          "核对镜头连续性"
+        ],
+        "acceptance": "旁白不丢句，时长可核对",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "32": {
+        "project": "扣子封面提示词助手",
+        "output": "一个按主题生成三版封面提示词的工作流",
+        "steps": [
+          "输入主题受众与比例",
+          "生成构图色彩文字区方案",
+          "换主题测试差异"
+        ],
+        "acceptance": "三版具体可执行，文字内容明确",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "33": {
+        "project": "扣子内容核查清单器",
+        "output": "一个给课程草稿生成核查项的工作流",
+        "steps": [
+          "放入自写草稿",
+          "输出事实素材版权待补清单",
+          "用缺来源草稿复测"
+        ],
+        "acceptance": "列出具体待核句子，不声称自动核实",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "34": {
+        "project": "扣子短视频草稿流水线",
+        "output": "一个输出三镜头短片方案或选修样片的流程",
+        "steps": [
+          "用自写20秒脚本和许可明确素材",
+          "先跑文字分镜后选接视频节点",
+          "核对费用及生成结果"
+        ],
+        "acceptance": "至少交付完整可拍方案，未生成样片不标完成",
+        "course_ids": [
+          "vKSvt4QhoLI"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "35": {
+        "project": "扣子课程宣传文案器",
+        "output": "一个输出不同渠道草稿的工作流",
+        "steps": [
+          "输入真实课程信息与受众",
+          "生成介绍和短文案",
+          "检查是否夸大效果"
+        ],
+        "acceptance": "不编价格人数或成绩，只生成草稿",
+        "course_ids": [
+          "B9-UB6VOvAE"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "36": {
+        "project": "CSV学习记录统计器",
+        "output": "一个读取CSV并输出学习统计的小工具",
+        "steps": [
+          "生成五条假学习记录",
+          "实现读取字段和总时长统计",
+          "用空表和坏字段测试"
+        ],
+        "acceptance": "统计与手算一致，错误数据有提示",
+        "course_ids": [
+          "GUgxx6fMiR8"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "37": {
+        "project": "本地资料关键词检索器",
+        "output": "一个搜索三份练习文本的小工具",
+        "steps": [
+          "准备三份公开文本",
+          "输入关键词输出文件和匹配段落",
+          "测试无结果与中文关键词"
+        ],
+        "acceptance": "结果定位到正确文件，未命中清楚提示",
+        "course_ids": [
+          "GUgxx6fMiR8"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "38": {
+        "project": "Markdown学习卡导出器",
+        "output": "一个把表格条目导出为笔记的小工具",
+        "steps": [
+          "输入三条示例资源",
+          "输出带来源日期的Markdown",
+          "核对文件名和正文"
+        ],
+        "acceptance": "三份输出不覆盖重名文件且链接完整",
+        "course_ids": [
+          "GUgxx6fMiR8"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "39": {
+        "project": "AI响应格式校验器",
+        "output": "一个检查结构化回答字段的小工具",
+        "steps": [
+          "准备合法缺字段和坏格式样例",
+          "实现校验和清晰错误信息",
+          "运行三种样例"
+        ],
+        "acceptance": "坏格式不会被判成功，报错能定位问题",
+        "course_ids": [
+          "GUgxx6fMiR8"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "40": {
+        "project": "个人作品导航站",
+        "output": "一个展示不同实操作品的导航网页",
+        "steps": [
+          "选择五个实际做完的成果",
+          "做作品卡入口和核查状态",
+          "检查电脑手机与链接"
+        ],
+        "acceptance": "每张卡能打开，未完成的不冒充已上线",
+        "course_ids": [
+          "as4jIj8yFJw"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "41": {
+        "project": "公开课程信息看板",
+        "output": "一个可筛选年份语言核查状态的看板",
+        "steps": [
+          "录入五条候选公开课程",
+          "增加筛选搜索与待核标签",
+          "组合筛选核对结果"
+        ],
+        "acceptance": "未知日期仍显示待核，筛选结果正确",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      },
+      "42": {
+        "project": "每日项目抽签台",
+        "output": "一个从项目库抽取并记录实操任务的网页",
+        "steps": [
+          "录入至少七个可完成项目",
+          "实现抽选查看验收与完成保存",
+          "刷新并检查已完成记录"
+        ],
+        "acceptance": "选到的项目有完整产物与验收，不重复记完成",
+        "course_ids": [
+          "2pM-7fBXc_M"
+        ],
+        "tutorial_match": "相关技术演示候选，并非此项目完整逐步视频；对应全流程教程待核",
+        "estimated_minutes": "90—150分钟，基础不同可调整；超时缩小范围但保留一个可用产物"
+      }
+    },
+    "week_titles": [
+      "7个可用网页",
+      "7套知识整理工具",
+      "7个Dify小应用",
+      "7条n8n自动化",
+      "7个扣子工作流",
+      "7个综合实操项目"
+    ],
+    "first_day_units": [
+      {
+        "title": "看演示，确定今天的成品",
+        "minutes": "20—40分钟，选相关操作片段",
+        "action": "今天做：一个能开始、暂停、重置的计时网页。配套为相关技术演示候选，并非本项目完整教程；2026日期与版本核查范围见课程卡。",
+        "url": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+        "fallback": "https://code.claude.com/docs/zh-CN/quickstart"
+      },
+      {
+        "title": "亲手搭出：每日阅读计时器",
+        "minutes": "60—90分钟，可先做最小版本",
+        "action": "选择阅读时长 → 实现倒计时与三个按钮 → 用一分钟测试暂停和归零。先用公开或假数据，保存独立文件或配置。",
+        "url": "",
+        "fallback": ""
+      },
+      {
+        "title": "验收并交付今天的项目",
+        "minutes": "10—20分钟",
+        "action": "交付：一个能开始、暂停、重置的计时网页。检查：暂停不丢时间，归零有提示。保存实际结果；未通过则缩小范围或排障，不自动勾选完成。",
+        "url": "",
+        "fallback": ""
+      }
+    ],
+    "courses": [
+      {
+        "id": "2pM-7fBXc_M",
+        "title": "還在羨慕別人用 AI 開發酷產品？Claude Code 保姆級教學讓你輕鬆體驗 Vibe Coding, 動動嘴就能做出 Anything！",
+        "author": "PAPAYA 電腦教室",
+        "lang": "中文",
+        "stage": "第1周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://code.claude.com/docs/zh-CN/quickstart",
+        "watch": "https://www.youtube.com/watch?v=2pM-7fBXc_M",
+        "desc": "搭出第一个可点击网页。时长 27:03。",
+        "task": "跟讲者完成一个小应用；先用示例数据跑通，再改成自己的学习任务页。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。有可用AI编程工具；Claude相关功能与订阅以官方当前规则为准。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "8个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "as4jIj8yFJw",
+        "title": "Claude AI建站完整教程2026：零基础搭建一个专业网站",
+        "author": "与有风一起学习AI搭建网站",
+        "lang": "中文",
+        "stage": "第1周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://code.claude.com/docs/zh-CN/common-workflows",
+        "watch": "https://www.youtube.com/watch?v=as4jIj8yFJw",
+        "desc": "从空白做一个网站。时长 24:31。",
+        "task": "跟做页面结构、样式和交互；交付首页、任务卡与完成状态。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于4个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。中文建站备选，发布环节可跳过，先在本机完成。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "4个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "KJybu1Y2tyY",
+        "title": "我的 AI 编程全流程：如何使用 AI 稳定交付一个高质量的产品",
+        "author": "马克的技术工作坊",
+        "lang": "中文",
+        "stage": "第1周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://code.claude.com/docs/zh-CN/common-workflows",
+        "watch": "https://www.youtube.com/watch?v=KJybu1Y2tyY",
+        "desc": "把网页从能打开改到能使用。时长 24:55。",
+        "task": "只选实际改需求、改代码、验证的片段；把流程用到自己刚完成的网页。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于3个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。进阶方法补充，不替代第一次完整跟做；若以讲解为主则跳过。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "3个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "aZYnAfaO0Bw",
+        "title": "【2026】最新Obsidian零基础速通完整教程 | AI + Obsidian | 个人知识库搭建 | 实战入手Markdown",
+        "author": "Tuo Wen",
+        "lang": "中文",
+        "stage": "第2周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://help.obsidian.md/",
+        "watch": "https://www.youtube.com/watch?v=aZYnAfaO0Bw",
+        "desc": "亲手建一个最小Obsidian知识库。时长 21:22。",
+        "task": "创建练习库、来源笔记、项目笔记和关联链接，放入3份公开资料。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于3周前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。Obsidian基础操作；不要直接改动个人正式笔记库。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "3周前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "O27RlgjsQns",
+        "title": "【一学就会】从零搭建你的AI知识库！人人都能拥有AI大神卡帕西同款AI知识库～Codex + Obsidian完整教程，小白也能学会",
+        "author": "翻滚吧阿辉",
+        "lang": "中文",
+        "stage": "第2周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://help.obsidian.md/",
+        "watch": "https://www.youtube.com/watch?v=O27RlgjsQns",
+        "desc": "Codex＋Obsidian知识库。时长 12:30。",
+        "task": "照演示建立资料目录、生成索引，再用自己的三份公开资料复做。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于1个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。已有Codex可先沿用；插件和模型调用可能收费，勿直接接入私人完整资料。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "1个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "1XxGaNkq_g4",
+        "title": "【2026 廣東話 AI 教學】10 分鐘用 Dify 從零開始打造企業級私有知識庫 Chatbot！告別 AI 幻覺，新手必學嘅RAG應用！",
+        "author": "阿Jack | AI Beyond Chatbots",
+        "lang": "中文",
+        "stage": "第3周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://docs.dify.ai/zh/quick-start",
+        "watch": "https://www.youtube.com/watch?v=1XxGaNkq_g4",
+        "desc": "用Dify搭知识库问答助手。时长 14:16。",
+        "task": "导入3份公开短文、配置检索与回答，测试有答案和资料没有答案的提问。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。粤语；Dify账号及可用模型额度。先云端练习，不必购VPS。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "8个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "wjqKOxMLqXA",
+        "title": "n8n 零基础入门：10 分钟做出你的第一个自动化（2026 保姆级）",
+        "author": "RJ 的 AI 员工",
+        "lang": "中文",
+        "stage": "第4周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/",
+        "watch": "https://www.youtube.com/watch?v=wjqKOxMLqXA",
+        "desc": "第一个n8n自动化。时长 5:11。",
+        "task": "按演示连接触发、输入和输出；保存工作流，连续手动运行三次。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于3周前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。先检查视频是否展示完整节点设置；短视频若省略节点则用官方逐步教程补齐。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "3周前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "2NAg_5bL9-k",
+        "title": "n8n + Dify 工作流自动化：从零搭建 AI 自动化流水线",
+        "author": "Wolf Talk Show",
+        "lang": "中文",
+        "stage": "第4周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://docs.n8n.io/advanced-ai/intro-tutorial/",
+        "watch": "https://www.youtube.com/watch?v=2NAg_5bL9-k",
+        "desc": "把n8n和Dify接成流水线。时长 6:40。",
+        "task": "已有两个独立可运行的练习后，再连接输入→知识库回答→本地结果。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于4个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。需要前两项项目基础；只用示例数据，不默认发送邮件或对外发布。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "4个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "B9-UB6VOvAE",
+        "title": "「我看谁不学Coze3.0」扣子3.0多Agent实战｜三种Agent全用上，手把手搭AI内容创作团队",
+        "author": "麦当mdldm",
+        "lang": "中文",
+        "stage": "第5周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://www.coze.cn/open/docs/guides/workflow",
+        "watch": "https://www.youtube.com/watch?v=B9-UB6VOvAE",
+        "desc": "用扣子做内容创作工作流。时长 10:36。",
+        "task": "跟做输入、生成、整理与输出节点，改成自己的课程讲稿草稿流水线。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于6个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。演示标称Coze3.0，需核当前账号界面；无需先堆多Agent，保留最小闭环。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "6个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "vKSvt4QhoLI",
+        "title": "【coze工作流】2026最新Coze工作流零基础小白保姆级教程，一键生成电商男装种草视频，Seedance 2.0 插件制作，0代码搭建。 #人工智能 #ai #coze #电商",
+        "author": "米核老舟",
+        "lang": "中文",
+        "stage": "第5周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://www.coze.cn/open/docs/guides/workflow",
+        "watch": "https://www.youtube.com/watch?v=vKSvt4QhoLI",
+        "desc": "扣子视频流水线实操（选修）。时长 36:58。",
+        "task": "先看输入、图片、视频节点如何串联，再以自有或公开授权素材制作一个短片草稿。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于8个月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。插件、模型可能付费；以自己的课程介绍代替电商案例，不照搬授权不明素材。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "8个月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "GUgxx6fMiR8",
+        "title": "How to Build an App With Claude Code - Full Tutorial for Beginners",
+        "author": "Tech With Tim",
+        "lang": "英文",
+        "stage": "第6周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://code.claude.com/docs/en/common-workflows",
+        "watch": "https://www.youtube.com/watch?v=GUgxx6fMiR8",
+        "desc": "完整应用从零搭建（英文备选）。时长 24:04。",
+        "task": "跟做一个完整应用，再迁移到学习台；记录需求、运行方式、实际验证与卡点。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于7 か月前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。英文字幕可用性未核；优先中文课程，有余力再选。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "7 か月前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      },
+      {
+        "id": "5SP8PnKqQ98",
+        "title": "n8n Full Course 2026 | AI Agents, MCP, RAG & Automations",
+        "author": "Sangam Mukherjee",
+        "lang": "英文",
+        "stage": "第4周",
+        "type": "实操视频候选 · 2026发布日期线索",
+        "url": "https://docs.n8n.io/advanced-ai/",
+        "watch": "https://www.youtube.com/watch?v=5SP8PnKqQ98",
+        "desc": "n8n长课：AI Agents、MCP、RAG（英文选修）。时长 3:47:03。",
+        "task": "一次只学一个可运行工作流；按视频目录选节点相关片段，不要求一次看完长课。",
+        "first": "先预览是否展示实际操作，再从项目搭建片段开始；不合格即换备选。",
+        "access": "2026-12-08读取YouTube搜索页：发布于3 週間前，据此可定位到2026年，未取得精确发布日期。标题、作者、时长已核；播放页未能读取，未逐段审片，演示版本与完整可复现性待核。约3小时47分；分多天跟做，所需服务与费用逐项核实。",
+        "date_evidence": {
+          "checked_at": "2026-12-08",
+          "relative_date": "3 週間前",
+          "year": 2026,
+          "basis": "YouTube搜索页相对发布日期",
+          "exact_date": null,
+          "version_verified": false,
+          "full_video_reviewed": false
+        }
+      }
+    ],
+    "resource_additions": [
+      {
+        "name": "Dify官方：30分钟搭多平台内容生成器",
+        "url": "https://docs.dify.ai/zh/quick-start",
+        "action": "跟着创建应用、连接节点、配置模型、测试运行；用作视频操作漏步时的逐步补充。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：30 分钟快速入门 - Dify Docs",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Dify官方源码与示例",
+        "url": "https://github.com/langgenius/dify",
+        "action": "看当前安装说明和版本；本阶段优先云端练习，部署放到确有需要时。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool suppor",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Dify社区DSL工作流案例",
+        "url": "https://github.com/svcvit/Awesome-Dify-Workflow",
+        "action": "找对应案例和DSL；先读节点与所需插件，再导入练习环境，不导入私人凭据。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - svcvit/Awesome-Dify-Workflow: 分享一些好用的 Dify DSL 工作流程，自用、学习两相宜。 Sharing some Dify workflows. ",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "n8n官方第一个工作流",
+        "url": "https://docs.n8n.io/try-it-out/tutorial-first-workflow/",
+        "action": "逐步连接节点、映射字段和执行；保存工作流JSON及一次成功输出。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Build your first workflow | n8n Docs",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "n8n官方AI Agent实作",
+        "url": "https://docs.n8n.io/advanced-ai/intro-tutorial/",
+        "action": "完成一个会调用工具的最小Agent，记录每个节点的输入输出。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：n8n",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "n8n公开工作流模板",
+        "url": "https://n8n.io/workflows/",
+        "action": "按用途挑一个小模板；检查外部服务、权限与费用，先用假数据执行。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Discover 14140  Automation Workflows from the n8n's Community",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "n8n官方课程入口",
+        "url": "https://docs.n8n.io/video-courses/",
+        "action": "公开视频课入口，日期未核的旧课只供查操作，不自动进入2026主线。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：n8n",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "n8n官方错误处理",
+        "url": "https://docs.n8n.io/flow-logic/error-handling/",
+        "action": "主动制造空输入与失败请求，做一条有明确错误反馈的分支。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Handle errors gracefully | Build | n8n Docs",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "扣子国内版工作流说明",
+        "url": "https://www.coze.cn/open/docs/guides/workflow",
+        "action": "配合中文视频查节点与界面差异；国内版与国际版能力不可混用。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：扣子 - AI Agent智能办公平台 - 扣子用AI重塑生产力与工作效率",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Coze Studio开源工程",
+        "url": "https://github.com/coze-dev/coze-studio",
+        "action": "作为进阶工程参考，先看示例与部署条件，不把开源部署当新手第一课。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - coze-dev/coze-studio: An AI agent development platform with all-in-one visual tools, simpli",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Obsidian官方帮助",
+        "url": "https://help.obsidian.md/",
+        "action": "查建库、Markdown、链接与模板，完成一个可找回来源的练习库。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Home - Obsidian Help",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Obsidian网页剪藏器",
+        "url": "https://help.obsidian.md/web-clipper",
+        "action": "把公开文章保存为带标题、链接和日期的来源卡，检查抓取后的正文。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Introduction to Obsidian Web Clipper - Obsidian Help",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Claude Code快速开始",
+        "url": "https://code.claude.com/docs/zh-CN/quickstart",
+        "action": "核对当前安装与登录步骤；与视频界面不一致时以官方现行说明为准。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：快速入门 - Claude Code Docs",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Claude Code常用工作流",
+        "url": "https://code.claude.com/docs/zh-CN/common-workflows",
+        "action": "选改错、加功能、读代码中一种，照步骤在练习项目操作。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：常见工作流程 - Claude Code Docs",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Claude Code官方工程",
+        "url": "https://github.com/anthropics/claude-code",
+        "action": "查发行说明与官方例子；不要将第三方账号或渠道当官方要求。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - anthropics/claude-code: Claude Code is an agentic coding tool that lives in your terminal, ",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Anthropic Skills公开示例",
+        "url": "https://github.com/anthropics/skills",
+        "action": "从已重复成功的任务提炼一个Skill，选一个例子读其输入与输出，不批量安装。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - anthropics/skills: Public repository for Agent Skills · GitHub",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Microsoft生成式AI实作课程",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners",
+        "action": "按项目选择代码练习；仓库持续维护不等于每节课都在2026实质更新，先作资料库。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI ",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "OpenAI Cookbook代码案例",
+        "url": "https://github.com/openai/openai-cookbook",
+        "action": "按需找结构化输出、检索与评测案例；核对单篇日期和模型，不要求从头通读。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：GitHub - openai/openai-cookbook: Examples and guides for using the OpenAI API · GitHub",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "Playwright官方端到端测试",
+        "url": "https://playwright.dev/docs/intro",
+        "action": "给自己的网页验证输入、点击、刷新和窄屏，保存真实检查结果。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Installation | Playwright",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      },
+      {
+        "name": "MDN：浏览器本地保存",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage",
+        "action": "给第一个网页添加刷新后保留进度；理解本机保存不会自动跨设备同步。",
+        "checked_at": "2026-12-08",
+        "status": "HTTP 200；页面标题：Window.localStorage - Web API | MDN",
+        "date_policy": "持续维护资源，不作为2026视频课的发布日期证据"
+      }
+    ],
+    "evidence_limit": "本次核查视频搜索页元数据与资源入口；未完成候选视频逐段审片，不宣称全部复现通过。",
+    "edition": "每天一个项目",
+    "pace": "一天一个独立可用的小项目，建议90—150分钟；每周只分主题，不将一个项目拆七天",
+    "tutorial_coverage": "42个项目共用现有12个相关技术候选视频，尚非42套逐项匹配的完整教程，待后续筛选补齐。"
+  },
+  "archived_courses": [
+    {
+      "title": "生成式AI与机器学习导论",
+      "author": "李宏毅 · 台湾大学",
+      "lang": "中文",
+      "stage": "现在看",
+      "type": "视频",
+      "url": "https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php",
+      "watch": "https://www.youtube.com/watch?v=TigfpYPJk1s",
+      "desc": "先看第1讲原理，再看第2讲上下文工程，连接B-01、B-02与B-04。",
+      "task": "用自己的例子解释模型、上下文与Agent的关系。",
+      "access": "官方课程页公开讲义、视频和作业。视频在YouTube，播放取决于网络；未逐段试听。",
+      "first": "第1讲：生成式AI原理"
+    },
+    {
+      "title": "上下文工程：Agent背后的关键技术",
+      "author": "李宏毅 · 台湾大学",
+      "lang": "中文",
+      "stage": "第2周",
+      "type": "视频",
+      "url": "https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php",
+      "watch": "https://www.youtube.com/watch?v=lVdajtNpaGI",
+      "desc": "接着项目式工作学：怎样给AI正确的信息，而非只写更长的提示词。",
+      "task": "为一个项目写入口说明，并测试新聊天能否接手。",
+      "access": "官方课程页已列出视频；直达播放器本次读取失败，保留官方入口回退。",
+      "first": "第2讲：上下文工程"
+    },
+    {
+      "title": "CS50 Python 编程入门",
+      "author": "Harvard · David J. Malan",
+      "lang": "英文",
+      "stage": "第3周",
+      "type": "视频",
+      "url": "https://cs50.harvard.edu/python/",
+      "watch": "https://cs50.harvard.edu/python/weeks/0/",
+      "desc": "零基础可进入，先学函数、变量、条件与循环，为API和Agent练习补基础。",
+      "task": "写一个读取学习记录并统计天数的小脚本。",
+      "access": "OpenCourseWare免费；课程页有官方播放器、字幕和文字稿。提交作业需账号，认证另看规则。",
+      "first": "Week 0：Functions, Variables"
+    },
+    {
+      "title": "Hello-Agents 从零构建智能体",
+      "author": "Datawhale 开源社区",
+      "lang": "中文",
+      "stage": "第5周",
+      "type": "图文＋视频线索",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "watch": "https://hello-agents.datawhale.cc/",
+      "desc": "读第1、3章建立基础，再选择一个经典Agent范式；实践需要Python与模型调用基础。",
+      "task": "用假数据演示一次工具调用，并记录失败情况。",
+      "access": "公开免费教材；仓库检索索引提及视频共创，但当前读取未定位完整播放列表，不把它冒充视频全集。",
+      "first": "先读：初识智能体"
+    },
+    {
+      "title": "MCP：连接工具与资料",
+      "author": "DeepLearning.AI × Anthropic",
+      "lang": "英文",
+      "stage": "第4周",
+      "type": "视频课程",
+      "url": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic",
+      "watch": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic",
+      "desc": "在会组织项目后，再学MCP如何连接应用与外部工具。建议有Python和API基础。",
+      "task": "画出客户端、服务端与一个只读工具的数据流。",
+      "access": "官方搜索结果确认课程；页面本次读取失败。可能需注册，免费期与收费以当前平台为准，不承诺永久免费。",
+      "first": "从课程介绍与目录开始"
+    },
+    {
+      "title": "AI for Everyone",
+      "author": "DeepLearning.AI · Andrew Ng",
+      "lang": "英文",
+      "stage": "现在看",
+      "type": "视频课程",
+      "url": "https://www.deeplearning.ai/courses/ai-for-everyone",
+      "watch": "https://www.deeplearning.ai/courses/ai-for-everyone",
+      "desc": "补AI概念、应用机会和项目思维；适合把技术与自己的学习、工作连接。",
+      "task": "写出一个值得做的AI项目，以及不适合交给AI的部分。",
+      "access": "官方课程入口已检索；观看权限、旁听、字幕与证书费用按平台规则，未验证登录后全课免费。",
+      "first": "先看课程介绍，选择概念单元"
+    },
+    {
+      "title": "Generative AI for Everyone",
+      "author": "DeepLearning.AI · Andrew Ng",
+      "lang": "英文",
+      "stage": "现在看",
+      "type": "视频课程",
+      "url": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
+      "watch": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
+      "desc": "理解生成式AI能做什么、有哪些限制，作为中文主线之外的可选补充。",
+      "task": "为同一任务写一份初版与改进版委托，比较输出。",
+      "access": "官方课程页已检索；完整观看和认证权限需在平台确认。无需与另一门概论课同时学完。",
+      "first": "先选一个与你项目相关的单元"
+    },
+    {
+      "title": "CS50 AI：Python人工智能",
+      "author": "Harvard · Brian Yu / David J. Malan",
+      "lang": "英文",
+      "stage": "后续进阶",
+      "type": "视频",
+      "url": "https://cs50.harvard.edu/ai/",
+      "watch": "https://cs50.harvard.edu/ai/",
+      "desc": "搜索、知识、概率、优化、学习与神经网络。是算法支线，不是第一周必修。",
+      "task": "选一个搜索项目，先解释状态、行动与目标。",
+      "access": "官方OCW免费；先修要求为CS50x或至少一年Python经验。课程较长，认证与学分另计。",
+      "first": "Search（具备先修后）"
+    },
+    {
+      "title": "Practical Deep Learning for Coders",
+      "author": "fast.ai · Jeremy Howard",
+      "lang": "英文",
+      "stage": "后续进阶",
+      "type": "视频",
+      "url": "https://course.fast.ai/",
+      "watch": "https://course.fast.ai/Lessons/lesson1.html",
+      "desc": "从可运行模型进入深度学习。适合已有编程基础后探索模型训练。",
+      "task": "运行第一课notebook，记录一次输入变化及输出变化。",
+      "access": "官方免费课程，2022年Part 1每课约90分钟。环境与库可能变化；不要套用每天两三节短视频的速度。",
+      "first": "Lesson 1：Getting started"
+    }
+  ]
+}</script><script>
+const D=JSON.parse(document.getElementById('data').textContent), app=document.getElementById('app');let tab='today',done=[],diary={};try{done=JSON.parse(localStorage.getItem('ai-study-daily-project-days-20261208')||'[]');diary=JSON.parse(localStorage.getItem('ai-study-daily-project-diary-20261208')||'{}')}catch{}const order=[['D-01','D-03','B-01'],['B-02','B-03'],['B-04','B-05'],['E-03','E-05'],['C-01','C-02']];let selectedDay=Math.min(42,Array.from({length:42},(_,i)=>i+1).find(d=>!done.includes(d))||42);function e(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}function save(){try{localStorage.setItem('ai-study-daily-project-days-20261208',JSON.stringify(done));localStorage.setItem('ai-study-daily-project-diary-20261208',JSON.stringify(diary))}catch{toast('浏览器未允许保存，记录仅在本次打开期间保留')}}function lesson(c){return D.lessons.find(x=>x.code===c)}function row(l){return `<div class="lesson-row"><div><strong>${e(l.title)}</strong><small>${l.code} · 约${l.duration}分钟</small></div><button class="secondary" data-play="${l.code}">播放</button></div>`}function courses(){let q=(document.getElementById('q')?.value||'').toLowerCase(),lang=document.getElementById('lang')?.value||'',stage=document.getElementById('stage')?.value||'';let list=D.courses.filter(c=>(c.title+c.desc+c.author).toLowerCase().includes(q)&&(!lang||c.lang===lang)&&(!stage||c.stage===stage));document.getElementById('course-list').innerHTML=list.length?list.map((c,i)=>`<article class="course"><div class="course-number">${String(i+1).padStart(2,'0')}</div><div><h2>${e(c.title)}</h2><div class="meta">${e(c.author)} · ${c.lang} · ${c.type} · ${c.stage}</div><p>${e(c.desc)}</p><p class="small"><strong>从这里开始：</strong>${e(c.first)}<br><strong>看完做什么：</strong>${e(c.task)}</p><details><summary class="small">访问条件与核查说明</summary><p class="small muted">${e(c.access)}</p><a class="small" href="${c.url}" target="_blank" rel="noopener">配套官方资料（非视频作者来源）</a></details></div><div class="actions"><a class="primary" href="${c.watch}" target="_blank" rel="noopener">进入课程</a></div></article>`).join(''):'<p class="empty">没有找到匹配课程，换个关键词或放宽筛选试试。</p>'}
+function render(){document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(tab==='today'){let n=selectedDay,ls=[],t=D.days[n]||'',brief=t.split('。')[0];app.innerHTML=`<section class="hero"><div><div style="margin-bottom:18px"><span class="pill">延伸第 ${n} 天</span><span class="pill">一天一个项目</span></div><h1>${e(D.extension.day_details[n].project)}</h1><p class="muted">${n===1?'一天一个可用的小项目。今天完成一个阅读计时器：能开始、暂停、重置。宝剑原课继续留在资料库。':'今天交付一个独立可用的成果，不是同一项目的第几个步骤。先完成最小版本，再按余力扩展。'}</p><div class="actions"><button class="primary" ${ls.length?'data-play="'+ls[0].code+'"':'data-jump="route"'}>${ls.length?'开始今天的第一节':'查看每日项目路线'}</button><button class="secondary" data-jump="public">看看2026实操课程</button></div></div><div class="hero-side"><h3>延伸学习足迹</h3><p>${done.length?`已手动记录 ${done.length} 个学习日`:'还没有完成记录，从今天开始。'}</p><div class="progress"><div style="width:${done.length/42*100}%"></div></div><p class="small muted">42天 · 42个独立项目。<br>看懂、动手、复盘，比赶进度更重要。</p></div></section><div class="columns section"><section class="panel"><div class="section-head"><h2>${ls.length?'今天看这'+ls.length+'节':'今天的学习任务'}</h2><span class="small muted">${ls.length?'约'+Math.round(ls.reduce((a,x)=>a+x.duration,0))+'分钟视频':'按实际进度安排'}</span></div>${ls.map(row).join('')}${D.extension.day_units[n]?D.extension.day_units[n].map((u,i)=>`<div class="step"><b>${i+1}</b><div><h3>${e(u.title)}</h3><p class="small muted">${e(u.minutes)}</p><p>${e(u.action)}</p>${u.url?`<a href="${u.url}" target="_blank" rel="noopener">打开当天示范 / 资料</a> · <a href="${u.fallback}" target="_blank" rel="noopener">配套逐步资料</a>`:''}</div></div>`).join(''):`<p>${e(t)}</p>`}<details><summary>展开当天完整任务与验收标准</summary><p>${e(t)}</p></details><p class="notice">宝剑原视频仅保留在资料库，不再安排观看。新公开课按相关片段学习；完成情况由你记录。</p></section><section class="panel"><h2>今天的独立交付</h2><p>${e(D.extension.day_details[n].output)}</p><p class="small muted">建议90—150分钟；超时先缩小范围，保留可用版本。</p><div class="step"><b>1</b><div><h3>说清楚</h3><p class="small muted">用自己的话解释今天的方法。</p></div></div><div class="step"><b>2</b><div><h3>做一次</h3><p class="small muted">照当天任务动手，保存一个可检查的结果。</p></div></div><div class="step"><b>3</b><div><h3>记下来</h3><p class="small muted">写下卡点和下一步，方便明天接着学。</p></div></div><div class="actions"><button class="primary" id="finish">${done.includes(n)?'撤回当天完成记录':'记录今天已完成'}</button></div><p class="notice">这只是你的自我记录，不是能力认证。定期聊天跟进需你另行反馈实际进展。</p></section></div><section class="section panel"><h2>延伸第${n}天的学习笔记</h2><textarea id="diary" aria-label="当天学习笔记" placeholder="今天做出了什么？哪里卡住了？下次准备怎么做？">${e(diary[n]||'')}</textarea><button class="secondary" id="save-note">保存笔记</button><span class="small muted" style="margin-left:12px">保存在当前浏览器</span></section>`;document.getElementById('save-note').onclick=()=>{diary[n]=document.getElementById('diary').value;save();toast('当天笔记已保存')};document.getElementById('finish').onclick=()=>{done=done.includes(n)?done.filter(x=>x!==n):[...done,n];diary[n]=document.getElementById('diary').value;save();render();toast(done.includes(n)?'已记录。去路线页选择下一天。':'已撤回完成记录')};}
+if(tab==='notes'){app.innerHTML='<h1>宝剑资料库（已看完）</h1><p class="muted">11节视频已由你确认全部看完，仅作参考资料库。完整笔记和原视频均保留，不再进入后续日程。</p><div class="notes-list section">'+[...order.flat().map(lesson)].map(l=>`<details><summary>${l.code}　${e(l.title)} <span class="small muted">约${l.duration}分钟</span></summary><button class="primary" data-play="${l.code}">播放原视频</button><div class="details-body">${l.notes}</div></details>`).join('')+'</div>'}
+if(tab==='public'){app.innerHTML='<h1>看别人做一遍，自己做出一个。</h1><p class="muted">优先2026年中文实操。按项目选一门，课程卡标注时长、成果与核查范围。</p><div class="filters"><input id="q" placeholder="搜索课程、老师或知识点" aria-label="搜索公开课程"><select id="lang" aria-label="课程语言"><option value="">所有语言</option><option>中文</option><option>英文</option></select><select id="stage" aria-label="适合阶段"><option value="">所有阶段</option>'+[...new Set(D.courses.map(c=>c.stage))].map(s=>`<option>${s}</option>`).join('')+'</select></div><p class="notice">42个项目目前共配12个相关技术视频候选（10个中文、2个英文），并非每个项目都有完整对应视频。年份来自搜索页相对发布日期；精确日期、演示版本与全片完整性尚待核查，不能只凭标题认定2026更新。</p><div id="course-list"></div>';courses();['q','lang','stage'].forEach(id=>document.getElementById(id).oninput=courses)}
+if(tab==='route'){app.innerHTML='<h1>一条能走下去的学习路线</h1><p class="muted">宝剑的11节原课已看完。以下为延伸学习任务，不包含原视频重看。每天一个独立项目，42天42个成果；每周只按主题分组，不是把一个项目拆成七天。完成反馈后再推进。点击一天设为首页任务。</p><div class="route section">'+Array.from({length:6},(_,i)=>`<details ${i===0?'open':''}><summary>第${i+1}周 · ${D.extension.week_titles[i]}</summary>${Array.from({length:7},(_,j)=>i*7+j+1).map(n=>`<button class="day" data-day="${n}"><strong>${done.includes(n)?'已记录完成 · ':''}第${n}天</strong><br><span class="small muted">${e((D.days[n]||'').replace(/^第\d+天[，：]/,''))}</span></button>`).join('')}</details>`).join('')+'</div>'}
+if(tab==='resources'){app.innerHTML='<h1>资源要用得上，才值得留下。</h1><p class="muted">原手册23项完整保留，新增20项操作说明、模板和代码案例，共43项。视频课程在“2026实操课程”单独浏览。</p><div class="filters"><input id="rq" aria-label="筛选资源" placeholder="查找 Obsidian、MCP、入门…"></div><div class="resource-grid" id="resources">'+D.resources.join('')+'</div>';document.getElementById('rq').oninput=ev=>document.querySelectorAll('#resources>.resource').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(ev.target.value.toLowerCase()))}
+if(tab==='manual'){app.innerHTML='<div class="section-head"><h1>完整学习手册（初版存档）</h1><a href="AI学习手册_完整阅读版.html" target="_blank">原阅读版</a></div><p class="muted">原版内容完整保留；其中初版观看日程已被当前延伸路线取代，不再执行。全文查找可使用 Ctrl+F。</p><article class="reader">'+D.manual+'</article>'}
+}
+function play(code){let l=lesson(code);document.getElementById('video-title').textContent=l.title;document.getElementById('video').src=l.uri;document.getElementById('video-fallback').href=l.uri;document.getElementById('player').showModal();let v=document.getElementById('video');v.preload='metadata';v.load();v.play().catch(()=>toast('请点击播放器中的播放按钮'))}document.addEventListener('click',ev=>{let b=ev.target.closest('[data-tab],[data-jump],[data-play],[data-day]');if(!b)return;if(b.dataset.play){play(b.dataset.play);return}if(b.dataset.day){selectedDay=Number(b.dataset.day);tab='today'}else tab=b.dataset.tab||b.dataset.jump;render();window.scrollTo(0,0)});const dlg=document.getElementById('player');document.getElementById('close-player').onclick=()=>dlg.close();dlg.addEventListener('close',()=>document.getElementById('video').pause());render();
+</script></html>

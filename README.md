@@ -1,0 +1,21 @@
+# HUTB Study Hub · 计算机课程单页复习站合集
+
+> 9 standalone, zero-dependency interactive HTML study & quiz sites for Computer Science, Math, Physics, and AI learning — ready to use online via GitHub Pages.
+
+**[在线打开 Live Site](https://yuanquanlink.github.io/hutb-study-hub/)**
+
+## 收录站点
+
+- [AI 学习台 · 每日一项目](https://yuanquanlink.github.io/hutb-study-hub/ai-lab.html) — AI / Agent 每日实战项目与概念梳理
+- [离散数学复习站](https://yuanquanlink.github.io/hutb-study-hub/discrete-math.html) — 核心概念、命题逻辑、图论与刷题总结
+- [算法设计与分析复习站](https://yuanquanlink.github.io/hutb-study-hub/algorithms.html) — 分治、贪心、动态规划与复杂度分析
+- [数据库原理复习站](https://yuanquanlink.github.io/hutb-study-hub/database.html) — SQL、范式、事务与并发控制
+- [线性代数刷题站](https://yuanquanlink.github.io/hutb-study-hub/linear-algebra.html) — 矩阵、行列式、特征值与题库练习
+- [高等数学二复习站](https://yuanquanlink.github.io/hutb-study-hub/calculus-2.html) — 微积分重点公式、题型与自测
+- [大学物理复习站](https://yuanquanlink.github.io/hutb-study-hub/physics.html) — 核心定律、公式清单与章节复习
+- [管理学通论复习站](https://yuanquanlink.github.io/hutb-study-hub/management.html) — 知识框架与高频考点速查
+- [英语拓展复习站](https://yuanquanlink.github.io/hutb-study-hub/english.html) — 词汇、表达与阅读拓展
+
+## 本地使用
+
+克隆仓库后直接用浏览器打开 `index.html` 即可离线复习，无需构建或安装依赖。

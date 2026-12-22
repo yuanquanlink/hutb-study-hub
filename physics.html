@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>大学物理A（二）复习站 · 期末突击</title>
+<style>
+:root{
+  --paper:#f4efe4; --card:#fffdf8; --ink:#1c2530; --muted:#7b7466; --line:#e9e0cf;
+  --navy:#12283f; --navy2:#0d1c2c; --amber:#e8a33d; --rust:#c2410c; --blue:#1d4e89;
+  --green:#2f7a56; --red:#b3261e;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans SC",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(90,70,40,.045) 1px,transparent 1px);
+  background-size:22px 22px;}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+#app{display:flex;align-items:flex-start;min-height:100vh}
+
+/* ===== 侧边栏 ===== */
+#sidebar{width:278px;flex:0 0 278px;height:100vh;position:sticky;top:0;overflow-y:auto;z-index:40;
+  background:linear-gradient(180deg,#152b42 0%,#0c1b2a 100%);color:#d7e0ea;padding:22px 18px 18px;
+  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#sidebar::-webkit-scrollbar{width:6px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f0b04a,#d97706);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:22px;color:#10202f;box-shadow:0 6px 18px rgba(232,163,61,.28)}
+.bname{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.05em;color:#fff;line-height:1.35}
+.bsub{font-size:11px;color:#8fa3b8;letter-spacing:.08em;margin-top:2px}
+.side-prog{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 14px}
+.sp-row{display:flex;justify-content:space-between;font-size:12.5px;color:#a9bacb;margin-bottom:8px}
+.sp-bar{height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.sp-fill{height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f6c56b);border-radius:99px;transition:width .4s}
+#sidebar nav{display:flex;flex-direction:column;gap:2px}
+.ngroup{font-size:11px;letter-spacing:.2em;color:#7b90a6;padding:12px 10px 6px;font-weight:500}
+.navitem{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;font-size:14px;color:#c4d0dd;
+  position:relative;transition:background .15s,color .15s;min-width:0}
+.navitem:hover{background:rgba(255,255,255,.06);color:#fff}
+.navitem.active{background:rgba(232,163,61,.16);color:#ffd896;font-weight:600}
+.navitem.active::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--amber);border-radius:0 3px 3px 0}
+.nt{white-space:nowrap}
+.ns{color:#8296ab;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.navitem.active .ns{color:#d9b873}
+.nright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cnt{font-size:11px;color:#8ea4ba;background:rgba(255,255,255,.06);padding:0 7px;border-radius:99px;line-height:19px}
+.tick{font-size:12px;font-weight:700;color:#6ee7a8;opacity:0;transition:opacity .2s}
+.navitem.done .tick{opacity:1}
+.side-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.btn-quiz{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1b1508;
+  font-weight:700;padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 8px 20px rgba(217,119,6,.25);transition:.15s}
+.btn-quiz:hover{filter:brightness(1.06)}
+.btn-quiz.active{outline:2px solid #fff3d6;outline-offset:1px}
+.btn-quiz .aq{font-size:12px;font-weight:600;background:rgba(27,21,8,.14);padding:2px 8px;border-radius:99px}
+.btn-wrong{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);color:#c4d0dd;
+  padding:10px 16px;border-radius:12px;font-size:14px;transition:.15s}
+.btn-wrong:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-wrong.active{border-color:var(--amber);color:#ffd896;background:rgba(232,163,61,.12)}
+.btn-wrong .aw{font-size:12px;font-weight:700;background:rgba(232,163,61,.2);color:#f6c56b;padding:1px 8px;border-radius:99px}
+.btn-wrong .aw.zero{opacity:.35}
+
+/* ===== 主区 ===== */
+#main{flex:1;min-width:0;display:flex;justify-content:center;padding:34px 40px 80px}
+.page{width:100%;max-width:890px}
+
+.crumb{font-size:13px;color:#8a7f6d;letter-spacing:.04em;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--rust);font-weight:600}
+.sec-head{margin-bottom:22px}
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:#b45309;font-weight:600;margin-bottom:8px}
+h1.sec-title{font-family:var(--serif);font-size:33px;line-height:1.36;margin:0 0 8px;color:#101f2f;font-weight:900;letter-spacing:.01em}
+.sec-sub{color:#6b6558;font-size:15px}
+.sec-rule{height:3px;width:56px;background:linear-gradient(90deg,var(--rust),var(--amber));border-radius:3px;margin-top:16px}
+
+.article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 42px 34px;box-shadow:0 14px 40px rgba(70,50,20,.06)}
+.toc{background:#f8f4ea;border:1px dashed #dccfb6;border-radius:12px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-t{font-size:12.5px;letter-spacing:.1em;color:#8a7f6d;margin-right:2px}
+.toc-chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid #ddd0b8;background:#fffdf8;color:#5a5245;cursor:pointer;transition:.15s}
+.toc-chip:hover{border-color:var(--rust);color:var(--rust)}
+
+.article h3{font-family:var(--serif);font-size:20px;font-weight:700;color:#123a5e;margin:32px 0 10px;padding-left:15px;position:relative;line-height:1.55;scroll-margin-top:24px}
+.article h3::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:4px;border-radius:4px;background:linear-gradient(#e8a33d,#c2410c)}
+.article p{margin:10px 0;text-align:justify}
+p.q,.qbody{font-weight:600}
+.article p.q{color:#132c44;margin-top:15px}
+
+.answrap{margin:8px 0 15px}
+.btn-reveal{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue);background:#eef3f9;border:1px solid #d6e2ef;
+  padding:6px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn-reveal::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ea6d6}
+.btn-reveal:hover{background:#e3edf8}
+.ansbody{margin-top:9px;background:#f2f7ee;border:1px solid #dbe8d2;border-left:4px solid var(--green);border-radius:10px;padding:11px 16px;
+  font-size:15.5px;line-height:1.85;color:#1f3328;text-align:justify;white-space:pre-wrap}
+.ansbody[hidden]{display:none}
+.tag{display:inline-block;font-weight:700;color:var(--green);margin-right:8px}
+.note{background:#fdf1ec;border:1px solid #f6d5c6;border-left:4px solid var(--rust);border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#7c2d12;font-size:15px}
+.note .tag{color:var(--rust)}
+.tip{background:#fff8e8;border:1px solid #f3e0b5;border-left:4px solid #d99a2b;border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#6b4a12;font-size:15px}
+.tip .tag{color:#b45309}
+.red,.hl{color:var(--red);font-weight:600}
+
+.code{background:#0f1b2b;color:#dfe9f3;border-radius:12px;padding:15px 18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;
+  line-height:1.72;margin:10px 0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
+.code code{white-space:pre;font-family:inherit}
+
+.tablewrap{overflow-x:auto;margin:12px 0 20px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.wide{min-width:680px}
+thead th{background:#eef1f5;text-align:left;font-weight:700;color:#1d3550;padding:10px 12px;border-bottom:1px solid #dbe1e8;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#faf7f0}
+tbody tr:hover{background:#f3f7fb}
+
+ul.bl{margin:10px 0 16px;padding-left:22px}
+ul.bl li{margin:6px 0;text-align:justify}
+ul.bl li::marker{color:var(--rust)}
+
+.pager{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:20px;border-top:1px dashed #e2d6be;flex-wrap:wrap}
+.pager-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-line{font-size:14px;color:#5a5245;padding:9px 14px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;transition:.15s}
+.btn-line:hover{border-color:#b9a888;color:#2b2419}
+.btn-done{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:1px solid #c9d8c6;background:#f3faf4;color:#2f7a56;cursor:pointer;transition:.15s}
+.btn-done:hover{background:#e7f5ec}
+.btn-done.done{background:#2f7a56;border-color:#2f7a56;color:#fff}
+.btn-next{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;background:var(--navy);color:#fff;transition:.15s}
+.btn-next:hover{background:#1c3d5e}
+
+/* ===== 首页 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#12283f 0%,#1b3a5a 55%,#234d73 100%);color:#eaf1f8;
+  border-radius:22px;padding:38px 42px;display:flex;gap:26px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(15,36,58,.25)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.3),transparent 65%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:#f6c56b;font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:37px;line-height:1.3;margin:0 0 12px;font-weight:900;color:#fff;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#f6c56b}
+.lead{color:#b9c9da;font-size:15px;max-width:420px;margin:0 0 22px;line-height:1.78}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;border:0;transition:.15s}
+.btn.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 8px 22px rgba(224,138,30,.3)}
+.btn.amber:hover{transform:translateY(-1px)}
+.btn.outline{border:1px solid rgba(255,255,255,.28);color:#e8eff7;background:rgba(255,255,255,.04)}
+.btn.outline:hover{background:rgba(255,255,255,.1)}
+.ring{position:relative;flex:0 0 146px;height:146px;display:grid;place-items:center;z-index:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+.ring .rfg{fill:none;stroke:#f0b04a;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring-in{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.ring-num{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;line-height:1.1}
+.ring-lab{font-size:11px;letter-spacing:.14em;color:#a9bccf;margin-top:3px}
+
+.startbar{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-size:14px;color:#5a5245;transition:.15s}
+.startbar:hover{border-color:#d9b98a;box-shadow:0 8px 22px rgba(70,50,20,.07)}
+.sb-ic{flex:0 0 26px;height:26px;border-radius:50%;background:#fdf0d8;color:#b45309;font-family:var(--serif);font-weight:900;display:grid;place-items:center;font-size:14px}
+.sb-arrow{margin-left:auto;color:var(--rust);font-weight:700}
+
+.block{margin-top:36px}
+.block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.block-head h2{font-family:var(--serif);font-size:23px;margin:0;color:#12233a;font-weight:700}
+.block-head span{font-size:13px;color:#8a7f6d}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 20px 16px;display:flex;flex-direction:column;gap:5px;transition:.18s;position:relative}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(70,50,20,.1);border-color:#d9c6a4}
+.rcard .num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.08em}
+.rcard .rt{font-family:var(--serif);font-size:18px;font-weight:700;color:#132a42;line-height:1.48}
+.rcard .rs{font-size:13px;color:#7b7466;line-height:1.65;flex:1}
+.rcard .state{font-size:12px;color:#9a9182;margin-top:8px;display:flex;align-items:center;gap:7px}
+.rcard .state i{width:7px;height:7px;border-radius:50%;background:#d6c9b2;display:inline-block}
+.rcard.done{border-color:#bcd9c6;background:#f8fcf8}
+.rcard.done .state{color:#2f7a56}
+.rcard.done .state i{background:#2f9e6a}
+
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start;transition:.18s}
+.pcard:hover{border-color:#d9c6a4;box-shadow:0 12px 26px rgba(70,50,20,.08);transform:translateY(-2px)}
+.pbadge{flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#f6c56b;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1}
+.pcard .pt{font-weight:700;font-size:15px;color:#132a42;line-height:1.55}
+.pcard .pk{font-size:12.5px;color:#7b7466;margin-top:3px;line-height:1.6}
+.pcard .pp{font-size:12px;color:#a39a8a;margin-top:3px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{font-family:var(--serif);font-size:18px;margin:0 0 12px;color:#132a42;font-weight:700}
+.qlink{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:#f9f5ec;margin-bottom:8px;transition:.15s;font-size:14px;color:#3d372c}
+.qlink:hover{background:#f3ecdc}
+.qlink b{font-family:var(--serif);color:#12283f}
+.qlink .arr{margin-left:auto;color:var(--rust)}
+.stat-nums{display:flex;gap:20px;margin:10px 0 14px}
+.stat-nums b{font-family:var(--serif);font-size:26px;color:#12283f;display:block;line-height:1.15}
+.stat-nums span{font-size:12px;color:#8a7f6d}
+.mini-bar{height:6px;border-radius:99px;background:#ece3d1;overflow:hidden;display:flex;margin-bottom:14px}
+.mini-bar i{display:block;height:100%}
+.mb-ok{background:#3d9a6d}.mb-no{background:#d9534a}
+.panel .btn{font-size:13.5px;padding:9px 16px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#1c3d5e}
+.btn.ghostline{border:1px solid #ddd0b8;color:#5a5245;background:#fffdf8}
+.btn.ghostline:hover{border-color:#b9a888}
+
+/* ===== 刷题 ===== */
+.quiz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;background:#ebe2d0;border-radius:11px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font-size:13.5px;padding:6px 13px;border-radius:8px;color:#5c5546;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button.on{background:#fffdf8;color:#12283f;font-weight:700;box-shadow:0 2px 8px rgba(70,50,20,.12)}
+.seg button i{font-style:normal;font-size:11.5px;opacity:.65;margin-left:3px;font-variant-numeric:tabular-nums}
+.select{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;color:#3d372c;max-width:240px}
+.qbar{height:5px;background:#eadfca;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#c2410c);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 36px 28px;box-shadow:0 16px 40px rgba(70,50,20,.07)}
+.qmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:#8a7f6d}
+.qmeta .badge{background:var(--navy);color:#f6c56b;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:.04em}
+.qmeta .qtopic{background:#f3ecdd;color:#6b5f4a;padding:3px 10px;border-radius:99px;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmeta .stchip{padding:2px 9px;border-radius:99px;font-weight:600}
+.qmeta .stchip.ok{background:#e3f4e9;color:#23684a}
+.qmeta .stchip.no{background:#fbe6e3;color:#a52a1e}
+.qmeta .qnum{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:600}
+.qbody{font-size:17px;line-height:1.9;color:#14212f;margin-bottom:10px;text-align:justify}
+.qbody strong{color:#0f3a63}
+.qcard .ansbody{font-size:15.5px;margin-top:14px}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn2{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s;background:#fffdf8}
+.btn2.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 6px 16px rgba(224,138,30,.24)}
+.btn2.amber:hover{filter:brightness(1.04)}
+.btn2.ok{background:#e7f5ec;color:#1c6b45;border-color:#bfe0cc}
+.btn2.ok:hover{background:#d8efdf}
+.btn2.no{background:#fdecea;color:#a52a1e;border-color:#f3c9c3}
+.btn2.no:hover{background:#fbdcd8}
+.btn2.ghost{background:transparent;color:#8a7f6d;border-color:#ddd0b8}
+.btn2.ghost:hover{color:#3d372c;border-color:#b9a888}
+.btn2 kbd{font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.08);border-radius:4px;padding:0 5px;line-height:17px;opacity:.75}
+.quiz-hint{text-align:center;color:#a39a8a;font-size:12.5px;margin-top:16px}
+.done-card{text-align:center;padding:44px 30px 38px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:#e3f4e9;color:#23684a;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;font-weight:700}
+.done-card h2{font-family:var(--serif);font-size:25px;color:#12233a;margin:0 0 8px}
+.done-card p{color:#7b7466;margin:0 0 6px}
+.done-card .qactions{justify-content:center;margin-top:20px}
+.empty-card{text-align:center;padding:46px 30px}
+.empty-card .big{font-family:var(--serif);font-size:22px;color:#12233a;margin-bottom:8px}
+.empty-card p{color:#7b7466;margin:0 0 18px}
+.wrong-item{margin-bottom:16px}
+.wrong-item .qcard{padding:22px 30px 22px}
+.wrong-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== 移动端 ===== */
+@media (max-width:980px){
+  #app{display:block}
+  #sidebar{width:100%;height:auto;position:sticky;top:0;flex:none;padding:9px 12px 9px;gap:6px;display:block;overflow:visible;box-shadow:0 8px 24px rgba(10,25,40,.28)}
+  .brand,.side-prog{display:none}
+  #sidebar nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding:1px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #sidebar nav::-webkit-scrollbar{display:none}
+  .ngroup{display:none}
+  .navitem{width:auto;flex:0 0 auto;white-space:nowrap;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.06);font-size:13px}
+  .navitem.active::before{display:none}
+  .navitem.active{background:var(--amber);color:#1a1408}
+  .ns,.nright{display:none}
+  .side-actions{flex-direction:row;margin-top:2px;padding-top:0;gap:8px}
+  .btn-quiz,.btn-wrong{padding:8px 12px;font-size:13px;border-radius:99px;flex:1;justify-content:center}
+  .btn-quiz .aq,.btn-wrong .aw{margin-left:6px}
+  #main{padding:20px 14px 60px}
+  .hero{padding:26px 22px;flex-direction:column;align-items:flex-start;gap:18px}
+  .hero h1{font-size:28px}
+  .lead{font-size:14px;margin-bottom:18px}
+  .ring{flex:0 0 108px;height:108px;align-self:center}
+  .ring-num{font-size:22px}
+  .road{grid-template-columns:1fr 1fr;gap:10px}
+  .rcard{padding:15px 14px 13px}
+  .rcard .rt{font-size:15.5px}
+  .papers{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .article{padding:20px 17px 24px;border-radius:16px}
+  h1.sec-title{font-size:24px}
+  .article h3{font-size:18px;margin-top:26px;scroll-margin-top:130px}
+  .qcard{padding:20px 17px 22px;border-radius:16px}
+  .qbody{font-size:16px}
+  .btn2{padding:10px 16px;font-size:14px}
+  .btn2 kbd{display:none}
+  .qmeta .qtopic{max-width:190px}
+  .pager{flex-direction:column;align-items:stretch}
+  .pager-r{justify-content:space-between}
+  .btn-line,.btn-done,.btn-next{text-align:center}
+  .wrong-item .qcard{padding:18px 16px}
+}
+@media (max-width:520px){
+  .road{grid-template-columns:1fr}
+}
+
+.fig{margin:14px 0;padding:12px;background:#f9f5ec;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.fig .cap{font-size:12.5px;color:#7b7466;text-align:center;margin-top:8px}
+a.ext{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+</style></head><body>
+<div id="app"><aside id="sidebar"></aside><main id="main"></main></div>
+<script>
+const DATA = {"sections":[{"id":"start","group":"learn","nav":"使用说明","title":"使用说明：从零开始，怎么学这个站","kicker":"先看这一页","sub":"零基础 · 五步路线 · 对齐期末高分","items":[["h3","看不懂不是你的问题"],["p","你一节大学物理课都没听过，完全正常。这个站就是为「从零」写的：每一课先从生活例子讲起，再用大白话讲清「为什么」，配口诀和表格，最后用「看看你会不会」检查。目标不是囫囵吞枣，而是消化完能通过期末，并尽量拿高分。"],["p","考试钉死：大学物理A（二），2027年1月14日（周四）15:00–17:00，追光楼3502；闭卷120分钟。题型：选择15×2=30，判断10×2=20，计算4×10=40，综合应用1×10=10。本卷范围是静电场、稳恒磁场、电磁感应、波动光学——没有近代物理题。"],["h3","按这个顺序来（五步）"],["bullets",["**第一步**：按顺序上先修课第1—12课。每课大约8—15分钟读完（比「3—5分钟扫一眼」更扎实），看完点底部「标记为已学」。","**第二步**：每课结尾「看看你会不会」至少3题。先自己想，再点「显示答案」。错了就回看上面那几段。","**第三步**：上「真题补漏」——四种题型怎么拿分、易错对比。补漏写得很细，不要跳。","**第四步**：做「真题套卷」：先套卷一（选择+判断），再套卷一B（计算+综合），最后用套卷二做120分钟限时模拟（补充练习，非原卷）。答案默认收起，先想再看。","**第五步**：每天用「刷题模式」练，点「还不熟」的进错题本；考前只看错题本、必背清单、订正汇总。"]],["h3","考试信息与分值地图"],["table",{"headers":["项目","内容"],"rows":[["课程","大学物理A（二）"],["试卷","2025-2026-1（A）卷 · 闭卷 120 分钟"],["时间地点","2027-01-14（周四）15:00–17:00 · 追光楼 3502"],["选择","15题×2分=30分 —— 正确率第一，一般无步骤分"],["判断","10题×2分=20分 —— 警惕「一定」「总是」「因为」"],["计算","4题×10分=40分 —— 公式、分区、方向都有步骤分"],["综合","1题×10分=10分 —— 实例+规律+机理写透一个"],["本卷范围","静电场 / 稳恒磁场 / 电磁感应 / 波动光学"],["未考","近代物理（相对论、量子）——站内仅了解即可"]],"widths":[2.5,7.5]}],["h3","一句话路线图"],["table",{"headers":["阶段","做什么","在哪"],"rows":[["先修课","把词听懂，把道理弄通，每课小测≥3题","左侧「跟着学」"],["真题补漏","题型得分点 + 易错对比","左侧「真题补漏」"],["真题套卷","原卷30题完整步骤 + 限时模拟","左侧「真题套卷」"],["第二轮再看","计算答题卡写法、公式模板","左侧「第二轮再看」"],["刷题 / 错题本","单题自测，不会的反复清","左下角按钮"],["考前","必背清单 + 日程 + 资料对照表","左侧「考前」"]],"widths":[2.8,4.5,3.5]}],["tip","别一上来就刷原卷。先看完第1—6课（静电场+磁场），原卷第1—7、16—21题读起来会顺很多。计算40分是拉开分数的关键，务必会默写四道计算题的步骤。"],["h3","三四个小时速通课（已核实可打开）"],["p","站内先修课看完后，可以用下面B站课串一遍。链接可直接点击（已在浏览器核实标题）："],["bullets",["电磁学速成：https://www.bilibili.com/video/BV1owiFBmEWV/ ——《电磁学》期末知识点复习速成课","物理光学：https://www.bilibili.com/video/BV1brCABPERT/ ——【物理光学】期末速成课资源（干涉、衍射等）","大学物理全套速成：https://www.bilibili.com/video/BV1G4wqz7EpN/ ——期末速成【核心+拓展+习题】；可跳过力学，直奔电磁/光学"]],["note","讲解参考马文蔚《物理学》电磁学与波动光学相关章节及公开课程内容，已全部改写成零基础大白话。资料对照表保证原卷30题每题都有落点。"],["h3","和你其他考试怎么抢时间"],["p","你同期还有离散（12-26）、高数二（12-29）、算法（1-9）、数据库（1-11）、线代（1-13）；1-14上午英语拓展、中午管理学，下午才是大物。所以大物前期每天少量时段，他科考完再加码；考前那天上午/中午只看必背清单，不新学。详细日程在「考前 · 日程安排」。"],["h3","怎样才算「加厚版」学到位"],["p","每课读完应能：用自己的话讲清「为什么」；独立算出课末至少3道小测；指出对应原卷题号。若只能勾选答案却说不清理由，说明还没过关，不要急着标「已学」。"],["h3","样板学习法如何落到大物"],["p","样板站强调：生活例子→大白话→口诀表格→课末小测→真题步骤。本站同一结构。差别只是内容换成电磁学与波动光学。你同步还要考多门课，所以日程表已经按「前期少、后期加码、考前不新学」排好，请打开「日程安排」执行，而不是只收藏链接。"],["p","三条铁律落实处：①资料对照表覆盖原卷30题；②零基础讲解在先修课；③资料不够处用公开教材与已核实B站课补齐并写明出处。"],["h3","验收标准（给你自己用）"],["bullets",["先修课每课能讲清为什么，小测≥3题会做","原卷30题都能在对照表找到落点，且步骤会写","限时模拟能在120分钟内答完并自我打分","错题本能清到只剩个别「粗心」而非「不会」"]],["h3","零基础先要认识的几个词"],["table",{"headers":["词","大白话","第一次出现"],"rows":[["电荷量 q","物体带电多少，单位库仑 C","第1课"],["场强 E","单位正电荷受到的电场力","第1课"],["电势 V","单位正电荷具有的电势能，零点可自选","第2课"],["磁感应强度 B","磁场强弱和方向，单位特斯拉 T","第4课"],["磁通量 Φ","穿过某个面的磁场「总量」，单位韦伯 Wb","第8课"],["光程差","两束光走过的路程折算后的差","第10课"],["半波损失","反射时相位多变半个波长","第11课"]],"widths":[2.5,5,2.5]}],["p","看到不认识的符号，先回这张表，再回对应课。公式一律用常见写法，例如 ε₀、μ₀、½，不需要额外软件就能显示。"],["h3","补充说明 · 使用说明"],["p","学习方法补强：先修课不是「浏览」，而是「能讲给同学听」。每课读完合上屏幕，用一分钟讲：今天学了什么公式、对应原卷哪题、最容易错在哪。讲不出来就再读一遍「为什么」那几段。刷题模式每天固定时间，像打卡；错题本是考前唯一要反复打开的地方。日程表已经避开你的其他考试高峰，请按表执行而不是凭感觉。速成视频用于串体系，不能替代本站步骤默写。"]]},{"id":"l1","group":"learn","nav":"第1课","title":"第1课 · 电荷相吸相斥：库仑定律","kicker":"先修课 01","sub":"生活例子 → 公式 → 逐步计算 → 原卷第1题","items":[["h3","生活里先有感觉"],["p","冬天脱掉毛衣，头发会竖起来互相躲开——那是同种电荷在相斥。塑料梳子在头发上蹭几下，能吸起碎纸屑——那是梳子带了电，和纸屑上被感应出的异种电荷相吸。古人很早就会玩琥珀吸草屑，但直到库仑，才把「吸力/斥力到底有多大」写成精确公式。"],["p","大学物理里，我们把带电体理想化成「点电荷」：当两个物体的大小远小于它们的间距时，可以当成两个点来算力。原卷第1题就是两个点电荷比力气。"],["h3","大白话讲清公式"],["p","真空中两个点电荷 q₁、q₂，相距 r，它们之间静电力的大小是："],["p","[[F = k |q₁ q₂| / r²]]，其中静电力常量 k = 9×10⁹ N·m²/C²（也可以写成 1/(4πε₀)）。"],["p","方向怎么判？同号（都正或都负）→ 相斥；异号 → 相吸。力沿两者连线。公式里的绝对值只负责「大小」，符号要你自己用「同斥异吸」补上。"],["tip","口诀：**力与电荷乘积成正比，与距离平方成反比**。r 变成 2 倍，r² 变成 4 倍，力变成原来的 1/4；r 变成 1/2，力变成 4 倍。"],["table",{"headers":["符号","意思","常见单位 / 考试写法"],"rows":[["F","静电力大小","牛顿 N"],["q₁, q₂","电荷量","库仑 C；题里常写 10⁻⁶ C"],["r","两点电荷距离","米 m；0.1 m = 10 cm"],["k","静电力常量","9×10⁹ N·m²/C²（直接用）"],["ε₀","真空介电常量","ε₀≈8.85×10⁻¹²，k=1/(4πε₀)"]],"widths":[1.8,3,5.2]}],["h3","为什么是平方反比？"],["p","你可以粗糙地想：从一个点电荷发出的「影响力」向四面八方散开，经过半径为 r 的球面时，球面面积是 4πr²，所以「摊」在单位面积上的强度按 1/r² 变稀——力和场强都带着这个因子。考试不要求你推导，但记住「平方反比」能帮你检查数量级：距离写错成一次方，答案往往会掉进干扰选项。"],["h3","一步步算：对准原卷第1题"],["p","题：q₁=2×10⁻⁶ C，q₂=4×10⁻⁶ C，r=0.1 m，k=9×10⁹，求 F。"],["p","**第1步** 写出公式 F = k |q₁ q₂| / r²。"],["p","**第2步** 先算分子：|q₁ q₂| = (2×10⁻⁶)×(4×10⁻⁶)=8×10⁻¹²。"],["p","**第3步** 乘上 k：9×10⁹ × 8×10⁻¹² = 72×10⁻³ = 0.072。"],["p","**第4步** 分母 r²=(0.1)²=0.01。于是 F=0.072/0.01=**7.2 N**。"],["p","所以原卷第1题选 **A**。如果你漏写了平方、用成 r=0.1 去除，会得到 0.72，选项里没有；若 r 误当成 0.2，会靠近干扰项。"],["h3","考试怎么问、怎么防坑"],["bullets",["直接给 q、r 求 F —— 如原卷第1题。","问「距离变为 n 倍，力变为？」—— 只动 r²。","给同号/异号问方向 —— 公式给大小，方向另说。","单位混用（cm 当 m）是经典陷阱：0.1 m 不要写成 0.1 cm。"]],["h3","再练一道数"],["p","若 q1=1×10⁻⁶C，q2=1×10⁻⁶C，r=0.05m：F=9×10⁹×10⁻¹²/0.0025=9×10⁻³/0.0025=3.6N。你会发现选项里也有3.6，那是原题干扰项——说明命题人预料到有人算错电荷或距离。"],["h3","为什么考试这样出 · 第1课"],["p","库仑定律是静电力的定量起点。不会算F，电场、电势都无从谈起。原卷第1题就是送分热身，但算错平方会直接丢2分。"],["h3","精讲：例：三个电荷共线如何定性"],["p","同号相斥异号相吸，先画出力的方向再谈大小。考试若出矢量叠加，先分解再代数。本课原卷只考两体质心连线上的大小，先把基础打牢。"],["h3","带数字的例题：电荷和距离同时改变"],["p","例：两个点电荷 q₁ = 3×10⁻⁶ C、q₂ = 6×10⁻⁶ C，相距 0.3 m。求静电力大小。若把 q₂ 增大为原来的 2 倍，同时距离缩小为原来的一半，力变为多少？"],["p","**第1步** 写公式 F = k|q₁q₂|/r²。"],["p","**第2步** 代入：|q₁q₂| = 3×10⁻⁶ × 6×10⁻⁶ = 1.8×10⁻¹¹。乘 k：9×10⁹ × 1.8×10⁻¹¹ = 0.162。"],["p","**第3步** r² = 0.3² = 0.09，F = 0.162 / 0.09 = **1.8 N**。"],["p","**第4步** 变化后：q₂ 变 2 倍，分子变 2 倍；r 变 1/2，r² 变 1/4，分母变 1/4 相当于整体乘 4。所以力变为原来的 2×4 = 8 倍，即 14.4 N。这类「成比例」问题不用重新代数字，直接看倍数最省时间。"],["h3","本课常见错误对照"],["table",{"headers":["错误写法","错在哪","正确做法"],"rows":[["F = kq₁q₂/r","漏了平方","分母是 r²"],["r = 10 cm 直接代入","单位不是米","10 cm = 0.1 m"],["把 2×10⁻⁶ 写成 2×10⁻³","指数抄错","先算指数：−6−6+9 = −3"],["算出负的力","把电荷符号代进大小公式","大小用绝对值，方向另判"]],"widths":[3.5,3,3.5]}],["h3","原卷怎么问（第1课）"],["p","原卷第1题直接给两个电荷量和距离，求力的大小，是四个选项的数字题。只要按「分子先算、再除以 r²」的顺序，一般不会错。它不考方向，因为问的是「大小」。"],["h3","看看你会不会"],["q","两个点电荷 2×10⁻⁶ C 与 4×10⁻⁶ C，相距 0.1 m，静电力多大？（k=9×10⁹）写出主要计算步骤。"],["ans","F = k|q₁q₂|/r² = 9×10⁹ × (2×10⁻⁶) × (4×10⁻⁶) / (0.1)²。先算电荷乘积 8×10⁻¹²，乘 k 得 7.2×10⁻²，再除以 r² = 0.01，得 **7.2 N**。原卷第1题选 A。常见错误是漏掉平方，那样会得到 0.72 N。"],["q","若距离变成原来的 2 倍，其他不变，力变成原来的几分之几？若距离减半呢？"],["ans","力与 r² 成反比。r 变成 2 倍时 r² 变成 4 倍，F 变成原来的 **1/4**。r 减半时 r² 变成 1/4，F 变成原来的 **4 倍**。理由：距离变大，力变小；因为是平方关系，倍数要平方。"],["q","两个电荷同号，算出 F=7.2 N。这个 7.2 N 是吸引力还是排斥力？若把其中一个改成异号，大小变不变？"],["ans","同号电荷互相排斥，所以 7.2 N 是**排斥力**。公式 F = k|q₁q₂|/r² 用的是绝对值，只给大小。把其中一个电荷改成异号，大小仍是 7.2 N，但方向变成**吸引**。"],["q","（补充，非原卷）q₁=q₂=1×10⁻⁶ C，r=0.3 m，F 约为多少？"],["ans","F = 9×10⁹ × (1×10⁻⁶)(1×10⁻⁶) / (0.3)² = 9×10⁹ × 10⁻¹² / 0.09 = 9×10⁻³ / 0.09 = **0.1 N**。电荷较小、距离较大，所以力比原卷第1题的 7.2 N 小很多，数量级合理。"],["tip","应试笔记：库仑力计算先写公式再代入，单位统一到SI。检查r是否平方。同号异号只影响方向。原卷第1题7.2N对应A。若下次变形为求r，则从F反解r=sqrt(k|q1q2|/F)。"],["h3","补充说明 · 第1课"],["p","加厚精讲：库仑定律的「点电荷」近似何时成立？当带电体线度远小于间距。原题两电荷相距0.1m，若电荷是半径1mm的小球，近似很好。若两导体球几乎贴在一起，就不能当点电荷硬套公式。场强E=F/q0是单位正试验电荷受力，方向与正电荷受力方向相同。力是相互作用，q1对q2的力与q2对q1的力等大反向。考试若问「q1受力方向」，先看同号异号。计算时千万别把k写成9×10^8。建议练习：改q、改r各算一遍，形成肌肉记忆。"]]},{"id":"l2","group":"learn","nav":"第2课","title":"第2课 · 导体内部：静电平衡在说什么","kicker":"先修课 02","sub":"E=0、等势体、原卷第2/16/17/18题","items":[["h3","生活例子"],["p","把金属勺子放进电场里，勺子里的自由电子会被电场推着搬家。电子一搬家，又会产生一个「往回拽」的附加电场。搬到什么程度为止？直到勺子内部合场强变成零——再推不动了。这个状态叫**静电平衡**。"],["p","手机信号进不了封闭的金属电梯，精密仪器外面罩金属壳，都和「导体壳内部场被屏蔽」有关（第12课综合应用还会用）。这一课先把导体内部三条铁律啃下来。"],["h3","三条铁律（必背）"],["bullets",["**① 导体内部电场强度 E = 0。** 注意：不是「因为里面没有电荷」这么简单——即使原本有自由电子，它们也会重排，直到合场强为零。原卷判断第18题就在考这个坑。","**② 整个导体是等势体。** 内部任意两点电势相等，并且等于表面电势。所以「内部电势低于表面」是错的；「内部电势一定是零」也是错的——零点可以随便选，但内部和表面相对相等。原卷第2题选 C。","**③ 净电荷只待在外表面**（实心导体、静电情形）。空腔导体若腔内有电荷，内表面会出现感应电荷，那是后话。"]],["tip","口诀：**内零场、通体等势、电荷贴表面**。看见「因为内部没有电荷」——直接判错。"],["h3","为什么内部可以有电势却没有电场？"],["p","电场 E 描述的是「电势变化有多陡」。整块导体像一个「水平台面」：高度（电势）可以离地面（零势点）很高，但台面本身是平的，所以「坡度」（E）为零。原卷判断第17题：「电势为零的点，电场强度也一定为零」——错，因为零势点是人为规定的；哪怕某点 V=0，附近仍可能有坡度。"],["h3","对照原卷怎么问"],["table",{"headers":["原题","答案","你要用的铁律"],"rows":[["选择第2题","C 电势和表面电势相等","等势体"],["判断第16题","对","电势差与零点无关"],["判断第17题","错","V=0 推不出 E=0"],["判断第18题","错","E=0 因电荷重排，不因「没电荷」"]],"widths":[2.5,3.5,4]}],["h3","等势体的推论"],["p","既然整块导体电势相等，导体表面也是等势面，因此表面外侧E必须垂直表面：若有切向分量，电荷还会沿表面移动，就不是平衡了。这为后面「表面E=σ/ε0」做铺垫。"],["h3","为什么考试这样出 · 第2课"],["p","导体平衡三条铁律贯穿选择2与判断16—18，还影响屏蔽综合题。概念不牢会连续丢分。"],["h3","精讲：例：空腔导体"],["p","空腔内无电荷时腔内E=0；腔内有电荷则内表面感应异号。原卷未直接考空腔，但「内部E=0」的理解要包含「空腔无电荷」情形，避免绝对化。"],["h3","带数字的例题：导体球的电势"],["p","例：半径 R = 0.1 m 的导体球带电 Q = 2×10⁻⁸ C。求球表面的电势（取无穷远为零），以及球心处的电势。"],["p","**第1步** 静电平衡时，导体球的电荷分布在表面，球外电场与电荷集中在球心的点电荷相同。"],["p","**第2步** 表面电势 V = kQ/R = 9×10⁹ × 2×10⁻⁸ / 0.1 = 180 / 0.1 = **1800 V**。"],["p","**第3步** 整个导体是等势体，内部各点电势都等于表面电势，所以球心处电势也是 **1800 V**。"],["p","**第4步** 但球心处场强为 0，表面电势却是 1800 V。这正说明「电势高」不等于「场强大」，也说明判断第17题为什么错。"],["h3","第2课常见错误对照"],["table",{"headers":["错误说法","为什么错"],"rows":[["导体内部电势一定为零","零势点可以任意选，内部只是与表面相等"],["导体内部没有电荷，所以 E=0","电荷在表面，是重排的结果；因果应说「合场强为零」"],["电势为零处场强也为零","电势的零点是人为规定的"],["导体内部电势低于表面","等势体，内部与表面相等"]],"widths":[4,6]}],["h3","原卷怎么问（第2课）"],["p","原卷第2题是选择题：「在电场中的导体内部的（　）」，正确选项是「电势和表面电势相等」。判断第16题考电势差与零点无关，第17题考 V=0 推不出 E=0，第18题考 E=0 的原因。四道题都围绕「等势体」和「内部 E=0」这两个结论。"],["h3","看看你会不会"],["q","静电平衡时，导体内部的电势和表面电势关系如何？原卷第2题应选？"],["ans","**相等**。静电平衡时导体内部 E = 0，沿导体内部从一点移到另一点，电场力不做功，电势不变，所以整个导体是等势体，内部电势等于表面电势。原卷第2题选 **C**。不能选「电势为零」，因为零势点是人为规定的；也不能选「低于表面」，那与等势矛盾。"],["q","「导体内部 E=0，是因为导体内部没有电荷」对吗？为什么？"],["ans","**错**。导体内部 E = 0 的原因是：外电场使导体中的自由电荷重新分布，分布后的电荷产生附加电场，与外电场在导体内部相互抵消，合场强为零。即使说「内部没有净电荷」，也只是平衡后的一个结果，不是根本原因。原卷判断第18题判错。"],["q","电势为零的点，场强一定为零吗？举一个反直觉的说明。"],["ans","**不一定**。电势的零点可以人为选取，某点 V = 0 只说明它与零势点之间的电势差为零。场强描述的是电势变化的快慢（梯度），与电势本身的数值无关。例如等量异号电荷连线的中点，取无穷远为零时 V = 0，但两电荷在该点的场强方向相同，E ≠ 0。原卷判断第17题判错。"],["q","（补充）静电平衡的导体表面附近，外侧场强方向有何特点？"],["ans","方向**垂直于导体表面**。因为导体表面是等势面，场强总是垂直于等势面。如果有平行于表面的分量，表面电荷会继续沿表面移动，就还没有达到静电平衡。"],["tip","应试笔记：导体平衡三句连背。判断题看见「因为没有电荷」直接错。选择看见「电势为零」要警惕零点任意性。综合屏蔽题用「内E=0」。"],["h3","补充说明 · 第2课"],["p","加厚精讲：静电感应过程可以想象成「极短时间的暂态」。外电场把自由电子推向一侧，两侧出现正负电荷，它们产生的附加电场与外电场反向，直到内部合场为零。平衡后，净电荷在表面，内部可以没有净电荷，但「没有净电荷」不是E=0的充分叙述方式——正确因果是「重排至合场为零」。等势体意味着沿导体内任意路径移动电荷电场力做功为零，因为E=0。这与「电势差与零点无关」一致：零点改了，整个导体电势一起变，但内部差仍为零。"]]},{"id":"l3","group":"learn","nav":"第3课","title":"第3课 · 高斯定理：用对称性算电场","kicker":"先修课 03","sub":"通量 · 高斯面 · 距球面R处 · 原卷第3/4/26题","items":[["h3","生活例子：淋浴喷头与「穿出多少」"],["p","想象淋浴喷头往外喷水。你用一个气球把喷头罩住，「单位时间穿出气球的水量」就像**电通量**。高斯定理说：穿出任意封闭曲面的电通量，只等于面内净电荷除以 ε₀，跟面外电荷无关、跟曲面形状无关。"],["p","公式：[[∮ E · dA = q_内 / ε₀]]。左边是封闭面积分，右边只看「关在里面的净电荷」。"],["h3","什么时候好用"],["p","当电荷分布有很强对称性（球对称、无限长柱对称、无限大平面）时，你可以选一个「和对称性匹配」的高斯面，让 |E| 在面上处处相等或处处垂直，于是 E 能提出积分号，直接求出大小。没有对称性时，高斯定理仍然成立，但很难用来「算 E 的值」。"],["table",{"headers":["情形","高斯面怎么选","结论速记"],"rows":[["均匀带电球面/导体球","同心球面","球内 E=0；球外 E=kq/r² = q/(4πε₀r²)"],["面上 E 处处为 0","——","面内净电荷必为 0"],["面内没电荷","——","面上 E 不一定处处为 0（外面电荷也能产生场）"],["导体球表面面密度 σ","——","紧贴表面外侧 E=σ/ε₀；勿与「距球面 R 处」混淆"]],"widths":[3,3,4]}],["html","<div class=\"fig\"><svg viewBox=\"0 0 320 220\" xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"220\"><circle cx=\"160\" cy=\"110\" r=\"55\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"110\" r=\"3\" fill=\"#12283f\"/><text x=\"168\" y=\"108\" font-size=\"13\" fill=\"#12283f\">O</text><text x=\"200\" y=\"95\" font-size=\"12\" fill=\"#1d4e89\">R</text><line x1=\"160\" y1=\"110\" x2=\"215\" y2=\"110\" stroke=\"#1d4e89\" stroke-dasharray=\"4 3\"/><line x1=\"160\" y1=\"110\" x2=\"160\" y2=\"28\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"255\" y2=\"45\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"290\" y2=\"110\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"255\" y2=\"175\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"160\" y2=\"195\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"65\" y2=\"175\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"30\" y2=\"110\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"65\" y2=\"45\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><text x=\"270\" y=\"40\" font-size=\"12\" fill=\"#c2410c\">E</text></svg><div class=\"cap\">均匀带电球面（对应第26题）</div></div>"],["h3","关键换算：原卷第4题「距球面 R 处」"],["p","半径为 R 的导体球，面电荷密度 σ。「距球面 R 处」意思是：从球**表面**再往外走 R，所以到球心的距离 r = R + R = **2R**，不是 r=R。"],["p","总电量 q = 4πR²σ。球外 E = q/(4πε₀ r²)，代入 r=2R：E = (4πR²σ)/(4πε₀ · 4R²) = σ/(4ε₀)。所以选 **D**。"],["p","如果你误当成「离球心 R」（即在表面），会想到 E=σ/ε₀，掉进选项 A；若当成平面结果 σ/(2ε₀)，掉进 B。"],["h3","原卷第3题：四个说法谁对"],["bullets",["(A) 面上 E 处处为 0 ⇒ 通量 0 ⇒ q_内=0。**对。**","(B) 面内没电荷 ⇒ 通量 0，但面上 E 可以有进有出，不必处处为 0。**错。**","(C) 面上 E 处处不为 0，推不出面内一定有电荷（外部电荷也能造成）。**错。**","(D) 面内有电荷，面上仍可能某些点 E=0。**错。**"]],["tip","口诀：**对称选面，通量定场**；「距球面」先加到球心距离。"],["h3","和计算第26题的关系"],["p","第26题求均匀带电球面的电场分布，就是本课高斯定理的完整书写版：r<R 时 q_内=0⇒E=0；r>R 时 E=q/(4πε₀r²)。先修课先建立图像，计算题再练答题卡格式。"],["h3","高斯定理不会「算不出」时怎么办"],["p","若对称性不够，不要硬算E的分布，但定理本身仍成立：通量=q内/ε0。选择题第3题考的就是定理推论，不是硬算某个非对称面的E。计算第26题则是对称性满分题型，必须拿下。"],["h3","为什么考试这样出 · 第3课"],["p","高斯定理是计算26的引擎，也是选择3、4的概念来源。「距球面」这种措辞年年有人栽。"],["h3","带数字的例题：球面内外场强"],["p","例：半径 R = 0.2 m 的均匀带电球面，带电量 q = 4×10⁻⁸ C。求距球心 0.1 m 处和距球心 0.4 m 处的场强。"],["p","**第1步** 距球心 0.1 m < R = 0.2 m，在球面内。取同心高斯面，面内没有电荷，E = **0**。"],["p","**第2步** 距球心 0.4 m > R，在球面外。E = kq/r² = 9×10⁹ × 4×10⁻⁸ / 0.4² = 360 / 0.16 = **2250 N/C**。"],["p","**第3步** 如果问「距球面 0.2 m 处」，那是离球心 0.2 + 0.2 = 0.4 m，正好是刚才的 2250 N/C。原卷第4题的「距球面 R 处」就是这种说法。"],["h3","第3课常见错误对照"],["table",{"headers":["错误","正确理解"],"rows":[["把「距球面 R」当成离球心 R","距球面 R 指从表面再往外 R，离球心 2R"],["认为面内无电荷则面上 E 处处为零","只能说明总通量为零，外面电荷也可产生场"],["球面内部场强用 kq/r²","均匀带电球面内部 E=0"],["忘记写高斯面","计算题要说明取同心球面"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第3课）"],["p","原卷第3题考高斯定理的推论，四个说法判断谁对；第4题考「距球面 R 处」的场强计算；第26题是计算题，要求写出均匀带电球面内外的电场分布。三题共用一个工具：高斯定理。"],["h3","看看你会不会"],["q","高斯面上电场强度处处为零，面内一定没有净电荷吗？原卷第3题选？"],["ans","**对**，原卷第3题选 A。面上 E 处处为零，则穿过高斯面的电通量 ∮E·dA = 0。由高斯定理，通量 = q_内/ε₀，所以 q_内 = 0，面内没有净电荷。"],["q","半径 R、面密度 σ 的导体球，距球面 R 处场强？写出 r 与结果。"],["ans","「距球面 R 处」是离球心 r = R + R = **2R**。总电量 q = 4πR²σ。球外 E = q/(4πε₀r²) = 4πR²σ / (4πε₀ × 4R²) = **σ/(4ε₀)**。原卷第4题选 **D**。若误以为在表面，会选 σ/ε₀（A）。"],["q","「高斯面内没有电荷，则面上 E 必定处处为零」为什么错？"],["ans","面内没有电荷，只能由高斯定理推出穿过高斯面的**总通量**为零。总通量为零可以是「有进有出」：高斯面外的电荷在面上产生电场，电场线从一侧进入、从另一侧穿出，通量抵消，但面上各点 E 并不为零。所以原卷第3题选项 (B) 错。"],["q","（补充）均匀带电球面外一点，把球面换成同球心、同电量的点电荷，该点 E 变吗？"],["ans","**不变**。对球面外的同心高斯面，面内电荷都是 q，与电荷是否集中在球心无关，所以球外场强与位于球心、电量为 q 的点电荷相同。这是高斯定理在球对称情况下的直接推论。"],["tip","应试笔记：高斯定理题分两类——概念推论（第3题）与对称计算（第26题）。「距球面」先加到球心距。面密度σ出场时先写q=4πR²σ。"],["h3","补充说明 · 第3课"],["p","加厚精讲：高斯定理的数学来源是电场线「有源头」。正电荷是源头，负电荷是汇。穿出封闭面的电场线条数正比于面内净源强。对称性让|E|在高斯面上恒定，从而把积分变成E×面积。球对称用球面，柱对称用圆柱面（侧面），平面对称用饼盒。没有对称性时定理仍真，但E不能提出来。原卷第3题四个选项就是在考「通量结论」与「逐点E」的区别。第4题把几何语言「距球面」翻译成r=2R，是语文+物理的双考点。第26题则把定理写成完整计算。"]]},{"id":"l4","group":"learn","nav":"第4课","title":"第4课 · 电流生磁：右手定则","kicker":"先修课 04","sub":"运动正电荷=电流 · 原卷第5题 · 方向训练","items":[["h3","生活例子"],["p","通电直导线旁边放小磁针，磁针会偏转——说明电流周围有磁场。奥斯特发现这件事之后，人们才把「电」和「磁」联在一起。正电荷朝某个方向运动，效果上就像一股同方向的电流。"],["h3","右手螺旋定则（必会）"],["p","对直导线：用右手握住导线，**拇指指向电流方向**（正电荷运动方向），四指弯曲的方向就是磁场的环绕方向。"],["p","原卷第5题：一束带正电的粒子流水平向右，看它正下方的 P 点。拇指朝右，在「下方」位置四指是从纸外穿向纸内——所以 B 的方向是**垂直纸面向里**，选 **D**。"],["p","若题目改成负电荷向右飞：负电荷向右等效于电流向左，方向整体反过来，变成垂直纸面向外。"],["tip","口诀：**正电荷的流向当电流；下方的场，往纸里钻**（对本题几何）。画草图时先标 I，再在 P 点画环绕切线。"],["table",{"headers":["情况","等效电流","P在下方时 B"],"rows":[["正离子流向右","向右","垂直纸面向里"],["负离子流向右","向左","垂直纸面向外"],["正离子流向左","向左","垂直纸面向外"]],"widths":[3,3,4]}],["h3","和后面章节的衔接"],["p","第5课用安培环路定量算「无限长圆柱」的 B；第6课讲带电粒子斜射入磁场的螺旋线。方向错了，后面螺距、洛伦兹力符号都会跟着错，所以本课只练方向也值得。"],["h3","把原卷第5题画在纸上"],["p","建议你真的画一条向右的箭头表示正离子流，在下方标P。右手拇指朝右，想象手心向下包住「导线」，看看四指在P点是进纸还是出纸。画反一次就会选成C，这是送分题里最常见的失分。"],["p","磁场方向用「·」表示向外、「×」表示向里。原题选项直接写「垂直纸面向里/外」，考试时先在草稿纸用符号标，再对选项。"],["h3","和安培力、洛伦兹力的关系（预习一句）"],["p","后面算带电粒子在磁场中运动时，方向同样靠右手/左手定则。本课先把「电流→B」练熟，下一课再练「B→对运动电荷的力」。两者方向搞混，螺距、螺旋线题就会连环错。"],["h3","符号约定再强调"],["p","试卷若画「×」表示向里、「·」表示向外。原题文字选项没有用符号，但你草稿纸应先写符号再翻译成「向里/向外」，减少左右手搞反。"],["h3","为什么考试这样出 · 第4课"],["p","方向题没有中间分，对就2分，错就0。右手定则必须练到条件反射。"],["h3","判断方向的例题：正上方的点"],["p","例：一束正电荷水平向右运动。它正上方某点的磁场方向是什么？"],["p","**第1步** 正电荷向右运动，等效电流向右。"],["p","**第2步** 右手拇指指向右。对于正上方的点，四指从纸里穿出纸面（与正下方相反）。"],["p","**第3步** 所以正上方的磁场**垂直纸面向外**。原卷第5题问的是正下方，答案相反：垂直纸面向里。"],["p","**第4步** 如果是负电荷向右运动，等效电流向左，各点方向全部反过来。"],["h3","第4课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["把负电荷运动方向当电流方向","电流方向与负电荷运动方向相反"],["用左手判断电流的磁场","判断电流产生的磁场用右手"],["上下位置不分","上方、下方的环绕方向相反"],["把磁场方向说成竖直向上或向下","直线电流的磁场绕着电流转，在正上方或正下方垂直纸面"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第4课）"],["p","原卷第5题：「一束带正电的粒子流水平向右运动，它在其正下方某点 P 产生的磁场方向是（　）」。选项有竖直向上、竖直向下、垂直纸面向外、垂直纸面向里。先判断磁场是绕着粒子流转的圆，再判断在下方是进纸还是出纸。"],["h3","看看你会不会"],["q","正电荷水平向右，其正下方 P 点磁场方向？原卷第5题。"],["ans","**垂直纸面向里**，原卷第5题选 D。正电荷向右运动相当于电流向右。右手拇指指向右，在电流正下方，四指环绕方向是穿入纸面。选项 (C) 垂直纸面向外是方向判断反了的结果；(A)(B) 竖直方向不对，因为磁场绕着电流转。"],["q","若改成负电荷向右，P 点方向如何变？"],["ans","负电荷向右运动相当于电流向左。电流反向，周围磁场方向全部反过来，所以 P 点磁场变为**垂直纸面向外**。"],["q","为什么「带正电粒子流」可以当成电流？电流的方向如何规定？"],["ans","电流是电荷的定向移动，电流的方向规定为**正电荷定向移动的方向**。带正电的粒子流向右，就相当于向右的电流；带负电的粒子流向右，则相当于向左的电流。所以可以用右手定则判断粒子流产生的磁场。"],["q","（补充）无限长直电流向上，导线右侧近旁 B 的方向？（俯视：电流出纸面用·表示时如何？）"],["ans","电流向上时，右手拇指向上握住导线，在导线右侧四指指向纸内，所以右侧 B **垂直纸面向里（×）**。如果题目改成俯视，电流垂直纸面向上（用 · 表示），磁感线是逆时针的同心圆。"],["tip","应试笔记：方向题必画草图。正电荷流速=电流方向。选项「向里/向外」对应×与·。"],["h3","补充说明 · 第4课"],["p","加厚精讲：毕奥-萨伐尔定律给出电流元产生的dB，右手定则是它的方向规则。长直导线周围B线是同心圆。运动正电荷等效电流元。考试来不及积分时，只用定则判方向。常见错误：把负电荷流速直接当电流方向；左右手混用；「下方」与「上方」画反。建议准备一张自己的示意图：电流向右，上边·下边×，背熟。"]]},{"id":"l5","group":"learn","nav":"第5课","title":"第5课 · 安培环路：无限长载流圆柱","kicker":"先修课 05","sub":"柱内外B · 原卷第6/19/20/21/27题","items":[["h3","大白话"],["p","安培环路定理：磁场沿一条闭合曲线「绕一圈」的环量，等于 μ₀ 乘以穿过该曲线所围曲面的总电流。对称时选圆形环路，B 大小提出来，就能求出 B(r)。"],["p","[[∮ B · dl = μ₀ I_穿]]"],["h3","无限长圆柱、电流均匀、半径 R"],["bullets",["**内部**（r < R）：穿过环路的电流只是总电流的一部分 I_穿 = I · (πr²/πR²) = I r²/R²，于是 B · 2πr = μ₀ I r²/R² ⇒ [[B = μ₀ I r / (2π R²)]] → 与 r **成正比**。","**外部**（r > R）：I_穿 = I，B · 2πr = μ₀ I ⇒ [[B = μ₀ I / (2π r)]] → 与 r **成反比**（和无限长直导线一样）。"]],["html","<div class=\"fig\"><svg viewBox=\"0 0 300 240\" xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"240\"><ellipse cx=\"150\" cy=\"50\" rx=\"40\" ry=\"14\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"110\" y1=\"50\" x2=\"110\" y2=\"180\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"190\" y1=\"50\" x2=\"190\" y2=\"180\" stroke=\"#12283f\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"180\" rx=\"40\" ry=\"14\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"18\" stroke=\"#c2410c\" stroke-width=\"2\"/><polygon points=\"150,10 144,22 156,22\" fill=\"#c2410c\"/><text x=\"160\" y=\"25\" font-size=\"13\" fill=\"#c2410c\">I</text><line x1=\"150\" y1=\"180\" x2=\"190\" y2=\"180\" stroke=\"#1d4e89\" stroke-dasharray=\"3 2\"/><text x=\"160\" y=\"200\" font-size=\"12\" fill=\"#1d4e89\">R</text><circle cx=\"220\" cy=\"130\" r=\"3\" fill=\"#e8a33d\"/><text x=\"228\" y=\"134\" font-size=\"12\" fill=\"#e8a33d\">r处 B</text></svg><div class=\"cap\">无限长载流圆柱（对应第27题）</div></div>"],["p","原卷第6题问内外部与 r 的关系：内部正比、外部反比 → 选 **D**。第27题就是把这两条写成完整计算题。"],["h3","判断题里的磁场坑"],["table",{"headers":["原题","对错","一句话理由"],"rows":[["19 磁感线总从N极出发终止于S极","错","磁感线闭合；外部看似N→S，内部S→N"],["20 任意位置单位面积磁通相同","错","B随位置变，面元上磁通密度一般不同"],["21 稳恒磁场对静止电荷有力","错","F=q v×B，v=0则F=0"]],"widths":[4,1.2,4.8]}],["tip","口诀：**柱内正比 r，柱外反比 r；磁感线不终止；静止电荷不吃磁力。**"],["h3","为什么考试这样出 · 第5课"],["p","柱内外B是选择6与计算27的共同核心，公式写反会整题崩盘。"],["h3","精讲：例：表面衔接"],["p","r=R时内外公式都给出μ0I/(2πR)，磁场大小连续。可用来快速验算公式是否写反。"],["h3","带数字的例题：圆柱内外的 B"],["p","例：无限长直圆柱导体半径 R = 2 cm，通有均匀分布的电流 I = 10 A。求距轴线 1 cm 处和 4 cm 处的 B（μ₀ = 4π×10⁻⁷ T·m/A）。"],["p","**第1步** r = 1 cm = 0.01 m < R = 0.02 m，在内部。B = μ₀Ir/(2πR²) = 4π×10⁻⁷ × 10 × 0.01 / (2π × 0.02²)。"],["p","**第2步** 分子 4π×10⁻⁷ × 0.1 = 4π×10⁻⁸，分母 2π × 4×10⁻⁴ = 8π×10⁻⁴，相除得 0.5×10⁻⁴ = **5.0×10⁻⁵ T**。"],["p","**第3步** r = 4 cm = 0.04 m > R，在外部。B = μ₀I/(2πr) = 4π×10⁻⁷ × 10 / (2π × 0.04) = 2×10⁻⁶ / 0.04 = **5.0×10⁻⁵ T**。"],["p","**第4步** 在表面 r = R = 0.02 m 处，B = μ₀I/(2πR) = 2×10⁻⁶ / 0.02 = 1.0×10⁻⁴ T，是最大值。内部从轴心的 0 线性增大到表面最大，外部再按 1/r 减小。"],["h3","第5课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["内部也用 μ₀I/(2πr)","内部 I_穿 只是总电流的一部分，B ∝ r"],["I_穿 按半径比 r/R 计算","按面积比 r²/R² 计算"],["认为磁感线从 N 极出发终止于 S 极","磁感线闭合"],["认为磁场对静止电荷有力","F = qvB，v=0 则 F=0"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第5课）"],["p","原卷第6题问圆柱内外 B 与 r 的比例关系，不要求算数值；第27题是计算题，要求推出内外 B 的表达式。判断第19、20、21题分别考磁感线闭合、磁通密度随位置变化、静止电荷不受磁力。"],["h3","看看你会不会"],["q","无限长载流圆柱，内部 B、外部 B 与 r 的关系？原卷第6题选？"],["ans","**内部 B 与 r 成正比，外部 B 与 r 成反比**，原卷第6题选 D。内部：环路包围的电流 I_穿 = Ir²/R²，B·2πr = μ₀Ir²/R²，得 B = μ₀Ir/(2πR²) ∝ r。外部：I_穿 = I，B = μ₀I/(2πr) ∝ 1/r。"],["q","写出 r<R 与 r>R 的 B 公式。"],["ans","内部 r < R：**B = μ₀Ir/(2πR²)**；外部 r > R：**B = μ₀I/(2πr)**。推导都用安培环路定理 ∮B·dl = μ₀I_穿，区别只在环路包围的电流：内部按面积比取一部分，外部包围全部电流。"],["q","稳恒磁场对静止电荷有力吗？原卷第21题。"],["ans","**没有**。磁场对运动电荷的作用力是洛伦兹力 F = qvB sinθ，其中含有速度 v。静止电荷 v = 0，所以受力为零。磁场只对运动电荷有力，这与电场不同，电场对静止电荷也有力。原卷判断第21题判错。"],["q","（补充）在圆柱表面上 r=R，内外公式是否给出同一B？"],["ans","**是**。内部公式代入 r = R：B = μ₀IR/(2πR²) = μ₀I/(2πR)；外部公式代入 r = R：B = μ₀I/(2πR)。两者相同，说明 B 在表面连续，表面处 B 最大。"],["tip","应试笔记：柱内正比外反比是填空/选择高频。计算题要写I_穿。判断题磁线闭合、静止无力与本课一起记。"],["h3","补充说明 · 第5课"],["p","加厚精讲：安培环路定理是磁场的「高斯定理兄弟」，但磁荷不存在，所以磁通连续、磁感线闭合。对称载流圆柱内，环路围住的电流随面积比增加，故B∝r；外部围住全部电流，与直导线相同B∝1/r。判断题把「磁感线从N到S终止」当成静电类比，是典型错误迁移。静止电荷不受磁力，是因为洛伦兹力含v。把这些和公式绑在一起记。"]]},{"id":"l6","group":"learn","nav":"第6课","title":"第6课 · 螺旋线：带电粒子在磁场里转","kicker":"先修课 06","sub":"分解速度 · 螺距 · 原卷第7题","items":[["h3","生活图像"],["p","斜着扔进匀强磁场的带电粒子：把速度拆成两份——垂直于 B 的分量 v⊥ 让它转圈，平行于 B 的分量 v∥ 让它匀速向前。合起来，轨迹像弹簧，叫螺旋线。"],["h3","公式从哪来"],["p","圆周运动：qv⊥B = m v⊥² / R ⇒ 回旋半径 R = mv⊥/(qB)。周期 T = 2πR/v⊥ = 2πm/(qB)，与速率无关。"],["p","螺距是「转一圈期间沿磁场走多远」：[[h = v∥ · T = v cosθ · 2πm/(qB)]]，其中 θ 是 v 与 B 的夹角。"],["h3","如何增大螺距（原卷第7题）"],["bullets",["减小 B → 分母变小 → h 变大。选 **B**。","增大 B → h 变小。A 错。","增大 θ → cosθ 变小 → v∥ 变小 → h 变小。C 错。","减小 v → v∥ 变小 → h 变小。D 错。"]],["tip","口诀：**螺距看平行速度；B 越大转得越急、螺距越小。**"],["h3","把速度拆成两份：一个例子"],["p","假设 B 竖直向上，粒子速度斜向上前方。于是 v∥ 是竖直分量，带着粒子「升高」；v⊥ 是水平分量，让它在水平面里转圈。转一圈的时间 T=2πm/(qB) 固定，这段时间里竖直走的距离就是螺距 h=v∥T。"],["p","所以：想螺距变大，要么平行跑得更快，要么转一圈的时间变长。周期 T∝1/B，因此减小 B 就能让「转一圈更慢」，从而螺距变大——这正是原卷第7题选项B。"],["h3","和圆周运动半径的对比"],["p","很多人只记得 R=mv⊥/(qB)，却忘了螺距。选择里若出现「增大B使半径变大」是错的；半径和螺距都随B增大而减小。原卷第7题问的是螺距不是半径，看清设问。"],["table",{"headers":["量","公式","随B增大"],"rows":[["回旋半径R","mv⊥/(qB)","变小"],["周期T","2πm/(qB)","变小"],["螺距h","v∥ T","变小"]],"widths":[2,4,4]}],["h3","原卷第7题选项逐个淘汰"],["p","(A) 增大B：分母变大，h变小，淘汰。(B) 减小B：h变大，保留。(C) 增大θ：若θ是速度与B夹角，θ变大则平行分量v cosθ变小，h变小，淘汰。(D) 减小v：平行速度一起变小，h变小，淘汰。只剩B。"],["p","解题时先默写 h=v cosθ·2πm/(qB)，再看每个选项只改一个量时h升还是降。比凭感觉选稳得多。"],["h3","螺旋线与生活类比"],["p","弹簧的「螺距」就是一圈升高多少。磁场越强，粒子转得越「密」（周期越短），同样往前冲时，一圈内走不了多远，螺距就小。这和拧紧弹簧让圈变密是同一类图像。"],["h3","为什么考试这样出 · 第6课"],["p","螺距公式字母多，选项又绕，必须靠公式淘汰法。"],["h3","带数字的例题：螺距计算"],["p","例：质子 m = 1.67×10⁻²⁷ kg，q = 1.6×10⁻¹⁹ C，以 v = 2×10⁶ m/s 射入 B = 0.5 T 的匀强磁场，速度与 B 的夹角 θ = 60°。求螺距。"],["p","**第1步** 平行速度 v∥ = v cosθ = 2×10⁶ × cos60° = 2×10⁶ × 0.5 = 1.0×10⁶ m/s。"],["p","**第2步** 周期 T = 2πm/(qB) = 2π × 1.67×10⁻²⁷ / (1.6×10⁻¹⁹ × 0.5) = 1.049×10⁻²⁶ / 8.0×10⁻²⁰ ≈ 1.31×10⁻⁷ s。"],["p","**第3步** 螺距 h = v∥T = 1.0×10⁶ × 1.31×10⁻⁷ ≈ **0.131 m**。"],["p","**第4步** 若 B 减半为 0.25 T，T 加倍，螺距加倍为约 0.262 m。这就是原卷第7题「减小 B 增大螺距」的数量关系。"],["h3","第6课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["把 v 直接代入螺距，不乘 cosθ","螺距只由平行分量 v cosθ 决定"],["认为增大 θ 会增大螺距","θ 增大（0 到 90°）时 cosθ 减小，螺距减小"],["认为周期与速率有关","T = 2πm/(qB)，与 v 无关"],["把螺距和半径混为一谈","半径由垂直分量决定，螺距由平行分量决定"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第6课）"],["p","原卷第7题：「若要增大螺距，则应（　）」，选项是增大 B、减小 B、增大 θ、减小速率 v。不要求算数值，但必须知道 h = v cosθ·2πm/(qB) 中每个量的影响方向。"],["h3","看看你会不会"],["q","要增大螺距，应增大B、减小B、增大θ还是减小v？原卷第7题。"],["ans","**减小 B**，原卷第7题选 B。螺距 h = v cosθ · 2πm/(qB)。减小 B，分母变小，h 增大。(A) 增大 B 使 h 变小；(C) 增大 θ（0 到 90°之间）使 cosθ 变小，v∥ 变小，h 变小；(D) 减小 v 使 v∥ 变小，h 变小。"],["q","默写螺距公式，并标出 θ 的定义。"],["ans","**h = v cosθ · 2πm/(qB)**。θ 是粒子速度方向与磁场方向之间的夹角。v cosθ 是速度沿磁场方向的分量 v∥，2πm/(qB) 是粒子转一圈的周期 T。螺距就是一个周期内粒子沿磁场方向前进的距离。"],["q","为什么周期 T 与速率无关？对螺距意味着什么？"],["ans","粒子做圆周运动时，速率越大，圆的半径 R = mv⊥/(qB) 也越大，周长按比例增大，所以转一圈的时间 T = 2πR/v⊥ = 2πm/(qB) 与速率无关。对螺距来说，速率只通过平行分量 v∥ 影响螺距：同样的周期内，平行方向跑得越快，螺距越大。"],["q","（补充）θ=90°（垂直射入）时螺距？轨迹是什么？"],["ans","θ = 90° 时 cos90° = 0，平行分量 v∥ = 0，所以螺距 **h = 0**。粒子不再沿磁场方向前进，轨迹退化为垂直于磁场平面内的**圆周**。"],["tip","应试笔记：默写h公式再选项淘汰。θ定义看清是与B夹角。不要和半径公式混淆设问。"],["h3","补充说明 · 第6课"],["p","加厚精讲：螺旋运动=匀速直线（∥B）+匀速圆周（⊥B）。周期与v无关，只与q、B、m有关，这是回旋加速器的基础。螺距是「周期×平行速度」。题目若改「增大螺距」，等价于增大v∥或增大T（减小B）。θ增大时若θ是与B夹角，平行分量变小。把选项代入公式看h升降，比背结论稳。"]]},{"id":"l7","group":"learn","nav":"第7课","title":"第7课 · 磁力矩做功","kicker":"先修课 07","sub":"磁矩μ=NIA · 原卷第9题逐步算到0.24J","items":[["h3","生活图像"],["p","通电线圈能当指南针用：它有一个「磁矩」，像小磁针的南北极。匀强磁场会扭它（磁力矩），你若硬把它转过一个角度，磁场就对它做了功（或你克服磁力做功）。原卷第9题问的就是：从对齐转到反对齐，磁力做了多少功。"],["h3","磁矩与能量"],["p","圆线圈：磁矩大小 [[μ = N I A]]，A=πR²，方向用右手定则（四指沿电流，拇指指磁矩）。在匀强 B 中，势能常取 U = −μ · B = −μB cosθ，θ 为 μ 与 B 夹角。"],["p","磁力做功等于势能减少：从 θ₁ 转到 θ₂，[[W = μB (cosθ₁ − cosθ₂)]]。"],["h3","原卷第9题逐步计算"],["p","N=100，R=5 cm=0.05 m，I=0.1 A，B=1.5 T，θ: 0° → 180°。"],["p","**①** A=πR²=π×0.0025=0.0025π。"],["p","**②** μ=NIA=100×0.1×0.0025π=0.025π A·m²。"],["p","**③** W=μB(cos0−cosπ)=μB(1−(−1))=2μB=2×0.025π×1.5=0.075π≈0.2356≈**0.24 J**。选 **A**。"],["p","常见错法：漏掉「2」写成 μB≈0.12 J（无选项）；半径误用 5 cm 当直径或漏 π，可能落到 2.4 J（选项 B）。"],["tip","口诀：**转半圈（0→180°），做功 2μB。** 先算 μ=NIA，再乘。"],["h3","为什么是2μB"],["p","势能 U=−μB cosθ。θ=0 时 U=−μB（最低，最稳）；θ=180° 时 U=+μB（最高）。势能升高了 2μB。若过程由磁力矩独立完成，磁力做功等于势能减少；题中从0转到180°，势能增加 2μB，对应磁力做负功、外力做正功——但教材选择里「磁力做功」常按 W=μB(cosθ1−cosθ2) 的定义取值，代入即 2μB。按本课数字即约0.24J。"],["p","考试时不必纠结能量叙述，按公式 W=μB(cosθ1−cosθ2) 算即可，0→π 一定出现因子2。"],["h3","单位与π"],["p","R=5cm=0.05m，A=π×0.0025。若忘了把cm换算成m，面积会错10000倍，答案会离谱。π保留符号算到最后再乘3.14，不易错。"],["h3","μ的方向"],["p","右手四指沿电流环绕方向，拇指就是磁矩方向。θ是μ与B的夹角，不是线圈平面与B的夹角（差90°关系要小心）。原题已定义θ为磁场与磁矩夹角，按题面用。"],["h3","为什么考试这样出 · 第7课"],["p","磁力做功是少数「计算型选择」，步骤与计算题类似，练的是μ=NIA。"],["h3","带数字的例题：转到 90°"],["p","例：仍用原卷第9题的线圈，N = 100，R = 5 cm，I = 0.1 A，B = 1.5 T。若线圈从 θ = 0 转到 θ = 90°，磁力做功多少？"],["p","**第1步** 面积 A = πR² = π × (0.05)² = 0.0025π m²。"],["p","**第2步** 磁矩 μ = NIA = 100 × 0.1 × 0.0025π = 0.025π A·m²。"],["p","**第3步** W = μB(cos0° − cos90°) = 0.025π × 1.5 × (1 − 0) = 0.0375π ≈ **0.118 J**。"],["p","**第4步** 对比：转到 180° 时 W = 2μB ≈ 0.236 J，正好是转到 90° 的两倍。原卷第9题转到 180°，所以要乘 2。"],["h3","第7课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["半径 5 cm 当成 5 m 或 0.5 m","5 cm = 0.05 m，平方后是 0.0025"],["忘记乘匝数 N","μ = NIA，N 匝"],["0→180° 用 W = μB","cos180° = −1，差值是 2，应为 2μB"],["忘记面积里的 π","A = πR²，最后 0.075π ≈ 0.24"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第7课）"],["p","原卷第9题给出匝数、半径、电流、磁场和转动角度，求磁力做功，是选择题里需要多步计算的一道。选项 0.24 J 与 2.4 J 相差 10 倍，多半是单位或数量级错误造成的干扰。"],["h3","看看你会不会"],["q","原卷第9题：100匝、半径5cm、电流0.1A，在1.5T中从θ=0转到180°，磁力做功？写出μ与W。"],["ans","面积 A = πR² = π × 0.05² = 0.0025π m²。磁矩 μ = NIA = 100 × 0.1 × 0.0025π = 0.025π A·m²。做功 W = μB(cos0° − cos180°) = 2μB = 2 × 0.025π × 1.5 = 0.075π ≈ **0.24 J**。原卷第9题选 **A**。若漏掉因子 2 得约 0.12 J，若半径单位出错可能得到 2.4 J。"],["q","若只转到90°，W等于多少（用μB表示）？"],["ans","W = μB(cos0° − cos90°) = μB(1 − 0) = **μB**。转到 90° 时，磁矩与磁场垂直，余弦差只有 1；转到 180° 时余弦差为 2，所以是 2μB。"],["q","μ=NIA中A是什么？圆形如何写？"],["ans","A 是**线圈所围的平面面积**。圆形线圈 A = πR²，R 是半径，单位要用 m。N 是匝数，I 是电流。磁矩方向垂直于线圈平面，由右手定则确定。"],["q","（补充）N加倍、其他不变，W如何变？"],["ans","μ = NIA，N 加倍则 μ 加倍。W = μB(cosθ₁ − cosθ₂) 与 μ 成正比，所以 W 也**加倍**。原因是每匝都受到磁力矩，匝数越多，总磁矩越大。"],["tip","应试笔记：μ=NIA，W=μB(cosθ1−cosθ2)。0→π必出2μB。R用米，A=πR²。"],["h3","补充说明 · 第7课"],["p","加厚精讲：磁矩是线圈「磁性强弱与方向」的量。μ与B平行时最稳（势能最低）。转角做功公式与重力做功mgh类似，都是势能差。0→180°相当于从最低到最高，差值2μB。计算时N、I、A、B四量缺一不可；A要用m²。若题给直径，先换成半径再算面积。"]]},{"id":"l8","group":"learn","nav":"第8课","title":"第8课 · 法拉第电磁感应定律","kicker":"先修课 08","sub":"变化率 · 感应电流条件 · 原卷第8/10题","items":[["h3","生活例子"],["p","磁铁插进线圈，电流表指针晃一下；磁铁停在线圈里不动，指针又回零。说明：要的不是「有磁场」，而是「磁通量在变」。法拉第把这件事写成：感应电动势正比于磁通量的**变化率**。"],["p","[[ε = − dΦ / dt]]，Φ = ∫ B · dA。负号表示楞次定律方向（反抗变化）。"],["h3","原卷第8题四个选项"],["bullets",["(A) 说与「变化量」成正比 —— 差了「对时间」，错。","(B) 与通量本身成正比 —— 错（通量很大但不变更没有电动势）。","(C) 与变化率成正比 —— **对。**","(D) 感应电流总与原磁场同向 —— 违反楞次，错。"]],["h3","何时有感应电流（原卷第10题）"],["p","需要：闭合回路 + 磁通量变化。匀强磁场中："],["bullets",["(A) 垂直磁场平移：B、面积、夹角都不变 → 无感应电流。","(B) 以直径为轴转动，且轴垂直磁场：投影面积 BA cosθ 随时间变 → **有**。选 B。","(C) 平行磁场平移：通量不变。","(D) 以直径为轴转且轴平行磁场：沿 B 的投影不变 → 无。"]],["tip","口诀：**要的是变化率；平移往往不变，转起来才容易变通量。**"],["h3","楞次定律一句话"],["p","感应电流的效果总是反抗引起它的磁通量变化：通量要增加，感应电流的磁场就去削弱它；通量要减少，就去补上它。选项D说「总是与原磁场方向相同」直接违反楞次，必错。"],["h3","平移为什么常常没有感应电流"],["p","匀强磁场里，线圈整体平移时，每一处B相同，面积和取向不变，穿过线圈的Φ=B·A不变，所以ε=0。只有改变「有效面积投影」或B强弱随时间变，才会有感应电动势。第10题(B)转动改变投影，正是这个道理。"],["p","若磁场不均匀，平移也可能改变Φ——但原题明确是均匀磁场，按均匀处理。"],["h3","变化量与变化率：一个数字例子"],["p","假设通量在1秒内增加2 Wb，平均ε约为2 V；若同样增加2 Wb但用了0.1秒，平均ε约为20 V。变化量都是2 Wb，电动势却差10倍——所以法拉第定律盯的是变化率，不是变化量。原卷第8题(A)错在这里。"],["h3","第10题四个运动对照表"],["table",{"headers":["运动","Φ变不变","有无感应电流"],"rows":[["垂直B平移","不变","无"],["平行B平移","不变","无"],["绕⊥B直径转","变","有"],["绕∥B直径转","不变","无"]],"widths":[3,3,4]}],["h3","为什么考试这样出 · 第8课"],["p","法拉第「变化率」三字值4分（选择8+判断相关思想），再加第10题运动判断。"],["h3","带数字的例题：磁通量变化率"],["p","例：一个 50 匝的线圈，穿过每匝的磁通量在 0.2 s 内从 0.01 Wb 均匀增加到 0.05 Wb。求感应电动势大小。"],["p","**第1步** 单匝磁通量变化量 ΔΦ = 0.05 − 0.01 = 0.04 Wb。"],["p","**第2步** 变化率 ΔΦ/Δt = 0.04 / 0.2 = 0.2 Wb/s。"],["p","**第3步** N 匝：ε = N·ΔΦ/Δt = 50 × 0.2 = **10 V**。"],["p","**第4步** 若同样的变化量用 0.1 s 完成，变化率加倍，电动势变成 20 V。说明电动势取决于「变化得快不快」，而不是「变化了多少」。"],["h3","第8课常见错误对照"],["table",{"headers":["错误","正确理解"],"rows":[["认为电动势与磁通量成正比","与磁通量的变化率成正比"],["认为电动势与变化量成正比","同样变化量，时间不同，电动势不同"],["认为感应电流磁场总与原磁场同向","感应电流的效果反抗磁通量变化"],["认为匀强磁场中平移也会产生感应电流","平移时通量不变"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第8课）"],["p","原卷第8题是概念选择题，四个说法中只有「与磁通量的变化率成正比」正确。第10题问圆形线圈在匀强磁场中怎样运动会产生感应电流，关键是判断磁通量是否改变。"],["h3","看看你会不会"],["q","感应电动势大小与什么成正比？原卷第8题选？"],["ans","**与穿过回路的磁通量的变化率成正比**，原卷第8题选 C。法拉第定律 ε = −dΦ/dt。(A) 变化量相同但时间不同，电动势不同；(B) 磁通量很大但不变时没有电动势；(D) 感应电流的方向由楞次定律决定，是反抗磁通量的变化，不是总与原磁场同向。"],["q","圆线圈在匀强磁场中，哪种运动产生感应电流？原卷第10题。"],["ans","**以直径为轴转动，轴跟磁场垂直**，原卷第10题选 B。匀强磁场中，(A)(C) 平移时 B、面积和取向都不变，磁通量不变；(D) 轴跟磁场平行时，转动过程中线圈法线与 B 的夹角不变，通量不变；(B) 转动时线圈平面与磁场的夹角改变，穿过线圈的通量随之改变，产生感应电流。"],["q","磁铁静止在线圈中，为什么几乎没有感应电流？"],["ans","磁铁静止时，虽然线圈中有磁场、有磁通量，但磁通量**不随时间变化**，dΦ/dt = 0，所以感应电动势为零，没有感应电流。只有磁铁插入或拔出、磁通量变化时，电流表才会偏转。"],["q","（补充）线圈匝数为N，公式如何改？"],["ans","每一匝都产生感应电动势，N 匝串联，总电动势是单匝的 N 倍：**ε = −N dΦ/dt**，其中 Φ 是穿过一匝的磁通量。原卷第9题线圈 100 匝，也体现了匝数的作用。"],["tip","应试笔记：抓住「率」。匀强场平移通常无感应电流；绕垂直B的直径转才有。"],["h3","补充说明 · 第8课"],["p","加厚精讲：法拉第定律统一了「感生」与「动生」：只要Φ变，就有ε。动生可从洛伦兹力理解；感生可从感生电场理解。楞次定律给方向。第10题在均匀场中平移不改Φ，转动才改投影。若将来遇到「磁场随时间变」，即使线圈静止也有ε，那是变压器原理。本卷重点在变化率概念与转动条件。"]]},{"id":"l9","group":"learn","nav":"第9课","title":"第9课 · 动生电动势：转铜棒","kicker":"先修课 09","sub":"ε=½BωL² · 原卷第28题图文说明","items":[["h3","大白话"],["p","导体在磁场里动，棒里的自由电荷跟着棒一起动，受到洛伦兹力 F=q v×B，被赶到一端，两端出现电势差——叫**动生电动势**。平动且 v、B、棒两两垂直时，ε=Bℓv；绕端点转时要对半径积分。"],["h3","绕端点转的推导"],["p","棒长 L，绕 O 端以角速度 ω 转，B 垂直转面。距 O 为 r 的小段 dr：线速度 v=ωr，de = B v dr = B ω r dr。"],["p","从 0 积到 L：[[ε = ∫₀ᴸ B ω r dr = ½ B ω L²]]。"],["p","方向：用 v×B 看正电荷往哪端堆。原卷图中 B 垂直纸面向外（黑点）、逆时针转：可判断 A 端电势高。"],["html","<div class=\"fig\"><svg viewBox=\"0 0 340 270\" xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"270\"><circle cx=\"160\" cy=\"145\" r=\"90\" fill=\"#f9f5ec\" stroke=\"#12283f\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><text x=\"220\" y=\"235\" font-size=\"12\" fill=\"#12283f\">B · 向外</text><circle cx=\"160\" cy=\"145\" r=\"4\" fill=\"#12283f\"/><text x=\"142\" y=\"140\" font-size=\"14\" fill=\"#12283f\">O</text><line x1=\"160\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#c2410c\" stroke-width=\"3\"/><text x=\"255\" y=\"150\" font-size=\"14\" fill=\"#c2410c\">A</text><text x=\"195\" y=\"135\" font-size=\"13\" fill=\"#c2410c\">L</text><path d=\"M160,145 Q225,95 250,145\" fill=\"none\" stroke=\"#1d4e89\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"215\" y=\"108\" font-size=\"13\" fill=\"#1d4e89\">C</text><path d=\"M155,45 A28,28 0 0,1 198,58\" fill=\"none\" stroke=\"#e8a33d\" stroke-width=\"2\"/><polygon points=\"198,58 196,48 206,52\" fill=\"#e8a33d\"/><text x=\"168\" y=\"38\" font-size=\"14\" fill=\"#e8a33d\">ω</text><text x=\"20\" y=\"262\" font-size=\"11\" fill=\"#7b7466\">文字写直径OA，图中O在圆心A在圆周：按图OA=L为半径</text></svg><div class=\"cap\">第28题（按图重绘）</div></div>"],["note","原卷文字写「直径为 OA」，但图中 O 在圆心、A 在圆周、OA 标为 L。本站**按图**作答：OA=L 为半径。圆弧导体 OCA 两端仍是 O、A，刚体转动时动生电动势与路径无关，同为 ½BωL²。若强行把 OA 当直径且 O、A 为两端（与图矛盾），几何不同，需重设积分。"],["h3","考试书写要点"],["bullets",["先写微元 de=Bωr dr，再积分。","写明方向（哪端电势高）或感应电流在棒中的趋向。","第(2)问答「与路径无关，同为 ½BωL²」，可加一句图文说明。"]],["tip","口诀：**转棒半个 BωL²；两端相同路径无关。**"],["h3","为什么考试这样出 · 第9课"],["p","计算28整题10分，图文不一致是额外陷阱，本课必须反复看图。"],["h3","精讲：例：若ω加倍"],["p","ε∝ω，电动势加倍；若L加倍，ε∝L²，变为4倍。对数量级敏感，写完回头估一下。"],["h3","带数字的例题：转棒电动势"],["p","例：铜棒长 L = 0.5 m，在 B = 0.4 T 的匀强磁场中绕一端以 ω = 20 rad/s 转动，B 垂直转动平面。求棒中电动势。"],["p","**第1步** 棒上离转轴 r 处的速度 v = ωr，微元 de = Bωr dr。"],["p","**第2步** 积分 ε = ½BωL² = ½ × 0.4 × 20 × (0.5)²。"],["p","**第3步** 0.4 × 20 = 8，8 × 0.25 = 2，再乘 ½ 得 **1.0 V**。"],["p","**第4步** 如果这根棒以末端速度 ωL = 10 m/s 整体平动，则 ε = BLv = 0.4 × 0.5 × 10 = 2 V，是绕一端转动的两倍。可见「转」与「平动」公式不同。"],["h3","第9课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["转棒用 ε = BLωL，漏掉 ½","各点速度不同，积分后有 ½"],["把第28题 OA 当直径","按图 OA = L 为半径，并注明图文不一致"],["只写大小不写方向","要指出哪端电势高"],["认为圆弧与直棒电动势不同","两端相同，刚体转动时与路径无关"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第9课）"],["p","原卷第28题分两问：（1）棒中感应电动势的大小和方向；（2）圆弧导体 OCA 以同样角速度绕 O 轴转动时的感应电动势。两问答案大小都是 ½BωL²，第（1）问还要写方向。"],["h3","看看你会不会"],["q","绕端点转的铜棒，动生电动势公式？如何由积分得到？"],["ans","**ε = ½BωL²**。推导：棒上离转轴 r 处的线速度 v = ωr，小段 dr 产生的电动势 de = Bv dr = Bωr dr。从 r = 0 积分到 r = L：ε = ∫₀ᴸ Bωr dr = ½BωL²。因为各点速度不同，所以出现因子 ½，与平动棒的 BLv 不同。"],["q","第28题按图 OA 取什么？圆弧 OCA 的电动势？"],["ans","按图 **OA = L 为半径**：图中 O 在圆心、A 在圆周，OA 旁标着 L。圆弧 OCA 的两端也是 O 和 A，同一刚体以相同角速度转动时，两端之间的动生电动势与连接路径无关，所以 OCA 上的电动势也是 **½BωL²**。"],["q","B 向外、逆时针转时，哪端电势高（按本课图）？"],["ans","**A 端电势高**。以棒水平向右、A 在右端为例：逆时针转动时，棒上各点速度方向垂直于棒。B 垂直纸面向外，正电荷所受洛伦兹力方向指向 A 端，正电荷向 A 端聚集，所以 A 端电势高，O 端电势低。"],["q","（补充）若改为平动，棒长L、速度v、B三者两两垂直，ε？"],["ans","**ε = BLv**。平动时棒上每一点速度都相同，都是 v，所以不用积分求平均，直接得到 BLv。转棒各点速度从 0 到 ωL 线性变化，平均速度是末端的一半，所以是 ½BωL²。"],["tip","应试笔记：按图半径；积分½BωL²；写方向；OCA同；注明图文不一致。这是完整得分链。"],["h3","补充说明 · 第9课"],["p","加厚精讲：动生电动势de=(v×B)·dl。转棒v=ωr垂直B，故de=Bωr dr。积分上限是棒长（到转轴距离）。图文冲突时以图为准并注明，是工程题与考试题都常见的处理。路径无关：同一刚体角速度场，O到A的线积分与路径无关，故直棒与圆弧同值。方向用v×B或右手定则判定高电势端。"]]},{"id":"l10","group":"learn","nav":"第10课","title":"第10课 · 光的干涉：相干、双缝、薄膜","kicker":"先修课 10","sub":"原卷第11—13、22—24题","items":[["h3","生活例子"],["p","肥皂泡、油膜在太阳下五颜六色——不是颜料，而是薄膜上下表面反射的光「打架」（干涉）：有的波长加强、有的抵消，眼睛就看见彩色。原卷第12题：肥皂泡彩色主要是**干涉**，选 C。"],["h3","相干三条件（少一条都不稳）"],["bullets",["频率（波长）相同","振动方向相同（或有平行分量）","相位差恒定"]],["p","原卷第11题问「必须满足的一个基本条件」，选项有「以上所有条件都必须满足」→ 选 **D**。只选「频率相同」不完整。"],["h3","双缝条纹间距"],["p","[[Δx = λ D / d]]：λ 波长，D 缝到屏距离，d 双缝间距。要间距变大：增大 λ、增大 D、减小 d。原卷第13题选 **B**（两缝间距变小）。屏幕靠近（减小 D）、换更短波长，都会让间距变小。"],["h3","判断题对照"],["table",{"headers":["题","对错","理由"],"rows":[["22 光程差=波长整数倍→暗纹","错","应为明纹；暗纹(m+1/2)λ"],["23 白光双缝中央白、两侧彩","对","中央各色光程差均为0"],["24 牛顿环是分振幅干涉","对","膜上下表面反射分光强"]],"widths":[4.5,1.2,4.3]}],["tip","口诀：**相干要三同；肥皂泡是干涉；Δx=λD/d。**"],["h3","双缝公式里每个字母"],["p","Δx=λD/d：λ 是光的波长——红光λ大，条纹更疏；D 是缝到屏——屏越远条纹越疏；d 是双缝间距——缝越近，两束光夹角效果越让条纹越疏。原卷第13题要变疏，就减小d。"],["p","不要把「缝的宽度」和「缝的间距d」搞混：选项C说调窄缝宽，那是衍射单缝参数，不是杨氏双缝间距公式里的d。"],["h3","牛顿环为什么是分振幅"],["p","一束光的能量（振幅）在上表面反射走一部分，透射后再在下表面反射一部分，两束反射光再相遇——叫分振幅。分波前则是像双缝那样把波前切开。判断第24题：对。"],["h3","原卷第11—13题串讲"],["p","第11题考相干定义，选D等于把三条件打包。第12题生活现象归类，肥皂泡→干涉。第13题公式操作，Δx=λD/d，变大就减d。三道题其实是一条线：先有相干，再认出干涉，再调节条纹疏密。"],["p","白光双缝（判断23）和单色双缝不同：白光是许多波长叠加，只有中央对所有λ都是亮，所以中央白、两侧彩。不要看到「彩色」就以为中央也是彩的。"],["h3","为什么考试这样出 · 第10课"],["p","光学选择+判断大户，相干、肥皂泡、Δx、明暗条件打包出现。"],["h3","带数字的例题：双缝条纹间距"],["p","例：双缝间距 d = 0.5 mm，缝到屏的距离 D = 1.2 m，用波长 λ = 600 nm 的光照射。求相邻明纹间距。若改用 λ = 450 nm 的光，间距变为多少？"],["p","**第1步** 统一单位：d = 0.5 mm = 5×10⁻⁴ m，λ = 600 nm = 6×10⁻⁷ m。"],["p","**第2步** Δx = λD/d = 6×10⁻⁷ × 1.2 / 5×10⁻⁴ = 7.2×10⁻⁷ / 5×10⁻⁴ = 1.44×10⁻³ m = **1.44 mm**。"],["p","**第3步** 换成 450 nm：间距与 λ 成正比，Δx′ = 1.44 × 450/600 = **1.08 mm**，条纹变密。"],["p","**第4步** 若想让间距变大，可以把两缝靠近（减小 d），这正是原卷第13题的答案。"],["h3","第10课常见错误对照"],["table",{"headers":["错误","正确理解"],"rows":[["把缝宽当作双缝间距 d","d 是两缝中心之间的距离"],["认为光程差为 mλ 时是暗纹","是明纹；暗纹是 (m+½)λ"],["认为相干只需频率相同","还要振动方向相同、相位差恒定"],["认为牛顿环是分波前干涉","牛顿环是分振幅干涉"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第10课）"],["p","原卷第11题考相干条件，第12题考肥皂泡彩色属于干涉，第13题考怎样使条纹间距变大。判断第22题考明暗纹条件，第23题考白光双缝，第24题考牛顿环是分振幅干涉。"],["h3","看看你会不会"],["q","稳定干涉的基本条件？原卷第11题。"],["ans","**频率相同、振动方向相同（或有平行分量）、相位差恒定**，三者都要满足，原卷第11题选 **D**。频率不同，叠加结果随时间迅速变化；相位差不恒定，明暗位置会不断移动；振动方向垂直则无法相互加强或抵消。只选 (A)(B)(C) 中的一个都不完整。"],["q","双缝条纹间距变大，可采取？原卷第13题。"],["ans","**使两缝的间距变小**，选 B。条纹间距 Δx = λD/d。(A) 屏幕靠近双缝，D 变小，间距变小；(C) 缝的宽度影响的是衍射，不是双缝间距 d；(D) 波长变小，间距变小。只有减小 d 能使 Δx 变大。"],["q","光程差等于波长整数倍时出现暗纹？原卷第22题。"],["ans","**错**。光程差等于波长整数倍 mλ 时，两束光到达屏上该点时同相（波峰遇波峰），叠加加强，出现**明条纹**。暗条纹对应光程差为半波长的奇数倍 (m+½)λ，此时波峰遇波谷，相互抵消。"],["q","（补充）D加倍、d减半，Δx变为原来几倍？"],["ans","Δx = λD/d。D 加倍使 Δx 变 2 倍；d 减半使 Δx 再变 2 倍。所以 Δx 变为原来的 **4 倍**。判断这类题时，先看每个量在公式中是分子还是分母。"],["tip","应试笔记：相干三条件打包；肥皂泡干涉；Δx=λD/d；mλ明纹；牛顿环分振幅；白光中央白。"],["h3","补充说明 · 第10课"],["p","加厚精讲：干涉需要相干，否则条纹会时变平均掉。双缝提供稳定相位差。Δx=λD/d是考试最常用公式。薄膜干涉多了半波损失判断。牛顿环是空气膜厚度变化造成的干涉环，分振幅。白光干涉中央白是因为零级对所有λ满足。把这些关键词做成一张卡片。"]]},{"id":"l11","group":"learn","nav":"第11课","title":"第11课 · 衍射与增透膜","kicker":"先修课 11","sub":"单缝 · 原卷第14/15/25/29题","items":[["h3","衍射是什么"],["p","光遇到足够小的孔或缝，会「绕开」几何阴影，在屏上铺开成明暗条纹——这直接证明光有波动性。原卷第14题选 **C**；判断第25题：正确。肥皂泡彩色是干涉不是衍射；双缝明暗是干涉；三棱镜分光是色散。"],["h3","单缝夫琅禾费"],["p","缝越窄，中央明纹越宽，各级衍射角越大。原卷第15题：缝变窄，中心位置不变，衍射角变大 → 选 **B**。"],["h3","增透膜（第29题必会）"],["p","镜头上涂一层 MgF₂（n₂=1.38），让反射光相消，更多光透射进去。光路：空气(n=1) → 膜(n₂) → 玻璃(n₁=1.52)。"],["p","半波损失：光从光疏到光密反射会有 π 相位跃变。上表面（空气→膜）有；下表面（膜→玻璃）也有。两者都有，相对额外相位差为 0。"],["p","反射相消（增透）最薄：[[2 n₂ e = λ/2]] ⇒ [[e = λ/(4 n₂)]]。"],["p","λ=550 nm，n₂=1.38：e=550/(4×1.38)=550/5.52≈**99.6 nm**。"],["tip","口诀：**增透膜最薄四分之一光学厚度；缝越窄，纹越散。**"],["h3","增透膜算数再练一遍"],["p","e=λ/(4n)=550/(4×1.38)。先算4×1.38=5.52，再550÷5.52。5.52×100=552，所以约99.6。单位用nm，不要写成m（那会变成9.96×10⁻⁸m，容易写错数量级）。"],["h3","衍射角变大的直观图像"],["p","把缝想成「波的出口」。出口越窄，波越「散开」，中央亮斑铺得更宽，对应衍射角更大。这和「小孔衍射」日常直觉一致。原卷第15题选B。"],["p","第14题要选「最直接证据」：必须体现「绕过障碍/小孔后亮区比几何更大」。肥皂泡、双缝、棱镜都不合格。"],["h3","半波损失判断流程（考试可照抄）"],["bullets",["看每一束反射：是否从光疏射向光密界面？是→有半波损失。","比较两束：都有或都无→相对额外差为0；只有一束有→相对差为π。","相对差为0时，反射相消（增透）最薄：2ne=λ/2⇒e=λ/(4n)。","相对差为π时，条件对调，不要套错。"]],["p","第29题空气→膜、膜→玻璃两处都是疏→密，走「都有」分支，e=λ/(4n2)。肥皂膜反射加强往往是「只有上表面有」分支，条件不同，不能混。"],["h3","为什么考试这样出 · 第11课"],["p","衍射证据题+单缝+增透计算29，光学后半程分数都在这里。"],["h3","精讲：例：λ换成450nm"],["p","e=450/(4×1.38)≈81.5nm，更薄。说明增透膜针对设计波长，换波长最优厚度变。"],["h3","带数字的例题：换一个波长的增透膜"],["p","例：同样的 MgF₂ 膜（n₂ = 1.38），若要让 λ = 450 nm 的蓝光增透，最薄厚度是多少？"],["p","**第1步** 两次反射都有半波损失，条件不变：e = λ/(4n₂)。"],["p","**第2步** 4 × 1.38 = 5.52。"],["p","**第3步** e = 450 / 5.52 ≈ **81.5 nm**。"],["p","**第4步** 与原卷第29题的 99.6 nm 相比更薄，因为波长更短。说明增透膜是针对某个波长设计的，镜头看上去带紫色，是因为对黄绿光增透后，反射光中红光和蓝光相对较多。"],["h3","第11课常见错误对照"],["table",{"headers":["错误","正确做法"],"rows":[["不判断半波损失直接套公式","先看两次反射是否都有半波损失"],["把 n₁ = 1.52 代入厚度公式","厚度由膜的折射率 n₂ = 1.38 决定"],["认为缝变窄衍射角变小","缝越窄，衍射越明显，衍射角越大"],["把肥皂泡彩色当成衍射的证据","肥皂泡彩色是干涉"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第11课）"],["p","原卷第14题问哪种现象是衍射的最直接证据，第15题问缝变窄后衍射角如何变化，判断第25题考衍射说明波动性。第29题是计算题，求增透膜最薄厚度。"],["h3","看看你会不会"],["q","狭缝变窄，单缝衍射中央明纹与衍射角？原卷第15题。"],["ans","中央明纹的中心位置不变，各级衍射条纹**对应的衍射角变大**，原卷第15题选 B。单缝衍射暗纹条件 a sinθ = kλ，缝宽 a 变小，同一级 k 对应的 sinθ 变大，所以衍射角变大，条纹展得更开。(D) 错，缝变窄通过的光减少，光强会变。"],["q","写出最薄增透膜厚度公式，并算 λ=550nm、n=1.38。"],["ans","**e = λ/(4n)**。推导：空气→膜、膜→玻璃两次反射都有半波损失，相对额外相位差为零；反射相消要求 2ne = λ/2，得 e = λ/(4n)。代入 λ = 550 nm、n = 1.38：e = 550/(4×1.38) = 550/5.52 ≈ **99.6 nm**。"],["q","为什么本题两反射的半波损失「互相抵消」到相对为零？"],["ans","光从折射率小的介质射向折射率大的介质的界面反射时，会发生半波损失。上表面：空气 n = 1 → 膜 n₂ = 1.38，疏到密，有半波损失。下表面：膜 n₂ = 1.38 → 玻璃 n₁ = 1.52，仍是疏到密，也有半波损失。两束反射光都多了半个波长的相位变化，相对而言额外相位差为零。"],["q","（补充）若膜上反射有半波损失、膜下没有，增透最薄条件如何变？"],["ans","这时两束反射光已经有了额外的半波相位差。反射相消（增透）的条件变为 2ne = λ（最小非零），最薄厚度 e = λ/(2n)。所以判断半波损失是选公式的前提，不能一律用 λ/(4n)。"],["tip","应试笔记：衍射直接证据选小缝展开；缝窄角大；增透半波判断→e=λ/(4n)→99.6nm。"],["h3","补充说明 · 第11课"],["p","加厚精讲：衍射与干涉都是波的叠加，但衍射强调「限制波前后的展开」。单缝越窄，中央亮纹越宽。增透膜是薄膜干涉的工程应用：反射相消、透射加强。半波损失判断是条件选择的前提。第29题数字约100nm，记住数量级，防止单位写错成μm。"]]},{"id":"l12","group":"learn","nav":"第12课","title":"第12课 · 综合应用怎么写满分","kicker":"先修课 12","sub":"原卷第30题模板 · 近代物理标注","items":[["h3","综合应用题拿分结构（10分）"],["p","阅卷通常看：实例是否清楚、规律是否正确、机理是否写全。建议 150—250 字写透**一个**例子，不要堆四个名词。"],["bullets",["**点名现象/装置**（约1—2分）","**写出物理规律名称**（约2—3分）：静电屏蔽、法拉第定律、薄膜干涉等","**用本学期知识串机理**（约3—4分）：尽量出现公式或关键词（E=0、ε=−dΦ/dt、e=λ/(4n)）","**一句实际意义**（约1分）"]],["h3","可套用范例（本卷范围内）"],["p","**范例1 静电屏蔽**：电子仪器金属外壳。静电平衡时导体壳内部 E=0，外部电场线终止于壳表面，壳内不受外界静电场干扰。用第2课知识。"],["p","**范例2 增透膜**：相机镜头紫红膜。薄膜干涉使反射相消，e=λ/(4n)，增加透射。与第29题同一知识点。"],["p","**范例3 电磁炉**：线圈交变电流→交变磁场→锅底感应涡流→焦耳热。法拉第定律。"],["p","**范例4 磁悬浮体验**：磁场对磁体/载流导体的力；稳定悬浮常需反馈（点到即可）。"],["h3","答题模板句式"],["p","我选____现象。它用到____定律/效应。具体地，____（机理）。因此在生活/科技中表现为____。"],["tip","考试时选你最熟的一个写透。计算题若时间不够，综合题也要留下完整段落，不要空白。"],["h3","近代物理（本卷未考，了解即可）"],["p","狭义相对论、光电效应、玻尔模型等**本套 A 卷没有出现**。时间紧就跳过；有余力知道「可能讲过但本卷没考」即可，不要占用计算题练习时间。"],["h3","反面教材：怎样写会丢分"],["bullets",["只写「电磁感应很有用」——没有实例、没有公式。","列出电磁炉、变压器、发电机四个名字各半句——每个都没写透。","抄一段与本学期无关的相对论——本卷未考且离题。"]],["p","正面做法：选定增透膜或静电屏蔽，用四段模板写满150字，出现至少一个公式或定理名。"],["h3","和计算题的联动加分意识"],["p","若你前面第29题刚算完增透厚度，综合题就写增透膜应用，阅卷人很容易对上知识点，给分干脆。这是「通过并争取高分」的小技巧。"],["h3","为什么考试这样出 · 第12课"],["p","综合10分不靠灵感，靠模板。与29联动写增透是性价比最高写法。"],["h3","完整范文：电磁炉（可直接背）"],["p","电磁炉是电磁感应在生活中的典型应用。电磁炉内部有一个线圈，通入高频交变电流后，线圈周围产生高频交变磁场。当铁磁性锅具放在炉面上时，交变磁场穿过锅底，使锅底的磁通量不断变化。根据法拉第电磁感应定律 ε = −dΦ/dt，锅底会产生感应电动势，并形成闭合的感应电流，叫做涡流。涡流在锅底电阻上产生焦耳热，从而加热锅内食物。因为热量直接在锅底产生，所以加热效率高，而炉面本身温度不高。"],["p","这篇范文约 180 字，包含实例、规律名称、公式、机理和意义，符合四段结构。"],["h3","第12课常见错误对照"],["table",{"headers":["错误写法","问题"],"rows":[["只写「电磁炉用了电磁感应」","没有机理，拿不到机理分"],["写四个例子每个一句","每个都没展开"],["写相对论或光电效应","本卷范围是电磁学和波动光学，容易写错"],["不写公式或规律名称","规律分缺失"]],"widths":[4.5,5.5]}],["h3","原卷怎么问（第12课）"],["p","原卷第30题：「举出生活或者科技应用的一个实例，根据本学期所学的大学物理相关知识加以解释。」题目没有限定实例，所以选自己最熟、能写出公式的例子最稳。"],["h3","看看你会不会"],["q","用增透膜写一段约120字的综合应用答案。"],["ans","示例：相机镜头表面常呈现紫红色，这是因为表面镀了一层氟化镁增透膜。它利用薄膜干涉：光在膜的上、下表面分别反射，两束反射光在膜厚满足 e = λ/(4n) 时相位相反，相互抵消，反射光减弱，透射光增强，使进入镜头的光更多，成像更亮。这与本卷第29题计算增透膜最薄厚度是同一个原理。\n点评：这段话有实例（相机镜头）、规律（薄膜干涉）、公式（e = λ/(4n)）、机理（反射相消）和意义（成像更亮），四段齐全。"],["q","综合题评分大概看哪几块？"],["ans","一般看四块：**实例**是否具体真实；**物理规律**名称是否正确（如静电平衡、法拉第电磁感应定律、薄膜干涉）；**机理**是否讲清楚，最好出现公式或关键词；**实际意义**是否点到。每块都有分，所以只写一句「这是电磁感应」得分很低。"],["q","为什么不建议在综合题里同时写四个装置各一句？"],["ans","综合题 10 分主要看解释是否完整。四个装置各写一句，每个都只有实例名，没有机理，机理分拿不满。一个例子写透，把规律、公式、过程和意义都写出来，更容易拿到高分。"],["q","（补充）用静电屏蔽写三句话版。"],["ans","① 精密电子仪器常用金属外壳保护。② 金属外壳在外电场中达到静电平衡时，内部场强处处为零，外部电场线终止于导体表面。③ 因此壳内仪器不受外界静电场干扰，这就是静电屏蔽。三句话分别对应实例、机理和结论，再补充一句意义即可。"],["tip","应试笔记：四段模板；优选增透或屏蔽；150—250字；出现公式或定理名。"],["h3","补充说明 · 第12课"],["p","加厚精讲：综合题考查「知识迁移+表达」。阅卷速度快，结构清晰就能给分。四段模板等于给阅卷人导航。选材优先与本卷计算题联动（增透）或与导体平衡联动（屏蔽）。不要写近代物理。字数适中，公式至少出现一次。"]]},{"id":"r1","group":"round2","nav":"补1","title":"补1 · 选择题怎么稳拿30分","kicker":"真题补漏","sub":"15×2分 · 排除法 · 完整速查与干扰项分析","items":[["h3","得分规范（写具体）"],["p","选择题每题2分，通常对就满分、错就零分，**没有步骤分**。所以策略是：正确率第一，速度第二。建议整卷选择控制在25—30分钟内，拿不准的先标，计算完成后再回填。"],["bullets",["**抓关键词**：「距球面」「变化率」「成正比/反比」「以上都要」「垂直纸面向里/外」。","**先定性再定量**：方向题先画右手定则；比例题先写公式再代入。","**数量级验算**：库仑力常见几牛（7.2N）；磁力功0.24J不是2.4J；增透膜约100nm量级。","**排除绝对化**：带「一定处处」「总是同向」的选项多半错。"]],["h3","原卷15道选择：答案 + 为什么对 + 干扰项错在哪"],["table",{"headers":["题","答","正确理由（一步）","典型干扰"],"rows":[["1","A","F=k|q1q2|/r²=7.2N","漏平方→偏小"],["2","C","静电平衡等势，内=表面","误以为内电势为0"],["3","A","E≡0⇒通量0⇒q内=0","B混淆「通量0」与「点点E=0」"],["4","D","距球面R⇒r=2R，E=σ/(4ε0)","当成表面σ/ε0"],["5","D","正电荷向右，下方向里","方向画反选C"],["6","D","内∝r，外∝1/r","内外说反"],["7","B","h∝1/B，减B增螺距","增θ会减v∥"],["8","C","ε∝dΦ/dt","变化量≠变化率"],["9","A","W=2μB≈0.24J","漏2或漏π→2.4J"],["10","B","绕⊥B直径转，通量变","平移通量不变"],["11","D","相干三条件都要","只选频率"],["12","C","薄膜干涉","误选衍射/色散"],["13","B","Δx=λD/d，减小d","减小D反而变密"],["14","C","小缝后纹比缝宽","肥皂泡是干涉"],["15","B","缝窄→衍射角大","误以为角变小"]],"widths":[1,1,4,4]}],["h3","两道易错题精讲"],["p","**第4题**：务必把「距球面」翻译成到球心距离。导体球表面外侧紧贴处才是 σ/ε₀；离表面还有 R 的地方已经是 r=2R 的库仑场。"],["p","**第9题**：W=μB(cosθ₁−cosθ₂)，0→π 时差值为 2。μ=NIA，A=πR²，R用米。建议计算器算 0.075π 或记 π≈3.14 得 0.2355。"],["h3","15题分类记忆法"],["p","静电场1—4；磁场与感应5—10；光学11—15。先按类回忆公式，再进选项。选择题没有步骤分，但你草稿纸上仍应写出公式，避免口算失误——第1、9题尤其如此。"],["p","建议正确率目标：至少13/15（26分）。第4、9、13是区分度题，加厚练习过务必拿下。"],["h3","看看你会不会"],["q","第4题「距球面R处」离球心多远？E=?"],["ans","离球心 **2R**，因为「距球面 R」是从球面再向外 R，要加上球半径 R。总电量 q = 4πR²σ，球外 E = q/(4πε₀r²)。代入 r = 2R：E = 4πR²σ / (4πε₀·4R²) = **σ/(4ε₀)**，选 D。若误当成球面上，会得到 σ/ε₀，选 A，这正是最常见的错法。"],["q","第9题若漏掉因子2，约得多少？选项里有没有？"],["ans","若漏掉因子 2，相当于只用了 μB，得 0.025π × 1.5 = 0.0375π ≈ **0.118 J**，四个选项里没有这个数，所以漏因子 2 不会刚好落到某个选项上。选项 (B) 2.4 J 是正确值 0.24 J 的 10 倍，更可能来自半径单位或数量级错误，例如面积计算少除了 10。正确做法：从 θ = 0 转到 180°，cos0° − cos180° = 1 − (−1) = 2，所以 W = 2μB ≈ 0.24 J，选 A。"],["q","第8题为什么「变化量」不对？"],["ans","感应电动势 ε = |dΦ/dt|，取决于磁通量**变化的快慢**。例如磁通量都改变 0.04 Wb，用 0.2 s 完成时 ε 对应 0.2 Wb/s；用 0.1 s 完成时变化率加倍。所以只看变化量，无法确定电动势，「与变化量成正比」不对。正确说法是与磁通量的变化率成正比，选 C。"],["q","（补充）第13题若改用波长更大的光，间距如何变？"],["ans","条纹间距 Δx = λD/d，与波长 λ 成正比。波长更大，间距**变大**，条纹变疏。原题要让间距变大，选项里能做到的是减小两缝间距 d；如果题目改成「改用波长更大的光」，那也会使间距变大。"],["p","收束：选择题的本质是「识别模型+快速计算/判断」。把15题当15个小开关，每个开关对应一个公式或定义。开关练熟，30分就稳。"],["h3","补1专练：一道选择从头算到尾（带数字）"],["p","例（非原卷）：半径 R = 0.05 m 的导体球，表面电荷面密度 σ = 2×10⁻⁶ C/m²。求距球面 R 处的场强。"],["p","**第1步** 换算距离：距球面 R 处，离球心 r = 2R = 0.1 m。"],["p","**第2步** 方法一，用结论：E = σ/(4ε₀)。ε₀ = 8.85×10⁻¹²，4ε₀ = 3.54×10⁻¹¹，E = 2×10⁻⁶ / 3.54×10⁻¹¹ ≈ **5.65×10⁴ N/C**。"],["p","**第3步** 方法二，从库仑形式验算：q = 4πR²σ = 4π × 0.0025 × 2×10⁻⁶ = 6.28×10⁻⁸ C。E = kq/r² = 9×10⁹ × 6.28×10⁻⁸ / 0.01 = 565.5 / 0.01 ≈ 5.65×10⁴ N/C。两种方法一致。"],["p","**第4步** 如果误把距离当成 r = R = 0.05 m，会得到 4 倍的结果 2.26×10⁵ N/C，也就是 σ/ε₀。选择题里这种错误会直接落到干扰项上。"],["h3","补1：选择题检查三件事"],["table",{"headers":["检查什么","具体做法","对应原卷"],"rows":[["距离从哪里量","看到「距球面」先加一个半径","第4题"],["平方和因子","r² 有没有平方；0→180° 有没有乘 2","第1题、第9题"],["单位","cm 换 m，半径平方前先换","第9题半径 5 cm"],["方向","先定电流方向，再定上下位置","第5题"],["变化方向","把选项代入公式看结果升降","第7题、第13题、第15题"]],"widths":[2.5,4.5,3]}],["h3","补充说明 · 补1"],["p","补1加厚：选择题提分最快的方式是「错题分类本」。把错题分成计算失误/概念陷阱/看错题设三类，每周回顾。15题中保证基础题全对，难题（4、9、13）专门练。考试时对不确定题先蒙一个并标记，全部做完再回看，避免卡死。"]]},{"id":"r2","group":"round2","nav":"补2","title":"补2 · 判断题怎么稳拿20分","kicker":"真题补漏","sub":"10×2分 · 绝对化措辞 · 逐题理由","items":[["h3","得分规范"],["p","判断题每题2分。命题人最爱设「听起来很对」的绝对句。训练方法：看见「一定」「总是」「任意」「因为……」就放慢，用定义反驳。"],["h3","原卷10道判断完整理由"],["table",{"headers":["题","对错","完整理由"],"rows":[["16","对","电势差U=∫E·dl，与零势点选取无关；零点只整体平移电势值"],["17","错","V是标量势，E与V的梯度相关；V=0处E不必为0（零点人为）"],["18","错","内部E=0是自由电荷重排至静电平衡的结果，不是「因为没电荷」"],["19","错","磁感线是闭合曲线；磁体外部N→S，内部继续S→N，并不终止"],["20","错","「单位面积磁通」即法向磁通密度，一般随位置变化"],["21","错","洛伦兹力F=q v×B，静止v=0则F=0"],["22","错","双缝：Δ=mλ为明纹；暗纹条件为(m+1/2)λ（反射条件相同时）"],["23","对","白光中央各波长光程差均为0→白色；两侧不同λ错开→彩色"],["24","对","牛顿环由空气膜上下表面反射分光强，属分振幅干涉"],["25","对","衍射体现波动性，波可绕过障碍继续传播"]],"widths":[1,1.2,7.8]}],["note","第18、20题字迹已与放大图核对：第18题为「是因为导体内部没有电荷」；第20题为「任意位置处单位面积磁通量相同」。二者均错。"],["h3","三句话防坑"],["bullets",["电：等势不一定零场；零场不一定零势。","磁：线闭合；静止电荷不受磁力。","光：mλ多半是明；肥皂泡干涉；牛顿环分振幅。"]],["h3","逐题「改写成正确说法」训练"],["p","把错题改成对的句子，记忆更牢："],["bullets",["17改：电势为零的点，电场强度**不一定**为零。","18改：导体内部E=0，是因为自由电荷重排使合场强为零。","19改：磁感线是闭合曲线，并不在磁极终止。","20改：磁场中不同位置的磁通密度一般不同。","21改：稳恒磁场对**运动**电荷才有力（静止无力）。","22改：光程差等于波长整数倍时出现**明**条纹。"]],["p","考场若不确定，先问自己：这句话有没有「绝对化」？有没有把「通量」和「场强逐点」混了？有没有把干涉明暗条件记反？"],["h3","10题快速扫描口诀"],["p","对对错错错，错错对对对——对应16—25的对错序列：对、错、错、错、错、错、错、对、对、对。考前用这句口诀自检（但真正答题仍要逐题想理由，防止口诀记串）。"],["p","错题集中在17—22，全是概念陷阱；23—25相对直给。把17—22理由背熟，判断题20分可稳。"],["h3","判断题考场策略（再加一层）"],["p","先快速标出「绝对化」题：带一定、总是、任意、因为。这类题正确率往往低于「描述性」题。17—22几乎全是绝对化。你可以用2分钟只打这6题，再回头做16、23—25。"],["p","每道错题在错题本里写一句「正确改写」，比只看「错」有效。例如第22题改写为：「光程差等于波长整数倍时出现明条纹。」考前只看你的改写句。"],["h3","和选择的交叉验证"],["p","判断17（V=0⇏E=0）与选择2（等势≠零势）是同一知识簇。判断18与选择2、计算26的「导体/球面内部」相连。判断21与洛伦兹力公式相连。打通后，50分的选择判断会互相提醒。"],["h3","看看你会不会"],["q","电势为零的点场强一定为零？"],["ans","**错**，这是原卷第17题。电势零点可以人为选取，V = 0 只表示该点与零势点的电势差为零。场强由电势的空间变化率决定，与电势数值无关。反例：等量异号电荷连线中点，取无穷远为零时 V = 0，但两电荷在该点场强同向，E ≠ 0。"],["q","磁感线从N出发终止于S？"],["ans","**错**，这是原卷第19题。磁感线是闭合曲线。磁体外部从 N 极到 S 极，磁体内部从 S 极回到 N 极，不会在磁极处终止。「有起点和终点」是电场线的特点，不能套到磁场上。"],["q","光程差等于波长整数倍出现暗纹？"],["ans","**错**，这是原卷第22题。光程差等于波长整数倍 mλ 时，两束光同相，叠加加强，是**明纹**。暗纹对应光程差为半波长奇数倍 (2m+1)λ/2，两束光反相，相互抵消。"],["q","（补充）「感应电动势只存在于闭合回路」对吗？"],["ans","**错**。一段导体在磁场中运动时，导体中的自由电荷受洛伦兹力移动，两端出现电势差，这就是动生电动势，即使导体没有构成闭合回路也存在。只有要形成持续的感应**电流**，才需要闭合回路。所以「只存在于闭合回路」把电动势和电流混为一谈了。"],["p","收束：判断题的本质是「找绝对化漏洞」。把错误命题改写成正确命题，等于自己在出题。10题20分，改写六句关键错句就能守住。"],["h3","补2专练：把错句改成对句（原卷判断）"],["table",{"headers":["原卷错句","错在哪里","改成正确说法"],"rows":[["17 电势为零的点场强一定为零","零点可任选，场强看电势变化快慢","电势为零的点，场强不一定为零"],["18 导体内部 E=0 是因为内部没有电荷","因果错，应是电荷重排抵消","导体内部 E=0 是因为自由电荷重新分布，使内部合场强为零"],["19 磁感线从 N 极出发终止于 S 极","磁感线闭合","磁感线是闭合曲线，外部由 N 到 S，内部由 S 回到 N"],["20 任意位置单位面积磁通量相同","B 随位置变化","单位面积磁通量与该处 B 有关，一般随位置变化"],["21 磁场对静止电荷有力","洛伦兹力含速度","稳恒磁场对静止电荷没有力的作用"],["22 光程差为波长整数倍出现暗纹","明暗说反","光程差为波长整数倍时出现明条纹"]],"widths":[3.5,3,4.5]}],["p","判断题每题 2 分，没有步骤分。做题时先找句子里的绝对词和因果词：「一定」「任意」「因为」。第17题有「一定」，第20题有「任意」，第18题有「因为」，这三处都值得多看一眼。但有绝对词不一定错，例如第16题说「任意两点」，结论是对的，所以最终仍要看物理内容。"],["p","数字例子帮助记第20题：无限长直导线通电流 I = 2 A，距导线 0.1 m 处 B = μ₀I/(2πr) = 4×10⁻⁷ / 0.1 = 4×10⁻⁶ T；距导线 0.2 m 处 B = 2×10⁻⁶ T。同样大小的一小块面积，放在两个位置，磁通量相差一倍，所以「任意位置单位面积磁通量相同」不成立。"],["h3","补充说明 · 补2"],["p","补2加厚：判断题建议答完后用「改写句」快速复核。把所有「错」题的正确表述在草稿纸列成清单。口诀「对错错错错错错对对对」仅作自检，仍要逐题想。字迹不清题（18、20）以本站核对为准。"]]},{"id":"r3","group":"round2","nav":"补3","title":"补3 · 计算题40分怎么拿满","kicker":"真题补漏","sub":"每题10分 · 评分点 · 四道题地图","items":[["h3","阅卷给分常见切法（按10分题）"],["bullets",["**指出用什么定理/公式**（约2分）：高斯定理、安培环路、动生ε、增透条件。","**对称性 + 高斯面/环路选取说明**（约2分）。","**分区列式与求解过程**（约4分）：如 r<R 与 r>R 分开写。","**结果 + 方向/单位意识**（约2分）：大小表达式与方向文字。"]],["p","即使最后数字错了，公式和分区写对也能拿大头步骤分。千万不要只写一个光秃秃的答案。"],["h3","四道原卷计算题地图"],["table",{"headers":["题","考点","关键结果","易丢分点"],"rows":[["26","高斯·带电球面","内0；外q/(4πε0 r²)","不写高斯面；不分区"],["27","安培·载流圆柱","内μ0Ir/(2πR²)；外μ0I/(2πr)","I_穿比例写错"],["28","动生转棒","ε=½BωL²（按图）；OCA同","忽略方向；图文不分"],["29","增透膜","e=λ/(4n2)≈99.6nm","半波损失判断错"]],"widths":[1,2.5,3.5,3]}],["h3","答题时间分配建议"],["p","四道计算建议共50—60分钟。第26、27题套路固定，尽量25分钟内拿下；第28题注意图文说明；第29题计算短但半波损失要写清楚。"],["h3","四道题的「第一句话」背下来"],["bullets",["26：具有球对称性，取同心球面为高斯面。","27：具有轴对称性，取同轴圆为安培环路。","28：按图OA=L，取微元de=Bωr dr积分。","29：两反射均有半波损失，最薄e=λ/(4n2)。"]],["p","考试紧张时，先把第一句话写上，后面积分自然接得上。这四句就是40分的开门钥匙。"],["h3","常见扣分场景"],["p","只给出最终E=…不写r<R；安培环路不写I_穿比例；第28题不写方向；第29题不写半波损失判断——每一项都可能扣2分左右，四道题加起来很伤。"],["h3","把10分拆开盯"],["p","假设阅卷：定理2分、面/环路2分、过程4分、结果方向2分。你即使积分算错，前6分仍可能拿到。所以「空着算不出就不写」是最亏的策略。"],["p","四道题目标：26、27各≥8分，28、29各≥7分，合计≥30分，再加选择判断，及格线很稳；冲高分则四道都按满分步骤写。"],["h3","四道计算的「得分点清单」可勾选"],["p","**26**：□球对称 □同心高斯面 □r<R⇒E=0 □r>R⇒q/(4πε0r²) □方向"],["p","**27**：□轴对称 □圆形安培环路 □I_穿面积比 □内μ0Ir/(2πR²) □外μ0I/(2πr) □方向"],["p","**28**：□按图半径L □de=Bωr dr □ε=½BωL² □A端高势 □OCA路径无关 □图文说明一句"],["p","**29**：□光路三层 □半波损失两边都有 □e=λ/(4n2) □数值99.6nm □单位"],["p","考场写完每题用30秒对照此清单打勾，缺什么补什么，这是冲高分的实用动作。"],["h3","看看你会不会"],["q","第26题球内场强？依据？"],["ans","均匀带电**球面**内部场强 **E = 0**。依据：在球内取同心球面作高斯面，高斯面内没有电荷，q_内 = 0，由 E·4πr² = 0 得 E = 0。答题时要写「r < R」这一分区和「高斯面内无电荷」这一理由，不能只写结果。注意：如果是均匀带电**球体**，内部 E 不为零，而是 ρr/(3ε₀)。"],["q","第27题内部B公式？"],["ans","内部 r < R：**B = μ₀Ir/(2πR²)**。由安培环路定理 B·2πr = μ₀I_穿，内部环路包围的电流按面积比 I_穿 = I·r²/R²，代入后 r² 约去一个 r，得到与 r 成正比的结果。"],["q","计算题只写最终表达式不写高斯面，可能丢哪类分？"],["ans","可能丢掉**对称性分析、高斯面（或安培环路）的选取、定理表达式**这几类过程分。计算题按步骤给分，阅卷要看到你为什么能把积分化成 E·4πr² 或 B·2πr。即使最后结果对，过程缺失也会扣分；结果错了但过程对，仍能拿到前面的步骤分。所以先写「由对称性……取……」，再写定理。"],["q","（补充）第29题若写成e=λ/(2n)通常错在哪？"],["ans","通常错在**半波损失的判断**。原卷第29题中，空气→膜、膜→玻璃两次反射都是从光疏到光密，都有半波损失，相对额外相位差为零，反射相消条件是 2ne = λ/2，最薄 e = λ/(4n)。若误以为只有一次反射有半波损失，就会把条件改成 2ne = λ，得到 e = λ/(2n)，结果大约 199 nm，偏大一倍。"],["p","收束：计算题的本质是「可给分的过程」。阅卷按点给分，空着零分，写了定理就有分。用得分点清单把40分拆成可执行动作。"],["h3","补3专练：第26题换一个数字"],["p","例（非原卷）：均匀带电球面半径 R = 0.3 m，带电量 q = 6×10⁻⁸ C。求 r = 0.2 m 和 r = 0.6 m 处的场强。"],["p","**r = 0.2 m < R**：同心高斯面内没有电荷，E = **0**。"],["p","**r = 0.6 m > R**：E = kq/r² = 9×10⁹ × 6×10⁻⁸ / 0.36 = 540 / 0.36 = **1500 N/C**，方向沿径向向外（q > 0）。"],["p","答题时写成两段：「当 r < R 时……E = 0；当 r > R 时……E = q/(4πε₀r²)」。如果题目只给字母，就不要代数字，保留表达式。"],["h3","补3专练：第27题换一个数字"],["p","例（非原卷）：圆柱半径 R = 1 cm，电流 I = 5 A 均匀分布。求 r = 0.5 cm 处的 B。"],["p","r = 0.005 m < R = 0.01 m，用内部公式 B = μ₀Ir/(2πR²) = 4π×10⁻⁷ × 5 × 0.005 / (2π × 10⁻⁴) = 3.14×10⁻⁸ / 6.28×10⁻⁴ = **5.0×10⁻⁵ T**。"],["p","如果误用外部公式，会得到 μ₀I/(2πr) = 2×10⁻⁶ / 0.005 = 2.0×10⁻⁴ T，大了 4 倍。所以先判断点在内部还是外部，再选公式。"],["h3","补充说明 · 补3"],["p","补3加厚：计算题提分=步骤模板化。把四道题的「第一句话」背到能默写。用得分点清单考场自检。时间分配上26、27快刀，28、29留足半波与图文说明。"]]},{"id":"r4","group":"round2","nav":"补4","title":"补4 · 综合应用10分模板与范例","kicker":"真题补漏","sub":"结构分 · 四个完整范例 · 评分点","items":[["h3","得分规范"],["p","综合应用题10分，重「写透一个」而不是「点名四个」。建议结构固定为四段：实例 → 规律 → 机理 → 意义。字数150—250字较稳。"],["h3","完整范例A：增透膜（与第29题联动）"],["p","相机/眼镜镜头常呈紫红或暗蓝，是因为表面镀了氟化镁等增透膜。它利用薄膜干涉：上下表面反射光在满足 e=λ/(4n) 的最薄厚度时反射相消，从而减少反射、增加透射，使成像更亮。本卷第29题正是计算该厚度。这一应用把波动光学的干涉条件落到了工程参数上。"],["h3","完整范例B：静电屏蔽"],["p","精密电子仪器常用金属壳封装。当壳处于静电平衡时，导体内部（含空腔无电荷情形下的腔内）场强为零，外部静电场的电场线终止于导体表面，壳内器件不受外界静电场干扰，这就是静电屏蔽。依据是导体静电平衡的基本性质（内部E=0、电荷分布在表面）。"],["h3","完整范例C：电磁炉"],["p","电磁炉底板下的线圈通交变电流，产生交变磁场；磁力线穿过锅底，使锅底等效回路磁通量变化，产生感应电动势与涡流，涡流的焦耳热加热食物。原理是法拉第电磁感应定律 ε=−dΦ/dt，把电磁学与热学应用串起来。"],["h3","完整范例D：感应式刷卡/NFC（简述）"],["p","读写器线圈中的交变电流产生交变磁场，卡片线圈感应出电动势为芯片供电并回传信号。要点仍是「变化的磁场 → 感应电动势」。"],["tip","考场上选A或B或C之一写完整即可。写完检查：有没有出现至少一个公式或定理名称。"],["h3","150字段落计时练习"],["p","给自己3分钟，不看答案写完范例A或B。写完对照：有没有实例名、定理名、机理句、意义句？缺哪句补哪句。综合题10分往往就在这四句是否齐全。"],["p","字数太短（<80字）很难拿满；太长（>300字）容易写乱。瞄准180字左右最稳。"],["h3","范例字数自检表"],["table",{"headers":["段落","应有内容","缺了会怎样"],"rows":[["实例","具体装置名","不像应用题"],["规律","定理/效应名","机理悬空"],["机理","公式或关键词","只剩空话"],["意义","一句用途","收不住"]],"widths":[2,4,4]}],["h3","完整范例再给一篇（涡流刹车/电磁炉深化）"],["p","地铁或过山车的涡流刹车、家用电磁炉，都用到「变化磁场→感应电流→焦耳热或安培力」。以电磁炉为例：交变电流产生交变磁场，锅底导体磁通量变化产生涡流，涡流在电阻上发热煮食物。写作时点出法拉第定律 ε=−dΦ/dt，并说明涡流是闭合感应电流。不要只写「电磁加热」四个字。"],["p","若担心与第29题重复，就写静电屏蔽：金属壳、E=0、电场线终止表面、保护内部。两套范例都会背，考场选字数顺的那套。"],["h3","看看你会不会"],["q","按四段结构，用静电屏蔽列提纲（每段一句）。"],["ans","① **实例**：精密电子仪器或手机信号测试用的金属屏蔽盒。② **规律**：导体的静电平衡。③ **机理**：金属外壳在外电场中达到静电平衡时，自由电荷重新分布，使导体内部（包括空腔）场强处处为零；外部电场线终止于外壳表面。④ **意义**：壳内仪器不受外界静电场干扰，测量更准确。四段各有得分点，提纲写全后再扩成 150—200 字。"],["q","综合题只写「这是电磁感应」一句话，大概会怎样？"],["ans","只能拿到很少的分。阅卷大致看实例、规律、机理、意义四块。「这是电磁感应」最多点到规律名称，没有具体实例的过程，没有写出磁通量变化、感应电动势等机理，也没有说明用途。结果通常是低分。应至少写出「交变电流→交变磁场→磁通量变化→感应电动势」这条链。"],["q","为什么增透膜范例容易拿分？"],["ans","因为它和原卷第29题是同一个知识点，公式 e = λ/(4n) 具体，半波损失的判断也有据可查，阅卷时容易对应到得分点。而且可以写出「反射相消、透射增强」的机理和「镜头成像更亮」的意义，四段都好写。前提是你确实理解第29题，否则容易把半波损失写错。"],["q","（补充）磁悬浮写两句版注意什么？"],["ans","要写清**力的来源**：磁悬浮列车依靠电磁铁与轨道之间的磁场力（吸引或排斥）使车体悬浮，减小摩擦。注意不要把重点写成控制系统、传感器等工程细节，那些不是本学期物理规律。两句话可以是：「磁悬浮列车利用电磁铁产生的磁场力，使车体悬浮在轨道上方。」「悬浮后车体与轨道不直接接触，摩擦大大减小，所以能高速运行。」"],["p","收束：综合题的本质是「结构化表达」。四段模板让10分变成填空题。与第29题联动能减少临场选材时间。"],["h3","补4专练：一篇静电屏蔽范文（约170字）"],["p","精密电子仪器常常装在金属外壳里，或者放在金属网罩中，这是静电屏蔽的应用。把金属外壳放在外电场中，外壳里的自由电子会在电场作用下移动，重新分布在外壳表面。达到静电平衡后，这些感应电荷产生的附加电场与外电场在导体内部（包括空腔）相互抵消，壳内场强处处为零。外部电场线只能终止在外壳的外表面，无法进入壳内。因此，壳内的仪器不会受到外界静电场的干扰，测量结果更稳定可靠。依据是导体静电平衡时内部场强为零、净电荷分布在表面。"],["p","对照四段：实例是金属外壳里的仪器；规律是静电平衡；机理是感应电荷的附加电场抵消外电场；意义是抗干扰。写完后数一数这四块是否都在。"],["h3","补4：综合题常见写法问题"],["table",{"headers":["写法","问题","改法"],"rows":[["只写现象，不写规律名","规律分缺失","点名「薄膜干涉」「法拉第电磁感应定律」等"],["写了公式但没说条件","可能把半波损失写错","增透膜要说明两次反射半波损失相同"],["例子与本学期无关","无法对应所学知识","选电磁学或波动光学的例子"],["写得太长、重复","阅卷抓不到要点","控制在 150—220 字，一段一个要点"]],"widths":[3,3,4]}],["h3","补充说明 · 补4"],["p","补4加厚：综合题考前只背两篇范文（增透、屏蔽），考场默写一篇。控制180字。写完检查四段是否齐全。"]]},{"id":"r5","group":"round2","nav":"补5","title":"补5 · 易混对比总表与补充小测","kicker":"真题补漏","sub":"电场vs磁场 · 干涉vs衍射 · 加练","items":[["h3","核心对比"],["table",{"headers":["对比项","要点","考试用法"],"rows":[["E对电荷 vs B对电荷","电场对静止电荷有力；磁场只对运动电荷有力","判断第21题"],["电通 vs 磁通","电通可有源（电荷）；磁感线闭合无磁荷","判断第19题"],["导体内部E vs 电势","E=0但电势可非零（等势）","选择第2、判断17/18"],["干涉 vs 衍射","干涉：相干叠加；衍射：遇孔/障展开","选择12 vs 14"],["分波前 vs 分振幅","双缝近似分波前；薄膜/牛顿环分振幅","判断24"],["变化量 vs 变化率","法拉第要dΦ/dt","选择第8题"],["距球心R vs 距球面R","后者到球心2R","选择第4题"]],"widths":[2.8,4,3.2]}],["h3","一分钟自检口诀串"],["p","内零场、通体等势；柱内正比外反比；螺距看平行、转棒半BωL²；相干三同、增透λ/4n；mλ明纹、磁线闭合、静止无磁力。"],["h3","补充练习（非原卷）"],["h3","用原卷题号串起来复习"],["p","电场坑：2、3、4、16、17、18、26。磁场坑：5、6、7、9、19、20、21、27。感应：8、10、28。光学：11—15、22—25、29。综合：30。按这条线索回刷，比随机刷题更接近「通过并冲高分」。"],["q","（非原卷）说「高斯面内电荷代数和为零则面上处处E=0」对吗？"],["ans","**错**。高斯定理只联系总通量和面内净电荷。面内电荷代数和为零，推出的是穿过高斯面的总通量为零，可能是电场线有进有出。高斯面外的电荷就能在面上产生不为零的电场。只有在特定对称情况下，才能由通量为零进一步判断 E 为零。"],["q","（非原卷）白光牛顿环中心反射通常亮还是暗？为何？"],["ans","通常是**暗斑**。反射光牛顿环中，空气膜下表面（平板玻璃上表面）的反射有半波损失，上表面的反射没有，两束反射光有额外的半波相位差。中心处空气膜厚度近似为零，光程差近似为零，两束光因半波差而反相，相互抵消，所以是暗斑。"],["q","（非原卷）线圈在匀强B中绕平行于B的直径转动，通量变吗？"],["ans","磁通量**不变**。绕平行于 B 的直径转动时，线圈平面法线与 B 的夹角保持不变，Φ = BAcosθ 不变，所以没有感应电动势，也没有感应电流。这对应原卷第10题的 (D)。若转轴垂直于 B，夹角会改变，通量改变，才会产生感应电流。"],["q","（非原卷）螺距公式中θ增大（0到90），h如何变？"],["ans","θ 增大（0 到 90° 之间）时，cosθ 减小，平行分量 v∥ = v cosθ 减小。螺距 h = v cosθ·T，周期 T 不变，所以螺距**减小**。θ = 90° 时螺距为零，轨迹变成圆周。"],["q","（非原卷）增透膜n变大，最薄e如何变？"],["ans","最薄厚度 e = λ/(4n)，与膜的折射率 n 成反比。n 变大，e **变小**。原因是光在膜中的波长 λ/n 变短，达到相消所需的几何厚度也随之变小。"],["h3","易混对：增透 vs 肥皂膜反射加强"],["p","镜头增透：两反射半波损失相同→最薄e=λ/(4n)使反射相消。肥皂膜在空气中：通常上有下无半波损失→反射加强最薄也可能是e=λ/(4n)，但物理图像（哪一束有半波）不同，叙述不能照抄「都有半波损失」。考试若给出发射加强/减弱条件，先画界面再判断。"],["h3","一张总表：原卷题号→先修课→补漏"],["table",{"headers":["题号段","先修课","补漏"],"rows":[["1—4,16—18,26","1—3课","补1、补2、补3"],["5—7,9,19—21,27","4—7课","补1、补5"],["8,10,28","8—9课","补3"],["11—15,22—25,29","10—11课","补1、补5"],["30","12课","补4"]],"widths":[3,3.5,3.5]}],["p","复习不要平均用力：计算四题+判断17—22+选择4、9、13是优先打击目标。"],["h3","最后提醒"],["p","易混表不是用来「看一遍就过」的，而是做题碰到坑时回来定位。建议把本表和公式模板一起打印或手抄。到此，补漏五节应能支撑你把原卷概念题从「蒙」变成「有理由地选」。"],["p","收束：易混表的本质是「减少相似概念互相污染」。考前两天每天看一遍，考试中若犹豫，优先相信表上的对比句。"],["h3","补5专练：四组最容易混的对比，各配一个数"],["table",{"headers":["对比","左边","右边","数字例子"],"rows":[["球面内 vs 球体内部","均匀带电球面内 E = 0","均匀带电球体内 E = ρr/(3ε₀)","球体 ρ 给定时，内部 E 随 r 增大"],["转棒 vs 平动棒","ε = ½BωL²","ε = BLv","末端速度相同时，转棒电动势是平动棒的一半"],["增透膜 vs 肥皂膜反射加强","两次反射半波损失相同，e = λ/(4n)","只有一次有半波损失，反射加强最薄也是 e = λ/(4n)","550 nm、n=1.38 得 99.6 nm；600 nm、n=1.33 得 112.8 nm"],["变化量 vs 变化率","ΔΦ 是改变了多少","dΦ/dt 是变得多快","0.04 Wb 用 0.2 s，变化率 0.2 Wb/s"]],"widths":[2.5,3,3.5,3.5]}],["p","增透膜和肥皂膜反射加强的最薄厚度都可能写成 λ/(4n)，但一个是反射**相消**，一个是反射**加强**，原因是半波损失的组合不同。答题时先判断半波损失，再写条件，不要只背结果。"],["p","转棒和平动棒的关系可以用数字看：棒长 0.5 m，ω = 20 rad/s，末端速度 ωL = 10 m/s。平动且速度都是 10 m/s 时，ε = BLv；转动时各点速度平均只有末端的一半，所以 ε 是平动的一半。"],["h3","补充说明 · 补5"],["p","补5加厚：易混表每天早晚各一分钟。把「距球面 vs 距球心」「变化量 vs 变化率」「干涉 vs 衍射」「转棒 vs 平动棒」四组作为必考对比。"]]},{"id":"p1","group":"papers","nav":"套卷一","title":"套卷一 · 原卷完整版（选择+判断）","kicker":"真题套卷","sub":"15选择+10判断 ｜ 出自「大物下26年1月_01.pdf」 ｜ 完整步骤","items":[["p","本卷选择+判断共50分，是「通过」的基本盘。下面每题答案都写了完整理由：选择题说明为什么对、错项错在哪；判断题给出可写在草稿纸上的反驳句。出自「大物下26年1月_01.pdf」。建议限时40分钟闭卷做完再展开。"],["tip","得分方法：选择靠关键词+公式验算；判断遇「一定/总是/因为」放慢。做完立刻把错题丢进刷题模式标「还不熟」。"],["h3","一、选择题（每小题2分，共30分）"],["q","1. 两个点电荷，电荷量分别为 2×10^-6 C 和 4×10^-6 C，相距 0.1 m。它们之间的静电力大小是（　）（已知静电力常量为 9×10^9 N·m^2/C^2）\n(A) 7.2 N　(B) 3.6 N　(C) 1.8 N　(D) 0.9 N"],["ans","选 A，7.2 N。\n**为什么**：库仑定律 F = k|q₁q₂|/r²。先算电荷乘积：2×10⁻⁶ × 4×10⁻⁶ = 8×10⁻¹² C²。乘 k：9×10⁹ × 8×10⁻¹² = 7.2×10⁻²。距离 r = 0.1 m，r² = 0.01 m²。所以 F = 7.2×10⁻² / 0.01 = **7.2 N**。两个电荷同号，这是排斥力，但题目问的是大小。\n**干扰项**：(B) 3.6 N 是把结果除以 2 得到的，例如误把其中一个电荷量当成一半，或把 r² 算错；(C) 1.8 N 相当于结果除以 4，常见于把 0.1² 误算成 0.04，或漏掉数量级；(D) 0.9 N 相当于除以 8。另外如果忘记平方，用 r 而不是 r²，会得到 0.72 N，不在选项里，说明四个选项都是「平方算对、系数或指数出错」一类的干扰。"],["q","2. 在电场中的导体内部的（　）\n(A) 电场和电势均为零　(B) 电场不为零，电势为零　(C) 电势和表面电势相等　(D) 电势低于表面电势"],["ans","选 C。\n**为什么**：导体放进电场后，自由电荷在电场作用下重新分布，直到导体内部合场强处处为零，这时叫静电平衡。内部 E = 0，意味着沿导体内部从一点移到另一点，电场力不做功，所以两点电势相等。整个导体（包括表面）是一个**等势体**，内部电势等于表面电势。\n**干扰项**：(A)「电场和电势均为零」前半句对，后半句错。电势的零点可以人为选取，内部电势只是与表面相等，不一定是零；(B)「电场不为零」与静电平衡矛盾，「电势为零」也把零点当成了必然；(D)「电势低于表面电势」与等势体矛盾，内部和表面电势相等，没有高低之分。"],["q","3. 下列说法中正确的是（　）\n(A) 若高斯面上的电场强度处处为零，则该面内必定没有净电荷\n(B) 若高斯面内没有电荷，则该面上的电场强度必定处处为零\n(C) 若高斯面上的电场强度处处不为零，则该面内必定有电荷\n(D) 若高斯面内有电荷，则该面上的电场强度必定处处不为零"],["ans","选 A。\n**为什么**：高斯定理说，穿过闭合高斯面的电通量等于面内净电荷除以 ε₀，即 ∮E·dA = q_内/ε₀。如果高斯面上 E 处处为零，那么每一小块面积上的通量都是零，总通量就是零，于是 q_内 = 0，面内必定没有净电荷。\n**干扰项**：(B) 面内没有电荷只能推出**总通量**为零。总通量为零可以是「有进有出」：高斯面外的电荷在面上产生电场，电场线从一侧进入、从另一侧穿出，通量抵消，但面上各点 E 并不为零。所以「必定处处为零」错；(C) 高斯面上 E 处处不为零，不代表面内有电荷。例如一个均匀外电场中放一个空的高斯面，面上 E 不为零，面内却没有电荷，电场线穿进又穿出；(D) 面内有电荷，面上某些点的 E 仍可能为零，例如面内正负电荷分布使某些位置的场相互抵消，「必定处处不为零」太绝对。"],["q","4. 一半径为 R 的导体球表面的面电荷密度为 σ，则在距球面 R 处的电场强度为（　）\n(A) σ/ε0　(B) σ/2ε0　(C) σ/8ε0　(D) σ/4ε0"],["ans","选 D，σ/(4ε₀)。\n**为什么**：题目说「距球面 R 处」，意思是从球面再往外 R，所以这一点到**球心**的距离是 r = R + R = 2R。导体球电荷分布在表面，总电量 q = 4πR²σ。球外电场与电荷集中在球心的点电荷相同：E = q/(4πε₀r²) = 4πR²σ / (4πε₀ × (2R)²) = 4πR²σ / (16πR²ε₀) = **σ/(4ε₀)**。\n**干扰项**：(A) σ/ε₀ 是紧贴导体表面外侧的场强，即 r = R 处：q/(4πε₀R²) = 4πR²σ/(4πε₀R²) = σ/ε₀。这是把「距球面 R」误读成「在球面上」的结果；(B) σ/(2ε₀) 是无限大均匀带电平面附近的场强形式，与本题球面对不上；(C) σ/(8ε₀) 相当于把距离取成了更大的值，或者分母多乘了 2。关键一步是先把「距球面」换算成「距球心」。"],["q","5. 一束带正电的粒子流水平向右运动，它在其正下方某点 P 产生的磁场方向是（　）\n(A) 竖直向上　(B) 竖直向下　(C) 垂直纸面向外　(D) 垂直纸面向里"],["ans","选 D，垂直纸面向里。\n**为什么**：带正电的粒子流向右运动，相当于一股向右的电流。直线电流的磁场是围绕电流的同心圆。用右手螺旋定则：右手拇指指向电流方向（向右），四指环绕的方向就是磁场方向。站在电流的正下方看，四指是从纸外穿向纸内，所以 P 点磁场**垂直纸面向里**。\n**干扰项**：(A) 竖直向上、(B) 竖直向下都错，因为直线电流的磁场不沿竖直方向，而是绕着电流转；在正下方，磁场方向垂直于纸面；(C) 垂直纸面向外是把环绕方向判断反了。如果把 P 点改到粒子流的正上方，答案才是垂直纸面向外。"],["q","6. 无限长直圆柱体的横截面半径为 R，载流为 I，下列关于距轴线 r 处的磁感应强度 B 的大小说法中正确的是（　）\n(A) 内、外部磁感应强度 B 都与 r 成正比\n(B) 内部磁感应强度 B 与 r 成反比，外部磁感应强度 B 与 r 成正比\n(C) 内外部磁感应强度 B 都与 r 成反比\n(D) 内部磁感应强度 B 与 r 成正比，外部磁感应强度 B 与 r 成反比"],["ans","选 D。\n**为什么**：用安培环路定理 ∮B·dl = μ₀I_穿，取圆心在轴线上、半径为 r 的圆作环路。\n内部 r < R：环路只包围一部分电流，按面积比 I_穿 = I·r²/R²，得 B = μ₀Ir/(2πR²)，所以 B 与 r **成正比**。\n外部 r > R：环路包围全部电流 I_穿 = I，得 B = μ₀I/(2πr)，所以 B 与 r **成反比**。\n**干扰项**：(A) 说内外都成正比，外部错了；(B) 把内外关系完全说反；(C) 说内外都成反比，内部错了。记住口诀：圆柱里面 B 随 r 增大，外面 B 随 r 减小，表面最大。"],["q","7. 质量为 m、电量为 q 的粒子，以速率 v 与均匀磁场 B 成 θ 角射入磁场，轨迹为一螺旋线，若要增大螺距，则应（　）\n(A) 增大磁感应强度 B　(B) 减小磁感应强度 B　(C) 增大 θ 角　(D) 减小速率 v"],["ans","选 B，减小磁感应强度 B。\n**为什么**：螺距 h = v∥·T = v cosθ · 2πm/(qB)。要增大 h，可以增大平行分量 v cosθ，或增大周期 T。周期 T = 2πm/(qB) 与 B 成反比，减小 B，周期变长，一个周期内沿磁场方向走得更远，螺距增大。\n**干扰项**：(A) 增大 B 使周期变短，螺距减小，方向相反；(C) 增大 θ（θ 在 0 到 90° 之间）使 cosθ 变小，平行分量变小，螺距减小；(D) 减小速率 v 使平行分量也变小，螺距减小。逐个代入公式看 h 是变大还是变小，比凭印象可靠。"],["q","8. 关于法拉第电磁感应定律，以下说法正确的是（　）\n(A) 闭合回路中感应电动势的大小，与穿过回路的磁通量的变化量成正比\n(B) 闭合回路中感应电动势的大小，与穿过回路的磁通量成正比\n(C) 闭合回路中感应电动势的大小，与穿过回路的磁通量的变化率成正比\n(D) 感应电流的方向，总是与引起它的原磁场方向相同"],["ans","选 C。\n**为什么**：法拉第电磁感应定律 ε = −dΦ/dt，单匝回路中感应电动势的大小等于磁通量对时间的变化率。变化得越快，电动势越大。\n**干扰项**：(A)「与变化量成正比」不对。同样的变化量，如果用的时间不同，变化率就不同，电动势也不同；(B)「与磁通量成正比」不对。磁通量很大但保持不变时，没有感应电动势；(D) 感应电流的方向由楞次定律决定：感应电流的磁场总是**反抗**引起它的磁通量变化，而不是总与原磁场同向。磁通量减小时，感应电流的磁场与原磁场同向；磁通量增大时，与原磁场反向。"],["q","9. 一个 100 匝的圆形线圈，半径为 5 cm，通过电流为 0.1 A，当线圈在 1.5 T 的磁场中从 θ=0 的位置转到 180°（θ 为磁场方向和线圈磁矩方向的夹角）时磁力做功为（　）\n(A) 0.24 J　(B) 2.4 J　(C) 0.14 J　(D) 14 J"],["ans","选 A，约 0.24 J。\n**为什么**：先求磁矩。半径 R = 5 cm = 0.05 m，面积 A = πR² = π × 0.0025 = 0.0025π m²。μ = NIA = 100 × 0.1 × 0.0025π = 0.025π A·m²。\n磁力做功 W = μB(cosθ₁ − cosθ₂) = μB(cos0° − cos180°) = μB(1 − (−1)) = 2μB = 2 × 0.025π × 1.5 = 0.075π ≈ **0.236 J ≈ 0.24 J**。\n**干扰项**：(B) 2.4 J 是 0.24 J 的 10 倍，多半是半径或数量级算错，例如把 5 cm 当成别的数；(C) 0.14 J 与正确值接近但不对，可能是 π 或面积处理错误；(D) 14 J 数量级明显偏大。如果漏掉因子 2（把 0→180° 当成 0→90°），得约 0.12 J，不在选项中。"],["q","10. 一圆形线圈在均匀磁场中做下列运动时，会产生感应电流的是（　）\n(A) 沿垂直磁场方向平移　(B) 以直径为轴转动，轴跟磁场垂直　(C) 沿平行磁场方向平移　(D) 以直径为轴转动，轴跟磁场平行"],["ans","选 B。\n**为什么**：产生感应电流的条件是穿过线圈的磁通量发生变化。匀强磁场中 Φ = BA cosθ，θ 是 B 与线圈平面法线的夹角。以直径为轴转动、且轴跟磁场垂直时，线圈平面相对磁场的取向不断改变，θ 改变，cosθ 改变，磁通量改变，所以有感应电流。\n**干扰项**：(A) 沿垂直磁场方向平移：B 均匀，面积和取向都不变，通量不变；(C) 沿平行磁场方向平移：同样通量不变；(D) 以直径为轴转动但轴跟磁场平行：转动时线圈法线与 B 的夹角不变，通量始终不变，没有感应电流。判断的核心只有一个：磁通量变没变。"],["q","11. 两束光要产生稳定的干涉图样，必须满足的一个基本条件是（　）\n(A) 振动方向相同　(B) 频率相同　(C) 相位差恒定　(D) 以上所有条件都必须满足"],["ans","选 D。\n**为什么**：两束光要形成稳定的干涉图样，必须同时满足：频率相同、振动方向相同（或有平行分量）、相位差恒定。频率相同保证叠加图案不会随时间快速变化；相位差恒定保证明暗位置固定不动；振动方向相同才能相互加强或抵消。\n**干扰项**：(A)(B)(C) 各自只说出三个条件中的一个。缺少任何一个，条纹都会不稳定或看不清，所以「一个基本条件」如果理解成「只需要其中一个」就错了。题目选项 (D) 明确说以上所有条件都必须满足，因此选 D。"],["q","12. 在空气中吹出一个肥皂泡，在阳光照射下会呈现出彩色图样。这主要是由于光的（　）现象\n(A) 衍射　(B) 色散　(C) 干涉　(D) 偏振"],["ans","选 C，干涉。\n**为什么**：肥皂泡是一层很薄的肥皂水膜。阳光照上去，一部分在膜的前表面反射，一部分进入膜后在后表面反射，两束反射光相遇叠加。膜的厚度不同，或者观察角度不同，两束光的光程差不同：某些波长加强，某些波长减弱，于是看到彩色。这是薄膜干涉。\n**干扰项**：(A) 衍射是光绕过障碍物或小孔后偏离直线传播并展开的现象，肥皂泡彩色不是光绕过边缘形成的；(B) 色散是白光通过棱镜等介质时因折射率随波长不同而分开，肥皂泡没有这种折射分离过程作为主因；(D) 偏振与光振动方向的选择有关，与肥皂泡彩色无关。"],["q","13. 在双缝干涉实验中，为使屏幕上的干涉条纹间距变大，可以采取的办法是（　）\n(A) 使屏幕靠近双缝　(B) 使两缝的间距变小　(C) 把两个缝的宽度稍微调窄　(D) 改用波长较小的单色光源"],["ans","选 B，使两缝的间距变小。\n**为什么**：双缝干涉相邻明纹（或暗纹）的间距 Δx = λD/d，其中 d 是两缝间距，D 是缝到屏的距离，λ 是波长。Δx 与 d 成反比，两缝间距变小，条纹间距变大。\n**干扰项**：(A) 屏幕靠近双缝，D 变小，Δx 变小，条纹变密；(C) 缝的宽度影响的是单缝衍射对光强分布的调制，不是公式中的双缝间距 d，稍微调窄缝宽不会使条纹间距变大；(D) 改用波长较小的光，λ 变小，Δx 变小。"],["q","14. 下列哪种现象是光的衍射的最直接证据（　）\n(A) 阳光下的肥皂泡呈现彩色　(B) 光通过双缝后在屏幕上出现明暗相间的条纹\n(C) 光通过一个足够小的狭缝后，在屏幕上出现宽度大于狭缝的明暗条纹　(D) 白光通过三棱镜后分散成彩色光谱"],["ans","选 C。\n**为什么**：光通过一个足够小的狭缝后，在屏幕上出现的明暗条纹宽度大于狭缝本身，说明光偏离了直线传播，绕到了缝的几何阴影区域，并且相互叠加形成条纹。这正是衍射的特征，是衍射的直接证据。\n**干扰项**：(A) 肥皂泡彩色是薄膜干涉；(B) 双缝后的明暗条纹主要是两束相干光的干涉（虽然每条缝也有衍射，但双缝条纹作为干涉现象来考）；(D) 白光通过三棱镜分散成彩色光谱是色散，由折射率随波长变化引起，不是衍射。"],["q","15. 在单缝夫琅禾费衍射实验中，对于给定的入射单色光，当狭缝的宽度变窄时，中央明纹的中心位置不变，各级衍射条纹（　）\n(A) 对应的衍射角变小　(B) 对应的衍射角变大　(C) 对应的衍射角不变　(D) 光强也不变"],["ans","选 B，对应的衍射角变大。\n**为什么**：单缝夫琅禾费衍射的暗纹条件是 a sinθ = kλ（k = ±1, ±2, …）。缝宽 a 变窄时，对同一级 k，sinθ = kλ/a 变大，所以衍射角 θ 变大，各级条纹离中央更远，中央明纹也变宽。\n**干扰项**：(A) 把变化方向说反了，缝越窄衍射越明显，不是越不明显；(C) 衍射角会改变，不会不变；(D) 缝变窄，通过的光减少，同时条纹展宽，光强分布会改变，「光强也不变」不成立。题目已说明中央明纹的中心位置不变，变的是条纹的角宽度。"],["h3","二、判断题（每小题2分，共20分）"],["q","16. 电场中任意两点的电势差与零电势点的选择无关"],["ans","对。\n**为什么**：两点间的电势差 U_ab = V_a − V_b = ∫_a^b E·dl，由两点之间的电场决定，与零电势点选在哪里无关。改变零电势点，只是给每一点的电势都加上或减去同一个常数，相减时这个常数抵消，电势差不变。\n**容易误判的地方**：电势本身的数值与零点有关，但「电势差」与零点无关。题目说的是电势差，所以判对。这与第17题形成对照：那里说的是电势为零。"],["q","17. 在静电场中，电势为零的点，电场强度也一定为零"],["ans","错。\n**为什么**：电势的零点可以人为选择，某点电势为零，只说明它与所选零点之间的电势差为零，并不说明该点电场强度为零。场强描述电势在空间变化的快慢，E = −dV/dl，与电势本身的大小无关。\n**反例**：两个等量异号点电荷连线的中点，若取无穷远为电势零点，中点电势 V = kq/r + k(−q)/r = 0；但两个电荷在中点产生的场强方向相同，叠加后 E ≠ 0。所以「电势为零的点场强一定为零」不成立。"],["q","18. 导体内部电场强度处处为零，是因为导体内部没有电荷"],["ans","错。\n**为什么**：静电平衡时导体内部场强处处为零，原因是：外电场使导体中的自由电荷重新分布，重新分布的电荷产生附加电场，在导体内部与外电场大小相等、方向相反，两者叠加后合场强为零。\n**错在哪里**：题目把原因说成「导体内部没有电荷」。导体内部没有净电荷是静电平衡后的一个结果，不能作为 E = 0 的原因。即使内部没有净电荷，如果电荷分布没有达到平衡，内部也可能有电场；而且「没有电荷」这种说法容易让人误以为只要内部无电荷就 E = 0，这与高斯定理的逐点场强并不等价。正确因果是自由电荷重排，使内部合场强为零。本题字迹较淡，已按原卷图片核对为这个表述。"],["q","19. 在稳恒磁场中，磁感线总是从磁体的 N 极出发，终止于 S 极"],["ans","错。\n**为什么**：磁感线是闭合曲线，没有起点，也没有终点。在磁体外部，磁感线从 N 极出来、进入 S 极；在磁体内部，磁感线从 S 极回到 N 极，形成闭合回路。\n**错在哪里**：题目说磁感线「从 N 极出发，终止于 S 极」，把磁感线说成有始有终，这是把电场线的图像（始于正电荷、终于负电荷）错误地搬到了磁场上。稳恒磁场是无源场，磁感线闭合。"],["q","20. 在稳恒磁场中，任意位置处单位面积磁通量相同"],["ans","错。\n**为什么**：单位面积的磁通量就是磁感应强度在该面法线方向上的分量，大小与 B 有关。稳恒磁场中，B 一般随位置变化，例如直线电流周围 B = μ₀I/(2πr)，离导线越远 B 越小。因此不同位置处单位面积的磁通量一般不同。\n**错在哪里**：题目说「任意位置处单位面积磁通量相同」，只有在匀强磁场并且取向相同的特殊情况下才成立，不能作为普遍结论。本题字迹较淡，已按原卷图片核对。"],["q","21. 稳恒磁场对放入其中的静止电荷有力的作用"],["ans","错。\n**为什么**：磁场对运动电荷的作用力是洛伦兹力，大小 F = qvB sinθ，公式里含有电荷的速度 v。静止电荷 v = 0，所以受力为零。\n**错在哪里**：题目说稳恒磁场对静止电荷有力的作用。这混淆了电场和磁场：电场对静止电荷有力 F = qE，磁场只对运动电荷（或电流）有力。所以判错。"],["q","22. 在双缝干涉实验中，当光程差等于波长的整数倍时，出现暗条纹"],["ans","错。\n**为什么**：双缝干涉中，光程差 Δ = mλ（m = 0, ±1, ±2, …）时，两束光到达该点的相位差是 2π 的整数倍，波峰遇到波峰，叠加加强，出现**明条纹**。\n**错在哪里**：题目把明暗条件说反了。暗条纹对应光程差为半波长的奇数倍，即 Δ = (2m+1)λ/2，这时波峰遇到波谷，相互抵消。所以这句话判错。"],["q","23. 用白光做双缝干涉实验时，中央明条纹是白色的，其两侧会出现彩色条纹"],["ans","对。\n**为什么**：白光包含各种波长。中央明纹处，两束光到屏上该点的光程差对所有波长都是零，各种颜色都在中央加强，混合起来仍是白色。离开中央后，明纹位置 x = mλD/d 与波长成正比，红光波长长，明纹离中央远；紫光波长短，明纹离中央近。不同颜色的条纹错开，于是中央两侧出现彩色条纹。\n**容易误判的地方**：不要以为白光的中央也是彩色。中央是白色，彩色出现在两侧。"],["q","24. 牛顿环是分振幅干涉装置"],["ans","对。\n**为什么**：牛顿环是一块平凸透镜放在平板玻璃上形成的。入射光在透镜与平板之间空气膜的上、下表面分别反射，同一束光被分成振幅较小的两束反射光，再相遇干涉。这种把一束光按振幅分成两部分的方法叫**分振幅法**。\n**对比**：双缝干涉是让光通过两个缝，从同一波前的不同部分取出两束光，叫分波前法。牛顿环与薄膜干涉都属于分振幅干涉，所以判对。"],["q","25. 光的衍射现象表明光具有波动性，且光波能够绕过障碍物继续传播"],["ans","对。\n**为什么**：衍射是波绕过障碍物、偏离直线传播并在障碍物后面形成强弱分布的现象。只有波动才会衍射。光能发生衍射，说明光具有波动性；衍射时，光会绕过障碍物边缘，传播到按直线传播本应是阴影的区域。\n**容易误判的地方**：这句话的两个分句都正确，所以整体判对。它与第14题「衍射的直接证据」是同一知识点。"],["tip","选择+判断共50分。做完先不要急着翻计算答案，建议立刻用刷题模式把不熟的收回错题本。"],["h3","选择判断做完后的复盘清单"],["bullets",["数字题1、9是否按步骤算了？","第4题r是否当成2R？","第5题方向是否画草图？","第8题是否抓住「率」字？","判断17—22六道绝对化是否都按改写句复核？"]],["p","若以上有一处含糊，当天必须进错题本。50分基本盘不能靠运气。"],["h3","本套（选择+判断）得分复盘长文"],["p","选择15题建议自己打分：每题2分。重点回看错题是否属于「公式代入错」（1、9）、「关键词没翻译」（4）、「方向没画图」（5）、「概念绝对化」（3、8、11）。判断10题重点回看17—22。把错题原因分成三类：计算失误、概念陷阱、看错题设，分别用「再算一遍」「改写正确句」「划关键词」处理。"],["p","与先修课对照：1→第1课；2、16—18→第2课；3、4→第3课；5→第4课；6、19—21→第5课；7→第6课；9→第7课；8、10→第8课；11—13、22—24→第10课；14、15、25→第11课。对照表在考前「资料对照表」。"],["p","时间管理：这50分应在40分钟内结束。超时说明概念不熟，回去补漏而不是在选项间反复横跳。"],["h3","套卷一：选择判断答案一览（做完再看）"],["table",{"headers":["题号","答案","一句话理由"],"rows":[["1","A","F = 7.2 N"],["2","C","等势体，内部电势等于表面"],["3","A","面上 E 处处为零则通量为零"],["4","D","r = 2R，E = σ/(4ε₀)"],["5","D","正下方垂直纸面向里"],["6","D","内正比，外反比"],["7","B","减小 B，周期变长"],["8","C","与变化率成正比"],["9","A","W = 2μB ≈ 0.24 J"],["10","B","转动改变通量投影"],["11","D","三个相干条件都要"],["12","C","薄膜干涉"],["13","B","d 变小，间距变大"],["14","C","小缝后条纹变宽是衍射"],["15","B","缝窄，衍射角变大"],["16","对","电势差与零点无关"],["17","错","V = 0 不代表 E = 0"],["18","错","原因是电荷重排"],["19","错","磁感线闭合"],["20","错","B 随位置变化"],["21","错","静止电荷不受磁力"],["22","错","整数倍是明纹"],["23","对","中央白，两侧彩色"],["24","对","分振幅"],["25","对","衍射说明波动性"]],"widths":[1.5,1.5,7]}],["h3","补充说明 · 套卷一"],["p","套卷一复盘加厚：选择判断50分是及格基本盘。完成后立刻对答案，错题进错题本，并回先修课重做小测。不要只看「选C」而不看「为什么不选A」。本站每题都写了干扰项分析，请展开阅读。"],["h3","50分基本盘的周计划"],["p","第1天只做选择1—8；第2天选择9—15；第3天判断全套；第4天错题；第5天整卷计时。每阶段都把不会的标记进刷题模式。这样到考前，选择判断应能稳定在40+/50。"]]},{"id":"p1b","group":"papers","nav":"套卷一B","title":"套卷一B · 原卷计算+综合（完整步骤）","kicker":"真题套卷","sub":"计算4×10+综合10 ｜ 按答题卡写法 ｜ 出自原卷","items":[["p","计算+综合共50分，是拉开分数的半壁江山。下面四道计算按阅卷步骤写全：分析、选面/环路、列式、分区、结果方向、得分点。第30题给可誊写范文。出自「大物下26年1月_01.pdf」。"],["tip","限时建议：四道计算共55分钟；综合12分钟。每题先写「第一句话」（见补3），再积分。"],["h3","三、计算题（每小题10分，共40分）"],["q","26. 如图所示，求均匀带电球面的电场分布。已知球面半径为 R，带电量为 q。"],["html","<div class=\"fig\"><svg viewBox=\"0 0 320 220\" xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"220\"><circle cx=\"160\" cy=\"110\" r=\"55\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"110\" r=\"3\" fill=\"#12283f\"/><text x=\"168\" y=\"108\" font-size=\"13\" fill=\"#12283f\">O</text><text x=\"200\" y=\"95\" font-size=\"12\" fill=\"#1d4e89\">R</text><line x1=\"160\" y1=\"110\" x2=\"215\" y2=\"110\" stroke=\"#1d4e89\" stroke-dasharray=\"4 3\"/><line x1=\"160\" y1=\"110\" x2=\"160\" y2=\"28\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"255\" y2=\"45\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"290\" y2=\"110\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"255\" y2=\"175\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"160\" y2=\"195\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"65\" y2=\"175\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"30\" y2=\"110\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"110\" x2=\"65\" y2=\"45\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><text x=\"270\" y=\"40\" font-size=\"12\" fill=\"#c2410c\">E</text></svg><div class=\"cap\">第26题图</div></div>"],["ans","**完整步骤（建议按此誊写到答卷）**\n\n**① 分析**：均匀带电球面，电荷q均匀分布在半径R的球壳上。由对称性，空间电场沿径向，大小只依赖到球心的距离r，记为E(r)。\n\n**② 选取高斯面**：取与带电球面同心、半径为r的球面S作为高斯面。在S上E大小恒定且处处垂直于面元，于是∮E·dA = E·4πr²。\n\n**③ 高斯定理**：∮E·dA = q_内/ε₀，故 E·4πr² = q_内/ε₀。\n\n**④ 分区讨论**：\n- **球内 r < R**：高斯面内没有电荷，q_内=0，因此 E=0。\n- **球外 r > R**：高斯面内包围全部电荷，q_内=q，因此 E = q/(4πε₀ r²)，方向：q>0时沿径向向外，q<0时向内。\n- **球面 r = R**：与外侧公式衔接，E=q/(4πε₀ R²)（对理想薄球面）。\n\n**⑤ 得分点自检**：是否写清球对称与同心高斯面；是否分开r<R与r>R；是否给出方向。\n\n**⑥ 与选择第4题联系**：若已知面密度σ，则q=4πR²σ；「距球面R处」对应r=2R，E=σ/(4ε₀)。"],["q","27. 如图所示，求「无限长」载流圆柱导体内外磁场的分布。已知圆柱体半径为 R，电流为 I（均匀分布）。"],["html","<div class=\"fig\"><svg viewBox=\"0 0 300 240\" xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"240\"><ellipse cx=\"150\" cy=\"50\" rx=\"40\" ry=\"14\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"110\" y1=\"50\" x2=\"110\" y2=\"180\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"190\" y1=\"50\" x2=\"190\" y2=\"180\" stroke=\"#12283f\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"180\" rx=\"40\" ry=\"14\" fill=\"none\" stroke=\"#12283f\" stroke-width=\"2\"/><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"18\" stroke=\"#c2410c\" stroke-width=\"2\"/><polygon points=\"150,10 144,22 156,22\" fill=\"#c2410c\"/><text x=\"160\" y=\"25\" font-size=\"13\" fill=\"#c2410c\">I</text><line x1=\"150\" y1=\"180\" x2=\"190\" y2=\"180\" stroke=\"#1d4e89\" stroke-dasharray=\"3 2\"/><text x=\"160\" y=\"200\" font-size=\"12\" fill=\"#1d4e89\">R</text><circle cx=\"220\" cy=\"130\" r=\"3\" fill=\"#e8a33d\"/><text x=\"228\" y=\"134\" font-size=\"12\" fill=\"#e8a33d\">r处 B</text></svg><div class=\"cap\">第27题图</div></div>"],["ans","**完整步骤（建议按此誊写到答卷）**\n\n**① 分析**：无限长圆柱导体，半径R，电流I沿轴线方向且在横截面内均匀分布。磁场具有轴对称性：B线是绕轴的同心圆，大小只依赖径向距离r。\n\n**② 选取安培环路**：取圆心在轴上、半径为r的圆C，环绕方向与电流成右手螺旋关系。由对称性，C上B大小恒定且沿切向，故∮B·dl = B·2πr。\n\n**③ 安培环路定理**：∮B·dl = μ₀ I_穿，即 B·2πr = μ₀ I_穿。\n\n**④ 分区求 I_穿 与 B**：\n- **内部 r < R**：电流均匀，穿过分立圆面积πr²的电流 I_穿 = I · (πr²/πR²) = I r²/R²。\n  于是 B = μ₀ I r/(2π R²)，与r成正比。\n- **外部 r > R**：I_穿 = I，故 B = μ₀ I/(2π r)，与r成反比，形式同无限长直导线。\n- **表面 r = R**：两公式给出同一值 μ₀ I/(2π R)，大小连续。\n\n**⑤ 方向**：右手拇指沿电流，四指环绕方向即B方向。\n\n**⑥ 得分点自检**：轴对称与环路、I_穿面积比、内外公式、方向。对应选择第6题「内正比外反比」。"],["q","28. 如下图所示，长度为 L 的铜棒在磁感应强度为 B 的均匀磁场中以角速度 ω 绕过 O 点的轴沿逆时针方向转动。求：（1）棒中感应电动势的大小和方向；（2）直径为 OA 的圆弧导体 OCA 以同样的角速度 ω 绕 O 轴转动时，导体 OCA 上的感应电动势。"],["html","<div class=\"fig\"><svg viewBox=\"0 0 340 270\" xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"270\"><circle cx=\"160\" cy=\"145\" r=\"90\" fill=\"#f9f5ec\" stroke=\"#12283f\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"95\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"115\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"135\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"155\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"175\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"195\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"75\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"95\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"115\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"135\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"155\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"175\" r=\"1.8\" fill=\"#12283f\"/><circle cx=\"215\" cy=\"195\" r=\"1.8\" fill=\"#12283f\"/><text x=\"220\" y=\"235\" font-size=\"12\" fill=\"#12283f\">B · 向外</text><circle cx=\"160\" cy=\"145\" r=\"4\" fill=\"#12283f\"/><text x=\"142\" y=\"140\" font-size=\"14\" fill=\"#12283f\">O</text><line x1=\"160\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#c2410c\" stroke-width=\"3\"/><text x=\"255\" y=\"150\" font-size=\"14\" fill=\"#c2410c\">A</text><text x=\"195\" y=\"135\" font-size=\"13\" fill=\"#c2410c\">L</text><path d=\"M160,145 Q225,95 250,145\" fill=\"none\" stroke=\"#1d4e89\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"215\" y=\"108\" font-size=\"13\" fill=\"#1d4e89\">C</text><path d=\"M155,45 A28,28 0 0,1 198,58\" fill=\"none\" stroke=\"#e8a33d\" stroke-width=\"2\"/><polygon points=\"198,58 196,48 206,52\" fill=\"#e8a33d\"/><text x=\"168\" y=\"38\" font-size=\"14\" fill=\"#e8a33d\">ω</text><text x=\"20\" y=\"262\" font-size=\"11\" fill=\"#7b7466\">文字写直径OA，图中O在圆心A在圆周：按图OA=L为半径</text></svg><div class=\"cap\">第28题图（按图重绘）</div></div>"],["ans","**完整步骤（含图文说明）**\n\n**图文不一致说明（答题时建议写一句）**：题干文字写「直径为OA」，但图中O在圆心、A在圆周、OA标为L。本解答**按图**取OA=L为半径；磁场B垂直纸面向外（图中黑点）。若把OA当直径且O、A为两端，则转轴几何与图矛盾，需另设积分，考试按图给分更稳。\n\n**（1）棒中感应电动势的大小与方向**\n\n棒绕O以角速度ω逆时针转动。在棒上取距O为r的线元dr：该处线速度v=ωr，方向垂直于棒；B垂直转面，故|v×B|=Bωr。\n微元电动势 de = B ω r dr。\n从O到A积分：ε = ∫₀ᴸ Bωr dr = (1/2) B ω L²。\n\n方向：正电荷受洛伦兹力指向A端，故**A端电势高**，O端电势低；也可说感应电场驱使正电荷沿棒由O指向A。\n\n**（2）圆弧导体OCA上的感应电动势**\n\n圆弧OCA与直棒OA属于同一刚体转动（角速度场相同），两端点仍是O与A。动生电动势等于∫(v×B)·dl，在同一角速度场中从O到A的积分与路径无关，因此 ε_OCA = (1/2) B ω L²（大小与直棒相同）。\n\n**得分点自检**：微元与积分、结果½BωL²、方向、路径无关、图文说明。"],["q","29. 在折射率 n1=1.52 的镜头表面涂有一层折射率 n2=1.38 的 MgF2 增透膜，适用于波长 λ=550 nm 的光。问膜的最薄厚度应取何值（空气折射率为 1）。"],["ans","**完整步骤**\n\n**① 光路与折射率**：空气 n₀=1 → MgF₂增透膜 n₂=1.38 → 玻璃镜头 n₁=1.52。设计波长λ=550nm，求最薄膜厚e。\n\n**② 半波损失判断**：\n- 上表面：空气→膜，光疏到光密，反射有半波损失；\n- 下表面：膜→玻璃，仍是光疏到光密（1.38<1.52），反射也有半波损失。\n两束反射光的额外相位差相对为0。\n\n**③ 增透条件**：增透要求反射相消（透射加强）。相对相位差为0时，最薄条件为光程差满足 2 n₂ e = λ/2，即 e = λ/(4 n₂)。\n\n**④ 代入计算**：e = 550/(4×1.38) = 550/5.52 ≈ 99.64 nm，取 **99.6 nm**（也可写 9.96×10⁻⁸ m）。\n\n**⑤ 说明**：若半波损失只有一束有，条件会对调，不能照搬本公式；肥皂膜反射加强常属不同分支。\n\n**得分点自检**：半波判断、条件式、数值与单位。"],["h3","四、综合应用题（10分）"],["q","30. 举出生活或者科技应用的一个实例，根据本学期所学的大学物理相关知识加以解释。"],["ans","**评分要点（约10分）**：实例是否具体（约2分）+ 物理规律是否正确点名（约3分）+ 机理是否写清（约3分）+ 实际意义（约2分）。\n\n**范文A（增透膜，推荐与第29题联动）**：\n相机或眼镜镜头表面常呈紫红/暗蓝色，是因为镀了氟化镁（MgF₂）等增透膜。其原理是薄膜干涉：入射光在膜的上、下表面分别反射。对本卷同类参数，两反射均为光疏到光密，都有半波损失，相对相位差为0；当膜厚取 e=λ/(4n) 时，反射光相消，反射减弱、透射增强，从而使成像更亮、对比更好。第29题正是计算该最薄厚度。这一实例把波动光学的干涉条件落到了具体工程参数上。\n\n**范文B（静电屏蔽，备选）**：\n精密电子仪器常用金属外壳封装。当外壳处于静电平衡时，导体内部场强为零，外部静电场的电场线终止于导体外表面，壳内器件不受外界静电场干扰，这就是静电屏蔽。依据是导体静电平衡的基本性质（内部E=0、净电荷分布在表面）。"],["h3","计算综合复盘长文"],["p","四道计算按10分自评：每题对照补3的得分点清单打勾。26、27是标准对称性题，目标满分；28需要图文说明与方向，目标≥8；29半波损失写清则满分可达。综合题用范文结构誊写，目标≥7。合计计算+综合力争≥40/50，再加选择判断，高分可期。"],["p","若28题纠结直径还是半径：卷面写「按图OA=L为半径」，避免阅卷误解。这是本站反复强调的处理方式。"],["h3","套卷一B：计算综合的分值与建议用时"],["table",{"headers":["题号","分值","建议用时","必须写出"],"rows":[["26","10","12 分钟","同心高斯面、球内 E = 0、球外公式"],["27","10","12 分钟","圆形环路、面积比求 I_穿、内外公式、方向"],["28","10","15 分钟","图文说明、积分、½BωL²、A 端电势高、圆弧相同"],["29","10","10 分钟","两次半波损失、2ne = λ/2、99.6 nm"],["30","10","10 分钟","实例、规律、机理、意义"]],"widths":[1.5,1.5,2,5]}],["h3","补充说明 · 套卷一B"],["p","套卷一B复盘加厚：计算综合50分是高分关键。按答题卡格式誊写至少两遍。第28题图文说明不要省。第30题范文可背。若时间不够，优先保证26、27、29的步骤分。"],["h3","四道计算连贯故事"],["p","先用高斯定理看球（26），再用安培环路看柱（27）——都是对称性积分。然后转到法拉第动生（28），最后用波动光学薄膜（29）。综合（30）把其中一块应用写透。整张卷的后半程其实是「对称性电磁学 + 一条光学应用」的故事线。按故事线复习，比孤立背题号更牢。"],["p","默写顺序建议：26→27→29→28（28最易纠结图文，放后面并预留说明句）。综合最后写，避免打断计算手感。"]]},{"id":"p2","group":"papers","nav":"套卷二","title":"套卷二 · 120分钟限时模拟（补充练习，非原卷）","kicker":"真题套卷","sub":"同范围 ｜ 闭卷计时120分钟 ｜ 完整步骤","items":[["p","**【补充练习，非原卷】**。按真题分值组卷，用于1月10日前后的120分钟限时模拟。知识点与原卷对齐：静电场、稳恒磁场、电磁感应、波动光学。出处：马文蔚《物理学》电磁学/波动光学常见题型重组。"],["p","**限时操作建议**：手机闹钟120分钟；前40分钟选择判断；中间60分钟四道计算（每题约15分钟，先写公式分区）；最后15分钟综合+检查。到点停笔，再对答案，把错题进错题本。"],["tip","模拟卷得分目标：先追求≥60；第二遍错题清零后再追求≥75。这与「通过并争取高分」一致。"],["h3","限时建议"],["bullets",["选择+判断：≤40分钟","计算四道：≤60分钟（每题约15分钟）","综合应用：≤15分钟","余下涂改检查"]],["h3","一、选择题（模拟）"],["q","M1. 真空中两异号点电荷，电荷量绝对值相等，间距为 r，则它们连线中点处（　）\n(A) E=0，V=0　(B) E≠0，V=0　(C) E=0，V≠0　(D) E≠0，V≠0（取无穷远 V=0）"],["ans","**B。** 两个异号等量电荷在连线中点产生的场强方向相同：正电荷的场强背离正电荷指向负电荷，负电荷的场强指向负电荷，两者同向，叠加后 E≠0。电势是标量，+kq/r 与 −kq/r 相加为 0，所以 V=0。(A) 错在 E；(C) 两项都反；(D) 错在 V。可与套卷三 E3（同号）对比记忆。"],["q","M2. 导体球带电后与无穷远的电势差为 U，球半径 R，则球表面附近外侧场强大小为（　）\n(A) U/R　(B) U/(2R)　(C) 2U/R　(D) 0"],["ans","**A。** 孤立导体球相对无穷远的电势 V = kq/R = U，所以 q = UR/k。球表面附近外侧 E = kq/R² = (UR/k)·k/R² = U/R。(B)(C) 系数错误；(D) 表面外侧场强不为零，只有导体内部为零。"],["q","M3. 关于高斯定理，正确的是（　）\n(A) 高斯面内电荷代数和为零则面上处处 E=0\n(B) 面上处处 E=0 则面内净电荷为零\n(C) 面内有电荷则面上处处 E≠0\n(D) 高斯定理只适用于点电荷"],["ans","**B。** 面上 E 处处为零，则电通量 ∮E·dA = 0，由高斯定理面内净电荷为零。(A) 面内净电荷为零只说明总通量为零，面上 E 可以有进有出，不一定处处为零；(C) 面上 E 处处不为零，也可能是面外电荷产生的；(D) 高斯定理对任意静电场都成立，只是对称时才方便求 E。与原卷第3题同一考点。"],["q","M4. 无限长载流直导线，周围 B 的大小（　）\n(A) 与距离成正比　(B) 与距离成反比　(C) 与距离平方成反比　(D) 与距离无关"],["ans","**B。** 无限长直导线 B = μ₀I/(2πr)，B 与距离 r 成反比。(A) 方向反；(C) 平方反比是点电荷电场的规律；(D) 与距离有关。"],["q","M5. 带电粒子垂直进入匀强磁场做匀速圆周运动，若仅增大 B，则（　）\n(A) 半径变大　(B) 周期变大　(C) 角速度变大　(D) 速率变大"],["ans","**C。** 角速度 ω = qB/m，B 增大则 ω 增大。(A) 半径 R = mv/(qB)，B 增大半径变小；(B) 周期 T = 2πm/(qB)，B 增大周期变小；(D) 洛伦兹力不做功，速率不变。"],["q","M6. 线圈磁矩与 B 夹角从 0° 转到 90°，磁力做功为（μ、B 已知）（　）\n(A) 0　(B) μB　(C) 2μB　(D) −μB"],["ans","**B。** W = μB(cosθ₁ − cosθ₂) = μB(cos0° − cos90°) = μB(1 − 0) = μB。(A) 只有转回原角度才可能为零；(C) 2μB 是转到 180° 的结果；(D) 符号按教材定义，从 θ=0 转到 90° 时磁力做正功 μB。"],["q","M7. 穿过回路的磁通量均匀增加，感应电动势（　）\n(A) 均匀增加　(B) 均匀减小　(C) 恒定　(D) 为零"],["ans","**C。** 感应电动势 ε = −dΦ/dt。磁通量均匀增加，即 Φ = kt，变化率 dΦ/dt = k 是常数，所以电动势大小恒定。(A)(B) 把「通量均匀增加」误解成「电动势变化」；(D) 通量在变，电动势不为零。"],["q","M8. 铜棒在匀强磁场中平移（棒、v、B 两两垂直），动生电动势（　）\n(A) Bℓv　(B) ½Bℓv　(C) 2Bℓv　(D) 0"],["ans","**A。** 棒平动时，棒上每一点的速度都是 v，ε = ∫(v×B)·dl = Bℓv。(B) ½Bℓv 或 ½BωL² 是绕一端转动的结果，因为各点速度不同；(C)(D) 不对。"],["q","M9. 双缝干涉，波长变为原来 2 倍，条纹间距（　）\n(A) 不变　(B) 变为 1/2　(C) 变为 2 倍　(D) 变为 4 倍"],["ans","**C。** Δx = λD/d，条纹间距与波长成正比，波长变为 2 倍，间距也变为 2 倍。(A)(B)(D) 与正比关系不符。"],["q","M10. 增透膜折射率 n，对波长 λ 的最薄厚度（两反射半波损失相同）（　）\n(A) λ/n　(B) λ/(2n)　(C) λ/(4n)　(D) λ/(8n)"],["ans","**C。** 两反射半波损失相同时，增透（反射相消）最薄厚度满足 2ne = λ/2，所以 e = λ/(4n)。(A)(B)(D) 与推导不符。对应原卷第29题。"],["q","M11. 单缝衍射缝宽减小，中央亮纹（　）\n(A) 变窄　(B) 变宽　(C) 宽度不变　(D) 消失"],["ans","**B。** 单缝中央亮纹角宽度约 2λ/a，缝宽 a 减小，中央亮纹变宽。(A) 方向反；(C) 忽略缝宽的影响；(D) 缝变窄不会让条纹消失，反而更明显。"],["q","M12. 静电平衡导体，表面附近外侧 E 的方向（　）\n(A) 一定垂直表面　(B) 一定平行表面　(C) 可有任意夹角　(D) 为零"],["ans","**A。** 静电平衡时导体是等势体，表面是等势面，而场强垂直于等势面，所以表面附近外侧 E 一定垂直表面。(B) 若有平行表面的分量，电荷会沿表面继续移动；(C) 不可能任意；(D) 外侧 E = σ/ε₀，一般不为零。"],["q","M13. 磁场中静止的电子受力（　）\n(A) 最大　(B) 为零　(C) 与 B 成正比　(D) 与 B 反向"],["ans","**B。** 洛伦兹力 F = qvB sinθ，静止时 v = 0，受力为零。(A)(C)(D) 都以电荷在运动为前提。对应原卷判断第21题。"],["q","M14. 白光牛顿环中心（反射）一般是（　）\n(A) 亮斑　(B) 暗斑　(C) 彩色斑　(D) 无法判断"],["ans","**B。** 反射牛顿环中，空气膜上表面（玻璃→空气）反射没有半波损失，下表面（空气→玻璃）反射有半波损失，两束反射光有额外的半波相位差。中心处膜厚近似为 0，光程差近似为 0，两束光反而相消，所以中心是暗斑。(A) 忽略了半波损失差；(C) 白光下中心仍为暗，周围才出现彩色环。"],["q","M15. 要使双缝条纹间距变小，可（　）\n(A) 减小缝屏距 D　(B) 减小缝距 d　(C) 增大波长　(D) 换用白光"],["ans","**A。** Δx = λD/d，减小缝屏距 D，间距变小。(B) 减小 d 会使间距变大；(C) 增大波长使间距变大；(D) 白光会让两侧出现彩色，不改变中央附近条纹的基本间距规律。"],["h3","二、判断题（模拟）"],["q","M16. 高斯定理表明静电场是有源场"],["ans","**对。** 高斯定理说穿出封闭面的电通量等于面内净电荷除以 ε₀，说明电荷是电场的源：电场线从正电荷出发，终止于负电荷，所以静电场是有源场。"],["q","M17. 等势面上场强一定为零"],["ans","**错。** 等势面的含义是面上各点电势相等，场强方向垂直于等势面，但大小一般不为零。例如点电荷的等势面是球面，面上场强不为零。只有等势体（如静电平衡导体）内部场强才为零。"],["q","M18. 感应电动势只存在于闭合回路中"],["ans","**错。** 一段导体在磁场中运动，内部自由电荷受洛伦兹力移动，两端出现电势差，这就是动生电动势，不需要闭合。闭合回路只是形成持续感应电流的条件。"],["q","M19. 磁感应线可以在 N 极中断"],["ans","**错。** 磁感线是闭合曲线，不会在 N 极或任何地方中断。磁体外部从 N 到 S，内部从 S 回到 N。"],["q","M20. 光程差为半波长奇数倍时双缝干涉为暗纹（反射条件相同）"],["ans","**对。** 反射条件相同时，光程差为半波长奇数倍 (2k+1)λ/2，两束光反相叠加，相互抵消，出现暗纹。"],["q","M21. 薄膜干涉一定属于分波前干涉"],["ans","**错。** 薄膜干涉是同一束光在薄膜上下表面反射，把振幅分成两部分，属于分振幅干涉；分波前干涉是双缝那样把波前分成两部分。"],["q","M22. 空腔导体内有电荷时，内表面可出现感应电荷"],["ans","**对。** 空腔导体内有电荷时，由于静电感应，空腔内表面会出现与腔内电荷等量异号的感应电荷，外表面则出现等量同号电荷（导体原来不带电时）。"],["q","M23. 螺距公式中平行速度越大螺距越大"],["ans","**对。** 螺距 h = v∥·T，T = 2πm/(qB) 与速度无关，所以平行速度越大，一周期内沿磁场方向前进得越远，螺距越大。"],["q","M24. 法拉第定律中的负号表示楞次定律方向"],["ans","**对。** 法拉第定律 ε = −dΦ/dt 中的负号表示感应电动势的方向总是反抗磁通量的变化，这正是楞次定律的内容。"],["q","M25. 衍射不体现波动性"],["ans","**错。** 衍射是波特有的现象，光能绕过障碍物并形成明暗条纹，正说明光具有波动性。对应原卷判断第25题。"],["h3","三、计算题（模拟，完整步骤）"],["q","M26. 半径 R 的均匀带电球体（体电荷密度 ρ），求球内外电场分布。"],["ans","**完整步骤**\n① 分析：电荷均匀分布在球体内，电场具有球对称性，E 沿径向，大小只与 r 有关。\n② 选高斯面：半径为 r 的同心球面，∮E·dA = E·4πr² = q_内/ε₀。\n③ r < R：q_内 = ρ·(4/3)πr³，所以 E = ρr/(3ε₀)，与 r 成正比。\n④ r > R：q_内 = ρ·(4/3)πR³ = Q（球体总电量），所以 E = ρR³/(3ε₀r²) = Q/(4πε₀r²)，与球外点电荷场相同。\n⑤ 方向：ρ>0 时沿径向向外。\n与原卷第26题对比：球面电荷在球内 E=0，而球体电荷在球内 E = ρr/(3ε₀) 不为零，区别在于高斯面内包围的电量。"],["q","M27. 无限长柱形导体管，内径 a、外径 b，电流 I 沿导体均匀轴向流动。求 a<r<b 处 B。"],["ans","**完整步骤**\n① 分析：电流沿轴向均匀分布在 a ≤ r ≤ b 的导体管壁内，磁场具有轴对称性。\n② 选环路：半径为 r（a<r<b）的同心圆，∮B·dl = B·2πr = μ₀I_穿。\n③ 导体截面积为 π(b²−a²)，环路包围的导体截面积为 π(r²−a²)，所以 I_穿 = I(r²−a²)/(b²−a²)。\n④ 代入得 B = μ₀I(r²−a²)/[2πr(b²−a²)]。\n⑤ 方向由右手螺旋定则确定：拇指沿电流，四指环绕方向为 B。\n⑥ 检验：r=a 时 B=0；r=b 时 B = μ₀I/(2πb)，与外部公式衔接。"],["q","M28. 长为 L 的棒以垂直于棒的速度 v 在匀强 B 中平动（B⊥v⊥棒），求棒两端电动势。"],["ans","**完整步骤**\n① 分析：棒平动，棒上各点速度相同，都为 v，且 v、B、棒两两垂直。\n② 棒中自由电荷受洛伦兹力 qvB，沿棒方向移动，直到电场力与洛伦兹力平衡。\n③ ε = ∫(v×B)·dl = BLv。\n④ 方向：正电荷堆积的一端为正极，由 v×B 的方向判断。\n与原卷第28题对比：转棒各点速度不同，需积分，结果为 ½BωL²；平动棒各点速度相同，结果为 BLv。"],["q","M29. 空气中折射率 n=1.33 的肥皂膜，在 λ=600nm 垂直入射下呈反射加强的最薄厚度？（注意半波损失）"],["ans","**完整步骤**\n① 光路：空气 → 肥皂膜（n=1.33）→ 空气。\n② 半波损失：上表面空气→膜是光疏到光密，有半波损失；下表面膜→空气是光密到光疏，没有半波损失。两束反射光有额外的半波相位差。\n③ 反射加强条件：由于额外半波差，加强条件变为 2ne = (2k+1)λ/2。最薄取 k=0：2ne = λ/2，e = λ/(4n)。\n④ 代入：e = 600/(4×1.33) = 600/5.32 ≈ 112.8 nm。\n⑤ 说明：数值形式与镜头增透膜的 λ/(4n) 相同，但物理意义不同：这里是反射加强，镜头增透是反射相消。答题时要把半波损失的判断写出来。"],["h3","四、综合应用（模拟）"],["q","M30. 简述非接触式刷卡/NFC 能传递能量或信息的电磁学原理。"],["ans","**参考答案**\n非接触式刷卡或 NFC 利用电磁感应。读卡器线圈中通有交变电流，在周围产生交变磁场；当卡片靠近时，穿过卡片内线圈的磁通量随时间变化，根据法拉第定律 ε = −dΦ/dt，卡片线圈中产生感应电动势，为芯片供电。芯片再通过改变自身线圈的负载，使读卡器检测到磁场的变化，从而回传信息。整个过程没有导线直接连接，靠的是「变化的磁场产生感应电动势」。\n**评分点**：实例（刷卡/NFC）；规律（法拉第电磁感应定律）；机理（交变电流→交变磁场→磁通量变化→感应电动势）；应用意义。"],["note","本套为补充练习，非原卷。"],["h3","模拟卷使用说明（加厚）"],["p","本卷非原卷，但题型、范围、难度对齐。第一次限时做完只打分不改；隔一天改错并回课；第三天只做错题。这比连续刷三套新卷更接近考试迁移。目标分档：60及格线、75稳、85冲。"],["p","计算M26—M29侧重迁移：体电荷球、厚壁柱、平动棒、肥皂膜半波——都是原卷题型的变式。若原卷会而变式不会，说明只是记忆答案而非掌握方法，必须回先修课看「为什么」。"],["h3","套卷二：模拟题对应的知识点"],["table",{"headers":["模拟题","知识点","可回看"],"rows":[["M1","等量异号电荷中点","第2课"],["M2","导体球电势与表面场强","第2课"],["M3","高斯定理推论","第3课"],["M4","直导线磁场","第4课"],["M5","回旋半径与周期","第6课"],["M6","磁力做功","第7课"],["M7","均匀变化的磁通量","第8课"],["M8","平动棒电动势","第9课"],["M9、M15","双缝间距","第10课"],["M10","增透膜厚度","第11课"],["M11","单缝衍射宽度","第11课"],["M14","牛顿环中心","第10课"],["M26—M29","计算变式","补3、步骤版"],["M30","综合应用","第12课"]],"widths":[2,4,3]}],["h3","补充说明 · 套卷二"],["p","模拟卷复盘加厚：限时120分钟必须当真。第一次只打分；第二次改错回课；第三次只做错题。变式计算题用来检验「会不会迁移」。非原卷但范围一致。"],["h3","模拟后分析模板"],["p","算分后填表：选择错题号 / 判断错题号 / 计算失分点 / 综合缺段。每种失分对应动作：回课、改写句、得分点清单、范文重默。下次模拟只允许同类错误减少，不允许只刷新题不改错。"]]},{"id":"p3","group":"papers","nav":"套卷三","title":"套卷三 · 同范围加练（补充，非原卷）","kicker":"真题套卷","sub":"30题加练 ｜ 非原卷 ｜ 完整简要解析","items":[["p","**【补充练习，非原卷】**。同范围加练，抬高刷题量。每题有简要完整解析。"],["h3","静电场加练"],["q","E1. 真空中点电荷q在距其r处场强大小（　）\n(A) kq/r　(B) kq/r²　(C) kq²/r　(D) kq²/r²"],["ans","**B。** 点电荷场强 E = kq/r²，与 r 的平方成反比。(A) 把平方写成了一次方；(C) 电荷只出现一次，却把 r 写成一次方；(D) 电荷多了平方，场强与产生场的电荷成正比而不是平方（平方出现在两个电荷之间的库仑力里）。"],["q","E2. 静电平衡导体表面外侧紧贴处E（　）\n(A) σ/ε0　(B) σ/(2ε0)　(C) 2σ/ε0　(D) 0"],["ans","**A。** 导体表面外侧紧贴处 E = σ/ε₀，方向垂直表面。(B) σ/(2ε₀) 是无限大均匀带电平面两侧的结果，容易和导体表面混淆；(C) 系数不对；(D) 导体内部 E 才为 0，表面外侧不为 0。注意原卷第4题问的是「距球面 R 处」，离球心 2R，结果是 σ/(4ε₀)，和紧贴表面的 σ/ε₀ 不同。"],["q","E3. 两等量同号点电荷连线中点（　）\n(A) E=0,V≠0　(B) E≠0,V=0　(C) 都为0　(D) 都非0"],["ans","**A。** 两个等量同号电荷在中点产生的场强大小相等、方向相反（都背离正电荷或都指向负电荷），矢量叠加为 0。电势是标量，两个同号电势相加不为 0（相对无穷远）。(B) 把 E、V 的结论说反；(C)(D) 与上述分析不符。对比：等量异号时中点 E≠0、V=0，正是模拟卷第 M1 题。"],["q","E4. 高斯面内+q与−q，电通量（　）\n(A) q/ε0　(B) 0　(C) 2q/ε0　(D) −q/ε0"],["ans","**B。** 高斯定理：穿出封闭面的电通量 = 面内净电荷 / ε₀。面内 +q 与 −q 的代数和为 0，所以总通量为 0。(A)(D) 只算了一个电荷；(C) 把两个电荷的绝对值相加了。"],["q","E5. 判断：静电平衡导体内部可以有静电场。（　）"],["ans","**错。** 静电平衡时导体内部场强处处为零。若内部还有电场，自由电荷就会继续移动，直到内部电场被抵消为止。这句话把「平衡」的定义说反了。"],["q","E6. 电势差与零势点（　）\n(A) 有关　(B) 无关　(C) 有时有关　(D) 无法判断"],["ans","**B。** 电势差 U_ab = ∫_a^b E·dl，由两点之间的场强积分决定。零势点改变时，各点电势整体加减同一个常数，两点之差不变。对应原卷判断第16题。(A)(C) 混淆了「电势」与「电势差」：电势本身与零点有关，电势差无关。"],["h3","稳恒磁场加练"],["q","E7. 无限长直电流距导线r处B（　）\n(A) μ0I/(2r)　(B) μ0I/(2πr)　(C) μ0I/(4πr)　(D) μ0Ir"],["ans","**B。** 无限长直导线 B = μ₀I/(2πr)。(A) 漏了 π；(C) 那是毕奥-萨伐尔定律里的系数 μ₀/(4π)，不是直导线结果；(D) 把 r 放到了分子上，方向反了。"],["q","E8. 正粒子垂直B射入，R与B（　）\n(A) 正比　(B) 反比　(C) 无关　(D) 平方反比"],["ans","**B。** 回旋半径 R = mv/(qB)，B 越大，洛伦兹力越强，粒子拐弯越急，半径越小，所以 R 与 B 成反比。(A) 方向说反；(C) 忽略了 B 的作用；(D) 不是平方关系。"],["q","E9. 判断：磁感线在N极终止。（　）"],["ans","**错。** 磁感线是闭合曲线，没有起点和终点。磁体外部看似从 N 极到 S 极，内部则从 S 极回到 N 极。对应原卷判断第19题。"],["q","E10. 磁力矩最大时θ（　）\n(A) 0°　(B) 90°　(C) 180°　(D) 45°"],["ans","**B。** 磁力矩 M = μB sinθ，θ 为磁矩与 B 的夹角。sin90° = 1 最大。(A)(C) sin0° = sin180° = 0，力矩为零（分别是稳定与不稳定平衡位置）；(D) sin45° ≈ 0.707，不是最大。"],["q","E11. 螺距与v∥（　）\n(A) 正比　(B) 反比　(C) 无关　(D) 平方正比"],["ans","**A。** 螺距 h = v∥·T，周期 T 与速度无关，所以 h 与平行速度 v∥ 成正比。(B)(D) 反比关系不对；(C) 忽略了平行速度决定「往前走多快」。"],["q","E12. 柱内B与r（　）\n(A) 正比　(B) 反比　(C) 无关　(D) 平方正比"],["ans","**A。** 圆柱内部 B = μ₀Ir/(2πR²)，与 r 成正比，因为环路包围的电流随 r² 增加，而环路周长随 r 增加。(B) 是外部的规律；(C)(D) 与公式不符。对应原卷第6题。"],["h3","电磁感应加练"],["q","E13. 磁通量单位（　）\n(A) T　(B) Wb　(C) V　(D) N"],["ans","**B。** 磁通量单位是韦伯 Wb，1 Wb = 1 T·m²。(A) T（特斯拉）是磁感应强度的单位；(C) V 是电压/电动势单位；(D) N 是力的单位。"],["q","E14. |ε|=N|dΦ/dt|中N是（　）\n(A) 匝数　(B) 折射率　(C) 电荷数　(D) 天数"],["ans","**A。** N 匝线圈每匝都产生感应电动势，总电动势是单匝的 N 倍，N 表示匝数。(B) 折射率在光学里才用 n；(C)(D) 与电磁感应公式无关。"],["q","E15. 判断：磁铁相对线圈静止时一定有感应电流。（　）"],["ans","**错。** 感应电流需要磁通量随时间变化。磁铁相对线圈静止，穿过线圈的磁通量不变，dΦ/dt = 0，没有感应电动势，也就没有感应电流。"],["q","E16. 平动棒ε=Bℓv要求（　）\n(A) 任意　(B) 两两垂直　(C) 仅v∥B　(D) 仅B∥棒"],["ans","**B。** 动生电动势 ε = Bℓv 成立需要 B、v、棒长方向两两垂直。(A) 任意方向时要取各自的垂直分量；(C) v∥B 时洛伦兹力为零，不产生电动势；(D) 条件不完整。"],["q","E17. 转棒ε=½BωL²中L（　）\n(A) 直径　(B) 棒长(绕端点)　(C) 周长　(D) 螺距"],["ans","**B。** L 是绕端点转动的棒长，也就是从转轴到棒端的距离。各点速度 v = ωr 随 r 线性变化，积分得 ½BωL²。(A) 若误当直径会算错；(C)(D) 与本题无关。对应原卷第28题按图 OA = L 为半径。"],["q","E18. 楞次定律说明感应电流（　）\n(A) 总与原磁场同向　(B) 反抗通量变化　(C) 总为零　(D) 与速度无关"],["ans","**B。** 楞次定律：感应电流的效果总是反抗引起感应电流的磁通量变化。通量增大时，感应电流的磁场与原磁场相反；通量减小时，与原磁场相同。(A) 说「总是同向」错；(C)(D) 与楞次定律无关。"],["h3","波动光学加练"],["q","E19. 双缝d变大，Δx（　）\n(A) 变大　(B) 变小　(C) 不变　(D) 先大后小"],["ans","**B。** Δx = λD/d，d 在分母，d 变大则条纹间距变小。(A) 方向反；(C) 忽略了 d 的影响；(D) 没有先大后小的过程。"],["q","E20. 相干条件不包括（　）\n(A) 频率相同　(B) 相位差恒定　(C) 振幅必须相等　(D) 振动方向相同或有平行分量"],["ans","**C。** 相干条件是：频率相同、相位差恒定、振动方向相同（或有平行分量）。振幅是否相等影响条纹明暗对比度（可见度），不是产生稳定干涉的必要条件。所以「不包括」的是 (C)。"],["q","E21. 判断：衍射不能说明波动性。（　）"],["ans","**错。** 衍射正是光的波动性的重要证据：只有波才会绕过障碍物并形成明暗条纹。对应原卷判断第25题。"],["q","E22. e=λ/(4n)适用于（　）\n(A) 任意　(B) 两反射半波损失相同的增透　(C) 仅金属　(D) 仅双缝"],["ans","**B。** 镜头增透膜中，空气→膜、膜→玻璃两次反射都是从光疏到光密，都有半波损失，相对额外相位差为 0。此时反射相消的最薄厚度为 e = λ/(4n)。(A) 若只有一侧有半波损失，条件会改变；(C)(D) 与薄膜干涉条件无关。"],["q","E23. 单缝变宽，中央明纹（　）\n(A) 变宽　(B) 变窄　(C) 不变　(D) 消失"],["ans","**B。** 单缝中央明纹的角宽度约为 2λ/a，a 为缝宽。缝变宽，衍射效应减弱，中央明纹变窄。(A) 方向反；(C) 忽略缝宽影响。"],["q","E24. 肥皂泡彩色主要是（　）\n(A) 衍射　(B) 干涉　(C) 偏振　(D) 光电效应"],["ans","**B。** 肥皂泡的薄膜前后表面反射的光叠加，不同波长在不同厚度处加强或减弱，呈现彩色，这是薄膜干涉。(A) 衍射是光绕过小孔或障碍；(C) 偏振与彩色无关；(D) 光电效应属于近代物理。对应原卷第12题。"],["q","E25. 牛顿环属于（　）\n(A) 分波前　(B) 分振幅　(C) 散射　(D) 色散"],["ans","**B。** 牛顿环由平凸透镜与平板玻璃之间的空气薄膜上下表面反射光叠加而成，是把一束光的振幅分成两部分，属于分振幅干涉。(A) 分波前是双缝那样把波前分成两部分；(C)(D) 不是干涉类型。对应原卷判断第24题。"],["q","E26. 判断：白光双缝中央是彩色。（　）"],["ans","**错。** 白光双缝干涉中，中央明纹处各色光的光程差都为 0，全部加强，所以中央是白色；两侧不同波长的明纹位置错开，才出现彩色。对应原卷判断第23题。"],["q","E27. Δ=λ/2（条件相同）一般为（　）\n(A) 明　(B) 暗　(C) 无　(D) 不定"],["ans","**B。** 在两束光反射条件相同（都有或都没有半波损失）时，光程差为半波长的奇数倍对应波峰与波谷相遇，互相抵消，出现暗纹。λ/2 是最小的这种情形。(A) 明纹对应波长整数倍。"],["q","E28. 增透目的（　）\n(A) 增反射　(B) 减反射增透射　(C) 装饰　(D) 偏振"],["ans","**B。** 增透膜利用反射光干涉相消，减少反射损失，从而增加透射光，让镜头成像更亮。(A) 方向反；(C) 颜色只是附带现象；(D) 与偏振无关。"],["q","E29. 缝越窄衍射角（　）\n(A) 越小　(B) 越大　(C) 不变　(D) 为零"],["ans","**B。** 单缝衍射暗纹满足 a sinθ = kλ，缝宽 a 越小，同一级暗纹对应的衍射角 θ 越大，条纹铺得越开。(A) 方向反；(C) 忽略了缝宽；(D) 衍射角不会为零。对应原卷第15题。"],["q","E30. 判断：mλ光程差在双缝中是暗纹。（　）"],["ans","**错。** 双缝干涉中光程差为波长整数倍时，两束光同相叠加，出现明条纹；暗条纹对应半波长的奇数倍。题目把明暗条件说反了。对应原卷判断第22题。"],["q","E31. 导体球电势（相对无穷远）V=kq/R，表面外侧E（　）\n(A) V/R　(B) VR　(C) V/R²　(D) 0"],["ans","**A。** 导体球电势 V = kq/R，表面外侧场强 E = kq/R²，两式相除得 E = V/R。(B) 量纲不对；(C) 多分了一个 R；(D) 表面外侧场强不为零。"],["q","E32. 判断：只要高斯面内没有电荷，面上场强处处为零。（　）"],["ans","**错。** 面内没有电荷只能说明穿出高斯面的总通量为零，即有进有出。面外的电荷仍可在面上产生电场，所以面上 E 不一定处处为零。对应原卷第3题选项(B)。"],["q","E33. 匀强电场中两点电势差与路径（　）\n(A) 有关　(B) 无关　(C) 有时有关　(D) 无法判断"],["ans","**B。** 静电场是保守场，电场力做功只与起点和终点有关，与路径无关，因此两点间电势差与路径无关。匀强电场只是特例。"],["q","E34. 点电荷电场线（　）\n(A) 闭合　(B) 起于正止于负或无穷　(C) 任意　(D) 与磁感线相同"],["ans","**B。** 电场线起于正电荷（或无穷远），止于负电荷（或无穷远），不闭合。(A) 闭合是磁感线的特点；(D) 两者不同：电场线有头有尾，磁感线闭合。"],["q","E35. 圆柱外B公式与直导线（　）\n(A) 不同　(B) 相同形式μ0I/(2πr)　(C) 差因子2　(D) 为零"],["ans","**B。** 无限长载流圆柱外部 B = μ₀I/(2πr)，与把全部电流集中在轴线上的无限长直导线相同。(A) 错；(C) 没有因子 2 的差别；(D) 外部 B 不为零。"],["q","E36. 粒子在B中做匀速圆周，动能（　）\n(A) 增加　(B) 减少　(C) 不变　(D) 周期变化"],["ans","**C。** 洛伦兹力始终垂直于速度方向，不做功，只改变速度方向，不改变速率，所以动能不变。(A)(B) 都需要有沿速度方向的力分量；(D) 动能不随周期变化。"],["q","E37. 判断：安培力可以对导线做功。（　）"],["ans","**对。** 安培力作用在载流导线上，导线在安培力作用下移动时，安培力可以对导线做功，把电能转化为机械能，电动机就是这样工作的。题目说的「洛伦兹力对自由电荷不做功」是对单个运动电荷而言，两者不矛盾。"],["q","E38. Φ=B A cosθ中θ是（　）\n(A) 任意　(B) B与法线夹角　(C) B与速度夹角　(D) 入射角"],["ans","**B。** Φ = BA cosθ 中，θ 是 B 与线圈平面法线之间的夹角。θ = 0 时磁感线垂直穿过线圈，通量最大。(C)(D) 与磁通量定义无关。"],["q","E39. 感应电场由（　）产生\n(A) 静止电荷　(B) 变化磁场　(C) 恒定磁场　(D) 重力"],["ans","**B。** 变化的磁场在周围空间激起感应电场（涡旋电场），这是麦克斯韦的观点，也是感生电动势的来源。(A) 静止电荷产生静电场；(C) 恒定磁场不产生电场；(D) 无关。"],["q","E40. 判断：只有闭合回路才有感应电动势。（　）"],["ans","**错。** 一段导体在磁场中运动也会产生动生电动势，两端出现电势差。只有要形成持续的感应电流，才需要闭合回路。"],["q","E41. 杨氏双缝实验主要演示（　）\n(A) 衍射　(B) 干涉　(C) 偏振　(D) 光电"],["ans","**B。** 杨氏双缝把同一光源的光分成两束相干光，在屏上叠加形成等间距明暗条纹，主要演示光的干涉。(A) 每个缝本身也有衍射，但实验核心是干涉；(C)(D) 无关。"],["q","E42. 薄膜干涉属于（　）\n(A) 分波前　(B) 分振幅　(C) 散射　(D) 色散"],["ans","**B。** 薄膜干涉中，同一束光在薄膜上、下表面分别反射，相当于把振幅分成两部分再叠加，属于分振幅干涉。(A) 分波前对应双缝；(C)(D) 不是干涉分类。"],["q","E43. 单缝衍射中央亮纹宽度与缝宽（　）\n(A) 正比　(B) 反比　(C) 无关　(D) 平方正比"],["ans","**B。** 中央亮纹宽度与缝宽 a 成反比：a 越小，中央亮纹越宽。(A) 方向反；(C) 忽略缝宽影响；(D) 不是平方关系。"],["q","E44. 判断：相干光必须振幅相等。（　）"],["ans","**错。** 相干只要求频率相同、相位差恒定、振动方向相同（或有平行分量）。振幅不相等也能干涉，只是暗纹不会完全变黑，对比度下降。"],["q","E45. 光强最大干涉条件（反射相同）光程差（　）\n(A) mλ　(B) (m+1/2)λ　(C) λ/4　(D) 任意"],["ans","**A。** 反射条件相同时，光程差为波长整数倍 mλ 时两束光同相，叠加加强，光强最大。(B) 半波长奇数倍对应相消；(C) λ/4 介于两者之间。"],["q","E46. 增透膜n增大，最薄e（　）\n(A) 增大　(B) 减小　(C) 不变　(D) 先增后减"],["ans","**B。** 最薄增透厚度 e = λ/(4n)，n 在分母，n 增大则 e 减小。(A) 方向反；(C)(D) 与公式不符。"],["q","E47. 电场力做功与路径（静电场）（　）\n(A) 有关　(B) 无关　(C) 有时有关　(D) 无法判断"],["ans","**B。** 静电场是保守场，电场力做功 W = qU，只由两点电势差决定，与路径无关。这与电势差和零点无关一起，说明电势是一个状态量。"],["q","E48. 判断：稳恒磁场的磁力线起始于N极。（　）"],["ans","**错。** 磁感线是闭合曲线，不会起始或终止于磁极。对应原卷判断第19题。"],["q","E49. 线圈从θ=0转到θ=π，W（　）\n(A) 0　(B) μB　(C) 2μB　(D) −2μB（若按势能增加叙述符号依定义）"],["ans","**C。** W = μB(cosθ₁ − cosθ₂) = μB(cos0° − cos180°) = μB(1 − (−1)) = 2μB。(A) 转了半圈做功不为零；(B) 漏了因子 2；(D) 按此定义从最低势能位置转开，外力矩做功，磁力做功的符号按教材定义为正的 2μB。对应原卷第9题。"],["q","E50. 原卷第1题数量级约（　）\n(A) 10^-2 N　(B) 1 N　(C) 7 N量级　(D) 10^3 N"],["ans","**C。** 原卷第1题 F = 7.2 N，属于 7 N 量级。(A) 10⁻² N 太小；(B) 1 N 偏小；(D) 10³ N 太大。做选择题时先估数量级，可以排除离谱选项。"],["h3","套卷三：加练题怎么用"],["p","套卷三共 50 题，按静电场 E1—E6、稳恒磁场 E7—E12、电磁感应 E13—E18、波动光学 E19—E30 排列，E31—E50 是混合巩固。每题答案都写了正确理由和其他选项为什么错。建议每次做 10 题，做完立刻对答案，把说不出理由的题标「还不熟」。"],["p","加练题的作用是检查公式条件和比例关系，不替代原卷。做完后回到套卷一，把原卷 25 道选择判断再做一遍，看正确率是否提高。"],["h3","补充说明 · 套卷三"],["p","加练卷说明：本卷用于抬高刷题量与巩固公式。题目标明非原卷。可按模块刷：静电场E1—E6，磁场E7—E12，感应E13—E18，光学E19—E50。"]]},{"id":"calc","group":"appendix","nav":"计算步骤","title":"第二轮再看 · 计算题步骤版（答题卡）","kicker":"第二轮","sub":"四道原卷按誊写格式 · 含得分点","items":[["p","把下面四段当成「考试誊写模板」。先自己默写一遍，再对照。每题心里想：定理 → 面/环路 → 分区 → 结果方向。"],["h3","第26题答题卡写法"],["code","解：电荷分布具有球对称性，取与球面同心、半径为 r 的球面为高斯面。\n由高斯定理 ∮E·dA = q_内/ε0，\n即 E·4πr² = q_内/ε0。\n(1) 当 r < R 时，q_内=0，故 E=0。\n(2) 当 r > R 时，q_内=q，故 E = q/(4πε0 r²)。\n方向：q>0 时沿径向向外。"],["p","得分提醒：不写「同心球面」容易扣对称性分；只写外场不写内场零也不完整。"],["h3","第27题答题卡写法"],["code","解：磁场具有轴对称性，取半径为 r、轴与圆柱轴重合的圆为安培环路。\n由安培环路定理 ∮B·dl = μ0 I_穿，\n即 B·2πr = μ0 I_穿。\n(1) r < R：I_穿 = I (r²/R²)，故 B = μ0 I r/(2π R²)。\n(2) r > R：I_穿 = I，故 B = μ0 I/(2π r)。\n方向由右手螺旋定则确定。"],["h3","第28题答题卡写法"],["code","解：按图 OA=L 为半径（题干「直径」与图不一致，按图作答），\nB 垂直纸面向外，棒绕 O 以角速度 ω 逆时针转动。\n(1) 在棒上取距 O 为 r 的线元 dr，v=ωr，\n    de = B v dr = B ω r dr，\n    ε = ∫_0^L B ω r dr = (1/2) B ω L²。\n    方向：A 端电势高。\n(2) 导体 OCA 两端为 O、A，动生电动势与路径无关，\n    故 ε_OCA = (1/2) B ω L²。"],["h3","第29题答题卡写法"],["code","解：空气→MgF2→玻璃。两反射均为光疏到光密，都有半波损失，\n相对反射相位差为 0。\n增透（反射相消）最薄条件：2 n2 e = λ/2，\n故 e = λ/(4 n2) = 550nm/(4×1.38) = 99.6 nm。"],["h3","默写打卡表"],["p","连续三天各默写一遍四道题：计时、不看书。若某一题超过10分钟仍写不完，回对应先修课重读「为什么」，不要只抄公式。"],["table",{"headers":["题","目标用时","默写要点"],"rows":[["26","8分钟","同心球面；内0外kq/r²"],["27","8分钟","I_穿比例；内外B"],["28","10分钟","积分½BωL²；方向；图文说明"],["29","6分钟","半波判断；e=λ/(4n)"]],"widths":[1.5,2.5,6]}],["h3","常见错误对照"],["table",{"headers":["错误"],"rows":[["26只写外场，不写内E=0"],["27把内公式写成μ0I/(2πr)"],["28按直径积分却仍用L当半径不说明"],["28不写方向"],["29半波损失判断反了写成λ/(2n)"]],"widths":[10]}],["h3","看看你会不会"],["q","默写第27题内部B公式，并说明I_穿如何得到。"],["ans","**B = μ₀Ir/(2πR²)**。I_穿 的求法：电流在横截面内均匀分布，半径 r 的环路包围的面积是 πr²，整个截面面积是 πR²，所以 I_穿 = I·(πr²/πR²) = I·r²/R²。代入 B·2πr = μ₀I_穿 即得上式。"],["q","第28题为什么OCA与直棒电动势相同？"],["ans","圆弧 OCA 和直棒 OA 的两个端点都是 O 和 A，并且都以同一角速度 ω 绕 O 转动，属于同一转动刚体。动生电动势 ε = ∫(v×B)·dl，在这种转动情况下，速度场 v = ω×r 使得从 O 到 A 的积分只由两端位置决定，与连接两端的路径无关。所以圆弧上的电动势与直棒相同，都是 **½BωL²**。前提是按图把 OA = L 当作半径。"],["q","第26题只答E=q/(4πε0r²)不分区，丢什么分？"],["ans","会丢掉**球内 E = 0** 的结论和**分区讨论**的过程分。第26题要求「电场分布」，意思是既要给出 r < R 的结果，也要给出 r > R 的结果。只写球外公式，等于只完成了一半，而且没有说明球内为什么为零。"],["q","（补充）第29题数字计算：550/5.52？"],["ans","e = λ/(4n₂) = 550/(4×1.38)。先算分母 4×1.38 = 5.52，再算 550 ÷ 5.52 ≈ 99.64，保留一位小数写 **99.6 nm**。单位要写 nm，不要漏写或写成 μm。"],["h3","步骤版补充：四道题的「为什么这样取面」"],["p","**第26题**取同心球面，是因为均匀带电球面对称，离球心同样远的地方 E 大小相同，而且 E 垂直于球面，所以 ∮E·dA = E·4πr²。"],["p","**第27题**取圆心在轴上的圆，是因为无限长圆柱的磁感线是绕轴的同心圆，圆上 B 大小相同且沿切线，所以 ∮B·dl = B·2πr。"],["p","**第28题**不取面，而是把棒分成小段。每段速度不同，de = Bωr dr，再积分。写出「取距 O 为 r 的线元 dr」就能体现这个思路。"],["p","**第29题**不需要积分，关键是光路和半波损失。先画「空气→膜→玻璃」，再分别判断两个界面。"],["h3","步骤版：圆弧 OCA 的说明怎么写"],["p","可以写成：「圆弧 OCA 与直棒 OA 端点相同，均以角速度 ω 绕 O 转动。在该转动情况下，动生电动势 ∫(v×B)·dl 由两端位置决定，与路径无关，故 OCA 上的感应电动势也为 ½BωL²。」这段话把第二问的理由说完整了。"],["h3","补充说明 · 计算步骤"],["p","步骤版加厚：默写时请计时。超过目标用时说明不熟。把常见错误表贴在书桌前。连续三天全对再进入模拟。"]]},{"id":"formula","group":"appendix","nav":"公式模板","title":"第二轮再看 · 公式模板速查","kicker":"第二轮","sub":"考前反复扫 · 带适用条件","items":[["p","把适用条件一起背，比裸背公式更不容易用错（例如转棒½与平动Bℓv）。"],["table",{"headers":["模块","公式","适用/提醒"],"rows":[["库仑","F=k|q1q2|/r²","点电荷；k=9×10⁹"],["高斯","∮E·dA=q内/ε0","任意封闭面；对称时才易算E"],["球面场","内0；外q/(4πε0 r²)","均匀球面/球外等效点电荷"],["距球面R","r=2R，E=σ/(4ε0)","导体球面密度σ"],["电势差","Uab=∫_a^b E·dl","与零点无关的是差"],["导体平衡","内E=0；等势；电荷在表面","静电"],["安培","∮B·dl=μ0 I穿","对称时算B"],["柱磁场","内∝r；外∝1/r","无限长均匀电流圆柱"],["直导线","B=μ0 I/(2πr)","无限长"],["洛伦兹","F=q v×B","静止则F=0"],["螺距","h=v∥·2πm/(qB)","匀强B中螺旋"],["磁矩功","W=μB(cosθ1−cosθ2)","0→180°时W=2μB"],["法拉第","ε=−dΦ/dt","要变化率"],["转棒","ε=½BωL²","绕端点转，B⊥面"],["平动棒","ε=Bℓv","v、B、棒两两垂直"],["双缝","Δx=λD/d","明纹间距"],["增透最薄","e=λ/(4n)","两反射半波损失相同"]],"widths":[2,3.5,4.5]}],["tip","早自习只看本表+必背清单。见到「转」先想½BωL²，见到「平动」想Bℓv。"],["h3","易混公式对照"],["table",{"headers":["场景","正确公式","别写成"],"rows":[["转棒","½BωL²","BLω或BLv"],["平动棒","Bℓv","½Bℓv"],["柱内B","μ0Ir/(2πR²)","μ0I/(2πr)"],["增透(本题)","λ/(4n)","λ/(2n)"]],"widths":[2,4,4]}],["h3","带入数字的快速验算习惯"],["p","见到10⁻⁶与0.1，先估数量级：k×10⁻¹² / 10⁻² = k×10⁻¹⁰量级再精细算。见到0.05²=0.0025，π×0.0025先留π。见到550/5.52，先认准100附近。数量级对了，选项就不会选到差10倍的干扰项（如0.24 vs 2.4）。"],["h3","看看你会不会"],["q","默写转棒与增透两条，并各举一个易混点。"],["ans","转棒：**ε = ½BωL²**，L 是从转轴到棒端的长度。易混点：平动棒用 ε = BLv，没有 ½；转棒各点速度不同，积分后才有 ½。增透膜：**e = λ/(4n)**，适用于两次反射半波损失相同（都有或都没有）的情况。易混点：若两次反射的半波损失情况不同，反射相消的最薄条件会变成 e = λ/(2n)，不能照搬。"],["q","柱内B与r关系？"],["ans","**成正比**。无限长载流圆柱内部 B = μ₀Ir/(2πR²) ∝ r，因为环路包围的电流随 r² 增加，环路周长随 r 增加，相除后剩一个 r。外部 B = μ₀I/(2πr) ∝ 1/r，成反比。原卷第6题选 D。"],["q","法拉第要通量的什么？"],["ans","要磁通量的**变化率** dΦ/dt，即磁通量变化的快慢，而不是磁通量本身，也不是变化量。公式 ε = −N dΦ/dt，负号表示感应电动势的方向遵从楞次定律。原卷第8题选 C。"],["q","（补充）μ=NIA中三个字母？"],["ans","N 是线圈**匝数**，I 是线圈中的**电流**，A 是线圈所围的**面积**（圆形为 πR²）。μ 是磁矩，方向垂直于线圈平面，由右手定则确定：四指沿电流方向弯曲，拇指指向磁矩方向。原卷第9题用它计算磁力做功。"],["h3","公式速查补充：每个公式配一个代入"],["table",{"headers":["公式","代入","结果"],"rows":[["F = k|q₁q₂|/r²","2×10⁻⁶、4×10⁻⁶ C，0.1 m","7.2 N"],["E = σ/(4ε₀)（距球面 R）","σ = 2×10⁻⁶ C/m²","约 5.65×10⁴ N/C"],["B = μ₀I/(2πr)","I = 2 A，r = 0.1 m","4×10⁻⁶ T"],["W = 2μB（0→180°）","μ = 0.025π，B = 1.5 T","约 0.24 J"],["ε = ½BωL²","B = 0.4 T，ω = 20 rad/s，L = 0.5 m","1.0 V"],["Δx = λD/d","600 nm，1.2 m，0.5 mm","1.44 mm"],["e = λ/(4n)","550 nm，1.38","99.6 nm"]],"widths":[3.5,4,2.5]}],["p","背公式时连同代入一起记，考试时能用数量级检查结果。例如增透膜厚度如果算出 996 nm 或 9.96 nm，多半是小数点错了；正常应在 100 nm 附近。"],["h3","补充说明 · 公式模板"],["p","公式表加厚：背公式连同适用条件。转与平动、柱内与柱外、增透与肥皂膜，三组易混优先。早自习只看本表+必背清单。"]]},{"id":"focus","group":"exam","nav":"考前重点","title":"考前 · 重点与得分策略","kicker":"考前","sub":"按分值投入时间 · 最后三天","items":[["h3","分值地图（决定你怎么分配时间）"],["p","计算40分是天花板：四道题（高斯球面、安培圆柱、转棒动生、增透膜）必须能独立默写。选择+判断共50分靠熟练与防坑。综合10分靠模板。想及格：先保证计算拿24+、选择判断拿30+；想冲高分：计算力争36+、选择判断错不超过3题。"],["h3","最后三天只做四件事"],["bullets",["每天默写四道计算题步骤（计时，每题8分钟内）","错题本清零至少两轮","公式模板表+必背清单早晚各一遍","综合应用范例选一个背熟（建议增透膜或静电屏蔽）"]],["h3","考场时间盒"],["p","建议：选择25—30分钟 → 判断10—12分钟 → 计算50—55分钟 → 综合10—12分钟 → 余下检查。计算若卡住，先把公式和分区写上再跳。"],["h3","高分策略三句话"],["bullets",["计算步骤分能拿尽拿，空着最亏。","选择判断靠错题本清到「看见陷阱就过敏」。","综合题固定四段模板，与第29题联动写增透最稳。"]],["p","若时间只够攻一门：优先保证计算四题会默写——单题10分，性价比最高。"],["h3","看看你会不会"],["q","考场计算题时间不够怎么办？"],["ans","先把**能拿步骤分**的内容写上：写出所用定理（高斯定理或安培环路定理）、说明对称性和所取的高斯面或环路、写出分区结论（如球内 E = 0）、标明方向。这些即使最后数值没算完也能得分。然后再回头完成积分和数值。不要因为一题算不完就整题空白。四道计算共 40 分，步骤分比最后一行更值钱。"],["q","想稳过，选择判断大约能错几题？"],["ans","选择 15 题、判断 10 题，共 25 题 50 分，每题 2 分。如果计算和综合能拿到一半左右（约 25 分），那么选择判断拿到 35 分以上就能过 60 分，也就是 25 题里最多错约 7 题。为了留出余量，目标是选择判断**错不超过 5 题**（扣 10 分），这样即使计算发挥一般也比较稳。若目标是高分，选择判断应尽量只错 2—3 题。"],["q","最后一晚还要不要做整套新模拟？"],["ans","**不必**。整套新模拟耗时长，还会暴露新问题，容易影响第二天状态。最后一晚更划算的是：清一遍错题本，默写第26—29题的步骤，看必背清单和订正汇总（第18、20、28题）。第二天上午还有英语拓展（08:30）和中午管理学（11:00），物理只适合做短时间回顾。"],["h3","重点补充：按原卷分值排优先级"],["table",{"headers":["内容","原卷题号","分值","优先理由"],"rows":[["计算四题","26—29","40","分值最高，步骤可拿分"],["静电场选择判断","1—4、16—18","14","概念集中，第18题易误判"],["磁场选择判断","5—7、9、19—21","14","方向和比例关系"],["电磁感应","8、10、28","含在计算中","变化率与转动"],["波动光学","11—15、22—25、29","约 20 以上","题量大，明暗条件易反"],["综合应用","30","10","模板化即可"]],"widths":[2.5,2.5,2,3.5]}],["p","光学相关题目在选择、判断和计算中都有，合计分值不低。先修课第10、11课要和补5的对比表一起看，尤其是明暗纹条件和半波损失。"],["h3","补充说明 · 考前重点"],["p","重点加厚：分值地图决定时间盒。计算优先。最后三天四件事严格执行。考场先易后难，计算先写定理。"]]},{"id":"must","group":"exam","nav":"必背清单","title":"考前必背清单","kicker":"考前","sub":"进考场前30分钟 · 扫两遍","items":[["p","进考场前只看本页。每一条都能在原卷找到对应题。"],["bullets",["库仑：F=kq1q2/r²（第1题）","导体平衡：内E=0，等势，电荷在表面（第2、18题）","高斯：∮E·dA=q/ε0；球面内0外kq/r²；距球面R⇒r=2R，E=σ/(4ε0)（第3、4、26题）","右手定则判B；正电荷向右下方场向里（第5题）","柱内B∝r、柱外∝1/r（第6、27题）","螺距h=v cosθ·2πm/(qB)，增螺距可减B（第7题）","W=2μB（0→180°），μ=NIA（第9题）","ε=−dΦ/dt；感应电流要通量变；绕⊥B直径转（第8、10题）","转棒ε=½BωL²；按图OA=L；OCA同（第28题）","相干三条件；肥皂泡=干涉；Δx=λD/d（第11—13题）","衍射：缝窄角大；增透e=λ/(4n)≈99.6nm（第14、15、29题）","判断陷阱：V=0⇏E=0；磁感线不终止；静止无磁力；mλ是明纹（第16—25题）","综合：实例+规律+机理+意义（第30题）"]],["h3","30秒急救卡（可手抄）"],["p","F=kq1q2/r²｜内E=0等势｜高斯内0外kq/r²｜距球面R→2R→σ/4ε0｜右手下方向里｜柱内∝r外∝1/r｜h∝1/B｜W=2μB｜ε=dΦ/dt｜转棒½BωL²｜相干三同Δx=λD/d｜增透λ/4n｜mλ明、磁线闭、静止无力。"],["h3","看看你会不会"],["q","用一分钟把清单扫两遍，写下你最不熟的三条并回对应课。"],["ans","参考回看路线：静电场（库仑定律、导体平衡、高斯定理）回第1—3课；稳恒磁场（右手定则、载流圆柱、螺距、磁力做功）回第4—7课；电磁感应（法拉第定律、转棒）回第8—9课；波动光学（干涉、衍射、增透膜）回第10—11课；综合应用回第12课和补4。写下自己最不熟的三条时，尽量写成具体结论，例如「距球面 R 处 r = 2R」，而不是只写「电场不会」。"],["q","第4与第29两个「数字题」结果？"],["ans","第4题：距球面 R 处离球心 2R，E = **σ/(4ε₀)**，选 D。第29题：两次反射都有半波损失，e = λ/(4n₂) = 550/(4×1.38) ≈ **99.6 nm**。两个结果都容易因为条件看错而差一个倍数，进场前各默写一遍推导。"],["q","第28题进场前提醒自己一句？"],["ans","「**按图：OA = L 为半径，ε = ½BωL²，A 端电势高；圆弧 OCA 与直棒相同。**」题干文字写「直径为 OA」，但图中 O 在圆心、A 在圆周，OA 标为 L，所以按图取半径，并在答卷上注明图文不一致。"],["h3","必背补充：十个容易写反的结论"],["bullets",["导体内部 E = 0，但电势不一定为 0，内部电势等于表面电势。","电势为零的点，场强不一定为零。","「距球面 R 处」离球心 2R，E = σ/(4ε₀)。","载流圆柱内部 B 与 r 成正比，外部与 r 成反比。","磁感线闭合，不在 N 极或 S 极终止。","减小 B 可以增大螺距；增大 θ（0 到 90°）会使螺距减小。","感应电动势与磁通量的变化率成正比。","转棒 ε = ½BωL²，平动棒 ε = BLv。","光程差为波长整数倍是明纹，半波长奇数倍是暗纹。","增透膜两次反射都有半波损失，最薄 e = λ/(4n) ≈ 99.6 nm。"]],["h3","补充说明 · 必背清单"],["p","必背加厚：进场前30分钟只看本页与急救卡。看完闭眼复述一遍。"]]},{"id":"fix","group":"exam","nav":"订正汇总","title":"原卷答案订正与疑点说明","kicker":"考前","sub":"图文不一致 · 字迹核对 · 答案总表","items":[["note","第28题：文字「直径为OA」与图（O圆心、A圆周、OA=L）不一致。本站按图作答ε=½BωL²；B按黑点取垂直纸面向外；解析中保留说明。"],["note","判断第18题字迹核对：「导体内部电场强度处处为零，是因为导体内部没有电荷」——错。"],["note","判断第20题核对：「在稳恒磁场中，任意位置处单位面积磁通量相同」——错。"],["note","第29题：n1=1.52，n2=1.38，λ=550nm，空气n=1；最薄e≈99.6nm。"],["p","本卷无近代物理题。站内第12课仅作「了解即可」标注，不占用主线时间。"],["h3","选择答案速查"],["p","1A 2C 3A 4D 5D 6D 7B 8C 9A 10B 11D 12C 13B 14C 15B"],["h3","判断答案速查"],["p","16对 17错 18错 19错 20错 21错 22错 23对 24对 25对"],["h3","为什么这些疑点要单独成页"],["p","第28题图文冲突若不理清，可能整题步骤按错误几何积分。第18、20题字迹不清若猜错题意，判断题直接丢4分。本页与照片核对结果绑定，考前扫一眼即可。"],["h3","看看你会不会"],["q","第28题考试时写哪个几何？"],["ans","按**图**取 OA = L 为**半径**。图中 O 在圆心，A 在圆周，OA 旁标 L，B 垂直纸面向外（黑点）。结果 ε = ½BωL²，A 端电势高。建议写一句：「题干文字称直径为 OA，但由图 O 为圆心、A 在圆周，OA = L 为半径，以下按图计算。」这样即使阅卷注意到文字，也能看出你理解了图形。"],["q","第18题错在把什么当成了原因？"],["ans","错在把「导体内部没有电荷」当成内部 E = 0 的原因。真正原因是自由电荷在外电场作用下重新分布，附加电场与外电场在导体内部抵消，合场强为零。内部没有净电荷是平衡后的结果。原句判**错**。"],["q","选择里两个「D」是哪两题？"],["ans","题目问「两个 D」，按选择答案看，选 D 的有**第4题、第5题、第6题**三道：第4题 σ/(4ε₀)，第5题垂直纸面向里，第6题内正比外反比。所以更准确的说法是这三题选 D。其余选择题答案：1A、2C、3A、7B、8C、9A、10B、11D、12C、13B、14C、15B。"],["h3","订正补充：三处疑点的依据"],["p","**第28题图文不一致**：题干文字写「直径为 OA」，但配图中 O 位于圆心，A 位于圆周，线段 OA 旁标注 L，磁场用黑点表示垂直纸面向外。若按文字把 OA 当直径，O 就不是圆心，与图矛盾。本站按图取 OA = L 为半径，ε = ½BωL²。若阅卷按直径理解，几何关系不同，所以答题时注明「按图 OA 为半径」。"],["p","**第18题**：按图片核对，题意为「导体内部电场强度处处为零，是因为导体内部没有电荷」。结论 E = 0 对，但原因不对，所以判错。"],["p","**第20题**：按图片核对，题意为「在稳恒磁场中，任意位置处单位面积磁通量相同」。B 一般随位置变化，所以判错。"],["p","这三处不影响其他题的答案。选择答案依次为：A、C、A、D、D、D、B、C、A、B、D、C、B、C、B。判断答案依次为：对、错、错、错、错、错、错、对、对、对。"],["h3","补充说明 · 订正汇总"],["p","订正加厚：28、18、20、29四点考前必扫。近代物理不占用时间。"]]},{"id":"schedule","group":"exam","nav":"日程安排","title":"按天按时段学习日程","kicker":"考前","sub":"今天2026-12-22 · 考日2027-01-14 · 现实可执行","items":[["p","同期考试：离散12-26、高数二12-29、算法1-9、数据库1-11、线代1-13；1-14上午英语拓展08:30、中午管理学11:00，下午15:00才是大物。所以大物前期每天少量，他科考完加码；1-14上午/中午不新学大物。"],["table",{"headers":["日期","上午","下午","晚上","大物任务"],"rows":[["12-22","—","—","50—70分","使用说明+第1—3课（加厚版）"],["12-23","他科","—","50分","第4—6课"],["12-24","他科","—","50分","第7—9课"],["12-25","他科","—","50分","第10—12课"],["12-26","离散考","休","20分","公式模板一页"],["12-27","高数","—","40分","补1—补2"],["12-28","高数","—","40分","补3—补5"],["12-29","高数考","休","20分","必背清单"],["12-30","—","90分","60分","套卷一选择判断（完整步骤对照）"],["12-31","—","90分","60分","套卷一B计算综合"],["1-1","—","90分","—","错题回炉+计算步骤版默写"],["1-2","—","60分","—","公式+易混表"],["1-3至1-8","他科为主","穿插40分","—","刷题20题/天"],["1-9","算法考","—","30分","错题本"],["1-10","—","120分","—","限时模拟套卷二"],["1-11","数据库考","—","30分","模拟错题"],["1-12","线代","60分","—","四计算默写"],["1-13","线代考","休","30分","必背+综合范例"],["1-14","英语+管理","15:00大物","—","只看必背清单"]],"widths":[2,2.2,2.2,1.8,3.8]}],["tip","哪天挤不出整块时间，就只做必背清单10分钟，保持手感不断。"],["h3","执行打卡建议"],["p","每完成一课就点「标记为已学」，让侧边进度条动起来。刷题每天固定20题，比偶尔刷50题更有效。1-10的限时模拟一定要当真：闭卷、计时、到点停。"],["h3","看看你会不会"],["q","1月14日上午该不该做整套模拟？"],["ans","**不该**。1月14日上午 08:30 考英语拓展，中午 11:00 考管理学，物理在 15:00–17:00。上午和中午的精力要留给前两门。物理考前只看必背清单、第28题图文说明和第29题半波损失判断，控制在十几分钟内。"],["q","计算题主攻应放在哪几天？"],["ans","日程里把计算题集中在 **12月31日、1月1日、1月10日、1月12日** 前后：先按步骤版默写第26、27题，再攻第28题（图文说明）和第29题（半波损失），最后限时做套卷二的计算部分。中间 1月9日算法、1月11日数据库考试，所以大物计算放在这些考试前后的空档，每次 30—60 分钟。"],["h3","日程补充：每个大物时段做什么"],["table",{"headers":["时段类型","建议内容","结束标准"],"rows":[["30 分钟基础段","读一课先修课，做课末小测","小测至少 3 题能说出理由"],["45 分钟补漏段","读一节补漏，回看对应原卷题","能说出每个干扰项错在哪"],["60 分钟计算段","默写一道计算题步骤，再对照","步骤里有定理、面或线元、分区、方向"],["120 分钟模拟段","限时做套卷二","按分值统计失分题号"],["15 分钟考前段","必背清单 + 订正三处","能默写第4、28、29题结论"]],"widths":[2.5,4.5,3.5]}],["p","如果某一天被其他科目占用，优先保留 15—30 分钟的错题回顾，不要为了赶进度跳过先修课。先修课没看懂就刷题，错题会反复出现。"],["h3","补充说明 · 日程安排"],["p","日程加厚：与其他科目冲突时，保计算默写与错题本，砍掉新模拟。1-14上午绝不新学。"]]},{"id":"map","group":"exam","nav":"资料对照表","title":"资料使用对照表（30题全覆盖）","kicker":"考前","sub":"铁律：每份资料都要用上","items":[["p","核心资料：大物下26年1月_01.pdf（与 /workspace/qimo/by_subject/08_大学物理/ 副本一致）。下表保证第1—30题都能找到落点。"],["table",{"headers":["资料题目","落点（课/节/套卷）","考点"],"rows":[["原卷第1题","第1课；套卷一；刷题","库仑定律"],["原卷第2题","第2课；套卷一","导体静电平衡"],["原卷第3题","第3课；补1；套卷一","高斯定理判断"],["原卷第4题","第3课；套卷一","距球面R处"],["原卷第5题","第4课；套卷一","运动电荷磁场"],["原卷第6题","第5课；套卷一；第27题","载流圆柱B"],["原卷第7题","第6课；套卷一","螺距"],["原卷第8题","第8课；套卷一","法拉第"],["原卷第9题","第7课；套卷一","磁力做功"],["原卷第10题","第8课；套卷一","感应电流条件"],["原卷第11题","第10课；套卷一","相干条件"],["原卷第12题","第10课；套卷一","肥皂泡干涉"],["原卷第13题","第10课；套卷一","双缝间距"],["原卷第14题","第11课；套卷一","衍射证据"],["原卷第15题","第11课；套卷一","单缝变窄"],["原卷第16题","第2课；补2；套卷一","电势差"],["原卷第17题","第2课；补2；套卷一","V与E"],["原卷第18题","第2课；订正；套卷一","E=0原因"],["原卷第19题","第5课；补2；套卷一","磁感线"],["原卷第20题","第5课；订正；套卷一","磁通"],["原卷第21题","第5课；补2；套卷一","静止电荷"],["原卷第22题","第10课；补2；套卷一","光程差明暗"],["原卷第23题","第10课；套卷一","白光双缝"],["原卷第24题","第10课；套卷一","牛顿环"],["原卷第25题","第11课；套卷一","衍射波动性"],["原卷第26题","第3课；计算步骤；套卷一B","高斯球面"],["原卷第27题","第5课；计算步骤；套卷一B","安培圆柱"],["原卷第28题","第9课；订正；套卷一B","转棒动生"],["原卷第29题","第11课；计算步骤；套卷一B","增透膜"],["原卷第30题","第12课；补4；套卷一B","综合应用"]],"widths":[2.2,4.5,3.3]}],["p","补充：B站三节速成课（使用说明页，可点击）；模拟套卷二标明「补充练习，非原卷」；讲解参考马文蔚《物理学》公开内容改写。"],["h3","如何使用对照表"],["p","不会某题时，先在本表找到落点课，把该课「看看你会不会」重做，再回套卷。不要只在套卷里反复看答案却不回课——那样记不住「为什么」。"],["h3","看看你会不会"],["q","第28题除了套卷还要看哪？"],["ans","看**第9课**（转棒动生电动势的推导和方向判断）、**订正汇总**（图文不一致：文字说直径为 OA，图中 OA = L 为半径）、**计算题步骤版**（答题卡上的书写顺序）。三处合起来覆盖大小、方向、圆弧 OCA 和第二问路径无关。"],["q","判断第18、20题的订正在哪一节？"],["ans","在**原卷答案订正与疑点说明**。这两题原卷字迹较淡，已按图片核对：第18题「是因为导体内部没有电荷」判错；第20题「任意位置处单位面积磁通量相同」判错。第18题还可回第2课，第20题可回第5课。"],["q","综合第30题对应先修哪一课？"],["ans","对应**第12课**（综合应用怎么写满分），并参考**补4**（综合应用模板与范例）。第12课讲四段结构和范文，补4给出增透膜、静电屏蔽、电磁炉、NFC 等范例。建议至少背熟一篇，考场写一篇即可。"],["h3","对照表补充：资料只有一份原卷，其余内容从哪里来"],["p","袁全提供的资料只有《大物下26年1月_01.pdf》，即 2025-2026-1 学期大学物理A（二）期末（A）卷。这份原卷的 30 题全部列入上表，分别落到先修课、补漏、套卷一、套卷一B 和订正汇总。"],["p","原卷没有讲解和额外练习，所以站内的先修课讲解、套卷二模拟题、套卷三加练题属于补充内容，按原卷涉及的范围（静电场、稳恒磁场、电磁感应、波动光学）编写，并在题目上标明「非原卷」。公式和结论可对照公开教材与课程资料核对，速通视频链接见使用说明。补充题不改变原卷答案。"],["h3","补充说明 · 资料对照表"],["p","对照表加厚：不会的题先查落点再回课。30题全覆盖是铁律验收项。"]]}]};
+
+
+const SECTIONS = DATA.sections;
+const SEC_BY_ID = {};
+SECTIONS.forEach(s => SEC_BY_ID[s.id] = s);
+
+/* ---------- 本地存储（容错：沙箱里 localStorage 不可用时退回内存） ---------- */
+const mem = {};
+const K = { prog: 'physSite.progress.v1', quiz: 'physSite.quiz.v1', last: 'physSite.last.v1' };
+function lsGet(k){
+  try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; }
+  catch(e){ return mem[k] ?? null; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch(e){ mem[k] = v; }
+}
+function lsLoad(k, d){ try { const v = JSON.parse(lsGet(k)); return v || d; } catch(e){ return d; } }
+
+let progress = lsLoad(K.prog, {});     // sid -> true
+let quizState = lsLoad(K.quiz, {});    // qid -> 'ok' | 'no'
+let lastId = lsGet(K.last) || '';
+
+/* ---------- 文本工具 ---------- */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function md(s){
+  return esc(s)
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hl">$1</span>')
+    .replace(/(https?:\/\/[^\s（）()<>"'，。；]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+
+/* ---------- 讲义 DSL -> HTML ---------- */
+function renderTable(spec){
+  const ws = spec.widths || [];
+  const tot = ws.reduce((a,b)=>a+b,0) || 1;
+  const cg = ws.length ? '<colgroup>' + ws.map(w=>`<col style="width:${(w/tot*100).toFixed(1)}%">`).join('') + '</colgroup>' : '';
+  const ncol = spec.headers ? spec.headers.length : ((spec.rows && spec.rows[0]) ? spec.rows[0].length : 0);
+  const hd = spec.headers ? '<thead><tr>' + spec.headers.map(h=>`<th>${md(h)}</th>`).join('') + '</tr></thead>' : '';
+  const rows = (spec.rows || []).map(r => '<tr>' + r.map(c=>`<td>${md(c)}</td>`).join('') + '</tr>').join('');
+  return `<div class="tablewrap"><table class="${ncol>=5?'wide':''}">${cg}${hd}<tbody>${rows}</tbody></table></div>`;
+}
+function ansBox(text){
+  return `<div class="answrap"><button type="button" class="btn-reveal" data-act="reveal" aria-expanded="false">显示答案</button>` +
+         `<div class="ansbody" hidden><span class="tag">答案</span>${md(text)}</div></div>`;
+}
+function renderItem(it, i){
+  const k = it[0], v = it[1];
+  switch(k){
+    case 'h3': return `<h3 id="h-${i}">${md(v)}</h3>`;
+    case 'p': return `<p>${md(v)}</p>`;
+    case 'pn': return `<p class="pn">${md(v)}</p>`;
+    case 'q': return `<p class="q">${md(v)}</p>`;
+    case 'ans': return ansBox(v);
+    case 'note': return `<div class="note"><span class="tag">订正</span>${md(v)}</div>`;
+    case 'tip': return `<div class="tip"><span class="tag">记牢</span>${md(v)}</div>`;
+    case 'code': return `<pre class="code"><code>${esc(v)}</code></pre>`;
+    case 'table': return renderTable(v);
+    case 'bullets': return `<ul class="bl">${v.map(b=>`<li>${md(b)}</li>`).join('')}</ul>`;
+    case 'space': return '';
+    case 'html': return String(v);
+    default: return '';
+  }
+}
+
+/* ---------- 题目索引（供刷题 / 错题本使用） ---------- */
+const QUESTIONS = [];
+const QUESTION_COUNTS = {};
+SECTIONS.forEach(s => {
+  const items = s.items;
+  let topic = '';
+  let cnt = 0;
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    if(it[0]==='h3'){ topic = it[1]; continue; }
+    if(it[0]!=='q') continue;
+    let j = i+1, extras = [];
+    while(j<items.length && !['ans','q','h3','h1','h2'].includes(items[j][0])){ extras.push(items[j]); j++; }
+    let ans = null;
+    if(j<items.length && items[j][0]==='ans'){ ans = items[j][1]; }
+    if(ans === null) continue;
+    const qid = s.id + '#' + (cnt++);
+    QUESTIONS.push({
+      qid, sid: s.id, sec: s.nav, secTitle: s.title,
+      topic: topic.replace(/^[一二三四五六七八九十]+、/, ''),
+      q: it[1], extras, ans
+    });
+    i = j;
+  }
+  QUESTION_COUNTS[s.id] = cnt;
+});
+const TOTAL_Q = QUESTIONS.length;
+function countWrong(){ return QUESTIONS.filter(q=>quizState[q.qid]==='no').length; }
+function countOk(){ return QUESTIONS.filter(q=>quizState[q.qid]==='ok').length; }
+
+/* ---------- 状态 ---------- */
+const state = { route: 'home', sid: null };
+const quizUI = { filter: 'all', sec: 'all', qid: null, revealed: false, finished: false };
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if(!parts.length) return { route: 'home' };
+  if(parts[0] === 's') return { route: 's', sid: parts[1] };
+  if(parts[0] === 'quiz') return { route: 'quiz' };
+  if(parts[0] === 'wrong') return { route: 'wrong' };
+  return { route: 'home' };
+}
+function handleRoute(){
+  const r = parseHash();
+  state.route = r.route; state.sid = r.sid || null;
+  if(state.route === 's' && SEC_BY_ID[state.sid]){
+    lastId = state.sid; lsSet(K.last, lastId);
+  } else if(state.route === 's'){
+    state.route = 'home';
+  }
+  window.scrollTo(0,0);
+  renderMain(); updateSidebar();
+}
+
+/* ---------- 侧边栏 ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  const learn = SECTIONS.filter(s=>s.group==='learn');
+  const round2 = SECTIONS.filter(s=>s.group==='round2');
+  const papers = SECTIONS.filter(s=>s.group==='papers');
+  const appendix = SECTIONS.filter(s=>s.group==='appendix');
+  const exam = SECTIONS.filter(s=>s.group==='exam');
+  const item = s => {
+    let tail = '';
+    if((s.group === 'learn' || s.group === 'round2') && s.title.includes('·')) tail = s.title.split('·').slice(1).join('·').trim();
+    const qn = (s.group === 'papers') ? `<span class="cnt">${QUESTION_COUNTS[s.id]||0}题</span>` : '';
+    return `<a class="navitem" href="#/s/${s.id}" data-nav="${s.id}"><span class="nt">${esc(s.nav)}</span>` +
+           (tail?`<span class="ns">${esc(tail)}</span>`:'') +
+           `<span class="nright">${qn}<span class="tick">✓</span></span></a>`;
+  };
+  sb.innerHTML = `
+    <div class="brand"><div class="logo">物</div><div><div class="bname">大物复习站</div><div class="bsub">大学物理A（二）· 期末冲刺</div></div></div>
+    <div class="side-prog"><div class="sp-row"><span>学习进度</span><span id="spText">0 / ${SECTIONS.length} 节</span></div><div class="sp-bar"><div class="sp-fill" id="spFill"></div></div></div>
+    <nav>
+      <div class="ngroup">跟着学</div>${learn.map(item).join('')}
+      <div class="ngroup">真题补漏</div>${round2.map(item).join('')}
+      <div class="ngroup">真题套卷</div>${papers.map(item).join('')}
+      <div class="ngroup">第二轮再看</div>${appendix.map(item).join('')}
+      <div class="ngroup">考前</div>${exam.map(item).join('')}
+    </nav>
+    <div class="side-actions">
+      <a class="btn-quiz" href="#/quiz" data-nav="quiz"><span>刷题模式</span><span class="aq">${TOTAL_Q} 题</span></a>
+      <a class="btn-wrong" href="#/wrong" data-nav="wrong"><span>错题本</span><span class="aw" id="wrongCnt">0</span></a>
+    </div>`;
+}
+function updateSidebar(){
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const active = (state.route === 's' && id === state.sid) || (state.route === 'quiz' && id === 'quiz') || (state.route === 'wrong' && id === 'wrong');
+    el.classList.toggle('active', !!active);
+    if(el.classList.contains('navitem')) el.classList.toggle('done', !!progress[id]);
+  });
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const spT = document.getElementById('spText'), spF = document.getElementById('spFill');
+  if(spT) spT.textContent = done + ' / ' + total + ' 节';
+  if(spF) spF.style.width = (total ? done/total*100 : 0) + '%';
+  const wc = document.getElementById('wrongCnt');
+  if(wc){ const n = countWrong(); wc.textContent = n; wc.classList.toggle('zero', n === 0); }
+  document.querySelectorAll('.navitem[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const c = el.querySelector('.cnt');
+    if(c && progress[id]) c.style.color = '#6ee7a8';
+  });
+}
+
+/* ---------- 视图：章节 ---------- */
+function viewSection(id){
+  const s = SEC_BY_ID[id];
+  if(!s) return viewHome();
+  const idx = SECTIONS.findIndex(x=>x.id === id);
+  const done = !!progress[id];
+  const toc = [];
+  let body = '';
+  s.items.forEach((it,i)=>{
+    if(it[0] === 'h3') toc.push({ id: 'h-'+i, t: it[1] });
+    body += renderItem(it, i);
+  });
+  const tocHtml = toc.length >= 3
+    ? `<div class="toc"><span class="toc-t">本节内容</span>${toc.map(t=>`<button type="button" class="toc-chip" data-act="jump" data-target="${t.id}">${esc(t.t)}</button>`).join('')}</div>`
+    : '';
+  const prev = SECTIONS[idx-1], next = SECTIONS[idx+1];
+  return `
+    <div class="crumb"><span>大物复习站</span><span>/</span><b>${esc(s.nav)}</b></div>
+    <div class="sec-head">
+      <div class="kicker">${esc(s.kicker)}</div>
+      <h1 class="sec-title">${esc(s.title)}</h1>
+      <div class="sec-sub">${esc(s.sub)}</div>
+      <div class="sec-rule"></div>
+    </div>
+    <article class="article">
+      ${tocHtml}
+      ${body}
+      <div class="pager">
+        <div>${prev?`<a class="btn-line" href="#/s/${prev.id}">← ${esc(prev.nav)}</a>`:''}</div>
+        <div class="pager-r">
+          <button type="button" class="btn-done ${done?'done':''}" data-act="toggle-done" data-id="${id}">${done?'✓ 已学完':'标记为已学'}</button>
+          ${next?`<a class="btn-next" href="#/s/${next.id}">${esc(next.nav)} →</a>`:''}
+        </div>
+      </div>
+    </article>`;
+}
+
+/* ---------- 视图：首页 ---------- */
+function viewHome(){
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const pct = Math.round(done/total*100);
+  const C = 2*Math.PI*54;
+  const ring = `<div class="ring"><svg viewBox="0 0 128 128"><circle class="rbg" cx="64" cy="64" r="54"/>` +
+    `<circle class="rfg" cx="64" cy="64" r="54" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(1)}"/></svg>` +
+    `<div class="ring-in"><div class="ring-num">${pct}%</div><div class="ring-lab">学习进度</div></div></div>`;
+
+  const cont = (lastId && SEC_BY_ID[lastId]) ? SEC_BY_ID[lastId] : SEC_BY_ID['l1'];
+  const contLabel = (lastId && SEC_BY_ID[lastId]) ? ('继续学习 · ' + cont.nav) : '从第1课开始';
+  const okN = countOk(), noN = countWrong(), todoN = TOTAL_Q - okN - noN;
+
+  const learns = SECTIONS.filter(s=>s.group==='learn' && s.id!=='start');
+  const road = learns.map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">STEP ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title)}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const rounds = SECTIONS.filter(s=>s.group==='round2').map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">补漏 ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title.replace(/^补\d+ · /,''))}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const papers = SECTIONS.filter(s=>s.group==='papers').map(s=>{
+    const parts = s.sub.split('｜').map(x=>x.trim());
+    const pages = parts.find(x=>x.includes('原卷')) || '';
+    const kinds = parts.filter(x=>!x.includes('原卷')).join(' ｜ ');
+    return `
+    <a class="pcard" href="#/s/${s.id}">
+      <div class="pbadge">${esc(s.nav.replace('套卷','卷'))}</div>
+      <div>
+        <div class="pt">${esc(s.title.split('·').slice(1).join('·').trim())}</div>
+        <div class="pk">${esc(kinds)}</div>
+        <div class="pp">${QUESTION_COUNTS[s.id]||0} 道题 ｜ ${esc(pages)}</div>
+      </div>
+    </a>`;
+  }).join('');
+
+  const barOk = TOTAL_Q ? okN/TOTAL_Q*100 : 0;
+  const barNo = TOTAL_Q ? noN/TOTAL_Q*100 : 0;
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">期末冲刺 · 零基础友好</div>
+        <h1>《大学物理A（二）》<br><em>复习站</em></h1>
+        <p class="lead">给完全没听过课的你：先上零基础先修课（每课 3—5 分钟，生活例子 + 口诀 + 小测），再补漏对照原卷考点，然后过真题套卷，最后用刷题模式把不会的刷到会。考试：2027-01-14（周四）15:00–17:00，追光楼 3502。</p>
+        <div class="hero-cta">
+          <a class="btn amber" href="#/s/${cont.id}">${contLabel} →</a>
+          <a class="btn outline" href="#/quiz">去刷题（${TOTAL_Q} 题）</a>
+        </div>
+      </div>
+      ${ring}
+    </section>
+
+    <a class="startbar" href="#/s/start"><span class="sb-ic">i</span><span><b>第一次来？</b>　先花一分钟看这个站怎么用、按什么顺序学</span><span class="sb-arrow">→</span></a>
+
+    <div class="block">
+      <div class="block-head"><h2>第一轮 · 零基础先修课</h2><span>每课 3—5 分钟，从生活例子讲起，学完一课标一课</span></div>
+      <div class="road">${road}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第二轮 · 真题补漏</h2><span>对照原卷考点补齐 ｜ 每课都有小测</span></div>
+      <div class="road">${rounds}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第三轮 · 过真题</h2><span>原卷 + 补充练习 ｜ 答案默认收起，先想再看</span></div>
+      <div class="papers">${papers}</div>
+    </div>
+
+    <div class="duo">
+      <div class="panel">
+        <h3>考前速查</h3>
+        <a class="qlink" href="#/s/teacher"><b>老师划重点</b>　12·21 课堂录音里能辨认出的重点<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/must"><b>考前必背清单</b>　五句话 · 必背数字 · 万能句<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/fix"><b>原卷订正汇总</b>　原卷 8 处印错，以这里为准<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/hands"><b>第二轮 · 手算题型</b>　Dijkstra、Prim、DP 填表步骤<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/code"><b>第二轮 · 代码模板</b>　代码填空必背的 6 个模板<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/code2"><b>第二轮 · 代码模板补充</b>　快速幂、矩阵连乘、LCS、Floyd<span class="arr">→</span></a>
+      </div>
+      <div class="panel">
+        <h3>刷题数据</h3>
+        <div class="stat-nums">
+          <div><b>${okN}</b><span>已经会了</span></div>
+          <div><b>${noN}</b><span>还不熟</span></div>
+          <div><b>${todoN}</b><span>还没做</span></div>
+        </div>
+        <div class="mini-bar"><i class="mb-ok" style="width:${barOk}%"></i><i class="mb-no" style="width:${barNo}%"></i></div>
+        <a class="btn navy" href="#/quiz">继续刷题 →</a>
+        ${noN?`　<a class="btn ghostline" href="#/wrong">看错题本（${noN}）</a>`:''}
+      </div>
+    </div>`;
+}
+
+/* ---------- 视图：刷题 ---------- */
+function quizList(){
+  return QUESTIONS.filter(q=>{
+    if(quizUI.sec !== 'all' && q.sid !== quizUI.sec) return false;
+    const st = quizState[q.qid];
+    if(quizUI.filter === 'ok') return st === 'ok';
+    if(quizUI.filter === 'no') return st === 'no';
+    if(quizUI.filter === 'todo') return !st;
+    return true;
+  });
+}
+function quizCard(q, pos, len){
+  const st = quizState[q.qid];
+  const extras = q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('');
+  return `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="badge">${esc(q.sec)}</span>
+        ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+        ${st?`<span class="stchip ${st}">${st==='ok'?'已会':'还不熟'}</span>`:''}
+        <span class="qnum">${pos+1} / ${len}</span>
+      </div>
+      <div class="qbody">${md(q.q)}</div>
+      ${extras}
+      ${quizUI.revealed ? `<div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>` : ''}
+      <div class="qactions">
+        ${!quizUI.revealed
+          ? `<button type="button" class="btn2 amber" data-act="quiz-reveal">显示答案 <kbd>空格</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">先跳过 →</button>`
+          : `<button type="button" class="btn2 ok" data-act="quiz-mark" data-v="ok">会了 <kbd>1</kbd></button>
+             <button type="button" class="btn2 no" data-act="quiz-mark" data-v="no">还不熟 <kbd>2</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">下一题 →</button>`}
+      </div>
+    </div>
+    <div class="quiz-hint">快捷键：空格 显示答案 ｜ 1 会了 ｜ 2 还不熟</div>`;
+}
+function viewQuiz(){
+  const list = quizList();
+  let curPos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(curPos < 0 && !quizUI.finished){
+    quizUI.qid = list.length ? list[0].qid : null;
+    curPos = 0; quizUI.revealed = false;
+  }
+
+  const base = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+  const cnt = { all: base.length, todo: 0, no: 0, ok: 0 };
+  base.forEach(q=>{ const st = quizState[q.qid]; if(st === 'ok') cnt.ok++; else if(st === 'no') cnt.no++; else cnt.todo++; });
+
+  const filters = [['all','全部'],['todo','未做'],['no','还不熟'],['ok','已会']];
+  const seg = `<div class="seg">${filters.map(([v,label])=>`<button type="button" class="${quizUI.filter===v?'on':''}" data-act="qfilter" data-v="${v}">${label}<i>${cnt[v]}</i></button>`).join('')}</div>`;
+
+  const secs = SECTIONS.filter(s=>(QUESTION_COUNTS[s.id]||0) > 0);
+  const opts = `<option value="all">全部范围（${TOTAL_Q} 题）</option>` +
+    secs.map(s=>`<option value="${s.id}" ${quizUI.sec===s.id?'selected':''}>${esc(s.nav)}（${QUESTION_COUNTS[s.id]} 题）</option>`).join('');
+  const sel = `<select class="select" id="qsec" aria-label="选择题库范围">${opts}</select>`;
+
+  let body = '';
+  if(quizUI.finished){
+    const baseAll = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+    const ok = baseAll.filter(q=>quizState[q.qid]==='ok').length;
+    const no = baseAll.filter(q=>quizState[q.qid]==='no').length;
+    const todo = baseAll.length - ok - no;
+    const scope = quizUI.sec === 'all' ? '全部范围' : (SEC_BY_ID[quizUI.sec] ? SEC_BY_ID[quizUI.sec].nav : '');
+    body = `<div class="qcard done-card">
+      <div class="done-ic">✓</div>
+      <h2>这一轮刷完了</h2>
+      <p>${scope}共 ${baseAll.length} 题：已经会了 <b>${ok}</b> 题，还不熟 <b>${no}</b> 题，还没做 <b>${todo}</b> 题。</p>
+      <div class="qactions">
+        <button type="button" class="btn2 amber" data-act="quiz-restart">按当前范围再刷一轮</button>
+        ${no?`<button type="button" class="btn2 no" data-act="quiz-goto-no">只看还不熟的（${no}）</button>`:''}
+      </div>
+    </div>`;
+  } else if(!list.length){
+    const msg = quizUI.filter === 'no' ? '错题本是空的 —— 说明还没有标记为「还不熟」的题。'
+      : quizUI.filter === 'ok' ? '还没有标记为「会了」的题，先去刷几题吧。'
+      : '这个范围里暂时没有题。';
+    body = `<div class="qcard empty-card"><div class="big">这里空空的</div><p>${msg}</p><button type="button" class="btn2 amber" data-act="qfilter" data-v="all">看全部题目</button></div>`;
+  } else {
+    const q = list[curPos];
+    const pct = Math.round((curPos) / list.length * 100);
+    body = `<div class="qbar"><i style="width:${Math.max(pct,2)}%"></i></div>` + quizCard(q, curPos, list.length);
+  }
+
+  return `
+    <div class="crumb"><span>大物复习站</span><span>/</span><b>刷题模式</b></div>
+    <div class="sec-head">
+      <div class="kicker">先想，再看，再自评</div>
+      <h1 class="sec-title">刷题模式</h1>
+      <div class="sec-sub">共 ${TOTAL_Q} 题：原卷 + 小测 + 补充练习。看题 → 心里作答 → 显示答案 → 老实点「会了 / 还不熟」，不会的自动进错题本。</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="quiz-top">${seg}${sel}</div>
+    ${body}`;
+}
+
+/* ---------- 视图：错题本 ---------- */
+function viewWrong(){
+  const list = QUESTIONS.filter(q=>quizState[q.qid] === 'no');
+  let inner = '';
+  if(!list.length){
+    inner = `<div class="qcard empty-card"><div class="done-ic" style="background:#e3f4e9;color:#23684a">✓</div><div class="big">错题本空了</div><p>刷题时点「还不熟」的题会出现在这里。现在没有，去刷几题吧。</p><a class="btn navy" href="#/quiz">去刷题 →</a></div>`;
+  } else {
+    inner = list.map(q=>`
+      <div class="wrong-item qcard">
+        <div class="qmeta">
+          <span class="badge">${esc(q.sec)}</span>
+          ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+          <span class="stchip no">还不熟</span>
+        </div>
+        <div class="qbody">${md(q.q)}</div>
+        ${q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('')}
+        <div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>
+        <div class="wrong-tools">
+          <button type="button" class="btn2 ok" data-act="wrong-ok" data-qid="${q.qid}">会了，移出错题本</button>
+          <a class="btn2 ghost" href="#/quiz" data-act="wrong-quiz" data-qid="${q.qid}">去刷题</a>
+        </div>
+      </div>`).join('');
+  }
+  return `
+    <div class="crumb"><span>大物复习站</span><span>/</span><b>错题本</b></div>
+    <div class="sec-head">
+      <div class="kicker">专门盯住不会的</div>
+      <h1 class="sec-title">错题本</h1>
+      <div class="sec-sub">这里是你标过「还不熟」的题，答案直接展开，方便反复看。看懂了就点「会了，移出错题本」。</div>
+      <div class="sec-rule"></div>
+    </div>
+    ${inner}`;
+}
+
+/* ---------- 渲染 ---------- */
+function renderMain(){
+  const main = document.getElementById('main');
+  let html = '';
+  if(state.route === 's') html = viewSection(state.sid);
+  else if(state.route === 'quiz') html = viewQuiz();
+  else if(state.route === 'wrong') html = viewWrong();
+  else html = viewHome();
+  main.innerHTML = `<div class="page">${html}</div>`;
+}
+
+/* ---------- 交互 ---------- */
+function onReveal(btn){
+  const wrap = btn.closest('.answrap');
+  if(!wrap) return;
+  const body = wrap.querySelector('.ansbody');
+  const willOpen = body.hasAttribute('hidden');
+  if(willOpen){ body.removeAttribute('hidden'); btn.textContent = '收起答案'; btn.setAttribute('aria-expanded','true'); }
+  else { body.setAttribute('hidden',''); btn.textContent = '显示答案'; btn.setAttribute('aria-expanded','false'); }
+}
+function quizReveal(){
+  if(!quizUI.revealed){ quizUI.revealed = true; renderMain(); }
+}
+function quizMark(val){
+  if(!quizUI.qid) return;
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  const next = (pos >= 0 && list[pos+1]) ? list[pos+1].qid : null;
+  quizState[quizUI.qid] = val;
+  lsSet(K.quiz, JSON.stringify(quizState));
+  if(next){ quizUI.qid = next; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain(); updateSidebar();
+  window.scrollTo(0,0);
+}
+function quizSkip(){
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(pos >= 0 && list[pos+1]){ quizUI.qid = list[pos+1].qid; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain();
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.getAttribute('data-act');
+  if(act === 'reveal'){ onReveal(t); }
+  else if(act === 'jump'){
+    const el = document.getElementById(t.getAttribute('data-target'));
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  else if(act === 'toggle-done'){
+    const id = t.getAttribute('data-id');
+    if(progress[id]) delete progress[id]; else progress[id] = true;
+    lsSet(K.prog, JSON.stringify(progress));
+    t.classList.toggle('done', !!progress[id]);
+    t.textContent = progress[id] ? '✓ 已学完' : '标记为已学';
+    updateSidebar();
+  }
+  else if(act === 'quiz-reveal'){ quizReveal(); }
+  else if(act === 'quiz-skip'){ quizSkip(); }
+  else if(act === 'quiz-mark'){ quizMark(t.getAttribute('data-v')); }
+  else if(act === 'quiz-restart'){ quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'quiz-goto-no'){ quizUI.filter = 'no'; quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'qfilter'){ quizUI.filter = t.getAttribute('data-v'); quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'wrong-ok'){
+    const qid = t.getAttribute('data-qid');
+    quizState[qid] = 'ok';
+    lsSet(K.quiz, JSON.stringify(quizState));
+    renderMain(); updateSidebar();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id === 'qsec'){
+    quizUI.sec = e.target.value;
+    quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false;
+    renderMain(); window.scrollTo(0,0);
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(state.route !== 'quiz') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if(!quizUI.revealed && quizUI.qid) quizReveal();
+  } else if(quizUI.revealed && quizUI.qid && (e.key === '1' || e.key === '2')){
+    e.preventDefault();
+    quizMark(e.key === '1' ? 'ok' : 'no');
+  }
+});
+
+window.addEventListener('hashchange', handleRoute);
+
+/* ---------- 启动 ---------- */
+buildSidebar();
+handleRoute();
+
+</script></body></html>

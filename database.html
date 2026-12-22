@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>数据库原理复习站 · 袁全期末突击</title>
+<style>
+
+:root{
+  --paper:#f4efe4; --card:#fffdf8; --ink:#1c2530; --muted:#7b7466; --line:#e9e0cf;
+  --navy:#12283f; --navy2:#0d1c2c; --amber:#e8a33d; --rust:#c2410c; --blue:#1d4e89;
+  --green:#2f7a56; --red:#b3261e;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans SC",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(90,70,40,.045) 1px,transparent 1px);
+  background-size:22px 22px;}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+#app{display:flex;align-items:flex-start;min-height:100vh}
+
+/* ===== 侧边栏 ===== */
+#sidebar{width:278px;flex:0 0 278px;height:100vh;position:sticky;top:0;overflow-y:auto;z-index:40;
+  background:linear-gradient(180deg,#152b42 0%,#0c1b2a 100%);color:#d7e0ea;padding:22px 18px 18px;
+  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#sidebar::-webkit-scrollbar{width:6px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f0b04a,#d97706);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:22px;color:#10202f;box-shadow:0 6px 18px rgba(232,163,61,.28)}
+.bname{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.05em;color:#fff;line-height:1.35}
+.bsub{font-size:11px;color:#8fa3b8;letter-spacing:.08em;margin-top:2px}
+.side-prog{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 14px}
+.sp-row{display:flex;justify-content:space-between;font-size:12.5px;color:#a9bacb;margin-bottom:8px}
+.sp-bar{height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.sp-fill{height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f6c56b);border-radius:99px;transition:width .4s}
+#sidebar nav{display:flex;flex-direction:column;gap:2px}
+.ngroup{font-size:11px;letter-spacing:.2em;color:#7b90a6;padding:12px 10px 6px;font-weight:500}
+.navitem{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;font-size:14px;color:#c4d0dd;
+  position:relative;transition:background .15s,color .15s;min-width:0}
+.navitem:hover{background:rgba(255,255,255,.06);color:#fff}
+.navitem.active{background:rgba(232,163,61,.16);color:#ffd896;font-weight:600}
+.navitem.active::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--amber);border-radius:0 3px 3px 0}
+.nt{white-space:nowrap}
+.ns{color:#8296ab;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.navitem.active .ns{color:#d9b873}
+.nright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cnt{font-size:11px;color:#8ea4ba;background:rgba(255,255,255,.06);padding:0 7px;border-radius:99px;line-height:19px}
+.tick{font-size:12px;font-weight:700;color:#6ee7a8;opacity:0;transition:opacity .2s}
+.navitem.done .tick{opacity:1}
+.side-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.btn-quiz{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1b1508;
+  font-weight:700;padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 8px 20px rgba(217,119,6,.25);transition:.15s}
+.btn-quiz:hover{filter:brightness(1.06)}
+.btn-quiz.active{outline:2px solid #fff3d6;outline-offset:1px}
+.btn-quiz .aq{font-size:12px;font-weight:600;background:rgba(27,21,8,.14);padding:2px 8px;border-radius:99px}
+.btn-wrong{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);color:#c4d0dd;
+  padding:10px 16px;border-radius:12px;font-size:14px;transition:.15s}
+.btn-wrong:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-wrong.active{border-color:var(--amber);color:#ffd896;background:rgba(232,163,61,.12)}
+.btn-wrong .aw{font-size:12px;font-weight:700;background:rgba(232,163,61,.2);color:#f6c56b;padding:1px 8px;border-radius:99px}
+.btn-wrong .aw.zero{opacity:.35}
+
+/* ===== 主区 ===== */
+#main{flex:1;min-width:0;display:flex;justify-content:center;padding:34px 40px 80px}
+.page{width:100%;max-width:890px}
+
+.crumb{font-size:13px;color:#8a7f6d;letter-spacing:.04em;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--rust);font-weight:600}
+.sec-head{margin-bottom:22px}
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:#b45309;font-weight:600;margin-bottom:8px}
+h1.sec-title{font-family:var(--serif);font-size:33px;line-height:1.36;margin:0 0 8px;color:#101f2f;font-weight:900;letter-spacing:.01em}
+.sec-sub{color:#6b6558;font-size:15px}
+.sec-rule{height:3px;width:56px;background:linear-gradient(90deg,var(--rust),var(--amber));border-radius:3px;margin-top:16px}
+
+.article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 42px 34px;box-shadow:0 14px 40px rgba(70,50,20,.06)}
+.toc{background:#f8f4ea;border:1px dashed #dccfb6;border-radius:12px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-t{font-size:12.5px;letter-spacing:.1em;color:#8a7f6d;margin-right:2px}
+.toc-chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid #ddd0b8;background:#fffdf8;color:#5a5245;cursor:pointer;transition:.15s}
+.toc-chip:hover{border-color:var(--rust);color:var(--rust)}
+
+.article h3{font-family:var(--serif);font-size:20px;font-weight:700;color:#123a5e;margin:32px 0 10px;padding-left:15px;position:relative;line-height:1.55;scroll-margin-top:24px}
+.article h3::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:4px;border-radius:4px;background:linear-gradient(#e8a33d,#c2410c)}
+.article p{margin:10px 0;text-align:justify}
+p.q,.qbody{font-weight:600}
+.article p.q{color:#132c44;margin-top:15px}
+
+.answrap{margin:8px 0 15px}
+.btn-reveal{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue);background:#eef3f9;border:1px solid #d6e2ef;
+  padding:6px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn-reveal::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ea6d6}
+.btn-reveal:hover{background:#e3edf8}
+.ansbody{margin-top:9px;background:#f2f7ee;border:1px solid #dbe8d2;border-left:4px solid var(--green);border-radius:10px;padding:11px 16px;
+  font-size:15.5px;line-height:1.85;color:#1f3328;text-align:justify;white-space:pre-wrap}
+.ansbody[hidden]{display:none}
+.tag{display:inline-block;font-weight:700;color:var(--green);margin-right:8px}
+.note{background:#fdf1ec;border:1px solid #f6d5c6;border-left:4px solid var(--rust);border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#7c2d12;font-size:15px}
+.note .tag{color:var(--rust)}
+.tip{background:#fff8e8;border:1px solid #f3e0b5;border-left:4px solid #d99a2b;border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#6b4a12;font-size:15px}
+.tip .tag{color:#b45309}
+.red,.hl{text-decoration:underline; text-underline-offset:2px; color:var(--red);font-weight:600}
+
+.code{background:#0f1b2b;color:#dfe9f3;border-radius:12px;padding:15px 18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;
+  line-height:1.72;margin:10px 0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
+.code code{white-space:pre;font-family:inherit}
+
+.tablewrap{overflow-x:auto;margin:12px 0 20px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.wide{min-width:680px}
+thead th{background:#eef1f5;text-align:left;font-weight:700;color:#1d3550;padding:10px 12px;border-bottom:1px solid #dbe1e8;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#faf7f0}
+tbody tr:hover{background:#f3f7fb}
+
+ul.bl{margin:10px 0 16px;padding-left:22px}
+ul.bl li{margin:6px 0;text-align:justify}
+ul.bl li::marker{color:var(--rust)}
+
+.pager{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:20px;border-top:1px dashed #e2d6be;flex-wrap:wrap}
+.pager-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-line{font-size:14px;color:#5a5245;padding:9px 14px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;transition:.15s}
+.btn-line:hover{border-color:#b9a888;color:#2b2419}
+.btn-done{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:1px solid #c9d8c6;background:#f3faf4;color:#2f7a56;cursor:pointer;transition:.15s}
+.btn-done:hover{background:#e7f5ec}
+.btn-done.done{background:#2f7a56;border-color:#2f7a56;color:#fff}
+.btn-next{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;background:var(--navy);color:#fff;transition:.15s}
+.btn-next:hover{background:#1c3d5e}
+
+/* ===== 首页 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#12283f 0%,#1b3a5a 55%,#234d73 100%);color:#eaf1f8;
+  border-radius:22px;padding:38px 42px;display:flex;gap:26px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(15,36,58,.25)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.3),transparent 65%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:#f6c56b;font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:37px;line-height:1.3;margin:0 0 12px;font-weight:900;color:#fff;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#f6c56b}
+.lead{color:#b9c9da;font-size:15px;max-width:420px;margin:0 0 22px;line-height:1.78}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;border:0;transition:.15s}
+.btn.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 8px 22px rgba(224,138,30,.3)}
+.btn.amber:hover{transform:translateY(-1px)}
+.btn.outline{border:1px solid rgba(255,255,255,.28);color:#e8eff7;background:rgba(255,255,255,.04)}
+.btn.outline:hover{background:rgba(255,255,255,.1)}
+.ring{position:relative;flex:0 0 146px;height:146px;display:grid;place-items:center;z-index:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+.ring .rfg{fill:none;stroke:#f0b04a;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring-in{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.ring-num{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;line-height:1.1}
+.ring-lab{font-size:11px;letter-spacing:.14em;color:#a9bccf;margin-top:3px}
+
+.startbar{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-size:14px;color:#5a5245;transition:.15s}
+.startbar:hover{border-color:#d9b98a;box-shadow:0 8px 22px rgba(70,50,20,.07)}
+.sb-ic{flex:0 0 26px;height:26px;border-radius:50%;background:#fdf0d8;color:#b45309;font-family:var(--serif);font-weight:900;display:grid;place-items:center;font-size:14px}
+.sb-arrow{margin-left:auto;color:var(--rust);font-weight:700}
+
+.block{margin-top:36px}
+.block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.block-head h2{font-family:var(--serif);font-size:23px;margin:0;color:#12233a;font-weight:700}
+.block-head span{font-size:13px;color:#8a7f6d}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 20px 16px;display:flex;flex-direction:column;gap:5px;transition:.18s;position:relative}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(70,50,20,.1);border-color:#d9c6a4}
+.rcard .num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.08em}
+.rcard .rt{font-family:var(--serif);font-size:18px;font-weight:700;color:#132a42;line-height:1.48}
+.rcard .rs{font-size:13px;color:#7b7466;line-height:1.65;flex:1}
+.rcard .state{font-size:12px;color:#9a9182;margin-top:8px;display:flex;align-items:center;gap:7px}
+.rcard .state i{width:7px;height:7px;border-radius:50%;background:#d6c9b2;display:inline-block}
+.rcard.done{border-color:#bcd9c6;background:#f8fcf8}
+.rcard.done .state{color:#2f7a56}
+.rcard.done .state i{background:#2f9e6a}
+
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start;transition:.18s}
+.pcard:hover{border-color:#d9c6a4;box-shadow:0 12px 26px rgba(70,50,20,.08);transform:translateY(-2px)}
+.pbadge{flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#f6c56b;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1}
+.pcard .pt{font-weight:700;font-size:15px;color:#132a42;line-height:1.55}
+.pcard .pk{font-size:12.5px;color:#7b7466;margin-top:3px;line-height:1.6}
+.pcard .pp{font-size:12px;color:#a39a8a;margin-top:3px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{font-family:var(--serif);font-size:18px;margin:0 0 12px;color:#132a42;font-weight:700}
+.qlink{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:#f9f5ec;margin-bottom:8px;transition:.15s;font-size:14px;color:#3d372c}
+.qlink:hover{background:#f3ecdc}
+.qlink b{font-family:var(--serif);color:#12283f}
+.qlink .arr{margin-left:auto;color:var(--rust)}
+.stat-nums{display:flex;gap:20px;margin:10px 0 14px}
+.stat-nums b{font-family:var(--serif);font-size:26px;color:#12283f;display:block;line-height:1.15}
+.stat-nums span{font-size:12px;color:#8a7f6d}
+.mini-bar{height:6px;border-radius:99px;background:#ece3d1;overflow:hidden;display:flex;margin-bottom:14px}
+.mini-bar i{display:block;height:100%}
+.mb-ok{background:#3d9a6d}.mb-no{background:#d9534a}
+.panel .btn{font-size:13.5px;padding:9px 16px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#1c3d5e}
+.btn.ghostline{border:1px solid #ddd0b8;color:#5a5245;background:#fffdf8}
+.btn.ghostline:hover{border-color:#b9a888}
+
+/* ===== 刷题 ===== */
+.quiz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;background:#ebe2d0;border-radius:11px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font-size:13.5px;padding:6px 13px;border-radius:8px;color:#5c5546;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button.on{background:#fffdf8;color:#12283f;font-weight:700;box-shadow:0 2px 8px rgba(70,50,20,.12)}
+.seg button i{font-style:normal;font-size:11.5px;opacity:.65;margin-left:3px;font-variant-numeric:tabular-nums}
+.select{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;color:#3d372c;max-width:240px}
+.qbar{height:5px;background:#eadfca;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#c2410c);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 36px 28px;box-shadow:0 16px 40px rgba(70,50,20,.07)}
+.qmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:#8a7f6d}
+.qmeta .badge{background:var(--navy);color:#f6c56b;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:.04em}
+.qmeta .qtopic{background:#f3ecdd;color:#6b5f4a;padding:3px 10px;border-radius:99px;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmeta .stchip{padding:2px 9px;border-radius:99px;font-weight:600}
+.qmeta .stchip.ok{background:#e3f4e9;color:#23684a}
+.qmeta .stchip.no{background:#fbe6e3;color:#a52a1e}
+.qmeta .qnum{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:600}
+.qbody{font-size:17px;line-height:1.9;color:#14212f;margin-bottom:10px;text-align:justify}
+.qbody strong{color:#0f3a63}
+.qcard .ansbody{font-size:15.5px;margin-top:14px}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn2{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s;background:#fffdf8}
+.btn2.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 6px 16px rgba(224,138,30,.24)}
+.btn2.amber:hover{filter:brightness(1.04)}
+.btn2.ok{background:#e7f5ec;color:#1c6b45;border-color:#bfe0cc}
+.btn2.ok:hover{background:#d8efdf}
+.btn2.no{background:#fdecea;color:#a52a1e;border-color:#f3c9c3}
+.btn2.no:hover{background:#fbdcd8}
+.btn2.ghost{background:transparent;color:#8a7f6d;border-color:#ddd0b8}
+.btn2.ghost:hover{color:#3d372c;border-color:#b9a888}
+.btn2 kbd{font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.08);border-radius:4px;padding:0 5px;line-height:17px;opacity:.75}
+.quiz-hint{text-align:center;color:#a39a8a;font-size:12.5px;margin-top:16px}
+.done-card{text-align:center;padding:44px 30px 38px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:#e3f4e9;color:#23684a;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;font-weight:700}
+.done-card h2{font-family:var(--serif);font-size:25px;color:#12233a;margin:0 0 8px}
+.done-card p{color:#7b7466;margin:0 0 6px}
+.done-card .qactions{justify-content:center;margin-top:20px}
+.empty-card{text-align:center;padding:46px 30px}
+.empty-card .big{font-family:var(--serif);font-size:22px;color:#12233a;margin-bottom:8px}
+.empty-card p{color:#7b7466;margin:0 0 18px}
+.wrong-item{margin-bottom:16px}
+.wrong-item .qcard{padding:22px 30px 22px}
+.wrong-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== 移动端 ===== */
+@media (max-width:980px){
+  #app{display:block}
+  #sidebar{width:100%;height:auto;position:sticky;top:0;flex:none;padding:9px 12px 9px;gap:6px;display:block;overflow:visible;box-shadow:0 8px 24px rgba(10,25,40,.28)}
+  .brand,.side-prog{display:none}
+  #sidebar nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding:1px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #sidebar nav::-webkit-scrollbar{display:none}
+  .ngroup{display:none}
+  .navitem{width:auto;flex:0 0 auto;white-space:nowrap;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.06);font-size:13px}
+  .navitem.active::before{display:none}
+  .navitem.active{background:var(--amber);color:#1a1408}
+  .ns,.nright{display:none}
+  .side-actions{flex-direction:row;margin-top:2px;padding-top:0;gap:8px}
+  .btn-quiz,.btn-wrong{padding:8px 12px;font-size:13px;border-radius:99px;flex:1;justify-content:center}
+  .btn-quiz .aq,.btn-wrong .aw{margin-left:6px}
+  #main{padding:20px 14px 60px}
+  .hero{padding:26px 22px;flex-direction:column;align-items:flex-start;gap:18px}
+  .hero h1{font-size:28px}
+  .lead{font-size:14px;margin-bottom:18px}
+  .ring{flex:0 0 108px;height:108px;align-self:center}
+  .ring-num{font-size:22px}
+  .road{grid-template-columns:1fr 1fr;gap:10px}
+  .rcard{padding:15px 14px 13px}
+  .rcard .rt{font-size:15.5px}
+  .papers{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .article{padding:20px 17px 24px;border-radius:16px}
+  h1.sec-title{font-size:24px}
+  .article h3{font-size:18px;margin-top:26px;scroll-margin-top:130px}
+  .qcard{padding:20px 17px 22px;border-radius:16px}
+  .qbody{font-size:16px}
+  .btn2{padding:10px 16px;font-size:14px}
+  .btn2 kbd{display:none}
+  .qmeta .qtopic{max-width:190px}
+  .pager{flex-direction:column;align-items:stretch}
+  .pager-r{justify-content:space-between}
+  .btn-line,.btn-done,.btn-next{text-align:center}
+  .wrong-item .qcard{padding:18px 16px}
+}
+@media (max-width:520px){
+  .road{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="app"><aside id="sidebar"></aside><main id="main"></main></div>
+<script>
+const DATA = {"sections":[{"id":"start","group":"learn","nav":"使用说明","title":"使用说明：从零开始，怎么学这个站","kicker":"先看这一页","sub":"考试2027-01-11 08:30-10:30 · 笃行楼206","items":[["h3","看不懂不是你的问题"],["p","你一节课没听过也没关系。本站交互对齐算法复习站：侧边栏、进度、答案默认收起、刷题、错题本。内容来自27份资料。目标：通过并尽量拿高分。"],["h3","五步路线"],["bullets",["**第一步**先修课1—11","**第二步**课末小测","**第三步**真题补漏","**第四步**三套校期末+专练套卷","**第五步**限时模拟+错题本+必背"]],["tip","先完成第1—5课再刷套卷。"],["h3","按天按时段计划（12/22—1/10，已避开其它考试日）"],["table",{"headers":["日期","时段","学什么/做什么","备注"],"rows":[["12/22 周二","晚上","使用说明+第1课+第2课；小测","避开白天其它安排，打基础"],["12/23 周三","晚上","第3课+第4课；补1选择题坑","关系与关系代数"],["12/24 周四","晚上","第5课+第6课；SQL模板抄写一遍","DDL/DML骨架"],["12/25 周五","晚上","第7课范式六步+补4例题手写","为综合题铺路"],["12/26 周六","—","【离散数学考试日】不安排数据库","只休息或看错题本5题以内"],["12/27 周日","上午","第8课E-R+补7","转表三板斧"],["12/27 周日","下午","第9课事务并发+第10课安全完整","ACID与GRANT"],["12/28 周一","上午","第11课题型地图+补2填空","标准词"],["12/28 周一","晚上","补3关系代数互译+补5SQL建表练习","动手写"],["12/29 周二","—","【高等数学考试日】不安排数据库","完全让路"],["12/30 周三","晚上","补6简答默写四特点/E-R/完整性三功能","开口背"],["12/31 周四","晚上","套卷一（2022-2023第二学期）做完选择填空","先客观题"],["1/1 周五","上午","套卷一简答+SQL+综合，对答案进错题本","完整订正"],["1/1 周五","晚上","错题回先修课；重写范式六步","巩固"],["1/2 周六","晚上","套卷二（2022-2023第一学期）客观题","换一卷手感"],["1/3 周日","上午","套卷二大题+订正","SQL步骤"],["1/3 周日","下午","套卷五（2021-2022第二学期）客观题","真题第三套"],["1/4 周一","上午","套卷五大题+订正","查漏"],["1/4 周一","晚上","套卷七简答专练+必背清单","采分点"],["1/5 周二","晚上","套卷六资料加练（选择填空）","保持手感"],["1/6 周三","晚上","大题步骤版+SQL模板默写","手写不看答案"],["1/7 周四","晚上","错题本清一轮；补薄弱补漏节","只攻不会的"],["1/8 周五","晚上","套卷三知识点小题快速过","查概念"],["1/9 周六","—","【算法考试日】白天考试","考后晚上可看必背清单30分钟"],["1/9 周六","晚上（可选）","错题本+必背清单轻量回顾","不新开难题"],["1/10 周日","上午","套卷四限时模拟120分钟（点开始倒计时）","严格计时"],["1/10 周日","下午","模拟卷订正+简答标准句+SQL模板","只订正"],["1/10 周日","晚上","必背清单+错题本最后一遍，早睡","考前夜"]],"widths":[2.2,1.2,4.5,2.5]}],["h3","冲刺版（只在算法考后）"],["table",{"headers":["时段","1月9日考后","1月10日"],"rows":[["上午","—（考试）","套卷四限时模拟120分钟"],["下午","休息或轻量看必背","模拟订正+SQL/简答"],["晚上","必背+错题本30—60分钟","必背+早睡"]],"widths":[1.5,4,4]}],["h3","速通课（curl已验证200）"],["bullets",["[期末突击约3小时](https://www.bilibili.com/video/BV18C411p7FJ/)","[3小时速通概论](https://www.bilibili.com/video/BV1EairBuEdW/)","[SQL期末全覆盖](https://www.bilibili.com/video/BV1WA4y197fX/)","[范式12分钟](https://www.bilibili.com/video/BV1rUcne9EnK/)","[王珊全套](https://www.bilibili.com/video/BV1mM4y1K7Hm/)"]],["h3","资料使用对照表（27份，文件名完整）"],["table",{"headers":["#","完整路径/文件名","用在哪一课/哪一节"],"rows":[["1","23年6月_数据库原理期末上机（选择判断编程简答）.pdf","套卷一答案核对与图片选项补全：实为2022—2023第二学期期末扫描件，带红色「正确答案」与得分点；选择题红字答案与docx一致，公式选项以本PDF页面为准"],["2","数据库原理压缩包/数据库原理（计）期末考试.docx","套卷一/二/五（内含三套完整试卷）"],["3","数据库原理压缩包/选填题知识点.pdf","第1—3课；补2；套卷三部分小题（OCR整理）"],["4","数据库原理压缩包/范式级别判断.pdf","第7课；补4；大题步骤版"],["5","数据库原理压缩包/数据库简答题.pdf","补6；套卷七；考前必背"],["6","数据库原理压缩包/SQL语言.pdf","第5—6课；SQL模板；补5"],["7","数据库原理压缩包/大题解题方法.pdf","补3/补4/补7；大题步骤版例题"],["8","数据库原理压缩包/PDF合并.pdf","套卷六补充练习"],["9","数据库原理压缩包/数据库资料.pdf","补2判断；套卷六"],["10","数据库原理压缩包/ppt/第1章 数据库概论.ppt","第1课、第2课"],["11","数据库原理压缩包/ppt/第2章关系数据库.ppt","第3课、第4课"],["12","数据库原理压缩包/ppt/第3章 关系数据库SQL.ppt","第5课、第6课、SQL模板"],["13","数据库原理压缩包/ppt/第4章 数据库安全性.ppt","第10课；补6"],["14","数据库原理压缩包/ppt/第5章 数据库完整性.ppt","第10课；补2"],["15","数据库原理压缩包/ppt/第6章 关系数据理论.ppt","第7课；补4"],["16","数据库原理压缩包/ppt/第7章 数据库设计.ppt","第8课；补7"],["17","数据库原理压缩包/ppt/第8章 数据库编程.ppt","SQL模板；补5"],["18","数据库原理压缩包/ppt/第9章关系查询处理和查询优化.ppt","补6；考前重点"],["19","数据库原理压缩包/ppt/第10章 数据库恢复技术.ppt","第9课"],["20","数据库原理压缩包/ppt/第11章并发控制.ppt","第9课；补2"],["21","数据库原理压缩包/ppt/表的例子.doc","第3课关系例子；SQL练习表结构"],["22","大压缩包_数据库/数据库复习资料.docx","先修课骨架与例题"],["23","大压缩包_数据库/数据库复习资料.html","同上（网页版）"],["24","大压缩包_数据库/数据库复习资料.pdf","同上（PDF版）"],["25","大压缩包_数据库/数据库复习资料与期末预测.md","套卷三整理来源；高频速查"],["26","大压缩包_数据库/数据库期末复习资料.docx","考前必背；补漏"],["27","大压缩包_数据库/数据库期末复习资料_processed.docx","订正汇总"]],"widths":[0.6,5.2,4.2]}],["p","说明：名为「上机」的PDF文字层实为2022—2023第二学期期末卷扫描件并含水印，与docx第一套相同；站内套卷一以docx干净文本为准。"]]},{"id":"l1","group":"learn","nav":"第1课","title":"第1课 · 数据库就是整理好的大仓库","kicker":"从生活开始","sub":"DB/DBMS/DBS · 三阶段 · 四特点 · 冗余与不一致","items":[["p","手机相册里有几千张照片。如果散落在微信、下载目录、截图文件夹，找一张老合影会崩溃。把它们放进能搜索、能共享、有规则的统一仓库——这就是数据库。再想快递站：包裹是数据，货架布局是结构，站长软件是DBMS，整站人货软硬件加起来才是DBS。"],["p","期末选择题几乎每年第一枪打在三个缩写上。把下表背熟，再用排除法。出处：ppt第1章、选填题知识点、复习资料与期末预测.md。"],["table",{"headers":["名词","考试口径","生活对应","别记反"],"rows":[["数据","描述事物的符号，库中基本对象","包裹面单文字","不是软件"],["DB","长期存储、有组织、可共享的数据集合","仓库里所有包裹","不是DBMS"],["DBMS","位于用户与OS之间的数据管理软件","站长管理软件","不是DBS"],["DBS","DB+DBMS+应用+DBA+硬件组成的系统","整个快递站班子","最大的那个"]],"widths":[1.5,4,2.5,2]}],["tip","口诀：DBS最大，装着DB和DBMS。看见「DBMS包括DBS」或「DB包括DBMS」直接排除。"],["h3","数据管理三个阶段（怎么区分）"],["p","人工管理阶段：数据不长期保存，没有专用软件，不能共享——算完就扔。文件系统阶段：数据能以文件保存了，但冗余大、容易不一致，数据和程序绑死，独立性差。数据库系统阶段：整体结构化，面向全组织共享，由DBMS统一管安全、完整、并发和恢复。选择题常问「哪项是数据库相对文件系统的优势」，答共享、独立、少冗余即可。"],["table",{"headers":["阶段","关键特征","一句话"],"rows":[["人工管理","不长期保存；无专用软件；不共享","算完就扔"],["文件系统","有文件；冗余大；一致性差；依赖程序","有文件仍乱"],["数据库系统","结构化；高共享低冗余；高独立；统一控制","仓库化管理"]],"widths":[2,5,2.5]}],["h3","四大特点（简答按点给分）"],["bullets",["数据结构化：面向全组织的整体结构，这是与文件系统的本质区别。","共享性高、冗余度低、易扩充：数据面向整个系统，不是单个应用私有。","数据独立性高：物理独立性 + 逻辑独立性（下一课用三级模式解释）。","由DBMS统一管理和控制：安全、完整、并发、恢复都归它。"]],["p","超高频补充：产生数据不一致的根本原因是数据冗余。同一事实存多份，改了一处漏改另一处，就会打架。DBA职责：参与设计、定义安全性与完整性、分配用户权限、监督运行、改进或重构。DBMS主要功能：数据定义（DDL）、数据操纵（DML），以及保护、维护等。"],["h3","和「文件系统」对比时怎么说话"],["p","选择题如果问数据库相对文件系统的优点，优先想：数据整体结构化、共享性高、冗余低、独立性高、由DBMS统一提供安全完整并发恢复。不要只答「更快」或「更大」。简答写特点时，第一条「结构化」要点明「这是与文件系统的本质区别」，阅卷老师认这个采分点。"],["p","DBA不是开发随便兼职一下就行：他要决定库结构与权限策略，监控性能，必要时重组。DBMS提供DDL/DML语言接口，应用程序通过DBMS访问数据，而不是直接拧磁盘文件。把这层关系想清楚，DBS包含题就不会再错。"],["h3","看看你会不会"],["q","1. DB、DBMS、DBS三者关系？写出一个典型错误干扰项。"],["ans","DBS包括DB和DBMS。典型错误：DBMS包括DBS和DB；或DB包括二者。"],["q","2. 数据不一致的根本原因？数据库与文件系统的本质区别？"],["ans","根本原因：数据冗余。本质区别：数据结构化。"],["q","3. DBMS位于何处？写出两项主要功能。"],["ans","位于用户与操作系统之间。功能：数据定义（DDL）、数据操纵（DML）。"],["q","4. 默写数据库系统四个主要特点。"],["ans","结构化；高共享、低冗余、易扩充；高独立性；DBMS统一管理控制。"]]},{"id":"l2","group":"learn","nav":"第2课","title":"第2课 · 三级模式：同一座楼的三张图纸","kicker":"为什么改库程序不用改","sub":"外模式/模式/内模式 · 两层映像 · 两种独立性","items":[["p","盖宿舍楼要三张图：住户只看自己房间平面图；物业看整栋结构图；施工队看钢筋水电施工图。三张图描述同一栋楼，视角不同——这就是数据库三级模式。考试爱问：谁可以有多个？谁保证逻辑独立？谁保证物理独立？"],["p","外模式（子模式/用户模式）：每个用户看到的局部逻辑结构，可以有多个，视图对应外模式。模式（逻辑模式）：全体数据的全局逻辑结构，只有一个。内模式（存储模式）：数据在磁盘上怎么放，只有一个。注意：内模式描述的是外存组织，不是内存。"],["table",{"headers":["级别","看什么","几个","对应"],"rows":[["外模式","用户的局部逻辑","多个","视图"],["模式","全局逻辑结构","一个","基本表逻辑"],["内模式","物理存储结构","一个","文件/页/索引等"]],"widths":[2,3,1.5,3]}],["h3","两层映像 = 两种独立性（超高频）"],["p","外模式/模式映像：模式变了（全局逻辑调整），尽量通过改映像让外模式不变，从而应用程序不变——这叫逻辑数据独立性。模式/内模式映像：存储结构变了（换索引、换存放），逻辑模式不变——这叫物理数据独立性。口诀：外/模→逻辑独立；模/内→物理独立。"],["table",{"headers":["映像","保证什么","大白话"],"rows":[["外模式/模式映像","逻辑数据独立性","全局逻辑改了，用户程序尽量不改"],["模式/内模式映像","物理数据独立性","磁盘存法改了，逻辑结构不改"]],"widths":[3,3,4]}],["tip","判断题陷阱：说「逻辑独立性由模式/内模式映像保证」——错。说「外模式只有一个」——错。说「内模式描述内存」——错。"],["h3","和数据模型的关系（选填常考）"],["p","数据模型三要素：数据结构、数据操作、完整性约束。概念模型按用户观点建模（E-R），逻辑模型按计算机观点（关系/网状/层次），物理模型讲存储。关系模型数据结构是二维表；层次是有向树；网状是有向图。"],["h3","用「改宿舍分配」理解两种独立性"],["p","逻辑独立性：学校决定「学生视图里不再显示籍贯」，全局模式调整后，只要外模式/模式映像改好，老的选课程序可以不动。物理独立性：DBA把某张表换了索引或分区，模式不变，应用程序仍然按同样的表名列名访问。考试填空就填映像名字，不要写反。"],["p","再记三个锚点：外模式可多个；模式、内模式各一个；视图∈外模式。判断题「内模式描述内存组织」必错。数据模型三要素里，「数据结构」对应静态，「数据操作」对应动态，「完整性约束」保证正确相容。"],["p","记住：改的是映像，不是强迫每个应用程序重写。逻辑独立保的是「模式变、外模式尽量不变」；物理独立保的是「内模式变、模式不变」。把两句话连同映像名字一起背。"],["h3","看看你会不会"],["q","1. 物理独立性由哪层映像提供？逻辑独立性呢？"],["ans","物理：模式/内模式映像。逻辑：外模式/模式映像。"],["q","2. 外模式、模式、内模式各几个？视图对应哪级？"],["ans","外模式多个；模式、内模式各一个。视图→外模式。"],["q","3. 数据模型三要素？关系/层次/网状的数据结构？"],["ans","数据结构、数据操作、完整性约束。二维表/有向树/有向图。"],["q","4. 「内模式描述内存数据组织」对吗？为什么？"],["ans","错。内模式描述的是外存（物理存储）组织。"]]},{"id":"l3","group":"learn","nav":"第3课","title":"第3课 · 关系：就是一张二维表","kicker":"行叫元组，列叫属性","sub":"候选码/主码/外码 · 三类完整性 · 表的例子","items":[["p","Excel你一定用过：每一行一条记录，每一列一个字段。关系模型里，关系=二维表。一行叫元组，一列叫属性，属性取值范围叫域。表的例子见资料「表的例子.doc」与ppt第2章：学生、课程、选课三张表是期末SQL大题的标准舞台。"],["table",{"headers":["术语","大白话","学生表示例"],"rows":[["关系","一张二维表","Student"],["元组","一行","(2025001,张三,男)"],["属性","一列","学号/姓名/性别"],["候选码","能唯一确定一行的属性组","学号"],["主码","从候选码中选定的那个","学号"],["外码","引用别的表主码的列","SC中的Sno"],["主属性","候选码中的属性","学号"],["非主属性","不在任何候选码中的属性","姓名、性别"]],"widths":[2,3.5,4]}],["h3","三类完整性（必背对比）"],["p","实体完整性：主码不能为空、不能重复——没有学号的学生行不准进。参照完整性：外码要么为空，要么能在被参照表中找到——选课表不能出现不存在的学号。用户定义完整性：学校自己定的规矩，如成绩0—100、性别只能男/女。"],["table",{"headers":["类型","管什么","SQL常见写法"],"rows":[["实体完整性","主码非空且唯一","PRIMARY KEY"],["参照完整性","外码参照主码","FOREIGN KEY ... REFERENCES"],["用户定义完整性","自定义约束","CHECK / NOT NULL / DEFAULT / UNIQUE"]],"widths":[2.5,3,4]}],["tip","UNIQUE允许空但不允许重复；PRIMARY KEY既不能空也不能重复。口诀：实体管主码，参照管外码，用户管自定义。"],["h3","用学生-课程-选课把码说清楚"],["p","Student表主码一般是学号；Course主码是课号；SC主码常常是(学号,课号)，学号、课号又分别是外码。实体完整性保证SC不能出现空的学号课号对；参照完整性保证SC里的学号必须在Student里存在。用户定义完整性则是成绩范围、性别取值等CHECK约束。"],["p","主属性=出现在任一候选码中的属性；非主属性=其余。后面范式判断要反复用这两个词。关系是元组集合，理论上无重复行；现实SQL表可有重复，除非定义主键/唯一约束。"],["p","再强调一次：关系运算的对象是整表。主键保证实体完整性；外键把表与表拴住。考试若问「学生选课」缺少哪张表，答案往往是联系表SC。把码、外码、完整性连起来记，比单独背定义牢。"],["p","做题时先问：这张表的候选码是什么？哪些是非主属性？有没有外码？三类完整性分别会在什么操作上报错？把这三问变成条件反射，后面范式和SQL约束都顺。"],["h3","看看你会不会"],["q","1. 关系模型的数据结构是什么？"],["ans","二维表。"],["q","2. 允许取空值但不允许出现重复值的约束？"],["ans","UNIQUE。"],["q","3. 候选码与主码关系？主属性是什么？"],["ans","候选码可多个，主码是选定的一个。主属性=出现在候选码中的属性。"],["q","4. 三类完整性各举一例违背情形。"],["ans","实体：主码为空；参照：外码值在被参照表不存在；用户定义：成绩=120。"]]},{"id":"l4","group":"learn","nav":"第4课","title":"第4课 · 关系代数：五种基本运算","kicker":"并差积选投，连接除法是扩展","sub":"σπ⨝ · 自然连接 · 与SQL互译","items":[["p","关系代数=对表做集合运算。考试两件事：①五种基本运算是哪五个；②给中文需求写表达式，或把SQL译成关系代数。先记口诀：并、差、笛卡尔积、选择、投影。（交、连接、除可用基本运算表示，所以不是「基本五种」里的。）"],["table",{"headers":["运算","符号感","大白话","SQL影子"],"rows":[["并∪","两表竖着拼","模式相同才能并","UNION"],["差−","在R不在S","只选A没选B","EXCEPT/NOT IN思路"],["笛卡尔积×","每行配每行","先配对再筛选","FROM R,S"],["选择σ","挑行","满足条件的行","WHERE"],["投影π","挑列","只要某些列","SELECT列"]],"widths":[2,2.5,3,2.5]}],["h3","连接与自然连接"],["p","连接：笛卡尔积后再按条件选择。等值连接条件是相等。自然连接：在同名公共属性上等值连接，并去掉重复列——所以一般要求两表有公共属性。真题：「自然连接要求R和S含有一个或多个共有的____」填属性。"],["p","互译例：SELECT A,B,D FROM R,S WHERE R.C=S.C 思想是R与S在C上连接后投影A,B,D。写关系代数时可写成 π_{A,B,D}(σ_{R.C=S.C}(R×S)) 或使用连接符号。检索「王敏老师所授课程的学生」：先在Course上选择教师，再与SC、Student连接，最后投影学号姓名。"],["code","π姓名,学号 (Student ⨝ SC ⨝ (σ授课教师='王敏'(Course)))\n-- 或先连接再选择，注意选择尽量靠前（优化思想）"],["tip","交不是基本运算：R∩S = R−(R−S)。看到选项把「交/连接/除」列为五种基本运算——错。"],["h3","手写时怎么排版才像会做"],["p","先写选择σ（条件作下标），再写投影π（属性列表作下标），连接用⨝或先×再σ。教师「王敏」那种题：先在Course上σ，再与SC、Student连接，最后π学号姓名——选择靠前更符合优化直觉，也更清晰。"],["p","除运算对应「选修了全部课程」一类需求，可用「选课数=课程总数」的SQL聚合改写。五种基本运算一定要能默写；把交、自然连接、除当成扩展即可。"],["p","练习建议：拿套卷一里任意一道关系代数题，先不看答案，在纸上写σπ顺序，再翻译成SQL。翻译时每个连接条件都对应一个等号，缺一个就丢分。"],["p","关系代数不是玄学符号，是SQL的祖先。每种运算都能在SELECT-FROM-WHERE里找到影子。考试若要求「写出表达式」，符号写清楚、下标写完整即可；若要求SQL，就按π→SELECT、σ→WHERE、⨝→多表等值连接来翻译。"],["h3","看看你会不会"],["q","1. 五种基本运算？"],["ans","并、差、笛卡尔积、选择、投影。"],["q","2. 自然连接通常要求什么？"],["ans","一个或多个共有属性。"],["q","3. 交如何用差表示？"],["ans","R∩S = R−(R−S)。"],["q","4. 只筛选行不筛选列用什么运算？"],["ans","选择σ。"]]},{"id":"l5","group":"learn","nav":"第5课","title":"第5课 · SQL像说人话查表","kicker":"SELECT是查询之王","sub":"DDL/DML/DCL · 基本查询 · BETWEEN/LIKE","items":[["p","SQL可以想成对仓库管理员下指令。编程大题分很重，先把骨架刻进肌肉记忆。资料：SQL语言.pdf、ppt第3章。"],["code","SELECT 列\nFROM 表\nWHERE 行条件\nGROUP BY 分组列\nHAVING 组条件\nORDER BY 排序;"],["h3","三类语言（填空必分清）"],["table",{"headers":["类别","干什么","典型语句","易混"],"rows":[["DDL","定义/修改结构","CREATE/ALTER/DROP","改结构不是UPDATE"],["DML","操纵数据","SELECT/INSERT/UPDATE/DELETE","改数据不是ALTER"],["DCL","权限控制","GRANT/REVOKE","维护安全性"]],"widths":[1.5,2.5,3.5,2.5]}],["tip","改表结构用ALTER，改表中数据用UPDATE。GRANT/REVOKE维护安全性。"],["h3","必背细节（选择填空）"],["bullets",["BETWEEN a AND b：包含两端。","视图可从基本表或视图导出。","LIKE：%多字符，_单字符。","聚合COUNT/SUM/AVG/MAX/MIN；WHERE不能直接放聚合，组条件用HAVING。","NULL：判断用IS NULL / IS NOT NULL，不能用=。"]],["p","建表时常见约束要写全才能拿满约束分：PRIMARY KEY、FOREIGN KEY、NOT NULL、UNIQUE、CHECK、DEFAULT。插入时NOT NULL列不能给NULL；CHECK不满足的行插不进；主码不能重复。"],["h3","建表约束清单（按分捡）"],["p","阅卷常见给分点：PRIMARY KEY是否声明；NOT NULL/UNIQUE是否按题意；CHECK是否覆盖性别或成绩范围；DEFAULT是否写出；外码REFERENCES是否指向正确表。写完CREATE后用「插一行合法、插一行违法」在脑子里测一遍。"],["p","SELECT默认可能含重复，去重用DISTINCT。排序ORDER BY列可用序号。字符串比较注意库排序规则，考试一般按字面匹配理解LIKE即可。"],["p","常见失分：忘记主键、CHECK写成口头语、LIKE模式位数不对、UPDATE缺WHERE扫全表。写完每条语句默念「会不会误伤其他行」。"],["p","把DDL/DML/DCL三角形画在草稿纸上：左边改结构，中间改数据，右边改权限。ALTER-UPDATE-GRANT不会再混。LIKE与BETWEEN属于DML查询细节，单独记。"],["h3","看看你会不会"],["q","1. 修改表结构？修改表中数据？"],["ans","ALTER；UPDATE。"],["q","2. BETWEEN 20 AND 30包含端点吗？"],["ans","包含。"],["q","3. GRANT/REVOKE主要维护什么？"],["ans","数据库安全性（权限）。"],["q","4. 视图从哪里导出？"],["ans","基本表或视图。"]]},{"id":"l6","group":"learn","nav":"第6课","title":"第6课 · SQL进阶：连接、分组、子查询","kicker":"编程大题分水岭","sub":"JOIN · GROUP BY · ANY/ALL · 游标","items":[["p","真正拉开分数的是多表连接、分组统计、子查询与视图。舞台仍是Student-Course-SC。写题时先想：涉及几张表？连接条件写全了没有？分组列与SELECT是否一致？"],["code","-- 等值连接\nSELECT S.Sname, C.Cname, SC.Grade\nFROM Student S, SC, Course C\nWHERE S.Sno=SC.Sno AND SC.Cno=C.Cno;\n\n-- 分组：男同学各年龄组人数>4，人数降序年龄升序\nSELECT Sage, COUNT(Sno)\nFROM Student\nWHERE Ssex='男'\nGROUP BY Sage\nHAVING COUNT(Sno)>4\nORDER BY 2 DESC, Sage ASC;"],["h3","子查询：相关 vs 不相关"],["p","子查询条件不依赖外层→不相关子查询（可先算死）。依赖外层→相关子查询（对外层每一行算一次）。UPDATE/DELETE里常用IN子查询限定课程号或学号。"],["h3","ANY/ALL速记表"],["table",{"headers":["","=","<>","<",">",""],"rows":[["ANY","≈IN","—","<MAX",">MIN","有一个满足"],["ALL","—","≈NOT IN思路","<MIN",">MAX","全部满足"]]}],["p","宿主语言一次处理一行，SQL一次处理集合，用游标（cursor）协调。这是选择题原句级考点。定义视图时注意：聚合+GROUP BY；WHERE Grade IS NOT NULL；列名列表与SELECT对应。"],["code","CREATE VIEW S_age(Sno, Cno_num, Avg_grade) AS\nSELECT Sno, COUNT(Cno), AVG(Grade)\nFROM SC\nWHERE Grade IS NOT NULL\nGROUP BY Sno;"],["h3","相关子查询怎么认"],["p","若子查询WHERE里出现了外层表的列，就是相关子查询。UPDATE…WHERE Cno IN (SELECT…) 这种不相关子查询更好写，也更常见。分组题务必检查：SELECT里非聚合列是否都出现在GROUP BY；筛组用HAVING不是WHERE。"],["p","视图可以使复杂查询变短，也可以作为安全手段隐藏列。WITH CHECK OPTION防止通过视图插入/更新出「自己都查不到」的行。游标则是嵌入式SQL必考名词。"],["h3","看看你会不会"],["q","1. GROUP BY之后筛组用？"],["ans","HAVING。"],["q","2. SQL集合方式与宿主单记录用什么协调？"],["ans","游标（cursor）。"],["q","3. =ANY等价于？"],["ans","IN。"],["q","4. 把「大学英语」成绩提高5%的UPDATE思路？"],["ans","【答案】\nUPDATE SC SET Grade=Grade*1.05 WHERE Cno IN (SELECT Cno FROM Course WHERE Cname='大学英语');\n【针对本题】本题是改成绩的 UPDATE：改 SC.Grade；用子查询按课名「大学英语」定位 Cno；提高5%。"]]},{"id":"l7","group":"learn","nav":"第7课","title":"第7课 · 范式：把表拆到不别扭","kicker":"函数依赖→1NF/2NF/3NF/BCNF","sub":"六步判断法 · 经典例题","items":[["p","一张表又存学生又存宿舍又存多门课成绩，改宿舍地址可能改很多行——有害冗余。范式一步步消灭有害依赖。资料：范式级别判断.pdf、ppt第6章、大题解题方法.pdf。大题按步骤给分，只写「3NF」没有过程会吃亏。"],["h3","函数依赖（大白话）"],["p","X→Y表示：X定了，Y就唯一定了。学号→姓名；学号+课号→成绩。部分函数依赖：码的真子集就能决定非主属性（如学号+课号是码，但学号→姓名）。传递依赖：码→A且A→B（A、B非主），则码对B传递。"],["h3","范式阶梯（必须按序）"],["table",{"headers":["范式","条件","抓什么病","口诀"],"rows":[["1NF","分量原子不可再分","表中套表","一原子"],["2NF","1NF+非主属性完全依赖每个候选码","部分依赖","二完全"],["3NF","2NF+非主属性不传递依赖码","传递依赖","三不传"],["BCNF","每个决定因素都含码","左部不是码的依赖","决定因素要含码"]],"widths":[1.3,4,2.5,2]}],["tip","判断顺序：求候选码→确认1NF→列非主属性→查2NF→查3NF→查BCNF。2NF只盯指向非主属性的依赖；BCNF盯所有依赖左部。"],["h3","经典题（范式级别判断.pdf原文思路）"],["p","U=ABCDE，F={A→C, BC→D, CD→A, AB→E}。候选码：AB、BC。非主属性：D、E。检查2NF：D、E左侧都是完整候选码，无部分依赖→满足2NF。检查3NF：无「非主→非主」当桥的传递→满足3NF。检查BCNF：A→C的决定因素A不含码→不满足BCNF。结论：最高3NF。"],["code","步骤纸条：\n1 求候选码（属性闭包）\n2 确认1NF\n3 列出非主属性\n4 有无部分依赖？→2NF\n5 有无传递依赖？→3NF\n6 决定因素都含码？→BCNF\n结论：最高____NF，原因一句话"],["p","注意：两个属性的关系一定满足3NF/BCNF；三个属性不一定满足2NF。选项「任一三属性关系一定满足2NF」是错的。"],["h3","求候选码的实用做法"],["p","对每个属性集算闭包，看谁能推出全部属性。也可以先找不在任何依赖右边的属性（一定进码），再组合验证。写出候选码后立刻列出非主属性，再逐条依赖检查部分/传递/决定因素。"],["p","分解时还要提无损连接、依赖保持——填空出现概率高。满足BCNF一定满足3NF，反之不然。两属性关系一定BCNF；三属性不一定2NF——这是「不正确的是」题的常客。"],["h3","看看你会不会"],["q","1. 2NF消灭什么依赖？BCNF多看了什么？"],["ans","2NF消灭非主属性对码的部分依赖。BCNF要求每个决定因素都含码（不限非主）。"],["q","2. 上例为何不是BCNF？"],["ans","存在A→C，决定因素A不包含候选码AB或BC。"],["q","3. 「三属性关系一定2NF」对吗？"],["ans","不对。"],["q","4. 默写六步顺序。"],["ans","候选码→1NF→非主属性→2NF→3NF→BCNF。"]]},{"id":"l8","group":"learn","nav":"第8课","title":"第8课 · E-R图：先画世界再落成表","kicker":"实体·属性·联系","sub":"六阶段 · 转换三板斧 · 冲突","items":[["p","先别急着建表。先问：有哪些东西（实体）？有什么特征（属性）？东西之间什么关系（联系）？这就是E-R。概念模型按用户观点建模，是现实世界到机器世界的中间层次。出处：ppt第7章、简答题、期末综合题。"],["tip","E-R三要素：实体、属性、联系。（别选成实体集/属性值）"],["h3","联系转换成关系（得分三板斧）"],["table",{"headers":["联系","转换做法","记忆"],"rows":[["1:1","两端各成表；任意一端加入另一端的键+联系属性","随便一端带对方钥匙"],["1:N","两端各成表；在N端加入1端的键+联系属性","多的那边带钥匙"],["M:N","两端各成表；联系再成第三表，属性=两端键+联系属性","中间表"]],"widths":[1.5,5.5,2.5]}],["p","例：学生与课程是M:N，除了Student、Course，还要SC(Sno,Cno,Grade...)，主码常为(Sno,Cno)。系与学生常是1:N，在学生表加系编号。"],["h3","设计六个阶段"],["p","需求分析 → 概念结构设计 → 逻辑结构设计 → 物理结构设计 → 实施 → 运行维护。填空常考中间三个。需求分析阶段建立数据字典（数据项、数据结构、数据流、数据存储、处理过程），为概念设计打基础。"],["h3","E-R集成三类冲突"],["bullets",["属性冲突（类型/取值范围不一致）","命名冲突（同名异义/异名同义）","结构冲突（同一对象有的当实体有的当属性）"]],["h3","画图和转表的考试顺序"],["p","先用矩形画实体、菱形画联系、椭圆画属性，主键下划线。标清1:1/1:N/M:N。转表时按三板斧，联系上的属性（如成绩、任职日期）不要丢掉。若两个实体合并冲突，写清属性冲突/命名冲突/结构冲突。"],["p","需求分析产出数据流图与数据字典；概念结构产E-R；逻辑结构产关系模式并规范化；物理结构选存取路径。实施以后还有运行维护。"],["p","综合题若只给文字需求：先圈实体词（学生/教师/课程/系），再圈动词联系（选修/讲授/属于），最后补属性。转表后可用范式检查是否还需拆分。"],["p","E-R图是给人和计算机的中间语言。老师更看重：实体联系有没有漏、基数对不对、转表规则有没有写反。画丑一点没关系，逻辑对更重要。"],["h3","看看你会不会"],["q","1. E-R三要素？"],["ans","实体、属性、联系。"],["q","2. M:N如何转表？"],["ans","两端实体各一表，联系独立成表，含两端键和联系属性。"],["q","3. 概念/逻辑/物理设计各干什么（一句话）？"],["ans","概念：E-R；逻辑：转DBMS支持的数据模型并优化；物理：存取方法与存储结构。"],["q","4. 数据字典通常包括哪五类？"],["ans","数据项、数据结构、数据流、数据存储、处理过程。"]]},{"id":"l9","group":"learn","nav":"第9课","title":"第9课 · 事务、恢复与并发","kicker":"ACID · 日志 · 封锁","sub":"故障类型 · 三问题 · 三级封锁","items":[["p","转账：A扣钱、B加钱必须一起成功或一起当没发生——这就是事务。出处：ppt第10—11章。简答常问：为何非正常结束会破坏一致性？举库存/转账例子。"],["table",{"headers":["字母","含义","一句话"],"rows":[["A原子性","要么全做要么全不做","扣款加款绑死"],["C一致性","事务前后都满足约束","总额不变"],["I隔离性","并发事务互不干扰","像串行"],["D持续性","提交后永久保存","掉电不丢"]],"widths":[2,3,4]}],["h3","故障与恢复"],["p","事务故障、系统故障、介质故障。恢复靠日志：UNDO撤销未完成更新，REDO重做已提交更新。COMMIT提交（写回物理库）；ROLLBACK回滚（撤回到事务开始）。"],["h3","并发三问题与封锁协议"],["table",{"headers":["问题","现象","直觉"],"rows":[["丢失修改","后写覆盖前写","两人改同一格"],["读脏数据","读到未提交修改","对方回滚你白读"],["不可重复读","两次读不一致","中间被别人改"]],"widths":[2,3.5,3.5]}],["p","一级封锁：防丢失修改。二级：再防脏读。三级：再防不可重复读。隔离性越强，并发度往往越受影响，但考试先把「哪级防哪个问题」记清。"],["h3","用转账例子串起ACID"],["p","原子性：扣款与加款同生共死。一致性：两个账户总额应保持约束。隔离性：别人不能看见你做一半的转账。持续性：COMMIT后断电也不丢。恢复子系统靠日志区分UNDO/REDO。"],["p","封锁协议三级与三问题的对应要会填。死锁检测与预防了解名词即可，本校卷更常考三问题定义。"],["p","把「故障类型—日志—UNDO/REDO」串成一条故事线：系统崩溃后重启，分析日志，未完成事务撤销，已提交但可能未写完的重做。选择题问持久性，就想到COMMIT之后。"],["p","并发控制与恢复常常同卷出现。先保证单事务ACID，再谈多事务隔离。封锁是手段，三问题是现象，级别是对应关系——按「现象→手段」记忆比死背定义快。"],["h3","看看你会不会"],["q","1. 隔离性含义？"],["ans","并发事务互不干扰，效果如同串行执行。"],["q","2. 读脏数据是什么？"],["ans","读到其他事务尚未提交的修改。"],["q","3. COMMIT与ROLLBACK？"],["ans","提交：更新写回物理库并正常结束；回滚：撤销已做更新，回到开始状态。"],["q","4. 为何事务非正常结束会影响正确性？举例。"],["ans","事务应使库从一个一致态到另一一致态；中途失败且部分更新已写入则不一致。例：转账只扣款未加款。"],["h3","加厚：再用大白话走一遍"],["p","把事务想成「转账」：你从卡A扣100，往卡B加100。这两步必须一起成功，才叫一个事务。"],["p","ACID 四字：原子性=别做一半；一致性=做完库还合理；隔离性=别人别插队搅局；持续性=提交了断电也不丢。"],["p","故障了怎么办？靠日志：记下来「我改过什么」，崩溃后按日志撤销没提交的、重做已提交的——这就是恢复。"],["p","并发像两个人同时改同一单元格。读脏数据=读了别人还可能撤销的字；不可重复读=你读两次，中间被人改了；丢失修改=你俩都改，后写覆盖先写。"],["p","封锁协议一级只能防丢失修改；想防脏读、不可重复读，要更严的协议（读也加锁、持锁到结束）。"],["q","转账只扣款没存款，破坏了ACID哪一条？"],["ans","【答案】原子性（常常也破坏一致性）。\n【针对本题】事务必须要么全做要么全不做。"],["q","T1改了未提交，T2读到了，叫什么？"],["ans","【答案】读脏数据。\n【针对本题】读了未提交、可能回滚的数据。"]]},{"id":"l10","group":"learn","nav":"第10课","title":"第10课 · 安全vs完整：防贼vs防错","kicker":"自主存取·审计·完整性三功能","sub":"GRANT · UNIQUE · 正确性相容性","items":[["p","安全性：别让不该看的人看到（防贼）。完整性：别让错误数据写进去（防错）。出处：ppt第4—5章。选择常问GRANT维护的是安全还是完整——安全。完整性指数据的正确性和相容性。"],["table",{"headers":["","安全性","完整性"],"rows":[["目标","防非法使用","保证正确、相容"],["手段","标识鉴别、权限、视图、审计、加密","实体/参照/用户定义约束、触发器"],["SQL代表","GRANT/REVOKE","CHECK、主键外键"]],"widths":[1.5,4,4]}],["h3","完整性控制三功能（简答原句）"],["bullets",["定义功能：提供定义完整性约束的机制","检查功能：检查操作是否违背约束","违约处理：违背时采取动作保证完整性"]],["h3","审计为什么需要"],["p","任何安全措施都不是完美的。审计把用户操作记入日志，事后可追查谁、何时、对什么做了什么。这是简答题常客。"],["p","自主存取控制：用户可把权限授给别人（WITH GRANT OPTION）。强制存取控制：按级别标签控制。视图可以隐藏不该看的列/行，也是安全手段。"],["h3","权限语句怎么写才像真的"],["p","GRANT SELECT,UPDATE ON Student TO U1 WITH GRANT OPTION；收回用REVOKE。PUBLIC表示所有用户。视图授权可以只放行部分列。审计是「事后追查」，不是替代权限。"],["p","完整性三功能背原句。违约处理可以是拒绝操作或级联修改/删除，参照完整性常与ON DELETE CASCADE等联系（了解即可）。"],["p","安全与完整对比题：看到GRANT就选安全；看到正确性相容性就选完整；看到审计就想到事后追查。三功能定义/检查/违约处理要能默写。"],["p","把安全想成门禁，把完整想成质检。门禁失败靠审计追溯；质检失败靠约束拒绝或级联处理。GRANT是门禁票据，CHECK是质检尺。"],["h3","看看你会不会"],["q","1. 完整性指数据的____和____。"],["ans","正确性和相容性。"],["q","2. GRANT/REVOKE维护？"],["ans","安全性。"],["q","3. 完整性控制三方面功能？"],["ans","定义、检查、违约处理。"],["q","4. 为什么要审计？"],["ans","安全措施难完美；审计日志可事后追查非法存取的人、时间、内容。"],["h3","加厚：再用大白话走一遍"],["p","安全性像防贼：不让不该进的人进来、不该看的别看。常用钥匙：账号密码、权限（GRANT/REVOKE）、视图少露列、审计翻监控录像、重要数据加密。"],["p","完整性像防自己填错：学号别空、成绩别超过100、选课必须是真存在的学生。实体完整（主码）、参照完整（外码）、用户定义（CHECK）。"],["p","口诀：安全管「谁可以动」；完整管「数据合不合理」。GRANT 走安全；CHECK/主键/外键走完整。"],["p","违约怎么办？拒绝操作、级联修改/删除、设为空……这些是完整性的「违约处理」。"],["q","成绩 CHECK(0..100) 属于安全还是完整？"],["ans","【答案】完整性（用户定义完整性）。\n【针对本题】限制的是数据合不合法，不是谁有权限。"],["q","REVOKE 收回权限属于？"],["ans","【答案】安全性。\n【针对本题】管的是谁还能不能做。"]]},{"id":"l11","group":"learn","nav":"第11课","title":"第11课 · 考试长什么样，每种题怎么拿分","kicker":"题型地图与高分策略","sub":"选择填空稳 · SQL范式拉分","items":[["p","综合实验室考试常见结构（以校期末卷与上机卷为准，分值比例卷面为准）：选择题、填空/判断、简答、SQL/关系代数、综合（范式或E-R）。本站套卷一—七按资料完整收录，答案默认收起并带步骤。"],["table",{"headers":["题型","拿分要点","回看哪一课"],"rows":[["选择","DBS关系、三级模式、五种运算、范式说法、SQL细节","第1—7、10课"],["填空/判断","标准关键词：二维表、映像、ALTER/UPDATE、ACID","补2"],["简答","分条写：四特点、E-R转换、完整三功能、安全措施","补6"],["SQL","约束写全、连接条件全、分组HAVING、视图","第5—6课、模板"],["范式/E-R","六步判断；转换三板斧","第7—8课、补4/7"]],"widths":[1.8,4.5,3.2]}],["tip","高分策略：客观题不丢概念分；SQL按模块拿分（建表约束/查询/更新/视图）；范式把步骤写全。限时模拟放在1月10日上午。"],["p","查询优化简答：重要性——用户只需说干什么；可能性——有统计信息、可枚举计划、有复杂优化技术。准则第一条：选择运算尽可能先做。"],["h3","两小时答题节奏建议"],["p","客观题30—40分钟不纠结单题；简答20分钟分条写关键词；SQL40分钟先建表约束再查询更新视图；范式/E-R留20分钟写六步与转换三句。最后检查是否漏选、SQL是否缺连接条件。"],["p","本站套卷一/五是校期末原文级题量，套卷二是上机，套卷四带倒计时。考前只看必背清单、错题本、SQL模板、范式六步。"],["p","考前最后三小时：①错题本只看标「还不熟」的；②默写SQL六模板；③默写范式六步与E-R三句；④看一遍套卷四题型分布。不要再开新难题。"],["p","高分不是靠压题，是靠「标准答案形态」：选择有依据，简答有条目，SQL有约束，范式有步骤。本站每套卷都按这个形态给答案，模仿书写即可。"],["h3","看看你会不会"],["q","1. 五种基本关系运算？"],["ans","并、差、笛卡尔积、选择、投影。"],["q","2. 逻辑独立性靠哪层映像？"],["ans","外模式/模式映像。"],["q","3. 查询优化一般准则第一条？"],["ans","选择运算尽可能先做。"],["q","4. 你的考前两天主攻哪两块拉开分差？"],["ans","SQL编程（约束+多表+分组+视图）与范式六步/E-R转换。"],["h3","加厚：再用大白话走一遍"],["p","卷面常见四块：选择填空（概念要准）、简答（采分点分行）、SQL/关系代数（先写对再写漂亮）、综合（范式/E-R，步骤比结论分多）。"],["p","选择：先找关键词（「不正确」「根本原因」「基本运算」），再排除明显反话。"],["p","SQL：建表把 PRIMARY KEY/CHECK/DEFAULT 写全；改成绩用 UPDATE+子查询；分组别忘 HAVING 与 ORDER BY 方向。"],["p","范式：先 FD，再候选码，再看部分依赖/传递依赖，最后才下「第几范式」结论；结论要和前面依赖一致。"],["p","考场时间感：客观题别恋战；大题先把能写的框架铺上（CREATE/SELECT/FD/码），再填细节。"],["q","综合题只写「属于3NF」不写理由，风险？"],["ans","【答案】容易只得结论分、丢掉过程分。\n【针对本题】把 FD、码、依赖判断写出来更稳。"]]},{"id":"r1","group":"round2","nav":"补1","title":"补1 · 选择题高频坑与完整例题","kicker":"题型得分法","sub":"每类陷阱+例题步骤","items":[["p","选择题靠「关键词+排除法」。下面每类给完整例题（来自校期末真题口径）和针对解析。"],["h3","例1 DBS包含关系"],["q","DB、DBMS和DBS三者之间的关系是？A无关 B DBMS包括DBS和DB C DB包括二者 D DBS包括DB和DBMS"],["ans","正确答案：D。\n【针对本题】DBS是完整系统，包括DB与DBMS。B、C把包含说反。口诀：DBS最大。"],["h3","例2 五种基本运算"],["q","五种基本运算？A并差选择投影连接 B并交选择投影笛卡尔积 C并差选择投影笛卡尔积 D并除投影笛卡尔积选择"],["ans","正确答案：C。\n【针对本题】基本五：并、差、笛卡尔积、选择、投影。A把连接当基本；B有交；D有除。"],["h3","例3 范式「不正确的是」"],["q","不正确的是？A一定有键 B两属性一定3NF C两属性一定BCNF D三属性一定2NF"],["ans","正确答案：D。\n【针对本题】三属性可能存在部分依赖，不一定2NF。A/B/C正确。"],["h3","例4 自然连接"],["q","自然连接要求共有的？A行 B属性 C记录 D元组"],["ans","正确答案：B。\n【针对本题】按公共属性等值连接。"],["h3","例5 BETWEEN / UNIQUE / 视图来源"],["q","BETWEEN 18 AND 30？"],["ans","正确答案：包含两端。\n【针对本题】闭区间。"],["q","允许空不允许重复？"],["ans","UNIQUE。PRIMARY KEY不行空。"],["q","视图从哪导出？"],["ans","基本表或视图。"],["h3","例6 INSERT约束"],["p","CREATE含NOT NULL与CHECK(SDEPT IN(...))时：NULL主码/姓名不行；系别不在列表不行；合法是非空且系别合法的那行。"],["q","Teacher表可插入？A TNO NAME非空系别IS B TNO为空 C NAME为空 D 系别EN"],["ans","正确答案：A。\n【针对本题】B违反NOT NULL；C违反NOT NULL；D违反CHECK。"],["tip","做选择先圈关键词，再删掉与定义矛盾的项，最后把剩下的和先修课对照。"],["h3","更多完整例题"],["q","下列不正确的是？A关系一定有键 B两属性一定3NF C两属性一定BCNF D三属性一定2NF"],["ans","正确答案：D。\n【针对本题】三属性可能有部分依赖，不一定2NF。A/B/C正确。"],["q","SQL视图从何处导出？A基本表 B视图 C数据库 D基本表或视图"],["ans","正确答案：D。\n【针对本题】视图可基于基本表，也可基于已有视图。"],["q","R−(R−S)等于？A交 B差 C除 D并"],["ans","正确答案：A。\n【针对本题】差的差还原为交。"],["p","陷阱清单：①把连接/交/除当成五种基本运算；②自然连接当成「行相同」；③DBS/DBMS包含说反；④UNIQUE与主键混淆；⑤BETWEEN漏端点。每错一题在错题本写「对应先修课第几课」。"],["tip","选择解题四步（针对本题写在草稿纸）：圈关键词→划掉定义矛盾项→对照口诀→若含运算则手推一遇。"],["p","选择题加厚总结：近三年高频考点集中在DBS关系、独立性映像、基本运算、自然连接、概念模型、E-R要素、范式反例、SQL约束与GRANT。做错的每一题在错题本写「知识点+为什么错+正确定义一句」。"],["p","选择题加厚二：把套卷一选择1—10在草稿纸重做，每题写「为何选X、为何不选其余」。对照本站【针对本题】。时间盒15分钟。常见干扰项：把「冗余度小」漏掉；把DBS/DBMS说反；把五种运算混入连接。"],["p","选择题加厚三：套卷二、套卷五选择各抽5题限时做，只记正确率；低于80%回第1—4课。"],["p","选择题加厚四：整理「干扰项词典」——共享性≠只有统一控制；DBS≠DBMS；基本五≠含连接/交/除；自然连接≠行相同；概念模型≠关系模型；UNIQUE≠主键；完整性≠安全性；BETWEEN含端点。每条配一道套卷一原题号，复习时先看词典再做题。"],["q","干扰项：把「数据共享性、独立性和冗余度小」漏写成只含共享与独立，会错选哪类选项？"],["ans","【答案】会误选只写「共享性和数据独立性」的选项（如某卷第1题D）。\n【针对本题】三项特征必须同时出现。"]]},{"id":"r2","group":"round2","nav":"补2","title":"补2 · 填空判断标准词与例题","kicker":"题型得分法","sub":"标准填法+易错判断","items":[["p","填空按教材原词给分。下面是高频空与标准填法，并配判断正误。"],["table",{"headers":["线索","标准填法","易错"],"rows":[["关系/层次/网状结构","二维表/有向树/有向图","别把层次网状写反"],["数据模型三要素","数据结构、数据操作、完整性约束","漏一个就失分"],["改结构/改数据","ALTER/UPDATE","最常见混"],["逻辑独立映像","外模式/模式映像","别写成模/内"],["物理独立映像","模式/内模式映像",""],["完整性","正确性与相容性","不是安全性"],["WITH ____ OPTION","WITH CHECK OPTION",""],["视图对应","外模式",""]],"widths":[3,4,2.5]}],["h3","判断例题"],["q","冗余是不一致的根本原因。"],["ans","对。\n【针对本题】多处存放、改漏一处即不一致。"],["q","外模式只有一个。"],["ans","错。\n【针对本题】外模式可以多个；模式、内模式各一个。"],["q","逻辑独立性由模式/内模式映像保证。"],["ans","错。\n【针对本题】逻辑独立是外模式/模式映像；模/内是物理独立。"],["q","内模式描述内存组织。"],["ans","错。\n【针对本题】描述外存/物理存储。"],["q","视图对应外模式。"],["ans","对。"],["q","ACID中I是隔离性。"],["ans","对。"],["h3","填空标准词加练"],["q","候选码的闭包等于____；主码是____之一。"],["ans","【答案】全属性集U；候选码。\n【针对本题】闭包验码；主码从候选码中选一个。"],["q","外模式/模式映像保证____独立性；模式/内模式映像保证____独立性。"],["ans","【答案】逻辑；物理。\n【针对本题】改模式不影响外模式=逻辑独立；改内模式不影响模式=物理独立。"],["q","判断：冗余是数据不一致的根本原因。"],["ans","【答案】对。\n【针对本题】同一事实多处存放，更新遗漏即不一致。"],["q","判断：一个数据库只能有一个外模式。"],["ans","【答案】错。\n【针对本题】外模式可多个；模式、内模式通常各一。"],["p","填空失分主因是「近义替换」。改卷按教材原词，如写「结构/操作/约束」漏「数据」「完整性」都会扣。"],["p","标准词默写表（加厚）：数据结构／数据操作／完整性约束；ALTER／UPDATE；有向树／有向图／二维表；外模式／模式映像＝逻辑独立；模式／内模式映像＝物理独立；WITH CHECK OPTION；正确性与相容性；原子性／一致性／隔离性／持续性；并／差／笛卡尔积／选择／投影。每天早晚各默一遍，默错的词抄三行。"],["q","写出「完整性」的教材定义。"],["ans","【答案】数据的正确性与相容性。\n【针对本题】不要写成「安全性」或「不被非法存取」。"],["p","填空加厚二：默写「三级模式名称」「两种独立性映像」「ACID四字」「五种基本运算」「E-R三要素」「完整性定义」。默完对照必背页。错词当日再默三遍。"],["q","ACID中隔离性的含义？"],["ans","【答案】多个事务并发时，一个事务的执行不能被其他事务干扰。\n【针对本题】不要只写「分开」；要点是中间状态对其它事务不可见/符合隔离级别。"],["p","填空加厚三：把补2表格中「线索→标准填法」整表口头复述一遍，复述卡壳的词写入错题本。"],["p","填空加厚四：把「视图对应外模式」「游标协调集合与单记录」「GRANT维护安全性」三句各造一个填空题自测，写完对答案。"],["q","SQL中与宿主语言单记录处理相协调的是____。"],["ans","【答案】游标（CURSOR）。\n【针对本题】填「游标」或「CURSOR」均可，按教材用词。"],["p","填空加厚五：把下列句子挖空自测并对照——「数据模型三要素是数据结构、数据操作、完整性约束」「修改结构用ALTER、修改数据用UPDATE」「逻辑独立性由外模式/模式映像保证」「物理独立性由模式/内模式映像保证」「完整性是数据的正确性与相容性」「WITH CHECK OPTION防止通过视图写入不满足条件的行」。"],["q","挖空：完整性是数据的____与____。"],["ans","【答案】正确性；相容性。\n【针对本题】两词都要，缺一不可。"]]},{"id":"r3","group":"round2","nav":"补3","title":"补3 · 关系代数手算完整例题","kicker":"题型得分法","sub":"步骤+对照SQL","items":[["p","大题常见：先关系代数后SQL。按「选择→连接→投影」写，属性名与题干一致。出处：大题解题方法.pdf、期末卷。"],["h3","完整例题1"],["q","检索选修了课程号C5的学生学号、年龄和院系（关系代数）。"],["ans","【答案】π_{学号,年龄,院系}(Student ⨝ σ_{课程号='C5'}(SC))\n或 π_{学号,年龄,院系}(σ_{课程号='C5'}(SC ⨝ Student))\n【得分步骤】①表：Student,SC；②在SC上选择课程号C5；③与Student按学号连接；④投影学号、年龄、院系；⑤检查有无遗漏属性。"],["h3","完整例题2"],["q","检索选修李华老师所授课程的学生姓名和学号。"],["ans","【答案】π_{姓名,学号}(Student ⨝ SC ⨝ σ_{授课教师='李华'}(Course))\n【得分步骤】①先在Course上选教师；②SC连接课号；③Student连接学号；④投影姓名学号。"],["h3","完整例题3 SQL互译"],["q","SELECT A,B,D FROM R,S WHERE R.C=S.C 等价关系代数？"],["ans","【答案】π_{A,B,D}(σ_{R.C=S.C}(R×S))\n【得分步骤】①FROM R,S → 笛卡尔积；②WHERE → 选择；③SELECT列 → 投影。注意自然连接写法需有公共属性C。"],["code","-- 对照SQL\nSELECT 学号,年龄,院系\nFROM Student, SC\nWHERE Student.学号=SC.学号 AND SC.课程号='C5';"],["q","交运算如何用差表示？"],["ans","R∩S = R−(R−S)。\n【针对本题】所以交不是五种基本运算之一。"],["h3","关系代数完整推演"],["p","题：检索选修了教师李华所授课程的学生姓名与学号。"],["code","步骤：\n1) σ_授课教师='李华'(Course) 得到李华的课\n2) 与SC连接 → 这些课的选课记录\n3) 与Student连接 → 学生信息\n4) π_姓名,学号\n写成：π_姓名,学号(Student ⨝ SC ⨝ σ_授课教师='李华'(Course))"],["ans","【答案】见上式。\n【得分步骤·本题】选择条件在Course；连接顺序可变但表不能少；投影两列。"],["q","把SQL：SELECT A,B,D FROM R,S WHERE R.C=S.C 写成关系代数。"],["ans","【答案】π_{A,B,D}(σ_{R.C=S.C}(R×S)) 或 π_{A,B,D}(R ⨝_{R.C=S.C} S)。\n【针对本题】先积/连接，再选，再投影。"],["p","易错：①投影属性遗漏；②连接写成笛卡尔积后忘记选择；③中英文属性名混用。"],["p","关系代数书写规范：运算符写σ/π/⨝或中文「选择/投影/连接」；条件写在σ下标；投影属性列表与题干中文一致；多表时从里到外写清。每道真题代数题都按「条件→连接→投影」三层检查。"],["p","代数加厚二：把「选修C5」「李华授课」两题用两种写法（先选后连 / 先连后选）都写一遍，确认投影属性集合相同。再把SQL等值连接翻成代数一题。"],["p","代数加厚三：记住恒等式 R∩S=R−(R−S)；连接可写成σ条件(R×S)。考场若忘记连接符，用笛卡尔积+选择也能得分。"],["p","代数加厚四：练习把自然语言翻成代数再翻回自然语言。例：「选修李华课的学生姓名」→π姓名(Student⨝SC⨝σ授课教师=李华(Course))→用中文复述一遍检查属性与条件是否丢。每周至少翻三道真题。"],["q","把 π_Sno(σ_Grade>90(SC)) 说成中文。"],["ans","【答案】检索成绩大于90分的选课记录中的学号。\n【针对本题】先说选择条件再说投影属性。"]]},{"id":"r4","group":"round2","nav":"补4","title":"补4 · 范式判断完整例题（六步）","kicker":"题型得分法","sub":"原卷例+订正","items":[["p","出处：范式级别判断.pdf。按步给分。"],["h3","六步纸条"],["code","1 求候选码（闭包）\n2 确认1NF\n3 列非主属性\n4 查部分依赖 → 2NF\n5 查传递依赖 → 3NF\n6 决定因素是否都含码 → BCNF"],["h3","完整例题"],["q","U=ABCDE, F={A→C, BC→D, CD→A, AB→E}，最高第几范式？"],["ans","【答案】最高3NF（非BCNF）。\n【得分步骤】\n①候选码：AB、BC（验证闭包可推出U）。\n②已是1NF。\n③非主属性：D、E。\n④2NF：D、E均由完整码推出，无「码的真子集→非主」，满足2NF。\n⑤3NF：无非主传递依赖码，满足3NF。\n⑥BCNF：A→C的决定因素A不含码，不满足BCNF。\n结论：3NF。"],["h3","借阅关系订正例"],["q","借阅(图书编号,书名,作者名,出版社,读者编号,读者姓名,借阅日期,归还日期)，候选键与最高范式？"],["ans","【答案】候选键可取(图书编号,读者编号)（若强调多次借阅应含借阅日期）。\n存在图书编号→书名等，即非主属性部分依赖码的一部分 ⇒ 不满足2NF，最高1NF。\n【订正】原卷参考答案既写部分依赖又写「属于2NF」自相矛盾，以部分依赖为准判1NF。"],["q","两属性关系一定BCNF吗？三属性一定2NF吗？"],["ans","两属性：是。三属性：不一定。"],["h3","范式六步再练"],["p","题：借阅(图书编号,书名,作者名,出版社,读者编号,读者姓名,借阅日期,归还日期)。图书编号唯一；读者编号唯一；同一读者还可再借同一书。"],["code","FD：图书编号→书名,作者名,出版社\n 读者编号→读者姓名\n (图书编号,读者编号,借阅日期)→归还日期\n码：(图书编号,读者编号,借阅日期)\n存在部分依赖：书名等只依赖图书编号 → 非2NF，最高1NF\n分解示例：\n 书(图书编号,书名,作者名,出版社)\n 读者(读者编号,读者姓名)\n 借阅(图书编号,读者编号,借阅日期,归还日期)"],["ans","【答案】如上。\n【得分步骤·本题】先FD；码含借阅日期；指出部分依赖；分解三表。\n【订正】若资料写「属于2NF」与部分依赖矛盾，以部分依赖为准。"],["q","若每个决定因素都含候选码，则至少是？"],["ans","【答案】BCNF。\n【针对本题】BCNF定义即此。"],["p","范式口算纸模板：先画属性集U与FD箭头，再对每个候选码算闭包，再列表「非主属性|依赖类型|是否部分|是否传递」。填完表再下结论。把套卷一综合题与借阅题各按此模板做一次。"],["p","范式加厚二：用六步模板重做「商业集团R」与「借阅」两题，重点练「指出传递/部分依赖的那一句」——这是得分点也是易错点。分解后检查是否无损（公共属性是否为其中一表候选码）。"],["p","范式加厚三：把「若关系每个决定因子都是候选码则至少BCNF」写成判断题自测；再默写2NF/3NF/BCNF定义各一句，注意「非主属性」「传递」「决定因素」三个关键词不能丢。"],["q","判断：只含两个属性的关系模式一定是BCNF。"],["ans","【答案】对。\n【针对本题】两属性关系中，若有依赖则决定因素必是码，故BCNF；若无非平凡依赖也满足。"],["p","范式加厚四：默写四句定义——1NF属性原子；2NF每一个非主属性完全函数依赖于任一候选码；3NF每一个非主属性不传递依赖于任何候选码；BCNF每一个决定因素都包含码。默完立刻用商业集团题套一遍，看哪一句对应哪一步失分。"],["q","用一句话区别3NF与BCNF。"],["ans","【答案】3NF只约束非主属性的传递依赖；BCNF要求任意决定因素（含主属性当决定因素的情况）都含候选码。\n【针对本题】A→C且A非码时，可能仍是3NF但不是BCNF。"],["p","再补一句：判定范式时先写候选码再写非主属性，再逐条对照「部分依赖→非2NF」「传递依赖→非3NF」「决定因素不含码→非BCNF」。顺序写清，阅卷很好给分。"]]},{"id":"r5","group":"round2","nav":"补5","title":"补5 · SQL编程完整得分模板+例题","kicker":"题型得分法","sub":"建表到视图","items":[["p","按模块拿分。出处：SQL语言.pdf、期末答案。"],["h3","建表完整例"],["code","CREATE TABLE Student(\n Sno CHAR(8) PRIMARY KEY,\n Sname CHAR(12) NOT NULL UNIQUE,\n Ssex CHAR(2) CHECK(Ssex IN('男','女')) DEFAULT '男',\n Sage INT CHECK(Sage>=15 AND Sage<=36) DEFAULT 22,\n Sdept CHAR(20) DEFAULT '计算机系'\n);"],["q","写出创建Student的要点（5分怎么给）？"],["ans","【得分步骤】①主键Sno；②Sname非空唯一；③性别CHECK+DEFAULT；④年龄CHECK+DEFAULT；⑤系DEFAULT。漏一条扣对应点。"],["h3","更新/插入/删除例"],["code","INSERT INTO SC(Sno,Cno) VALUES('S10','C4');\nUPDATE SC SET Grade=Grade*1.05\nWHERE Cno IN (SELECT Cno FROM Course WHERE Cname='大学英语');\nDELETE FROM SC WHERE Grade<60; -- 若题干删选课记录"],["q","大学英语成绩提高5%怎么写？"],["ans","【答案】\nUPDATE SC SET Grade=Grade*1.05\nWHERE Cno IN (SELECT Cno FROM Course WHERE Cname='大学英语');\n【针对本题】本题是改成绩的 UPDATE：只改 SC.Grade；子查询用课名定位 Cno；提高 5% 即乘 1.05。"],["h3","分组与视图例"],["code","SELECT Sage,COUNT(Sno) FROM Student\nWHERE Ssex='男' GROUP BY Sage HAVING COUNT(Sno)>4\nORDER BY 2 DESC, Sage ASC;\n\nCREATE VIEW S_age(Sno,Cno_num,Avg_grade) AS\nSELECT Sno,COUNT(Cno),AVG(Grade) FROM SC\nWHERE Grade IS NOT NULL GROUP BY Sno;"],["q","视图要成绩非空的选课门数与平均成绩？"],["ans","【答案】见上CREATE VIEW。\n【得分步骤】①WHERE Grade IS NOT NULL；②COUNT/AVG；③GROUP BY Sno；④列名列表与SELECT对应。"],["h3","SQL易错点完整例"],["p","LIKE：课程名以DB_开头且倒数第3字符为k。"],["code","SELECT * FROM Course\nWHERE Cname LIKE 'DB\\_%k__' ESCAPE '\\';\n-- 说明：_ 与 % 作字面量要转义；k 后面两个 _，加上 k 本身，k 正好是倒数第 3 个字符"],["ans","【答案】见上。\n【得分步骤·本题】ESCAPE声明；模式长度数清楚。"],["p","DELETE成绩<60的学生："],["code","DELETE FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Grade<60);\n-- 或连接写法。注意：题若说删选课记录则应 DELETE FROM SC …"],["p","UPDATE把大学英语成绩提高5%："],["code","UPDATE SC SET Grade=Grade*1.05\nWHERE Cno IN (SELECT Cno FROM Course WHERE Cname='大学英语');"],["tip","写完SQL用「列是否存在、引号、子查询是否标量/集合」三问自检。"],["p","SQL加厚二：限时15分钟默写建表+INSERT+DELETE+UPDATE+分组+视图六段骨架，然后对照SQL模板页 Diff。特别检查ESCAPE、HAVING、IS NOT NULL三处。"],["p","SQL加厚三：把模板页六段骨架（建表/LIKE/INSERT/DELETE/UPDATE/分组视图）在空白纸上默写，限时12分钟，对照补漏。"]]},{"id":"r6","group":"round2","nav":"补6","title":"补6 · 简答标准答法完整版","kicker":"题型得分法","sub":"采分点原文级","items":[["p","出处：数据库简答题.pdf。按条写。"],["h3","题：数据库系统主要特点"],["ans","【答案】①数据结构化（与文件系统本质区别）；②共享高、冗余低、易扩充；③独立性高（物理+逻辑）；④DBMS统一管理控制（安全、完整、并发、恢复）。\n【得分步骤】四条都写到；第一条点明「本质区别」。"],["h3","题：安全性措施"],["ans","【答案】①标识与鉴别；②存取控制；③视图；④审计；⑤加密。\n【得分步骤】至少写满4点；审计要提「事后追查」。"],["h3","题：E-R转关系原则"],["ans","【答案】①1:1两端各成表，任意一端加对方键+联系属性；②1:N在N端加1端键+联系属性；③M:N联系独立成表，属性=两端键+联系属性。"],["h3","题：完整性控制三功能"],["ans","【答案】定义、检查、违约处理。"],["h3","题：查询优化重要性与准则"],["ans","【答案】重要性：用户只需提「干什么」。可能性：统计信息、多种计划、复杂优化技术。准则：①选择尽量先做；②投影与选择同时；③避免多余笛卡尔积等。"],["q","事务非正常结束为何破坏一致性？举例。"],["ans","【答案】事务应使库从一个一致态到另一一致态；中途失败且部分更新已写入则不一致。例：转账只扣款未加款。"],["h3","简答采分点扩写"],["q","数据库系统特点？"],["ans","【答案】数据结构化；共享高、冗余低、易扩充；独立性高；由DBMS统一管理。\n【得分步骤·本题】四点分行，每点关键词不丢。"],["q","完整性控制包括哪些功能？"],["ans","【答案】定义功能、检查功能、违约处理功能。\n【得分步骤·本题】三功能名称必须出现；可各举一例。"],["q","查询优化一般步骤？"],["ans","【答案】①转内部表示(语法树)；②标准化；③选存取路径；④生成计划并挑代价最小者执行。\n【得分步骤·本题】四步顺序别乱。"],["p","简答阅卷只认关键词。把「定义句」和「条目句」分开写，避免一长段。"],["p","简答加练：把「三级模式好处」「安全性措施」「完整性三功能」「COMMIT/ROLLBACK」「查询优化步骤」「数据字典内容与作用」六条，闭卷写在一张纸上，对照补6与套卷七订正。每条先定义后条目。"],["q","数据字典的主要内容？"],["ans","【答案】数据项、数据结构、数据流、数据存储、处理过程。\n【针对本题】五类都要写到；作用是需求分析阶段的依据与沟通工具。"],["p","简答加厚二：闭卷写「安全性五项措施」与「完整性三功能」，写完数条目是否≥要求。再写「事务非正常结束为何破坏正确性」举例（转账只扣不存）。"],["p","简答加厚三：对照数据库简答题.pdf，把「关系完备性」「相关/不相关子查询」「ANY/ALL与聚集函数」三条也纳入默写（套卷七有原题）。答题先定义后对比。"],["q","相关子查询与不相关子查询差别？"],["ans","【答案】不相关：子查询条件不依赖父查询，可先独立执行；相关：子查询条件依赖父查询，需按外层逐行求值。\n【针对本题】要点是「是否依赖父查询」。"],["p","简答加厚四：把套卷七10道简答按「闭卷5题+对照5题」轮换，两天一轮。对照时只补缺失采分点，不重抄全文。"],["p","简答加厚五：考前把「三级模式/安全性/完整性/事务/优化」五条做成五张卡片，正面题目反面三点关键词，通勤路上翻。关键词不够三点的对照套卷七补全。"]]},{"id":"r7","group":"round2","nav":"补7","title":"补7 · E-R综合题完整步骤","kicker":"题型得分法","sub":"画图到转表到范式","items":[["p","综合题顺序：实体→联系基数→属性→转表→必要时范式。"],["h3","完整例题"],["q","学生选多门课，课被多名学生选；系有多名学生。请说明联系类型并转表。"],["ans","【答案】学生—课程 M:N → Student, Course, SC(Sno,Cno,Grade…)主键(Sno,Cno)。\n系—学生 1:N → 在Student加系编号外码。\n【得分步骤】①写基数；②三板斧转表；③主键下划线；④联系属性不要丢。"],["q","E-R集成三类冲突？"],["ans","属性冲突、命名冲突、结构冲突。"],["q","1:N键放哪端？"],["ans","N端。"],["p","设计六阶段：需求分析→概念结构→逻辑结构→物理结构→实施→运行维护。DFD/字典在需求分析。"],["h3","E-R转换完整例"],["p","一系多教师；一教师多课且一课多教师；一学生多课且一课多学生。"],["code","院系(系名PK,...)\n教师(教师编号PK,...,系名FK)\n课程(课程号PK,...)\n学生(学号PK,...,系名FK)\n讲授(教师编号,课程号) PK两者\n选修(学号,课程号,成绩) PK两者"],["ans","【答案】见上。\n【得分步骤·本题】1:N外键加在N端；M:N两张联系表。"],["q","1:1联系如何转换？"],["ans","【答案】可在任意一端加入另一方的主键作外键。\n【针对本题】不要两边都加造成冗余除非题特殊要求。"],["p","画图检查：每个M:N是否都有菱形；转换后是否每个M:N都变成了独立表。"],["p","设计题检查单：①实体矩形是否齐；②联系菱形与1/N/M是否标；③属性椭圆关键码是否标；④转换后表是否与联系类型一致；⑤主键是否下划线。按此单检查套卷五综合题。"],["q","为何M:N不能只在一端加键？"],["ans","【答案】一端加键只能表达1:N，无法记录多对多的多条对应，且会造成大量空值或冗余。必须独立成表。\n【针对本题】这是转换原则里最易丢分的点。"],["p","设计加厚二：不看答案，根据套卷五综合题文字，用「实体列表→联系列表→基数→转表」四行草稿完成，再对照本站E-R文字版与关系模式。确认讲授、选修两张M:N表都在。"],["q","局部E-R合并时常见三类冲突？"],["ans","【答案】属性冲突、命名冲突、结构冲突。\n【针对本题】三者都要写全；合并前先统一。"],["p","设计加厚三：练习「冲突处理」——属性冲突（类型/取值范围）、命名冲突（同名异义/异名同义）、结构冲突（同一对象不同抽象）。合并局部E-R前必须先解决这三类。"],["q","属性冲突举一例。"],["ans","【答案】如同一属性「学号」在不同分E-R中分别定义为CHAR(8)与INT。\n【针对本题】先统一类型再合并。"],["p","设计加厚四：完整走一遍「教务管理」——先列4实体与属性（抄题干），再画4种联系与基数，再写6张表（含选修、讲授），最后用下划线标主键。计时20分钟，对照套卷五答案。"],["q","讲授联系转换成的关系模式主键是什么？"],["ans","【答案】（教师编号，课程号）。\n【针对本题】M:N联系表主键=两端主键组合；若有联系属性一并放入。"],["p","合并检查：属性冲突、命名冲突、结构冲突是否都处理了？联系是否有遗漏？外键是否放在N端？"],["p","设计加厚五：完整例题验收——给定「书店：书、顾客、订单；一书可被多人买、一人可买多书；一订单含多书」。自行画E-R并转表，检查：书(书号PK)、顾客(顾客号PK)、订单(订单号PK,顾客号FK,日期)、订单明细(订单号,书号,数量)PK(订单号,书号)。与教务题对照，确认M:N都落成了明细表。"],["q","订单与书是什么联系？如何转表？"],["ans","【答案】M:N；用订单明细表，主键(订单号,书号)，可含数量等联系属性。\n【针对本题】不要把书号只加在订单头上，否则一条订单只能记一本书。"],["p","考场提醒：局部E-R若原卷无图，用文字版写清实体/联系/基数也能拿大部分分；转表务必下划线主键。"],["p","再补一句：转表后立刻检查——每个 M:N 是否都多出一张表、每个 1:N 的外键是否在 N 端、主键是否已标记。三问都「是」再交卷。"]]},{"id":"p1","group":"papers","nav":"套卷一","title":"套卷一 · 2022—2023学年第二学期期末","kicker":"校期末真题","sub":"docx第1套 · 完整+针对解析","items":[["p","来源：数据库原理（计）期末考试.docx「2022——2023学年第二学期」试卷。上机 PDF 为同卷扫描件（含水印），带红色正确答案与得分点，已用于核对选择题并补全图片选项。"],["tip","答案默认收起。先独立做，再展开。大题把步骤写在草稿纸上再对照。"],["h3","一、选择题"],["q","1、数据库系统的基本特征是_________。 \nA、数据的统一控制 B、数据共享性和统一控制\nC、数据共享性、独立性和冗余度小 D、数据共享性和数据独立性"],["ans","正确答案：C。\n【针对本题】数据库系统的基本特征是数据共享性、独立性、冗余度小。A只提统一控制；B缺独立性与冗余度小；D缺「冗余度小」。"],["q","2、DB、DBMS和DBS三者之间的关系是_________。\n A、DBS与DB和DBMS无关 B、DBMS包括DBS和DB\n C、DB包括DBMS和DBS D、DBS包括DB和DBMS"],["ans","正确答案：D。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选D。把包含关系说反的选项都错。口诀：DBS最大。"],["q","3、设有关系R和S，关系代数表达式 R−(R−S) 表示的是_________。\nA、R∩S B、R―S\nC、R÷S D、R∪S"],["ans","正确答案：A。\n【针对本题】R−(R−S) 就是 R∩S。差、除、并分别对应其它选项。"],["q","4、自然连接是构成新关系的有效方法。一般情况下，当对关系R和S使用\n 自然连接时，要求R和S含有一个或多个共有的__________。\n A、行 B、属性 C、记录 D、元组"],["ans","正确答案：B。\n【针对本题】自然连接要求两个关系有公共属性，按同名属性等值连接并去掉重复列。本题选B「属性」。行/记录/元组都不是条件。"],["q","5、以下是信息世界的模型，且实际上是现实世界到机器世界的一个中间层次的是_________。\nA、数据模型 B、概念模型\nC、关系模型 D、E-R图"],["ans","正确答案：B。\n【针对本题】信息世界的模型、现实世界到机器世界的中间层次是「概念模型」，本题选项 B。\n【说明】原卷红字答案印的是 C；按教材应为 B。本站按教材记 B，对照原卷时请知悉。"],["q","6、构成E—R模型的三个基本要素是_________。\nA、实体、属性值、关系； B、实体、属性、联系；\nC、实体、实体集、联系； D、实体、实体集、属性；"],["ans","正确答案：B。\n【针对本题】E-R三个基本要素是实体、属性、联系。本题选B。"],["q","7、在关系代数运算中，五种基本运算为_________。\n A、并、差、选择、投影、连接 \nB、并、交、选择、投影、笛卡尔积\n C、并、差、选择、投影、笛卡尔积\nD、并、除、投影、笛卡尔积、选择"],["ans","正确答案：C。\n【针对本题】五种基本运算是并、差、笛卡尔积、选择、投影。含「交/连接/除」的都不是基本五种。本题选C。"],["q","8、在下列关于规范化理论的叙述中，不正确的是_________。\nA、任何一个关系模式一定有键。\nB、任何一个包含两个属性的关系模式一定满足3NF。\nC、任何一个包含两个属性的关系模式一定满足BCNF。\nD、任何一个包含三个属性的关系模式一定满足2NF。"],["ans","正确答案：D。\n【针对本题】「三属性关系一定满足2NF」不成立——可能有部分依赖。其它关于「一定有键」「两属性一定3NF/BCNF」的叙述正确。本题选D。"],["q","9、设有关系模式R(A,B,C)和S(C,D)。与SQL语句“SELECT A,B,D FROM R,S WHERE R.C=S.C”等价的关系代数表达式为_________。\nA、π_{A,B,D}(σ_{R.C=S.C}(R×S))\nB、σ_{R.C=S.C}(π_{A,B,D}(R⋈S))\nC、σ_{R.C=S.C}(π_{A,B}(R)×π_D(S))\nD、σ_{R.C=S.C}(π_D(σ_{[A,B]}(R))×S)"],["ans","正确答案：A。\n【针对本题】先做笛卡尔积 R×S，再按 R.C=S.C 选择，最后投影 A,B,D，即 π_{A,B,D}(σ_{R.C=S.C}(R×S))。投影提前或属性不对的选项都错。"],["q","10、SQL的视图是从_________中导出的。\nA、基本表 B、视图 \nC、数据库 D、基本表或视图"],["ans","正确答案：D。\n【针对本题】视图可以从基本表导出，也可以从已有视图导出。本题选D。"],["q","11、用如下的SQL语句创建一个Teacher表 \nCREATE TABLE Teacher ( TNO Char(6) NOT NULL,\nNAME Char(8) NOT NULL, \nSEX Char(2), SAL INT, \nSDETP char(12) check (SDEPT IN(‘IS’,’MA’,’CS’)))\n可以插入到Teacher表中的元组是_________。\nA、（‘T0203’，‘刘刚’，NULL，NULL，‘IS’） \nB、（ NULL， ‘王芳’，‘女’，‘1200’，‘CS’）\nC、（‘T0111’，NULL，‘男’，23，‘MA’）\nD、（‘T0101’，‘李华’，男，2100,‘EN’）"],["ans","正确答案：A。\n【针对本题】看约束：TNO、NAME 非空；SDEPT 只能是 IS/MA/CS。\nA：TNO、NAME 都有值，系别 IS，合法（SEX、SAL 允许空）。\nB：TNO 为 NULL，违反 NOT NULL。\nC：NAME 为 NULL，违反 NOT NULL。\nD：系别 EN 不在 CHECK 列表里，违法。"],["q","12、SQL语言中，条件年龄 BETWEEN 18 AND 30表示年龄在18至30之间，且_________。\nA、包括30岁但不包括18岁 B、包括18岁和30岁\nC、包括18岁但不包括30岁 D、不包括18岁和30岁"],["ans","正确答案：B。\n【针对本题】BETWEEN … AND … 是闭区间，包含两端。本题选B。"],["q","13、允许取空值但不允许出现重复值的约束是_________。\n A、NULL B、PRIMARY KEY \nC、UNIQUE D、FOREIGN KEY"],["ans","正确答案：C。\n【针对本题】UNIQUE 允许空值，但不允许非空值重复；主键不行空。本题选C。"],["q","14、数据库的完整性是指数据的________和________。\n (1)正确性 (2)合法性 (3)不被非法存取 (4)相容性 (5)不被恶意破坏\nA、(1)和(3) B、(2)和(5)\nC、(2)和(4) D、(1)和(4)"],["ans","正确答案：D。\n【针对本题】完整性指数据的正确性与相容性。不被非法存取属于安全性。本题选D。"],["q","15、SQL的GRANT和REVOKE语句主要用来维护数据库的_________。\nA、安全性 B、完整性\nC、可靠性 D、一致性"],["ans","正确答案：A。\n【针对本题】GRANT/REVOKE 用来维护安全性（权限）。本题选A「安全性」。"],["q","16、在数据库设计中数据流图（DFD）和数据字典(DD)主要用来描述结构化方法中的_________阶段的工具。\nA、逻辑结构设计 B、概念结构设计\nC、可行性分析 D、需求分析"],["ans","正确答案：D。\n【针对本题】DFD 与数据字典主要用于需求分析阶段。本题选D。"],["q","17、从E-R模型关系向关系模型转换时，一个M:N联系转换为关系模式时，该关系模式的码是_________。\n A、M端实体的码 B、N端实体的码\n C、M端实体码与N端实体码组合 D、重新选取其他属性"],["ans","正确答案：C。\n【针对本题】M:N 联系转换成的关系，主键是两端实体码的组合。本题选C。"],["q","18、SQL的集合处理方式与宿主语言单记录的处理方式之间用_______来协调。\n A、SQLCA B、游标\nC、存储过程 D、触发器"],["ans","正确答案：B。\n【针对本题】SQL 集合处理与宿主语言单记录处理用游标协调。本题选B。"],["q","19、当将局部E-R图集成为全局E-R图时，如果同一对象在一个局部E-R图中作为实体，而在另一个局部E-R图中作为属性，这种现象称为_________。\nA、结构冲突 B、命名冲突 C、属性冲突 D、语义冲突"],["ans","正确答案：A。\n【针对本题】同一对象在一处当实体、另一处当属性，属于结构冲突。本题选A。"],["q","20、下面关于关系数据库范式的描述中，错误的是_________。\nA) 关系满足的范式越低，则更新操作的代价就越高\nB) 关系满足的范式越高，则更新操作的代价就越低\nC) 关系满足的范式越高，则查询操作的代价就越高\nD) 关系满足的范式越低，则查询操作的代价就越高"],["ans","正确答案：D。\n【针对本题】一般规律：范式越高，冗余越少，更新异常/更新代价往往越低，但表拆得越多，查询常要多表连接、查询代价往往越高。\nA「范式越低→更新代价越高」、B「范式越高→更新代价越低」、C「范式越高→查询代价越高」都符合上述规律；\nD「范式越低→查询代价越高」说反了（范式低通常表更「宽」、少连接，查询代价往往更低），故 D 错误。"],["h3","二、填空（每空1分，共20分）"],["q","1.关系模型和网状模型的数据结构分别是_____________和_____________。"],["ans","【答案】二维表\t 有向图\n【针对本题】关系模型→二维表；网状→有向图；层次→有向树。别写反。"],["q","2.数据模型是由______________、____________、和____________三部分组成的。"],["ans","【答案】数据结构 数据操作 完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","3.关系数据语言可以分为三类：_____________、_____________和关系演算语言。"],["ans","【答案】SQL语言 关系代数语言\n【针对本题】关系代数、关系演算、SQL（或具有关系特征的语言）。三类名字按教材默写。"],["q","4.删除基本表用______________语句，删除基本表的元组用_____________语句"],["ans","【答案】DROP TABLE；DELETE\n【针对本题】删除整张基本表用 DROP TABLE；删除表中行用 DELETE。\n【订正】原卷参考答案印成「ALTER UPDATE」，与题干「删除」不符，属印错；本站按题意改正。"],["q","5.规范化数据库设计分为以下六个设计阶段：需求分析阶段、_____________、_____________、___________、数据库实施阶段、数据库运行和维护阶段。"],["ans","【答案】概念结构设计 逻辑结构设计 物理结构设计阶段\n【针对本题】三个空依次是概念结构设计、逻辑结构设计、物理结构设计。六阶段要能按序背。"],["q","6.事务的特性有：_____________、原子性、_____________和持久性。"],["ans","【答案】一致性\t 隔离性\n【针对本题】原子性、一致性、隔离性、持续性（ACID）。"],["q","7. 当对视图进行 UPDATE、INSERT和DELETE 操作时，为了保证被操作的行满足视图定义中子查询语句的谓词条件，应在视图定义语句中使用可选择项________________________________。"],["ans","【答案】WITH CHECK OPTION\n【针对本题】填 WITH CHECK OPTION。作用：对视图做增删改时，仍必须满足视图定义里的条件。"],["q","8. SQL中，表有三种： ____________、临时表(虚表)和____________。"],["ans","【答案】视图、基本表\n【针对本题】SQL 中表有：基本表、视图（虚表）、临时表等。按空位数填教材用词。"],["q","9. 在关系数据库规范化理论的研究中，在函数依赖的范畴内，___________范式达到了最高的规范化程度。"],["ans","【答案】BC范式\n【针对本题】在函数依赖范畴内，BCNF（BC范式）是最高规范化程度。直接填「BC范式」或「BCNF」。"],["q","10.在关系数据库的规范化理论中，在执行“分解”时，必须遵守规范化原则：保持原有的函数依赖和________________________。"],["ans","【答案】无损连接\n【针对本题】分解必须：保持函数依赖 + 无损连接。本题空填「无损连接」。"],["q","11.如果一个关系模式R是1NF，并且关系的每个决定因子都是候选码，那么R至少应该是_____________________范式。"],["ans","【答案】BC范式\n【针对本题】这正是 BCNF 的定义：关系已是 1NF，且每个决定因子都是候选码，则至少为 BC 范式。"],["h3","三、简答题：(共15分)"],["q","1、数据库系统中有哪三层模式结构？采用三层模式结构有什么好处？（5分）"],["ans","【答案】\n答：数据库系统三级模式结构是指数据库系统是由外模式、模式和内模式三级构成。 (1分)\n 数据库系统的三级模式是对数据的三个抽象级别，它把数据的具体组织留给DBMS管理，使用户能逻辑地抽象地处理数据，而不必关心数据在计算机中的具体表示方式与存储方式。为了能够在内部实现这三个抽象层次的联系和转换，数据库管理系统在这三级模式之间提供了两层映象：\n 外模式／模式映象, 模式／内模式映象 （3分）\n正是这两层映象保证了数据库系统中的数据能够具有较高的逻辑独立性和物理独立性。 (1分)\n【针对本题】先点名外模式、模式、内模式；再写好处：逻辑/物理数据独立、简化用户视图、利于安全与管理。"],["q","2、什么是数据库的安全性？DBMS有哪些安全性措施？"],["ans","【答案】\n答:数据库的安全性是保护数据库以防止不合法使用所造成的数据泄露、更改或破坏。(2分)\nDBMS主要通过以下方法来保护数据库的安全的：通过定义用户标识对用户身份进行鉴定，只允许合法的用户才能进入系统；通过定义用户的访问权限，对于合法的用户只能访问它有权访问的数据；通过定义视图，屏蔽掉用户不能访问的数据；通过对数据加密以及通过审计的功能等方法来保护数据库中的安全性的．(3分)\n【针对本题】先给安全性定义；再列措施：身份鉴定、存取控制、视图、审计、加密。每点一句。"],["q","3、在数据库设计过程中将E-R模型转换为关系数据模型的转换原则是什么?（5分）"],["ans","【答案】\n答：E-R图中的每个实体对应一个关系，属性为该实体的全部属性，关键字为实体的关键字。E-R图中的一个联系也可对应一个关系，属性为联系的属性以及相关实体的关键字。按联系类型具体处理：\n（1）1:1：两个实体各转一个关系模式，然后在任意一端的关系中加入另一端的主键和联系属性；\n（2）1:N：两个实体各转一个关系模式，在 N 端关系中加入 1 端的主键和联系属性；\n（3）M:N：两个实体各转一个关系模式，再把联系单独转成第三个关系模式，属性由两端实体的主键加上联系属性构成。\n【针对本题】三条联系类型的处理必须分开写全，只写「实体变关系」不够分。"],["h3","四、T-SQL综合题(共35分)"],["p","本大题使用学生-课程库，三张表结构如下（做题先看清列名）：\nStudent（Sno 学号主键，Sname 姓名，Ssex 性别，Sage 年龄，Sdept 院系）\nCourse（Cno 课程号主键，Cname 课程名，Teacher 授课教师）\nSC（Sno，Cno，Grade 成绩；主键 Sno+Cno；Sno、Cno 分别为外键）"],["p","（1）用关系代数表达式表示下列问题"],["q","1)检索选修了课程号为C5的学生学号、年龄和院系； （2分）"],["ans","【答案】\nπ_学号,年龄,院系（Student ⋈ (σ_课程号='C5' (SC))）\n或 π_学号,年龄,院系（σ_课程号='C5'（SC ⋈ Student））\n【针对本题】⋈ 是自然连接，按同名的学号把两张表拼起来。\n第一种写法：先在 SC 里用 σ 选出课程号为 C5 的选课记录，再和 Student 连接，最后用 π 只留下学号、年龄、院系。\n第二种写法：先把 SC 和 Student 连接，再选 C5，最后投影。两种都对。\n【说明】原卷这个符号印成了看不清的样子，本站按连接符号 ⋈ 还原；原卷用中文列名，考试时写中文列名或 Sno、Sage、Sdept 都可以。"],["q","2)检索选修了教师‘李华’所授课程的学生姓名和学号 ； （3分）"],["ans","【答案】\nπ_姓名,学号（Student ⋈ (SC ⋈ (σ_授课教师='李华' (Course)))）\n或 π_姓名,学号（σ_授课教师='李华'（Student ⋈ SC ⋈ Course））\n【针对本题】要用三张表：Course 里有授课教师，SC 把课程和学生连起来，Student 里有姓名。\n先在 Course 里选出李华教的课，再依次和 SC、Student 连接，最后投影姓名和学号。也可以先把三张表连起来再选李华。\n【说明】原卷连接符号印得不清楚，本站按 ⋈ 还原。"],["p","（2）用 SQL 语句实现下列问题"],["q","1)写出创建Student表的T－SQL语句 ； （5分）"],["ans","【答案】\nCREATE TABLE Student \n( Sno CHAR(8) PRIMARY KEY,\n Sname CHAR(12) NOT NULL UNIQUE\n,\n Ssex CHAR(2) CHECK(Ssex in('男','女')) DEFAULT '男',\n Sage INT CHECK(Sage>=15 AND Sage<=36) DEFAULT 22,\n Sdept CHAR(20) DEFAULT ‘计算机系’\n);\n【针对本题】对照题干约束逐项写：主键、NOT NULL、UNIQUE、CHECK、DEFAULT。漏写 CHECK 或 DEFAULT 会扣分；类型长度按表中要求。"],["q","2)检索课程名以\"DB_\"开头，且倒数第3个字符为 k的课程的详细情况；\n（4分）"],["ans","【答案】\nSELECT *\nFROM Course\nWHERE Cname LIKE 'DB\\_%k__' ESCAPE '\\';\n【针对本题】「以 DB_ 开头」：D、B 后面的下划线是课程名里真实的字符，不是通配符，所以前面加转义符写成 \\_，并用 ESCAPE '\\' 告诉数据库反斜杠是转义符。「倒数第 3 个字符为 k」：k 后面还要有 2 个任意字符，所以写成 k 加 2 个 _，再连上 k 自己，k 就是倒数第 3 个。中间用 % 表示 DB_ 和 k 之间可以有任意多个字符。\n【订正】原卷答案写成 'DB\\_%k_ _ _'，k 后面有三个 _，这样 k 是倒数第 4 个字符，和题干「倒数第 3 个字符为 k」不符；而且 _ 之间、ESCAPE 的反斜杠两边都多了空格，空格会被当成要匹配的字符。本站按题意改为 k 后两个 _，并去掉多余空格。"],["q","3)向学生选修课程表中插入元组“学生S10选修课程号C4”。 （2分）"],["ans","【答案】\nINSERT \nINTO SC (Sno, Cno) \nVALUES( ‘S10’,’ C4’ )\n【针对本题】写 INSERT INTO SC(Sno,Cno) VALUES('学号','课程号'); 学号、课程号与题干一致，注意引号。"],["q","4) 删除选课成绩在55分以下的学生记录； （4分）"],["ans","【答案】\nDELETE\n FROM Student\n　　 WHERE SNO IN\n (SELECT SNO\n FROM SC\n WHERE GRADE<55)；\n或 \nDELETE\n FROM Student\nWHERE Student.SNO = SC.SNO AND SC.GRADE<55 ;\n【针对本题】本题是 DELETE。先看清删的是学生表还是选课表。常见写法：DELETE FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Grade<阈值)；或用两表连接条件。两种都可得分。不要写成 SELECT。"],["q","5) 把“高等数学”课程成绩提高8％； （3分）"],["ans","【答案】\nUPDATE SC \nSET Grade=Grade*1.08\nWHERE Cno IN\n (SELECT Cno \n FROM Course \nWHERE Cname=‘高等数学’)；\n【针对本题】本题是改成绩的 UPDATE：改 SC.Grade；用子查询按课名「高等数学」定位 Cno；提高8%。"],["q","6)求出女同学的每一年龄组（超过3人）有多少人？要求查询结果按人数降序排列，人数相同的按年龄升序排列； （5分）"],["ans","【答案】\nSELECT Sage, COUNT(Sno)\nFROM Student\nWHERE Ssex=‘女’\nGROUP BY Sage HAVING COUNT(Sno)>3\nORDER BY 2 DESC, Sage ASC //其中ASC也可以省略不写\n【针对本题】①WHERE 筛性别；②GROUP BY 年龄；③HAVING 限制每组人数；④ORDER BY 人数 DESC, 年龄 ASC。HAVING 与 WHERE 不要写反。"],["q","7)定义视图S_age，其中包括学生学号以及每个学生选修课程的门数(要求成绩非空)和平均成绩； （5分）"],["ans","【答案】\nCREATE VIEW S_age (Sno, Cno_num, Avg_grade)\nAS SELECT Sno,COUNT(Cno),AVG(grade)\n FROM SC \n WHERE grade IS NOT NULL\nGROUP BY Sno\n【针对本题】本题是建视图，不是分组统计题。①写 CREATE VIEW 名(列名)；②AS SELECT 学号, COUNT(课程号), AVG(成绩)；③FROM SC；④WHERE grade IS NOT NULL（成绩非空）；⑤GROUP BY 学号。不要写成按性别/年龄分组的查询。"],["q","8)在Course表中增加一个类型为char(10)的职称(pro)列； （2分）"],["ans","【答案】\nalter table Course\nadd pro char(10)\n【针对本题】ALTER TABLE 表名 ADD/DROP COLUMN 列定义；列名与类型按题干。"],["p","假设某商业集团数据库有一关系模式 R 如下：\nR（商店编号，商品编号，数量，部门编号，负责人）\n现规定：\n（1）每个商店的每种商品只在一个部门销售；\n（2）每个商店的每个部门只有一个负责人；\n（3）每个商店的每种商品只有一个库存数量。\n请回答：①写出基本函数依赖；②找出候选键；③最高能否达到第3范式，若不能如何分解？"],["q","①写出 R 中存在的基本函数依赖。（3分）"],["ans","【答案】\n（商店编号，商品编号）→部门编号\n（商店编号，部门编号）→负责人\n（商店编号，商品编号）→数量\n【针对本题】三条分别对应题设（1）（2）（3）；决定因素是属性组时一定加括号。"],["q","②找出关系模式 R 的候选键。（3分）"],["ans","【答案】\n候选键：（商店编号，商品编号）。\n说明：商店编号、商品编号为 L 类属性；部门编号为 LR；负责人、数量为 R 类。（商店编号，商品编号）⁺ = 全部属性，故为候选键。\n【针对本题】用闭包验证；不要漏「商品编号」。"],["q","③关系模式 R 最高能不能达到第3范式？若不能，如何分解？（4分）"],["ans","【答案】\n非主属性：部门编号、负责人、数量。它们对候选键（商店编号，商品编号）都是完全函数依赖，故满足 2NF。\n但存在传递依赖：（商店编号，商品编号）→部门编号，且（商店编号，部门编号）→负责人，所以负责人对候选键传递依赖，不满足 3NF。因此最高为 2NF。\n分解（无损、保持依赖）：\nR1（商店编号，商品编号，部门编号，数量）　　候选键：（商店编号，商品编号）\nR2（商店编号，部门编号，负责人）　　候选键：（商店编号，部门编号）\n分解后 R1、R2 均可达 3NF。\n【针对本题】先判 2NF 再指传递依赖；分解时公共属性「商店编号+部门编号」必须保留在 R2，数量留在 R1。"],["h3","整卷订正清单"],["p","①选择错题回先修课对应节；②填空对照补2标准词；③简答对照补6条目；④SQL对照模板；⑤范式检查六步是否写全。不会的进错题本。"]]},{"id":"p2","group":"papers","nav":"套卷二","title":"套卷二 · 2022—2023学年第一学期期末","kicker":"校期末真题","sub":"docx第2套 · 完整+针对解析","items":[["p","来源：同一docx中「2022——2023学年第一学期」试卷。第1题为「在数据库中存储的是」。公式选项已据卷面图片补全。"],["tip","答案默认收起。先独立做，再展开。大题把步骤写在草稿纸上再对照。"],["h3","一、选择题（每题1分，共20分）"],["q","1、在数据库中存储的是_________。\nA、数据 B、数据模型\nC、信息 D、数据以及数据之间的联系"],["ans","正确答案：D。\n【针对本题】库中存的是数据以及数据之间的联系。本题选D。"],["q","2、DB、DBMS和DBS三者之间的关系是_________。\n A、DBS与DB和DBMS无关 B、DB包括DBMS和DBS\n C、DBS包括DB和DBMS D、DBMS包括DBS和DB"],["ans","正确答案：C。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选C。把包含关系说反的选项都错。口诀：DBS最大。"],["q","3、在数据库中，产生数据不一致的根本原因是____。 \nA．数据存储量太大; B．没有严格保护数据\nC．未对数据进行完整性控制 D．数据冗余"],["ans","正确答案：D。\n【针对本题】数据不一致的根本原因是数据冗余。本题选D。"],["q","4、自然连接是构成新关系的有效方法。一般情况下，当对关系R和S使用\n 自然连接时，要求R和S含有一个或多个共有的__________。\n A、属性 B、行 C、记录 D、元组"],["ans","正确答案：A。\n【针对本题】自然连接要求两个关系有公共属性，按同名属性等值连接并去掉重复列。本题选A「属性」。行/记录/元组都不是条件。"],["q","5、以下是信息世界的模型，且实际上是现实世界到机器世界的一个中间层次的是_________。\nA、数据模型 B、E-R图\nC、关系模型 D、概念模型"],["ans","正确答案：D。\n【针对本题】信息世界的模型、现实世界到机器世界的中间层次是概念模型（常用E-R图表示）。本题选项里「概念模型」是D。"],["q","6、构成E—R模型的三个基本要素是_________。\nA、实体、属性、联系； B、实体、属性值、关系；\nC、实体、实体集、联系； D、实体、实体集、属性；"],["ans","正确答案：A。\n【针对本题】E-R三个基本要素是实体、属性、联系。本题选A。"],["q","7、SQL语言中的“视图（VIEW）”对应于数据库系统三级模式结构中的_________。\nA、内模式 B、外模式\nC、 模式 D、都不对应"],["ans","正确答案：B。\n【针对本题】视图对应外模式。本题选B。"],["q","8、SQL的GRANT和REVOKE语句主要用来维护数据库的_________。\nA、可靠性 B、完整性\nC、安全性 D、一致性"],["ans","正确答案：C。\n【针对本题】GRANT/REVOKE 用来维护安全性（权限）。本题选C「安全性」。"],["q","9、在下列关于函数依赖的叙述中，不正确的是_______。\nA、若A→B，A→C，则A→BC\nB、若A→C，则AB→C\nC、若A→B，DB→C，则DA→C\nD、若AB→C，则A→C，B→C"],["ans","正确答案：D。\n【针对本题】D「若AB→C，则A→C且B→C」不成立——决定因素不能随便拆开。A是合并律，B是增广律，C是伪传递的常见形式，都成立。故不正确的是D。"],["q","10、设有关系模式R(A,B,C)和S(C,D)。与SQL语句“SELECT A,B,D FROM R,S WHERE R.C=S.C”等价的关系代数表达式为_________。\nA、π_{A,B,D}(σ_{R.C=S.C}(R×S))\nB、σ_{R.C=S.C}(π_{A,B,D}(R⋈S))\nC、σ_{R.C=S.C}(π_{A,B}(R)×π_D(S))\nD、σ_{R.C=S.C}(π_D(σ_{[A,B]}(R))×S)"],["ans","正确答案：A。\n【针对本题】先做笛卡尔积 R×S，再按 R.C=S.C 选择，最后投影 A,B,D，即 π_{A,B,D}(σ_{R.C=S.C}(R×S))。投影提前或属性不对的选项都错。"],["q","11、在数据库设计中数据流图（DFD）和数据字典(DD)主要用来描述结构化方法中的_________阶段的工具。\nA、概念结构设计 B、需求分析\nC、可行性分析 D、逻辑结构设计"],["ans","正确答案：B。\n【针对本题】DFD 与数据字典主要用于需求分析阶段。本题选B。"],["q","12、从E-R模型关系向关系模型转换时，一个M:N联系转换为关系模式时，该关系模式的码是_________。\n A、M端实体的码 B、N端实体的码\n C、M端实体码与N端实体码组合 D、重新选取其他属性"],["ans","正确答案：C。\n【针对本题】M:N 联系转换成的关系，主键是两端实体码的组合。本题选C。"],["q","13、用如下的SQL语句创建一个Teacher表 \nCREATE TABLE Teacher ( TNO Char(6) NOT NULL,\nNAME Char(8) NOT NULL, \nSEX Char(2), \nSAL INT, \nSDETP char(12) check (SDEPT IN(‘IS’,’MA’,’CS’)))\n可以插入到Teacher表中的元组是_________。\nA、（‘101’，‘李梅’，女，100,‘EN’） \nB、（ NULL， ‘李红’，‘女’，‘200’，‘CS’）\nC、（‘111’，NULL，‘女’，23，‘MA’）\nD、（‘203’，‘刘刚’，NULL，NULL，‘IS’）"],["ans","正确答案：D。\n【针对本题】约束：TNO、NAME 非空；系别必须是 IS/MA/CS。\nA：系别 EN，不在 CHECK 列表 → 不行。\nB：TNO 为 NULL，违反 NOT NULL → 不行。\nC：NAME 为 NULL，违反 NOT NULL → 不行。\nD：TNO=203、NAME=刘刚 都非空，系别 IS 合法；SEX、SAL 为 NULL 允许 → 可选。"],["q","14、SQL的集合处理方式与宿主语言单记录的处理方式之间用_________来协调。\n A、游标 B、SQLCA\nC、存储过程 D、触发器"],["ans","正确答案：A。\n【针对本题】SQL 集合处理与宿主语言单记录处理用游标协调。本题选A。"],["q","15、关于BC范式下列说法正确的是_________。\nA、如果R∈3NF ，则R一定是BCNF\nB、若R∈3NF，且不存在主属性对非码的函数依赖，则其是BCNF\nC、如果R∈BCNF，则R∈3NF\nD、以上说法都不对"],["ans","正确答案：B。\n【针对本题】3NF 不一定是 BCNF；若已是 3NF 且不存在主属性对非码的函数依赖，则是 BCNF；反过来 BCNF 一定是 3NF。对照选项选B。"],["q","16、下面有关各种范式之间的包含关系的描述中，正确的是_____________。\nA、BCNF⊇4NF⊇3NF⊇2NF⊇1NF\nB、1NF⊇2NF⊇3NF⊇4NF⊇BCNF\nC、4NF⊇BCNF⊇3NF⊇2NF⊇1NF\nD、1NF⊇2NF⊇3NF⊇BCNF⊇4NF"],["ans","正确答案：C。\n【针对本题】规范化程度：1NF⊂2NF⊂3NF⊂BCNF⊂4NF，写成包含就是 4NF⊇BCNF⊇3NF⊇2NF⊇1NF。A 把 BCNF 与 4NF 次序写反；B/D 方向整段反了。"],["q","17、数据库的_________是指数据的正确性和相容性。\n A、恢复 B、安全性 C、并发控制 D、完整性"],["ans","正确答案：D。\n【针对本题】「正确性 + 相容性」就是完整性的定义：数据要正确（符合现实）、相容（前后不矛盾）。A 恢复是出故障后把数据修回来；B 安全性是防止别人非法使用；C 并发控制是协调多人同时操作。所以选 D。"],["q","18、一个事务执行过程中，其正在访问的数据被其他事务所修改，导致处理结果不正确，这是由于违背了事务的何种特性而引起的\nA、隔离性 B、 一致性 C、原子性 D、 持久性"],["ans","正确答案：A。\n【针对本题】\n选A：隔离性 B、 一致性 C、原子性 D、 持久性。"],["q","19、当对视图进行 UPDATE 、 INSERT 和 DELETE 操作时，为了保证被操作的元组满足视图定义中子查询语句的谓词条件，应在视图定义语句中使用可选择项_________。\nA、With Revoke Option B、With Check Option \nC、With Role Option D、With Grant Option"],["ans","正确答案：B。\n【针对本题】应使用 WITH CHECK OPTION，保证通过视图的增删改仍满足视图条件。"],["q","20、当将局部E-R图集成为全局E-R图时，如果同一对象在一个局部E-R图中作为实体，而在另一个局部E-R图中作为属性，这种现象称为_________。\nA、属性冲突 B、命名冲突 C、结构冲突 D、语义冲突"],["ans","正确答案：C。\n【针对本题】同一对象在一处当实体、另一处当属性，属于结构冲突。本题选C。"],["h3","二、填空（每空1分，共20分）"],["q","1.关系模型和层次的数据结构分别是_____________和_____________。"],["ans","【答案】二维表\t 有向树\n【针对本题】关系模型→二维表；网状→有向图；层次→有向树。别写反。"],["q","2.数据模型是由_____________、_____________、和___________三部分组成的。"],["ans","【答案】数据结构 数据操作 完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","3.关系数据语言可以分为三类：___________、___________和关系代数语言。"],["ans","【答案】SQL语言 关系演算语言\n【针对本题】关系代数、关系演算、SQL（或具有关系特征的语言）。三类名字按教材默写。"],["q","4.基本表结构修改用_____________语句，基本表内容修改用___________语句"],["ans","【答案】ALTER；UPDATE\n【针对本题】改表结构（加列、改类型）用 ALTER；改表中已有行的数据用 UPDATE。不要写反。"],["q","5.规范化数据库设计分为以下六个设计阶段：需求分析阶段、_____________、_____________、___________、数据库实施阶段、数据库运行和维护阶段。"],["ans","【答案】概念结构设计、逻辑结构设计、物理结构设计阶段\n【针对本题】三个空依次是概念结构设计、逻辑结构设计、物理结构设计。六阶段要能按序背。"],["q","6. 关系代数是一种关系操纵语言，它的操作对象和操作结果均为_________。"],["ans","【答案】关系\n【针对本题】关系（或关系运算的对象是关系，结果也是关系）。"],["q","7. 如果一个关系模式R是1NF，并且关系的每个决定因子都是候选码，那么R至少应该是_____________范式。"],["ans","【答案】BC范式\n【针对本题】这正是 BCNF 的定义：关系已是 1NF，且每个决定因子都是候选码，则至少为 BC 范式。"],["q","8. SQL中，表有三种： ____________、临时表(虚表)和____________。"],["ans","【答案】视图、基本表\n【针对本题】SQL 中表有：基本表、视图（虚表）、临时表等。按空位数填教材用词。"],["q","9. 数据库中术语英文缩写有“RDBMS”和DML等，其中文的意思分别为_______________和_______________。"],["ans","【答案】关系数据库管理系统 数据操纵语言\n【针对本题】按空位数填 Relational Database Management System 的中文或对应英文缩写展开。"],["q","10.在关系数据库的规范化理论中，在执行“分解”时，必须遵守规范化原则：保持原有的函数依赖和________________________"],["ans","【答案】无损连接\n【针对本题】分解必须：保持函数依赖 + 无损连接。本题空填「无损连接」。"],["q","11.在 SQL 语言中，如果要为一个基本表增加列和完整性约束条件，应该使用 SQL 语句 __________________________。"],["ans","【答案】\nALTER TABLE\n【针对本题】ALTER TABLE 表名 ADD/DROP COLUMN 列定义；列名与类型按题干。"],["h3","三、简答题：(本题15分)"],["q","1、数据库管理系统的主要功能？ (5分)"],["ans","【答案】\n答：数据库管理系统（DBMS）是位于操作系统与用户之间的一个数据管理软件，它主要功能包括以下几个方面： (2分)\n 数据定义功能 DBMS提供数据描述语言（DDL），用户可通过它来定义数据。 \n 数据操纵功能 DBMS还提供数据操纵语言（DML），实现对数据库的基本操作：查询、插入、删除和修改。 (1分)\n 数据库的运行管理 这是DBMS运行时的核心部分，它包括开发控制，安全性检查，完整性约束条件的检查和执行，数据库的内容维护等。 (1分)\n 数据库的建立和维护功能 它包括数据库初始数据的输入及转换，数据库的转储与恢复，数据库的重组功能和性能的监视与分析功能等。 (1分)\n【针对本题】按上面分点写全；定义句在前，展开在后。"],["q","2、DBA的职责是什么？ (5分)"],["ans","【答案】\n（1）参与数据库设计，决定数据库的结构和内容；\n（2）定义数据的安全性、完整性，负责分配用户对数据库的使用权限和口令管理；\n（3）监督控制数据库的使用和运行，改进或重新构造数据库系统；\n（4）帮助终端用户使用数据库。\n【针对本题】四点写全：设计、安全完整与权限、运行监督与重构、帮助用户。"],["q","3、在数据库设计过程中将E-R模型转换为关系数据模型的转换原则？ （5分）"],["ans","【答案】\n答：E-R图中的每个实体对应一个关系，属性为该实体的全部属性，关键字为实体的关键字。E-R图中的一个联系也可对应一个关系，属性为联系的属性以及相关实体的关键字。按联系类型具体处理：\n（1）1:1：两个实体各转一个关系模式，然后在任意一端的关系中加入另一端的主键和联系属性；\n（2）1:N：两个实体各转一个关系模式，在 N 端关系中加入 1 端的主键和联系属性；\n（3）M:N：两个实体各转一个关系模式，再把联系单独转成第三个关系模式，属性由两端实体的主键加上联系属性构成。\n【针对本题】三条联系类型的处理必须分开写全，只写「实体变关系」不够分。"],["h3","四、T-SQL综合题(共35分)"],["p","本大题使用学生-课程库，三张表结构如下（做题先看清列名）：\nStudent（Sno 学号主键，Sname 姓名，Ssex 性别，Sage 年龄，Sdept 院系）\nCourse（Cno 课程号主键，Cname 课程名，Teacher 授课教师）\nSC（Sno，Cno，Grade 成绩；主键 Sno+Cno；Sno、Cno 分别为外键）"],["p","（1）用关系代数表达式表示下列问题"],["q","1)检索选修了教师‘王敏’所授课程的学生姓名和学号 ； （2分）"],["ans","【答案】\nπ_姓名,学号（Student ⋈ (SC ⋈ (σ_授课教师='王敏' (Course)))）\n或 π_姓名,学号（σ_授课教师='王敏'（Student ⋈ SC ⋈ Course））\n【针对本题】要用三张表：Course 里有授课教师，SC 把课程和学生连起来，Student 里有姓名。\n先在 Course 里选出王敏教的课，再依次和 SC、Student 连接，最后投影姓名和学号。也可以先把三张表连起来再选王敏。\n【说明】原卷连接符号印得不清楚，本站按 ⋈ 还原。"],["q","2)检索选修了课程号为C3或者C5的学生学号和成绩 ； （3分）"],["ans","【答案】\nπ_学号,成绩(σ_课程号='C3'(SC)) ∪ π_学号,成绩(σ_课程号='C5'(SC))\n或 π_学号,成绩(σ_课程号='C3' ∨ 课程号='C5'(SC))\n【针对本题】「或者」用并运算；两支投影属性都要是「学号,成绩」，属性才能并。括号成对：先 σ 再 π，两支再用 ∪。"],["p","（2）用 SQL 语句实现下列问题"],["q","1)写出创建S表的T－SQL语句 ； （5分）"],["ans","【答案】\nCREATE TABLE S \n( Sno CHAR(8) PRIMARY KEY,\n Sname CHAR(12) NOT NULL UNIQUE\n,\n Ssex CHAR(2) CHECK(Ssex in('男','女')) DEFAULT '女',\n Sage INT CHECK(Sage>=16 AND Sage<=40) DEFAULT 21,\n Sdept CHAR(20) DEFAULT ‘电子系’\n);\n【针对本题】对照题干约束逐项写：主键、NOT NULL、UNIQUE、CHECK、DEFAULT。漏写 CHECK 或 DEFAULT 会扣分；类型长度按表中要求。\n【订正】原卷 CHECK 里写成 STage，表中的列名是 Sage，按 Sage 写。"],["q","2) 检索姓\"李\"且倒数第2个字为\"华\"或\"涛\"字的学生的姓名和学号； \n（4分）"],["ans","【答案】\nSELECT Sname, Sno\nFROM Student\nWHERE Sname LIKE '李%[华涛]_';\n【针对本题】李 + % + [华涛] + 一个 _。\n【订正】原卷 '李% [华涛] _ _' 有多余空格和多余下划线，已改正。"],["q","3)向学生选修课程表中插入元组“学生S6选修课程号C2”。 （2分）"],["ans","【答案】\nINSERT \nINTO SC (Sno, Cno) \nVALUES( ‘S6’,’ C2’ )\n【针对本题】写 INSERT INTO SC(Sno,Cno) VALUES('学号','课程号'); 学号、课程号与题干一致，注意引号。"],["q","4) 删除选课成绩在60分以下的学生记录； （4分）"],["ans","【答案】\nDELETE\n FROM Student\n　　 WHERE SNO IN\n (SELECT SNO\n FROM SC\n WHERE GRADE<60)；\n或 \nDELETE\n FROM Student\nWHERE Student.SNO = SC.SNO AND SC.GRADE<60 ;\n【针对本题】本题是 DELETE。先看清删的是学生表还是选课表。常见写法：DELETE FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Grade<阈值)；或用两表连接条件。两种都可得分。不要写成 SELECT。"],["q","5) 把“大学英语”课程成绩提高5％； （3分）"],["ans","【答案】\nUPDATE SC \nSET Grade=Grade*1.05\nWHERE Cno IN\n (SELECT Cno \n FROM Course \nWHERE Cname=‘大学英语’)\n【针对本题】本题是改成绩的 UPDATE：改 SC.Grade；用子查询按课名「大学英语」定位 Cno；提高5%。"],["q","6)求出男同学的每一年龄组（超过4人）有多少人？要求查询结果按人数降序排列，人数相同的按年龄升序排列； （5分）"],["ans","【答案】\nSELECT Sage, COUNT(Sno)\nFROM Student\nWHERE Ssex=‘男’\nGROUP BY Sage HAVING COUNT(Sno)>4\nORDER BY 2 DESC, Sage ASC //其中ASC也可以省略不写\n【针对本题】①WHERE 筛性别；②GROUP BY 年龄；③HAVING 限制每组人数；④ORDER BY 人数 DESC, 年龄 ASC。HAVING 与 WHERE 不要写反。"],["q","7)定义视图S_age，其中包括学生学号以及每个学生选修课程的门数(要求成绩非空)和平均成绩； （5分）"],["ans","【答案】\nCREATE VIEW S_age (Sno, Cno_num, Avg_grade)\nAS SELECT Sno,COUNT(Cno),AVG(grade)\n FROM SC \n WHERE grade IS NOT NULL\nGROUP BY Sno\n【针对本题】本题是建视图，不是分组统计题。①写 CREATE VIEW 名(列名)；②AS SELECT 学号, COUNT(课程号), AVG(成绩)；③FROM SC；④WHERE grade IS NOT NULL（成绩非空）；⑤GROUP BY 学号。不要写成按性别/年龄分组的查询。"],["q","8)在S表中删除院系字段列。 （2分）"],["ans","【答案】\nALTER TABLE S DROP COLUMN Sdept;\n【针对本题】本题建的表名是 S，应写 ALTER TABLE S，不要写成 student。\n【订正】原卷写 alter table student，与本题表名不一致。"],["h3","整卷订正清单"],["p","①选择错题回先修课对应节；②填空对照补2标准词；③简答对照补6条目；④SQL对照模板；⑤范式检查六步是否写全。不会的进错题本。"],["h3","五、综合应用题（共10分）"],["p","现有关系模式：借阅（图书编号，书名，作者名，出版社，读者编号，读者姓名，借阅日期，归还日期）。规定：图书编号唯一；读者编号唯一；读者归还某书后还可再次借阅。"],["q","①写出该关系模式中存在的函数依赖。（2分）"],["ans","【答案】\n图书编号 → 书名，作者名，出版社\n读者编号 → 读者姓名\n（图书编号，读者编号，借阅日期） → 归还日期\n【针对本题】书的信息由图书编号决定；读者姓名由读者编号决定；同一个人可以多次借同一本书，所以归还日期要由「书+人+借阅日期」一起决定。\n【订正】原卷把借阅日期、归还日期写成只依赖读者编号，不合理。"],["q","②求出该关系模式的候选键。（4分）"],["ans","【答案】候选键：（图书编号，读者编号，借阅日期）。\n【针对本题】因为允许再次借阅，仅（图书编号，读者编号）区分不了两次借阅，必须加上借阅日期。\n【订正】原卷写成（图书编号，读者编号），与「可再次借阅」矛盾。"],["q","③该关系模式最高满足第几范式？为什么？（4分）"],["ans","【答案】最高 1NF，不满足 2NF。\n理由：非主属性书名、作者名、出版社只依赖码的一部分「图书编号」；读者姓名只依赖码的一部分「读者编号」——存在非主属性对候选码的部分函数依赖，故非 2NF。\n【订正】原卷前面已写出「部分函数依赖」，后面又写「属于 2NF」，自相矛盾；有部分依赖就不能算 2NF，应以 1NF 为准。"]]},{"id":"p5","group":"papers","nav":"套卷五","title":"套卷五 · 2021—2022学年第二学期期末","kicker":"校期末真题","sub":"docx第3套 · 完整+针对解析","items":[["p","来源：同一docx中「2021——2022学年第二学期」试卷。第1题为「数据库系统的特点是___、数据独立…」。此前漏收，现已补全。"],["tip","答案默认收起。先独立做，再展开。大题把步骤写在草稿纸上再对照。"],["h3","一、选择题（每题1分，共20分）"],["q","1、数据库系统的特点是_________、数据独立、减少数据冗余、避免数据不一致和加强了数据保护。\nA、数据共享 B、数据存储\nC、数据应用 D、数据保密"],["ans","正确答案：A。\n【针对本题】特点包括数据共享、独立、少冗余等。本题选A「数据共享」。"],["q","2、在数据库中存储的是_________。\nA、数据 B、数据模型\nC、信息 D、数据以及数据之间的联系"],["ans","正确答案：D。\n【针对本题】库中存的是数据以及数据之间的联系。本题选D。"],["q","3、数据库系统的数据独立性是指_________。 \n A、不会因为数据的变化而影响应用程序\n B、不会因为系统数据存储结构与数据逻辑结构的变化而影响应用程序 \n C、不会因为存储策略的变化而影响存储结构\n D、不会因为某些存储结构的变化而影响其他的存储结构"],["ans","正确答案：B。\n【针对本题】数据独立性的意思是：数据怎么存、怎么组织变了，用数据的应用程序不用跟着改。B 正是这个意思（存储结构、逻辑结构变了，应用程序不受影响）。A 说的是「数据本身变化」，数据变了程序结果当然会变，这不是独立性。C、D 说的是存储层面自己之间的关系，没提到应用程序，答非所问。"],["q","4、DB、DBMS和DBS三者之间的关系是_________。\n A、DBS与DB和DBMS无关 B、DBMS包括DBS和DB\n C、DBS包括DB和DBMS D、DB包括DBMS和DBS"],["ans","正确答案：C。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选C。把包含关系说反的选项都错。口诀：DBS最大。"],["q","5、数据库管理系统能实现对数据库中数据的查询、插入、修改和删除等操作．这种功能称为_________。\nA、数据操纵功能 B、数据管理功能 \nC、数据定义功能 D、数据控制功能"],["ans","正确答案：A。\n【针对本题】查询、插入、修改、删除，合起来叫「操纵」数据，所以是数据操纵功能（对应 DML）。C 数据定义功能是建表、定义结构（DDL）；D 数据控制功能是授权、完整性、并发、恢复这些管理；B「数据管理功能」不是教材里的专门分类。"],["q","6、关系数据库中，实现表与表之间的联系是通过_________。\nA、实体完整性规则 B、值域\nC、用户自定义完整性 D、参照完整性规则"],["ans","正确答案：D。\n【针对本题】两张表靠外键连起来，外键必须引用另一张表里已有的值，这就是参照完整性规则。A 实体完整性是主键不能为空、不能重复，管的是一张表内部；C 用户自定义完整性是针对具体业务的规定（如成绩 0～100）；B「值域」只是属性取值范围，不是表间联系的机制。"],["q","7、设关系R有K1个元组，关系S有K2个元组，则关系R和S进行笛卡尔积操作后的结果关系中的元组数目是_________。\nA、K1+K2 B、≥K1+K2\nC、K1×K2 D、≤K1×K2"],["ans","正确答案：C。\n【针对本题】笛卡尔积是把 R 的每一行和 S 的每一行都拼成一行，所以行数就是 K1×K2，不多不少。A 是相加；B、D 说的是「大于等于」「小于等于」，都不对。"],["q","8、对关系的完整性约束通常包括_________三种。\nA、实体完整性、属性完整性、关系完整性； \nB、实体完整性、参照完整性、用户定义完整； \nC、实体完整性、属性完整性、用户定义完整；\nD、实体完整性、属性完整性、参照完整性；"],["ans","正确答案：B。\n【针对本题】关系的三类完整性约束：实体完整性（主键）、参照完整性（外键）、用户定义完整性（业务规则）。其他选项里的「属性完整性」「关系完整性」不是这三类的名字。"],["q","9、在SQL中，建立视图用的命令是_________。\nA、CREATE VIEW B、CREATE TABLE\nC、CREATE SCHEMA D、CREATE INDEX"],["ans","正确答案：A。\n【针对本题】建立视图用 CREATE VIEW。CREATE TABLE 建基本表；CREATE SCHEMA 建模式；不是 UPDATE/INSERT。"],["q","10、数据库的完整性是指数据的________和________。\n (1)正确性 (2)合法性 (3)不被非法存取 (4)相容性 (5)不被恶意破坏\nA、(1)和(3) B、(2)和(5)\n C、(1)和(4) D、(2)和(4)"],["ans","正确答案：C。\n【针对本题】完整性指数据的正确性与相容性。不被非法存取属于安全性。本题选C。"],["q","11、数据库设计的概念结构设计阶段，表示概念结构的常用方法和描述工具是_________。\nA、数据流程分析法和数据流图 B、实体－联系方法和E－R图\nC、结构分析法和模块结构图 D、层次分析法和层次结构图"],["ans","正确答案：B。\n【针对本题】概念结构设计常用实体-联系方法，工具是 E-R 图。\nA 的数据流图（DFD）主要用于需求分析，不是概念结构阶段。\nC 模块结构图、D 层次结构图都不是本阶段的常用描述工具。"],["q","12、应用数据库的主要目的是为了_________。\nA、解决保密问题 B、解决数据完整性问题\nC、共享数据问题 D、解决数据量大的问题"],["ans","正确答案：C。\n【针对本题】用数据库，最主要是让多个用户、多个应用共享同一份数据，同时减少重复。A 保密、B 完整性是数据库带来的好处之一，但不是主要目的；D 数据量大不是目的。"],["q","13、“一个事务中的诸操作要么全做，要么都不做”，这是事务的什么特性____。A、原子性 B、一致性\nC、隔离性 D、持久性"],["ans","正确答案：A。\n【针对本题】「要么全做，要么都不做」就是原子性：一个事务是不可分割的整体。B 一致性是做完后数据仍满足约束；C 隔离性是并发时互不干扰；D 持久性是提交后永久保存。"],["q","14、采用数据库镜像技术，主要是为了有效解决_________的问题。\nA、复制故障 B、系统故障\nC、事务故障 D、介质故障"],["ans","正确答案：D。\n【针对本题】介质故障是磁盘等存储介质损坏。镜像就是同时在另一块盘上保存一份相同的数据，主盘坏了可以用镜像恢复，所以主要解决介质故障。事务故障、系统故障靠日志恢复，不需要镜像；A「复制故障」不是教材里的故障分类。"],["q","15、用如下的SQL语句创建一个Student表 \nCREATE TABLE Student ( SNO Char(4) NOT NULL,\nNAME Char(8) NOT NULL, \nSEX Char(2), AGE INT )\n可以插入到Student表中的元组是_________。\nA、（‘0731’，‘李大明’，男，23） \nB、（‘0731’，‘李大明’，23，男） \nC、（ NULL，‘李大明’，‘男’，‘23’）\nD、（‘0731’，NULL，‘男’，23）"],["ans","正确答案：A。\n【针对本题】逐个检查约束：SNO、NAME 不能为空；各列按顺序是 SNO、NAME、SEX、AGE。\nA：（'0731'，'李大明'，男，23）顺序对、非空列都有值，可以插入。\nB：第三、四个值是 23 和男，性别和年龄位置颠倒了。\nC：SNO 是 NULL，违反 NOT NULL。\nD：NAME 是 NULL，违反 NOT NULL。"],["q","16、在关系代数运算中，五种基本运算为_________。\n A、并、差、选择、投影、连接\n B、并、交、选择、投影、笛卡尔积\n C、并、差、选择、投影、笛卡尔积 \n D、并、除、投影、笛卡尔积、选择"],["ans","正确答案：C。\n【针对本题】五种基本运算是并、差、笛卡尔积、选择、投影。含「交/连接/除」的都不是基本五种。本题选C。"],["q","17、SQL Server安装程序创建4个系统数据库，下列哪个不是_________系统数据库。\nA、master B、model C、pub D、msdb"],["ans","正确答案：C。\n【针对本题】SQL Server 安装时创建的系统数据库是 master、model、msdb、tempdb。\n选项里 A master、B model、D msdb 都是系统库；C pub（实为 pubs）是示例数据库，不是系统数据库。\n【订正】原卷红字印 D（msdb），把系统库判错了；本站按事实改 C。"],["q","18、下列SQL语句中，修改表结构的是_________。\nA、ALTER B、CREATE C、UPDATE D、INSERT"],["ans","正确答案：A。\n【针对本题】修改表结构用 ALTER。CREATE 是创建；UPDATE 改表中数据；INSERT 插入行。"],["q","19、若事务T对数据 R已加 S锁，则对数据R_________。 \n A、不能加S锁可以加X锁 B、可以加S锁不能加X锁\nC、可以加S锁也可以加X锁 D、不能加任何锁"],["ans","正确答案：B。\n【针对本题】已加 S 锁时，其他事务可再加 S 锁，但不能加 X 锁。"],["q","20．设有两个事务T1、T2，其并发操作如下表，下面描述正确的是_______。\n时刻 | 事务T1 | 事务T2 | 数据库A的值\nT0 | read(A) |  | A=10\nT1 | A=A*A |  | \nT2 | write(A) |  | A=100\nT3 |  | read(A) | A=100\nT4 | rollback |  | \nA、该操作不存在问题\nB、该操作不能重复读\nC、该操作丢失修改\nD、该操作读“脏”数据"],["ans","正确答案：D。\n【针对本题】时间线：T1 读到 A=10，算成 100 并 write；随后 T2 读到 A=100；再往后 T1 做 rollback，把未提交的修改撤掉。\nT2 读到的是 T1 尚未最终提交、后来又撤销的数据，这就是读脏数据（dirty read）。\n不是丢失修改（没有两人都写丢更新的典型形态），也不是不可重复读的典型「同一事务读两次」场景。\n【说明】原卷答案为 D，与读脏数据的定义一致，站得住。"],["h3","二、填空（每空1分，共20分）"],["q","1. 数据库常用的数据模型有__________、层次模型、__________。"],["ans","【答案】关系模型 \t 网状模型\n【针对本题】关系模型、网状模型（题干已给层次）。"],["q","2、数据模型是由__________、__________、和__________三部分组成的。"],["ans","【答案】数据结构 数据操作 完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","3、在数据库的三级模式结构中，用来描述数据库中全体数据的全局逻辑结构和特征的是__________。"],["ans","【答案】模式\n【针对本题】模式（也称逻辑模式）。"],["q","4、数据库系统的核心是____________________。"],["ans","【答案】数据库管理系统或DBMS\n【针对本题】数据库管理系统（DBMS）。"],["q","5、规范化数据库设计分为以下六个设计阶段：需求分析阶段、__________、__________、物理结构设计阶段、数据库实施阶段、数据库运行和维护阶段。"],["ans","【答案】概念结构设计 逻辑结构设计\n【针对本题】三个空依次是概念结构设计、逻辑结构设计、物理结构设计。六阶段要能按序背。"],["q","6、删除表中记录用_____________语句，修改表结构用___________语句。"],["ans","【答案】DELETE；ALTER\n【针对本题】删记录用 DELETE；改表结构用 ALTER。DROP 是删整表，本题不是。"],["q","7、数据库系统中可能发生各种各样的故障，引起故障的原因大致可以分为几类，分别为：____________、计算机病毒、____________和介质故障。"],["ans","【答案】事务内部故障 系统故障\n【针对本题】事务内部故障、系统故障（题干还可能有介质故障等）。"],["q","8、在数据库概念结构设计中，各分E-R模型之间的冲突主要有：属性冲突、__________和结构冲突。"],["ans","【答案】命名冲突\n【针对本题】命名冲突（另一空常是属性冲突，题干已给结构冲突则填命名冲突）。"],["q","9、SQL中，表有三种：____________、____________和____________。"],["ans","【答案】基本表（实表） 视图（虚表） 导出表（临时表）\n【针对本题】SQL 中表有：基本表、视图（虚表）、临时表等。按空位数填教材用词。"],["q","10、数据库中术语英文缩写有“RDBMS”和DML等，其中文的意思分别为_______________和_______________。"],["ans","【答案】关系数据库管理系统 数据操纵语言\n【针对本题】按空位数填 Relational Database Management System 的中文或对应英文缩写展开。"],["q","11、二级封锁协议除了可以防止丢失修改，还可以防止________________。"],["ans","【答案】读“脏”数据\n【针对本题】二级封锁在一级基础上可进一步防止读脏数据。"],["h3","三、简答题：(3个小题共15分)"],["q","1、什么是数据库？(4分)"],["ans","【答案】\n答：数据库是长期存储在计算机内、有组织的、可共享的数据集合。 （2分）\n数据库是按某种数据模型进行组织的、存放在外存储器上，且可被多个用户同时使用。因此，数据库具有较小的冗余度，较高的数据独立性和易扩展性。 （2分）\n【针对本题】按上面分点写全；定义句在前，展开在后。"],["q","2、DBA的职责是什么？(4分)"],["ans","【答案】\n（1）参与数据库设计，决定数据库的结构和内容；\n（2）定义数据的安全性、完整性，负责分配用户对数据库的使用权限和口令管理；\n（3）监督控制数据库的使用和运行，改进或重新构造数据库系统；\n（4）帮助终端用户使用数据库。\n【针对本题】四点写全：设计、安全完整与权限、运行监督与重构、帮助用户。"],["q","3、在数据库设计过程中将E-R模型转换为关系数据模型的转换原则？ (7分)"],["ans","【答案】\n答：E-R图中的每个实体对应一个关系，属性为该实体的全部属性，关键字为实体的关键字。E-R图中的一个联系也可对应一个关系，属性为联系的属性以及相关实体的关键字。按联系类型具体处理：\n（1）1:1：两个实体各转一个关系模式，然后在任意一端的关系中加入另一端的主键和联系属性；\n（2）1:N：两个实体各转一个关系模式，在 N 端关系中加入 1 端的主键和联系属性；\n（3）M:N：两个实体各转一个关系模式，再把联系单独转成第三个关系模式，属性由两端实体的主键加上联系属性构成。\n【针对本题】三条联系类型的处理必须分开写全，只写「实体变关系」不够分。"],["h3","四、T－SQL语言编程题(共33分)"],["p","本大题使用学生-课程库，三张表结构如下（做题先看清列名）：\nStudent（Sno 学号主键，Sname 姓名，Ssex 性别，Sage 年龄，Sdept 院系）\nCourse（Cno 课程号主键，Cname 课程名，Teacher 授课教师）\nSC（Sno，Cno，Grade 成绩；主键 Sno+Cno；Sno、Cno 分别为外键）"],["q","①用语句创建Student表 ； （6分）"],["ans","【答案】\nCREATE TABLE Student(\n  Sno CHAR(8) PRIMARY KEY,\n  Sname CHAR(12) NOT NULL UNIQUE,\n  Ssex CHAR(2) CHECK(Ssex IN('男','女')) DEFAULT '女',\n  Sage INT CHECK(Sage>=16 AND Sage<=40) DEFAULT 21,\n  Sdept CHAR(20) DEFAULT '电子系'\n);\n【针对本题】CHECK 里的列名必须与列定义一致：用 Ssex、Sage，不要写成 Tsex、Tage；DEFAULT '电子系' 只要一对引号。"],["q","②检索姓\"李\"且倒数第2个字为\"华\"或\"涛\"字的学生的姓名和学号；\n（5分）"],["ans","【答案】\nSELECT Sname, Sno\nFROM Student\nWHERE Sname LIKE '李%[华涛]_';\n【针对本题】「李」开头 → 李；中间任意 → %；倒数第2字为华或涛 → [华涛]；最后一字任意 → 一个 _。\n【订正】原卷写成 '李% [华涛] _ _'：方括号前后多了空格，末尾多了一个 _，模式长度不对。"],["q","③向Student表中插入元组“S07060，王梅”，并写出该记录的详细信息。（3分）"],["ans","【答案】\nINSERT INTO Student(Sno, Sname) VALUES('S07060', '王梅');\n插入后该行详细信息：\nSno=S07060，Sname=王梅，Ssex=女（DEFAULT），Sage=21（DEFAULT），Sdept=电子系（DEFAULT）。\n【针对本题】只显式插入学号、姓名；性别、年龄、院系走默认值。\n【说明】有的讲义/详单把手写「计算机系」，但本题建表默认是「电子系」；按 CREATE TABLE 的 DEFAULT，插入后院系应是电子系。原卷 VALUES 引号也不成对，已改正。"],["q","④删除选课成绩在45分以下的学生记录。 （4分）"],["ans","【答案】\nDELETE\n FROM Student\n　　 WHERE SNO IN\n (SELECT SNO\n FROM SC\n WHERE GRADE<45)；\n【针对本题】本题是 DELETE。先看清删的是学生表还是选课表。常见写法：DELETE FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Grade<阈值)；或用两表连接条件。两种都可得分。不要写成 SELECT。"],["q","⑤把“网络工程”课程成绩提高8％。 （4分）"],["ans","【答案】\nUPDATE SC \nSET Grade=Grade*1.08\nWHERE Cno IN\n (SELECT Cno \n FROM Course \nWHERE Cname=‘网络工程’)；\n【针对本题】本题是改成绩的 UPDATE：改 SC.Grade；用子查询按课名「网络工程」定位 Cno；提高8%。"],["q","⑥求出女同学的每一年龄组（超过4人）有多少人？要求查询结果按人数升序排列，人数相同的按年龄降序排列。 （6分）"],["ans","【答案】\nSELECT Sage, COUNT(Sno)\nFROM Student\nWHERE Ssex='女'\nGROUP BY Sage\nHAVING COUNT(Sno)>4\nORDER BY 2 ASC, Sage DESC;\n（ORDER BY COUNT(Sno) ASC, Sage DESC 也可以）\n【针对本题】题干要求：人数升序、人数相同按年龄降序。所以 ORDER BY 人数 ASC（升序），年龄 DESC（降序）。原卷参考答案漏了 ORDER BY；不要写成人数 DESC、年龄 ASC。"],["q","⑦定义视图S_AVG，其中包括学生学号以及每个学生选修课程的门数(要求成绩非空)和平均成绩。 （5分）"],["ans","【答案】\nCREATE VIEW S_AVG(Sno, Cno_num, Avg_grade) AS\nSELECT Sno, COUNT(Cno), AVG(grade)\nFROM SC\nWHERE grade IS NOT NULL\nGROUP BY Sno;\n【针对本题】视图名按题干写 S_AVG；要门数和平均成绩，所以 COUNT + AVG；成绩非空用 IS NOT NULL。\n【订正】原卷答案写成了 S_age，与题干 S_AVG 不符，已改正。"],["h3","五、综合应用题(共12分)"],["q","（1）根据院系，教师，课程，学生等实体，设计该教务管理系统局部E-R模型；（7分）"],["ans","【答案】\n【图意文字版】实体：院系、教师、课程、学生。\n联系：院系—学生（1:N）；院系—教师（1:N）；学生—课程（M:N，选修）；教师—课程（M:N，讲授）。\n属性按题干：教师(教师编号、姓名、性别、职务、职称、电话、E-mail)；学生(学号、姓名、性别、年龄、所学专业、籍贯)；课程(课程号、课程名、开课学期、所属类别)；院系(系名、系主任、办公地点、办公电话)。\n作图：矩形=实体，菱形=联系，椭圆=属性；1:N在联系旁标1与N。\n【针对本题】画出实体（矩形）、联系（菱形）并标 1/N/M；关键属性（学号、教师编号、课程号、系名）标出。M:N 不要画成 1:N。"],["q","（2）将该E-R图转换为关系模型结构，并用下划线标明各关系中的主关键字；（5分）"],["ans","【答案】\n院系（[[系名]]，系主任，办公地点，办公电话）\n教师（[[教师编号]]，姓名，性别，职务，职称，电话，E-mail，系名）\n　　——系名为外键，参照院系；一系多教师，故系名放在教师端。\n学生（[[学号]]，姓名，性别，年龄，所学专业，籍贯，系名）\n　　——系名为外键；一系多学生。\n课程（[[课程号]]，课程名，开课学期，所属类别）\n选修（[[学号]]，[[课程号]]，成绩）\n　　——学生与课程 M:N，独立成表；主键为学号+课程号。\n讲授（[[教师编号]]，[[课程号]]）\n　　——教师与课程 M:N，独立成表；主键为教师编号+课程号。\n【针对本题】①每个实体一张表；②1:N 外键加在 N 端（学生、教师都要有系名）；③选修、讲授两个 M:N 都必须单独成表；④主关键字用高亮下划线标出（对应卷面下划线）。"],["h3","整卷订正清单"],["p","①选择错题回先修课对应节；②填空对照补2标准词；③简答对照补6条目；④SQL对照模板；⑤范式检查六步是否写全。不会的进错题本。"]]},{"id":"p3","group":"papers","nav":"套卷三","title":"套卷三 · 知识点小题练习卷","kicker":"可当卷做","sub":"选择+填空+简答+范式 · 已去乱码","items":[["p","本卷是「可当作练习卷」的小题合集：从选填知识点、简答题、范式判断整理而来，已去OCR乱码。按选择/填空/简答分区。"],["tip","先做后对。不是粘贴原文。"],["h3","一、选择题"],["q","DBS与DB、DBMS关系？A DBMS包括DBS B DB包括二者 C DBS包括DB和DBMS D 无关"],["ans","正确答案：C。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选C。把包含关系说反的选项都错。口诀：DBS最大。"],["q","物理独立性由？A 外/模映像 B 模/内映像 C 外模式 D 用户"],["ans","正确答案：B。\n【针对本题】物理独立性靠模式/内模式映像；外/模映像是逻辑独立性。"],["q","逻辑独立性由？A 外/模 B 模/内 C 内模式 D DBMS"],["ans","正确答案：A。\n【针对本题】逻辑独立性靠外模式/模式映像。"],["q","关系模型数据结构？A 有向图 B 有向树 C 二维表 D 文件"],["ans","正确答案：C。\n【针对本题】关系模型是二维表；有向图=网状，有向树=层次。"],["q","五种基本运算含？A 交 B 连接 C 笛卡尔积 D 除"],["ans","正确答案：C。\n【针对本题】五种基本运算是并、差、笛卡尔积、选择、投影。含「交/连接/除」的都不是基本五种。本题选C。"],["q","BETWEEN含端点？A 含 B 不含左 C 不含右 D 都不含"],["ans","正确答案：A。\n【针对本题】BETWEEN … AND … 是闭区间，包含两端。本题选A。"],["q","GRANT维护？A 完整 B 安全 C 并发 D 恢复"],["ans","正确答案：B。\n【针对本题】GRANT/REVOKE 维护安全性（权限）。"],["q","视图对应？A 内模式 B 外模式 C 模式 D 物理"],["ans","正确答案：B。\n【针对本题】视图对应外模式。"],["q","UNIQUE特点？A 不可空 B 可空不重复 C 可重复 D 即主键"],["ans","正确答案：B。\n【针对本题】UNIQUE 允许空值，但不允许非空值重复；主键不行空。本题选B。"],["q","完整性=正确性+？A 安全 B 相容性 C 共享 D 独立"],["ans","正确答案：B。\n【针对本题】完整性=正确性+相容性。"],["h3","二、填空题"],["q","数据模型三要素是____、____、____。"],["ans","【答案】数据结构；数据操作；完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","改表结构用____，改表数据用____。"],["ans","【答案】ALTER；UPDATE\n【针对本题】改表结构（加列、改类型）用 ALTER；改表中已有行的数据用 UPDATE。不要写反。"],["q","层次模型数据结构是____，网状是____。"],["ans","【答案】有向树；有向图\n【针对本题】关系模型→二维表；网状→有向图；层次→有向树。别写反。"],["q","WITH ____ OPTION 用于视图。"],["ans","【答案】CHECK\n【针对本题】填 CHECK，即 WITH CHECK OPTION。"],["q","事务ACID中A是____，I是____。"],["ans","【答案】原子性；隔离性\n【针对本题】ACID 依次是 Atomicity 原子性、Consistency 一致性、Isolation 隔离性、Durability 持久性。题干问 A 和 I，填原子性、隔离性。"],["h3","简答题"],["q","1、简述数据库系统的主要特点。"],["ans","【答案】\n（1）数据结构化：整体数据结构化，这是与文件系统的本质区别。\n（2）共享性高、冗余度低、易扩充：数据面向整个系统而不只面向某个应用。\n（3）数据独立性高：包括物理独立性和逻辑独立性。\n（4）由 DBMS 统一管理和控制：支持并发共享，并提供安全、完整、恢复等控制。\n【针对本题】四点都要出现：结构化、共享冗余、独立性、DBMS统一管理。"],["q","2、（1）解释候选码和主码以及它们之间的关系。（2）什么是关系完备性？关系演算完备吗？"],["ans","【答案】\n（1）能唯一标识元组的属性组叫候选码；若有多个候选码，选其中一个作主码。主码是候选码之一。\n（2）关系完备性：查询语言能表达关系代数能表达的所有查询。关系演算具有完备的表达能力。\n【针对本题】先分清候选码/主码，再单独回答完备性，不要写成「求闭包步骤」。"],["q","3、（1）解释相关子查询和不相关子查询。（2）ANY/ALL 与聚集函数或 IN 的常见等价关系。"],["ans","【答案】\n（1）不相关子查询：条件不依赖父查询，可先独立执行；相关子查询：条件依赖父查询，需按外层逐行求值。\n（2）常见对应：=ANY 相当于 IN；<ANY 相当于 <MAX；>ANY 相当于 >MIN；<ALL 相当于 <MIN；>ALL 相当于 >MAX；<>ALL 相当于 NOT IN 等。\n【针对本题】两问都要答；相关/不相关看「是否依赖父查询」。"],["q","4、什么是数据库的审计功能，为什么要提供审计功能？"],["ans","【答案】\n审计功能：DBMS 在用户操作数据库的同时，把操作自动记入审计日志。\n原因：安全措施不可能完美，事后可根据日志分析、重现事件，找出非法存取的人、时间和内容。\n【针对本题】先定义「记日志」，再说「事后追查」用途。"],["q","5、DBMS 的完整性控制机制应具有哪三个方面的功能？"],["ans","【答案】\n①定义功能：提供定义完整性约束的机制；\n②检查功能：检查用户操作是否违背约束；\n③违约处理：若违背，采取动作保证完整性。\n【针对本题】三方面名称都要写到，不要扩写成数据字典。"],["q","6、进行数据库系统需求分析时，数据字典的内容和作用是什么？"],["ans","【答案】\n内容通常包括：数据项、数据结构、数据流、数据存储、处理过程。\n作用：是关于数据的描述，在需求分析阶段建立，是概念设计的基础，并在设计过程中不断充实完善。\n【针对本题】五类内容 + 「需求分析基础」作用。"],["q","7、SQL 的集合处理方式与宿主语言单记录处理方式之间如何协调？"],["ans","【答案】\nSQL 一次处理记录集合，宿主语言一次处理一条记录，因此用游标（CURSOR）把集合结果转换成逐条处理。\n【针对本题】关键词：集合 vs 单记录 → 游标。"],["q","8、介绍 PL/SQL 和存储过程的基本概念。"],["ans","【答案】\nPL/SQL：Oracle 等系统对 SQL 的过程化扩展，可在 SQL 中写变量、分支、循环、异常处理。\n存储过程：事先编译并存放在数据库中的过程化代码（常由 PL/SQL/T-SQL 编写），应用通过名字调用，减少网络往返、便于集中维护。\n【针对本题】原简答题库此题正文为空；本条按教材常见定义整理（可对照王珊《数据库系统概论》数据库编程章节）。"],["q","9、试述查询优化在关系数据库系统中的重要性和可能性。"],["ans","【答案】\n重要性：查询优化是 RDBMS 的关键技术，也是关系系统的优点——用户只需说「干什么」，不必指出「怎么干」；系统还能比一般程序员考虑更多执行计划。\n可能性：优化器可利用数据字典统计信息；物理情况变化可自动重优化；能比较很多计划；内置复杂优化技术。\n【针对本题】分「重要性」「可能性」两块写，不要只写优化步骤。"],["q","10、试述关系数据库管理系统查询优化的一般步骤。"],["ans","【答案】\n①转换成内部表示（常用语法树）；\n②把语法树变成标准/优化形式；\n③选择低层存取路径；\n④生成查询计划，选代价最小的执行。\n【针对本题】按四步顺序写，这才是「步骤」题。"],["q","11、试述关系数据库管理系统查询优化的一般准则。"],["ans","【答案】\n常见准则：①选择运算尽量先做；②投影与选择可一起做；③投影同前后的双目运算结合；④某些选择与前面的笛卡尔积结合成连接；⑤找出公共子表达式；⑥选取合适的连接算法。\n【针对本题】写的是「准则/策略」条目，不要只答优化四步流程。"]]},{"id":"p4","group":"papers","nav":"套卷四","title":"套卷四 · 限时模拟卷（120分钟）","kicker":"考场节奏","sub":"点开始倒计时","items":[["p","严格120分钟。点击开始倒计时。题目抽自三套校期末，答案针对解析。"],["tip","答案默认收起。先独立做，再展开。大题把步骤写在草稿纸上再对照。"],["btn","开始限时模拟 120:00","mock-start",120],["btn","结束计时","mock-stop",0],["h3","一、选择题"],["q","1、数据库系统的基本特征是_________。 \nA、数据的统一控制 B、数据共享性和统一控制\nC、数据共享性、独立性和冗余度小 D、数据共享性和数据独立性"],["ans","正确答案：C。\n【针对本题】数据库系统的基本特征是数据共享性、独立性、冗余度小。A只提统一控制；B缺独立性与冗余度小；D缺「冗余度小」。"],["q","2、DB、DBMS和DBS三者之间的关系是_________。\n A、DBS与DB和DBMS无关 B、DBMS包括DBS和DB\n C、DB包括DBMS和DBS D、DBS包括DB和DBMS"],["ans","正确答案：D。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选D。把包含关系说反的选项都错。口诀：DBS最大。"],["q","3、设有关系R和S，关系代数表达式 R−(R−S) 表示的是_________。\nA、R∩S B、R―S\nC、R÷S D、R∪S"],["ans","正确答案：A。\n【针对本题】R−(R−S) 就是 R∩S。差、除、并分别对应其它选项。"],["q","4、自然连接是构成新关系的有效方法。一般情况下，当对关系R和S使用\n 自然连接时，要求R和S含有一个或多个共有的__________。\n A、行 B、属性 C、记录 D、元组"],["ans","正确答案：B。\n【针对本题】自然连接要求两个关系有公共属性，按同名属性等值连接并去掉重复列。本题选B「属性」。行/记录/元组都不是条件。"],["q","5、以下是信息世界的模型，且实际上是现实世界到机器世界的一个中间层次的是_________。\nA、数据模型 B、概念模型\nC、关系模型 D、E-R图"],["ans","正确答案：B。\n【针对本题】信息世界的模型、现实世界到机器世界的中间层次是概念模型（常用E-R图表示）。本题选项里「概念模型」是B。"],["q","6、构成E—R模型的三个基本要素是_________。\nA、实体、属性值、关系； B、实体、属性、联系；\nC、实体、实体集、联系； D、实体、实体集、属性；"],["ans","正确答案：B。\n【针对本题】E-R三个基本要素是实体、属性、联系。本题选B。"],["q","7、在关系代数运算中，五种基本运算为_________。\n A、并、差、选择、投影、连接 \nB、并、交、选择、投影、笛卡尔积\n C、并、差、选择、投影、笛卡尔积\nD、并、除、投影、笛卡尔积、选择"],["ans","正确答案：C。\n【针对本题】五种基本运算是并、差、笛卡尔积、选择、投影。含「交/连接/除」的都不是基本五种。本题选C。"],["q","8、在下列关于规范化理论的叙述中，不正确的是_________。\nA、任何一个关系模式一定有键。\nB、任何一个包含两个属性的关系模式一定满足3NF。\nC、任何一个包含两个属性的关系模式一定满足BCNF。\nD、任何一个包含三个属性的关系模式一定满足2NF。"],["ans","正确答案：D。\n【针对本题】「三属性关系一定满足2NF」不成立——可能有部分依赖。其它关于「一定有键」「两属性一定3NF/BCNF」的叙述正确。本题选D。"],["q","9、设有关系模式R(A,B,C)和S(C,D)。与SQL语句“SELECT A,B,D FROM R,S WHERE R.C=S.C”等价的关系代数表达式为_________。\nA、π_{A,B,D}(σ_{R.C=S.C}(R×S))\nB、σ_{R.C=S.C}(π_{A,B,D}(R⋈S))\nC、σ_{R.C=S.C}(π_{A,B}(R)×π_D(S))\nD、σ_{R.C=S.C}(π_D(σ_{[A,B]}(R))×S)"],["ans","正确答案：A。\n【针对本题】先做笛卡尔积 R×S，再按 R.C=S.C 选择，最后投影 A,B,D，即 π_{A,B,D}(σ_{R.C=S.C}(R×S))。投影提前或属性不对的选项都错。"],["q","10、SQL的视图是从_________中导出的。\nA、基本表 B、视图 \nC、数据库 D、基本表或视图"],["ans","正确答案：D。\n【针对本题】视图可以从基本表导出，也可以从已有视图导出。本题选D。"],["q","11、用如下的SQL语句创建一个Teacher表 \nCREATE TABLE Teacher ( TNO Char(6) NOT NULL,\nNAME Char(8) NOT NULL, \nSEX Char(2), SAL INT, \nSDETP char(12) check (SDEPT IN(‘IS’,’MA’,’CS’)))\n可以插入到Teacher表中的元组是_________。\nA、（‘T0203’，‘刘刚’，NULL，NULL，‘IS’） \nB、（ NULL， ‘王芳’，‘女’，‘1200’，‘CS’）\nC、（‘T0111’，NULL，‘男’，23，‘MA’）\nD、（‘T0101’，‘李华’，男，2100,‘EN’）"],["ans","正确答案：A。\n【针对本题】A：TNO、NAME 非空，系别 IS 在 CHECK 列表内，合法。B：TNO 为 NULL，违反 NOT NULL。C：NAME 为 NULL，违反 NOT NULL。D：系别 EN 不在 (IS,MA,CS) 内，违反 CHECK。"],["q","12、SQL语言中，条件年龄 BETWEEN 18 AND 30表示年龄在18至30之间，且_________。\nA、包括30岁但不包括18岁 B、包括18岁和30岁\nC、包括18岁但不包括30岁 D、不包括18岁和30岁"],["ans","正确答案：B。\n【针对本题】BETWEEN … AND … 是闭区间，包含两端。本题选B。"],["h3","二、填空（每空1分，共20分）"],["q","1.关系模型和网状模型的数据结构分别是_____________和_____________。"],["ans","【答案】二维表\t 有向图\n【针对本题】关系模型→二维表；网状→有向图；层次→有向树。别写反。"],["q","2.数据模型是由______________、____________、和____________三部分组成的。"],["ans","【答案】数据结构 数据操作 完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","3.关系数据语言可以分为三类：_____________、_____________和关系演算语言。"],["ans","【答案】SQL语言 关系代数语言\n【针对本题】关系代数、关系演算、SQL（或具有关系特征的语言）。三类名字按教材默写。"],["q","4.删除基本表用______________语句，删除基本表的元组用_____________语句"],["ans","【答案】DROP TABLE；DELETE\n【针对本题】删除整张基本表用 DROP TABLE；删除表中行用 DELETE。\n【订正】原卷参考答案印成「ALTER UPDATE」，与题干「删除」不符，属印错；本站按题意改正。"],["q","5.规范化数据库设计分为以下六个设计阶段：需求分析阶段、_____________、_____________、___________、数据库实施阶段、数据库运行和维护阶段。"],["ans","【答案】概念结构设计 逻辑结构设计 物理结构设计阶段\n【针对本题】三个空依次是概念结构设计、逻辑结构设计、物理结构设计。六阶段要能按序背。"],["q","6.事务的特性有：_____________、原子性、_____________和持久性。"],["ans","【答案】一致性\t 隔离性\n【针对本题】原子性、一致性、隔离性、持续性（ACID）。"],["q","7. 当对视图进行 UPDATE、INSERT和DELETE 操作时，为了保证被操作的行满足视图定义中子查询语句的谓词条件，应在视图定义语句中使用可选择项________________________________。"],["ans","【答案】WITH CHECK OPTION\n【针对本题】填 WITH CHECK OPTION。作用：对视图做增删改时，仍必须满足视图定义里的条件。"],["q","8. SQL中，表有三种： ____________、临时表(虚表)和____________。"],["ans","【答案】视图、基本表\n【针对本题】SQL 中表有：基本表、视图（虚表）、临时表等。按空位数填教材用词。"],["h3","一、选择题（每题1分，共20分）"],["q","1、数据库系统的特点是_________、数据独立、减少数据冗余、避免数据不一致和加强了数据保护。\nA、数据共享 B、数据存储\nC、数据应用 D、数据保密"],["ans","正确答案：A。\n【针对本题】特点包括数据共享、独立、少冗余等。本题选A「数据共享」。"],["q","2、在数据库中存储的是_________。\nA、数据 B、数据模型\nC、信息 D、数据以及数据之间的联系"],["ans","正确答案：D。\n【针对本题】库中存的是数据以及数据之间的联系。本题选D。"],["q","3、数据库系统的数据独立性是指_________。 \n A、不会因为数据的变化而影响应用程序\n B、不会因为系统数据存储结构与数据逻辑结构的变化而影响应用程序 \n C、不会因为存储策略的变化而影响存储结构\n D、不会因为某些存储结构的变化而影响其他的存储结构"],["ans","正确答案：B。\n【针对本题】数据独立性的意思是：数据怎么存、怎么组织变了，用数据的应用程序不用跟着改。B 正是这个意思（存储结构、逻辑结构变了，应用程序不受影响）。A 说的是「数据本身变化」，数据变了程序结果当然会变，这不是独立性。C、D 说的是存储层面自己之间的关系，没提到应用程序，答非所问。"],["q","4、DB、DBMS和DBS三者之间的关系是_________。\n A、DBS与DB和DBMS无关 B、DBMS包括DBS和DB\n C、DBS包括DB和DBMS D、DB包括DBMS和DBS"],["ans","正确答案：C。\n【针对本题】正确说法是「DBS包括DB和DBMS」。本题选C。把包含关系说反的选项都错。口诀：DBS最大。"],["q","5、数据库管理系统能实现对数据库中数据的查询、插入、修改和删除等操作．这种功能称为_________。\nA、数据操纵功能 B、数据管理功能 \nC、数据定义功能 D、数据控制功能"],["ans","正确答案：A。\n【针对本题】查询、插入、修改、删除，合起来叫「操纵」数据，所以是数据操纵功能（对应 DML）。C 数据定义功能是建表、定义结构（DDL）；D 数据控制功能是授权、完整性、并发、恢复这些管理；B「数据管理功能」不是教材里的专门分类。"],["q","6、关系数据库中，实现表与表之间的联系是通过_________。\nA、实体完整性规则 B、值域\nC、用户自定义完整性 D、参照完整性规则"],["ans","正确答案：D。\n【针对本题】两张表靠外键连起来，外键必须引用另一张表里已有的值，这就是参照完整性规则。A 实体完整性是主键不能为空、不能重复，管的是一张表内部；C 用户自定义完整性是针对具体业务的规定（如成绩 0～100）；B「值域」只是属性取值范围，不是表间联系的机制。"],["q","7、设关系R有K1个元组，关系S有K2个元组，则关系R和S进行笛卡尔积操作后的结果关系中的元组数目是_________。\nA、K1+K2 B、≥K1+K2\nC、K1×K2 D、≤K1×K2"],["ans","正确答案：C。\n【针对本题】笛卡尔积是把 R 的每一行和 S 的每一行都拼成一行，所以行数就是 K1×K2，不多不少。A 是相加；B、D 说的是「大于等于」「小于等于」，都不对。"],["q","8、对关系的完整性约束通常包括_________三种。\nA、实体完整性、属性完整性、关系完整性； \nB、实体完整性、参照完整性、用户定义完整； \nC、实体完整性、属性完整性、用户定义完整；\nD、实体完整性、属性完整性、参照完整性；"],["ans","正确答案：B。\n【针对本题】关系的三类完整性约束：实体完整性（主键）、参照完整性（外键）、用户定义完整性（业务规则）。其他选项里的「属性完整性」「关系完整性」不是这三类的名字。"],["q","9、在SQL中，建立视图用的命令是_________。\nA、CREATE VIEW B、CREATE TABLE\nC、CREATE SCHEMA D、CREATE INDEX"],["ans","正确答案：A。\n【针对本题】建立视图用 CREATE VIEW。CREATE TABLE 建基本表；CREATE SCHEMA 建模式；不是 UPDATE/INSERT。"],["q","10、数据库的完整性是指数据的________和________。\n (1)正确性 (2)合法性 (3)不被非法存取 (4)相容性 (5)不被恶意破坏\nA、(1)和(3) B、(2)和(5)\n C、(1)和(4) D、(2)和(4)"],["ans","正确答案：C。\n【针对本题】完整性指数据的正确性与相容性。不被非法存取属于安全性。本题选C。"],["h3","整卷订正清单"],["p","①选择错题回先修课对应节；②填空对照补2标准词；③简答对照补6条目；④SQL对照模板；⑤范式检查六步是否写全。不会的进错题本。"]]},{"id":"p6","group":"papers","nav":"套卷六","title":"套卷六 · 综合练习卷（资料加练）","kicker":"练习卷","sub":"选择+填空+简答+SQL+范式","items":[["p","练习卷：题目来自选填知识点、数据库资料、PDF合并、简答题与校期末高频点，按选择/填空/简答/SQL/范式编排，可当一套完整练习。"],["tip","建议限时70分钟：选择25+填空15+简答15+SQL/范式15。"],["h3","一、选择题（每题记录对错）"],["q","数据不一致的根本原因是？A数据共享 B数据冗余 C数据独立 D安全性差"],["ans","正确答案：B。\n【针对本题】根本原因是数据冗余：同一事实多处存放，更新遗漏就不一致。"],["q","DBMS的位置通常是？A嵌在应用程序内 B位于用户与操作系统之间 C只在磁盘固件 D只在网络交换机"],["ans","正确答案：B。\n【针对本题】DBMS 位于用户/应用程序与操作系统之间，统一管理数据。"],["q","1NF要求属性？A无传递依赖 B具有原子性 C决定因素含候选码 D无部分依赖"],["ans","正确答案：B。\n【针对本题】1NF 要求属性原子、不可再分。无传递/含码/无部分依赖是更高范式要求。"],["q","2NF在1NF基础上消除？A传递依赖 B非主属性对码的部分依赖 C多值依赖 D连接依赖"],["ans","正确答案：B。\n【针对本题】2NF 在 1NF 上消除非主属性对候选码的部分函数依赖。"],["q","3NF在2NF基础上消除？A部分依赖 B非主属性对码的传递依赖 C主码为空 D文件冗余"],["ans","正确答案：B。\n【针对本题】3NF 是在 2NF 基础上，再消除非主属性对候选码的传递依赖。\nA 部分依赖是 2NF 要消除的；C/D 不是 3NF 定义。"],["q","M:N联系转换为关系模式时？A在任一端加对方键 B只在N端加键 C联系独立成表并含两端键 D不需要转换"],["ans","正确答案：C。\n【针对本题】M:N 必须独立成表，含两端实体键；只在一端加键只能表达 1:N。"],["q","COMMIT的含义？A事务回滚 B提交事务写回物理库 C系统关机 D加排他锁"],["ans","正确答案：B。\n【针对本题】COMMIT=提交事务并写回物理库。回滚是 ROLLBACK。"],["q","读脏数据是指？A读了未提交的修改 B同一事务两次读结果不同 C丢失修改 D发生死锁"],["ans","正确答案：A。\n【针对本题】读脏数据=读了未提交的修改。两次读不同是不可重复读。"],["q","不可重复读是指？A读未提交 B同一事务两次读取同一数据得到不同结果 C幻读行数变化 D级联回滚"],["ans","正确答案：B。\n【针对本题】同一事务两次读同一数据得到不同结果。脏读是读未提交；幻读侧重集合变化。"],["q","视图对应三级模式中的？A内模式 B外模式 C模式 D物理模式"],["ans","正确答案：B。\n【针对本题】视图对应外模式。"],["q","GRANT/REVOKE主要用于？A完整性 B安全性 C并发 D恢复"],["ans","正确答案：B。\n【针对本题】GRANT/REVOKE 维护安全性（权限）。"],["q","五种基本关系运算是？A并差选择投影连接 B并交选择投影笛卡尔积 C并差选择投影笛卡尔积 D并除投影笛卡尔积选择"],["ans","正确答案：C。\n【针对本题】五种基本运算是并、差、笛卡尔积、选择、投影。交、连接、除都能由这五种组合出来，所以不算基本运算。A 多了连接、少了笛卡尔积；B 多了交、少了差；D 多了除、少了差。"],["q","自然连接要求两关系？A有公共元组 B有公共属性 C行数相同 D列数相同"],["ans","正确答案：B。\n【针对本题】自然连接要求两关系有公共属性，按同名属性等值连接并去掉重复列。本题选B「有公共属性」。行数相同、列数相同、公共元组都不是条件。"],["q","BETWEEN 10 AND 20？A不含端点 B含两端 C只含左 D只含右"],["ans","正确答案：B。\n【针对本题】BETWEEN … AND … 是闭区间，包含两端。本题选B。"],["q","UNIQUE约束？A不可空不可重复 B可空但不允许重复非空值 C可任意重复 D等同主键"],["ans","正确答案：B。\n【针对本题】UNIQUE 允许空值，但不允许非空值重复；主键不行空。本题选B。"],["q","逻辑数据独立性靠？A外模式/模式映像 B模式/内模式映像 C索引 D备份"],["ans","正确答案：A。\n【针对本题】逻辑独立性：模式（全局逻辑结构）变了，外模式和应用程序不用改，靠的是外模式/模式映像。B 模式/内模式映像负责物理独立性；C 索引、D 备份和独立性无关。"],["q","物理数据独立性靠？A外/模映像 B模/内映像 C视图 D触发器"],["ans","正确答案：B。\n【针对本题】物理独立性：存储结构（内模式）变了，模式不用改，靠的是模式/内模式映像。A 外/模映像负责逻辑独立性；C 视图对应外模式；D 触发器用于完整性控制。"],["q","事务ACID中C是？A原子性 B一致性 C隔离性 D持续性"],["ans","正确答案：B。\n【针对本题】ACID 中 C 是一致性 Consistency。"],["q","封锁协议中，一级封锁协议可防止？A丢失修改 B读脏 C不可重复读 D全部"],["ans","正确答案：A。\n【针对本题】一级封锁协议：事务修改数据前加 X 锁直到结束，可防止丢失修改。\n它不要求读数据加锁，所以防不了脏读、不可重复读。"],["q","数据库中存储的是？A只存数据 B只存联系 C数据以及数据之间的联系 D只存索引"],["ans","正确答案：C。\n【针对本题】数据库里不仅存数据本身，还存数据之间的联系，比如学生和课程之间的选课关系。A、B 都只说了一半；D 索引只是辅助结构。"],["h3","二、填空题"],["q","数据模型三要素：____、____、____。"],["ans","【答案】数据结构；数据操作；完整性约束\n【针对本题】数据模型三要素：数据结构、数据操作、完整性约束。按教材原词默写。"],["q","修改表结构用____，修改表数据用____。"],["ans","【答案】ALTER；UPDATE\n【针对本题】改表结构（加列、改类型）用 ALTER；改表中已有行的数据用 UPDATE。不要写反。"],["q","层次模型数据结构是____，网状是____，关系是____。"],["ans","【答案】有向树；有向图；二维表\n【针对本题】关系模型→二维表；网状→有向图；层次→有向树。别写反。"],["q","WITH ____ OPTION 用在视图上，防止写入不满足条件的行。"],["ans","【答案】CHECK\n【针对本题】填 CHECK，即 WITH CHECK OPTION。"],["q","事务ACID：A____，C____，I____，D____。"],["ans","【答案】原子性；一致性；隔离性；持续性\n【针对本题】A=Atomicity 原子性，C=Consistency 一致性，I=Isolation 隔离性，D=Durability 持续性（也叫持久性）。"],["q","关系代数五种基本运算：____、____、____、____、____。"],["ans","【答案】并；差；笛卡尔积；选择；投影\n【针对本题】记住「并、差、笛卡尔积」是集合运算，「选择、投影」是专门的关系运算。交、连接、除不是基本运算，别写进去。"],["q","候选码的闭包等于____。"],["ans","【答案】全属性集U\n【针对本题】候选码能唯一确定一整行，所以从候选码出发，沿着函数依赖能推出所有属性，闭包就是全部属性 U。这也是判断一个属性组是不是候选码的常用办法。"],["q","若关系模式存在非主属性对码的部分依赖，则最高只达____。"],["ans","【答案】1NF\n【针对本题】2NF 的要求就是消除非主属性对码的部分依赖。既然还有部分依赖，就达不到 2NF，最高只到 1NF。"],["h3","三、简答要点"],["q","简述三级模式结构及好处。"],["ans","【答案】\n外模式、模式、内模式。好处：数据独立性（逻辑/物理）、方便用户、利于保密与管理。\n【针对本题】先点名外模式、模式、内模式；再写好处：逻辑/物理数据独立、简化用户视图、利于安全与管理。"],["q","什么是数据库安全性？常见措施？"],["ans","【答案】\n防不合法使用造成的泄露、更改或破坏。措施：身份鉴定、存取控制、视图、审计、加密。\n【针对本题】先给安全性定义；再列措施：身份鉴定、存取控制、视图、审计、加密。每点一句。"],["q","E-R转关系的三条原则。"],["ans","【答案】1:1任意端加对方键；1:N在N端加1端键；M:N联系独立成表（含两端键+联系属性）。\n【针对本题】先把每个实体变成一张表。再看联系：1:1 时在任意一端加对方的主键；1:N 时把「1」端的主键加到「N」端；M:N 时联系单独成表，主键是两端主键的组合，联系自己的属性也放进去。"],["q","说明2NF与3NF的差别。"],["ans","【答案】2NF消除非主属性对码的部分依赖；3NF进一步消除非主属性对码的传递依赖。\n【针对本题】2NF 解决「只靠码的一部分就能决定」的问题；3NF 解决「通过别的非主属性间接决定」的问题。3NF 是在满足 2NF 的基础上再往上走一步。"],["h3","四、SQL与关系代数小练"],["p","本大题使用学生-课程库，三张表结构如下（做题先看清列名）：\nStudent（Sno 学号主键，Sname 姓名，Ssex 性别，Sage 年龄，Sdept 院系）\nCourse（Cno 课程号主键，Cname 课程名，Teacher 授课教师）\nSC（Sno，Cno，Grade 成绩；主键 Sno+Cno；Sno、Cno 分别为外键）"],["q","用SQL：查女同学中年龄>20的姓名与院系。"],["ans","【答案】SELECT Sname,Sdept FROM Student WHERE Ssex='女' AND Sage>20;\n【针对本题】要的列写在 SELECT 后；两个条件「女」和「年龄>20」要同时满足，用 AND 连接；文字值加引号，数字不加。"],["q","用关系代数：检索选修了C2的学生学号。"],["ans","【答案】π_Sno(σ_Cno='C2'(SC))\n【针对本题】先用选择 σ 在 SC 里挑出课程号为 C2 的行，再用投影 π 只留下学号这一列。顺序是先选后投影，别写反。"],["q","写CREATE VIEW：每名学生选课门数（成绩非空）。"],["ans","【答案】\nCREATE VIEW S_cnt(Sno, cnt) AS\nSELECT Sno, COUNT(Cno) FROM SC\nWHERE grade IS NOT NULL\nGROUP BY Sno;\n【针对本题】本题只要「选课门数」，写 COUNT 即可，不要多写 AVG(成绩)。成绩非空用 IS NOT NULL；按学号分组。"],["h3","五、范式小测"],["q","R(商店编号,商品编号,数量,部门编号,负责人)。规定：每店每商品只在一个部门销售；每店每部门一个负责人；每店每商品一个库存数量。求：基本FD、候选码、能否达3NF。"],["ans","【答案】\nFD：(商店编号,商品编号)→部门编号；(商店编号,部门编号)→负责人；(商店编号,商品编号)→数量。\n候选码：(商店编号,商品编号)。\n存在传递：(商店编号,商品编号)→部门编号→负责人，非3NF。分解例：R1(商店编号,商品编号,数量,部门编号)；R2(商店编号,部门编号,负责人)。\n【针对本题】对可能的属性组求闭包，能推出全部属性的极小集即候选码。"],["h3","整卷订正"],["p","错题回先修课：选择→第1—4课；填空→补2；简答→补6；SQL→模板；范式→补4/大题步骤。"]]},{"id":"p7","group":"papers","nav":"套卷七","title":"套卷七 · 简答题专练","kicker":"简答题库","sub":"数据库简答题.pdf","items":[["p","简答专练，来源数据库简答题.pdf。按采分点写。"],["tip","先闭卷写要点再对照。"],["h3","简答题"],["q","1、简述数据库系统的主要特点。"],["ans","【答案】\n（1）数据结构化：整体数据结构化，这是与文件系统的本质区别。\n（2）共享性高、冗余度低、易扩充：数据面向整个系统而不只面向某个应用。\n（3）数据独立性高：包括物理独立性和逻辑独立性。\n（4）由 DBMS 统一管理和控制：支持并发共享，并提供安全、完整、恢复等控制。\n【针对本题】四点都要出现：结构化、共享冗余、独立性、DBMS统一管理。"],["q","2、（1）解释候选码和主码以及它们之间的关系。（2）什么是关系完备性？关系演算完备吗？"],["ans","【答案】\n（1）能唯一标识元组的属性组叫候选码；若有多个候选码，选其中一个作主码。主码是候选码之一。\n（2）关系完备性：查询语言能表达关系代数能表达的所有查询。关系演算具有完备的表达能力。\n【针对本题】先分清候选码/主码，再单独回答完备性，不要写成「求闭包步骤」。"],["q","3、（1）解释相关子查询和不相关子查询。（2）ANY/ALL 与聚集函数或 IN 的常见等价关系。"],["ans","【答案】\n（1）不相关子查询：条件不依赖父查询，可先独立执行；相关子查询：条件依赖父查询，需按外层逐行求值。\n（2）常见对应：=ANY 相当于 IN；<ANY 相当于 <MAX；>ANY 相当于 >MIN；<ALL 相当于 <MIN；>ALL 相当于 >MAX；<>ALL 相当于 NOT IN 等。\n【针对本题】两问都要答；相关/不相关看「是否依赖父查询」。"],["q","4、什么是数据库的审计功能，为什么要提供审计功能？"],["ans","【答案】\n审计功能：DBMS 在用户操作数据库的同时，把操作自动记入审计日志。\n原因：安全措施不可能完美，事后可根据日志分析、重现事件，找出非法存取的人、时间和内容。\n【针对本题】先定义「记日志」，再说「事后追查」用途。"],["q","5、DBMS 的完整性控制机制应具有哪三个方面的功能？"],["ans","【答案】\n①定义功能：提供定义完整性约束的机制；\n②检查功能：检查用户操作是否违背约束；\n③违约处理：若违背，采取动作保证完整性。\n【针对本题】三方面名称都要写到，不要扩写成数据字典。"],["q","6、进行数据库系统需求分析时，数据字典的内容和作用是什么？"],["ans","【答案】\n内容通常包括：数据项、数据结构、数据流、数据存储、处理过程。\n作用：是关于数据的描述，在需求分析阶段建立，是概念设计的基础，并在设计过程中不断充实完善。\n【针对本题】五类内容 + 「需求分析基础」作用。"],["q","7、SQL 的集合处理方式与宿主语言单记录处理方式之间如何协调？"],["ans","【答案】\nSQL 一次处理记录集合，宿主语言一次处理一条记录，因此用游标（CURSOR）把集合结果转换成逐条处理。\n【针对本题】关键词：集合 vs 单记录 → 游标。"],["q","8、介绍 PL/SQL 和存储过程的基本概念。"],["ans","【答案】\nPL/SQL：Oracle 等系统对 SQL 的过程化扩展，可在 SQL 中写变量、分支、循环、异常处理。\n存储过程：事先编译并存放在数据库中的过程化代码（常由 PL/SQL/T-SQL 编写），应用通过名字调用，减少网络往返、便于集中维护。\n【针对本题】原简答题库此题正文为空；本条按教材常见定义整理（可对照王珊《数据库系统概论》数据库编程章节）。"],["q","9、试述查询优化在关系数据库系统中的重要性和可能性。"],["ans","【答案】\n重要性：查询优化是 RDBMS 的关键技术，也是关系系统的优点——用户只需说「干什么」，不必指出「怎么干」；系统还能比一般程序员考虑更多执行计划。\n可能性：优化器可利用数据字典统计信息；物理情况变化可自动重优化；能比较很多计划；内置复杂优化技术。\n【针对本题】分「重要性」「可能性」两块写，不要只写优化步骤。"],["q","10、试述关系数据库管理系统查询优化的一般步骤。"],["ans","【答案】\n①转换成内部表示（常用语法树）；\n②把语法树变成标准/优化形式；\n③选择低层存取路径；\n④生成查询计划，选代价最小的执行。\n【针对本题】按四步顺序写，这才是「步骤」题。"],["q","11、试述关系数据库管理系统查询优化的一般准则。"],["ans","【答案】\n常见准则：①选择运算尽量先做；②投影与选择可一起做；③投影同前后的双目运算结合；④某些选择与前面的笛卡尔积结合成连接；⑤找出公共子表达式；⑥选取合适的连接算法。\n【针对本题】写的是「准则/策略」条目，不要只答优化四步流程。"],["q","12、为什么事务非正常结束时会影响数据库数据的正确性,请举例说明之。"],["ans","【答案】\n事务执行的结果必须是使数据库从一个一致性状态变到另一个一致性状态。如果数据库\n系统运行中发生故障,有些事务尚未完成就被迫中断,这些未完成事务对数据库所做的修改有\n一部分已写入物理数据库,这时数据库就可能处于不正确的状态,或者说是不一致的状态。\n 例如某工厂的库存管理系统中,要把数量为 Q 的某种零件从仓库 1 移到仓库 2 存放,则可\n以定义一个事务 T,T 包括两个操作:Q1=Q1-Q,Q2=Q2+Q。如果 T 非正常终止时只做了第一\n个操作,则数据库就处于不一致性状态,库存量无缘无故少了 Q。\n【针对本题】事务须保持一致性；中途故障部分写入会导致不一致，需要恢复。"],["q","13、事务中的提交和回滚是什么意思?"],["ans","【答案】\n事务中的提交(COMMIT)是提交事务的所有操作。具体说就是将事务中所有对数据库的\n更新写回到磁盘上的物理数据库中去，事务正常结束。事务中的回滚(ROLLBACK)是数据库\n滚回到事务开始时的状态。具体地说就是，在事务运行的过程中发生了某种故障，事务不能\n继续执行，系统将事务中对数据库的所有已完成的更新操作全部撤消，使数据库回滚到事务\n开始时的状态。\n【针对本题】COMMIT=提交写回物理库；ROLLBACK=撤销，回到事务开始前。各用一句话定义。"]]},{"id":"hands","group":"appendix","nav":"大题步骤","title":"第二轮再看 · 大题步骤版","kicker":"手写得分","sub":"范式/关系代数/E-R/事务","items":[["p","大题靠手写采分点。下面每类给「完整题干→逐步得分→易丢分」三块，考前两天每天各抄一遍。"],["h3","A. 范式判定（完整例·六步）"],["p","题：设 U=ABCDE，函数依赖集 F={A→C, BC→D, CD→A, AB→E}。求候选码，并判断最高范式；若非BCNF请说明原因。"],["code","①由F求闭包找码：\n (AB)+ = ABCDE → AB是候选码\n (BC)+ = BCDAE → BC是候选码\n 其它单属性闭包≠U。码={AB,BC}\n②1NF：属性原子 → 是1NF\n③非主属性={D,E}（A,B,C在某码中）\n④部分依赖？E由AB完全依赖；D由BC完全依赖；看非主对每一码：无「非主只依赖码的真子集」→ 满足2NF\n⑤传递依赖？非主是否经非码传递：A→C但C主属性；无非主对码的传递 → 满足3NF\n⑥BCNF：每个决定因素是否含码？A→C 中 A 不是码 → 非BCNF\n结论：最高3NF（非BCNF）"],["ans","【答案】候选码AB、BC；最高3NF；因A→C左部非码故非BCNF。\n【得分步骤·本题】六步都要写出来，只写结论「3NF」无过程会扣大半。易丢分：漏写第二个码BC；把A→C误判成传递依赖。"],["h3","B. 范式分解（商业集团题）"],["p","R(商店编号,商品编号,数量,部门编号,负责人)。规定：每店每商品只在一个部门销售；每店每部门一个负责人；每店每商品一个库存数量。"],["code","FD：\n (商店编号,商品编号)→部门编号\n (商店编号,部门编号)→负责人\n (商店编号,商品编号)→数量\n候选码：(商店编号,商品编号)\n传递：(商店编号,商品编号)→部门编号→负责人 ⇒ 非3NF\n分解：\n R1(商店编号,商品编号,数量,部门编号)\n R2(商店编号,部门编号,负责人)\n检验：R1、R2均达3NF，且为无损连接分解"],["ans","【答案】如上FD/码/分解。\n【得分步骤·本题】FD三条写全(3分)；码(3分)；指出传递并分解(4分)。易丢分：漏「数量」那条FD；分解后忘记保留公共属性「商店编号+部门编号」。"],["h3","C. 关系代数（完整例）"],["p","Student(学号,姓名,年龄,院系) SC(学号,课程号,成绩) Course(课程号,课程名,授课教师)\n①检索选修C5的学生学号、年龄、院系；②检索选修教师「李华」所授课程的学生姓名与学号。"],["code","① π_学号,年龄,院系 ( Student ⨝ σ_课程号='C5'(SC) )\n 或 π_学号,年龄,院系 ( σ_课程号='C5'(SC ⨝ Student) )\n② π_姓名,学号 ( Student ⨝ SC ⨝ σ_授课教师='李华'(Course) )"],["ans","【答案】见上。\n【得分步骤·本题】①先σ再连接再π；②三表连接别漏Course。易丢分：投影属性写成英文列名与题干中文不一致；连接条件省略。"],["h3","D. SQL综合（建表+增删改查+视图）"],["p","按约束表创建Student；插入S10选C4；删除成绩<55的学生；高等数学成绩*1.08；女同学年龄组人数>3排序；建视图选课门数与平均分。"],["code","CREATE TABLE Student(\n Sno CHAR(8) PRIMARY KEY,\n Sname CHAR(12) NOT NULL UNIQUE,\n Ssex CHAR(2) CHECK(Ssex IN('男','女')) DEFAULT '男',\n Sage INT CHECK(Sage>=15 AND Sage<=36) DEFAULT 22,\n Sdept CHAR(20) DEFAULT '计算机系'\n);\nINSERT INTO SC(Sno,Cno) VALUES('S10','C4');\nDELETE FROM Student WHERE Sno IN(SELECT Sno FROM SC WHERE Grade<55);\nUPDATE SC SET Grade=Grade*1.08 WHERE Cno IN(SELECT Cno FROM Course WHERE Cname='高等数学');\nSELECT Sage,COUNT(Sno) FROM Student WHERE Ssex='女' GROUP BY Sage HAVING COUNT(Sno)>3 ORDER BY 2 DESC,Sage ASC;\nCREATE VIEW S_age(Sno,Cno_num,Avg_grade) AS\n SELECT Sno,COUNT(Cno),AVG(Grade) FROM SC WHERE Grade IS NOT NULL GROUP BY Sno;"],["ans","【答案】见模板。\n【得分步骤·本题】建表约束逐条对；DELETE审题是Student还是SC；UPDATE系数与课名；GROUP/HAVING/ORDER三件套；视图IS NOT NULL。"],["h3","E. E-R设计与转换"],["p","教务：院系/教师/学生/课程。一系多学生、一系多教师；学生—课程M:N；教师—课程M:N。"],["code","实体：院系、教师、学生、课程\n联系：属于(院系1:N学生)、任职(院系1:N教师)、选修(学生M:N课程)、讲授(教师M:N课程)\n转表：\n 院系(系名PK,系主任,办公地点,电话)\n 教师(教师编号PK,姓名,...,系名FK)\n 学生(学号PK,姓名,...,系名FK)\n 课程(课程号PK,课程名,开课学期,类别)\n 选修(学号,课程号,成绩) PK(学号,课程号)\n 讲授(教师编号,课程号) PK(教师编号,课程号)"],["ans","【答案】见上。\n【得分步骤·本题】图上1:N/M:N标清；转换时M:N必须独立成表并下划线主键。"],["h3","F. 事务与恢复"],["p","问：为何事务非正常结束会影响正确性？COMMIT与ROLLBACK？"],["code","一致性：事务必须使库从一个一致状态到另一个一致状态。\n若中途故障，部分修改已写磁盘→破坏一致性，需用日志UNDO。\nCOMMIT：提交，写回物理库，正常结束。\nROLLBACK：回滚到事务开始前。"],["ans","【答案】见上。\n【得分步骤·本题】先定义一致性再举例；COMMIT/ROLLBACK各一句。"],["tip","手写时不要只抄结论，把①②③写在草稿纸上——改卷按点给分。"]]},{"id":"code","group":"appendix","nav":"SQL模板","title":"第二轮再看 · SQL必背模板（含例子）","kicker":"默写","sub":"六套模板+例题","items":[["h3","1.建表"],["code","CREATE TABLE SC(\n Sno CHAR(8), Cno CHAR(4),\n Grade SMALLINT CHECK(Grade BETWEEN 0 AND 100),\n PRIMARY KEY(Sno,Cno),\n FOREIGN KEY(Sno) REFERENCES Student(Sno),\n FOREIGN KEY(Cno) REFERENCES Course(Cno)\n);"],["p","例：成绩超出0—100应被CHECK拒绝。"],["h3","2.多表查询"],["code","SELECT S.Sname,C.Cname,SC.Grade\nFROM Student S,SC,Course C\nWHERE S.Sno=SC.Sno AND SC.Cno=C.Cno AND S.Sdept='CS';"],["h3","3.分组"],["code","SELECT Sdept,COUNT(*),AVG(Sage) FROM Student\nGROUP BY Sdept HAVING COUNT(*)>=10 ORDER BY 2 DESC;"],["h3","4.更新删除"],["code","UPDATE SC SET Grade=Grade*1.05\nWHERE Cno IN(SELECT Cno FROM Course WHERE Cname='大学英语');\nDELETE FROM SC WHERE Grade<60;"],["h3","5.视图"],["code","CREATE VIEW V_Avg(Sno,avgG) AS\nSELECT Sno,AVG(Grade) FROM SC WHERE Grade IS NOT NULL GROUP BY Sno;"],["h3","6.授权"],["code","GRANT SELECT,UPDATE ON Student TO U1 WITH GRANT OPTION;\nREVOKE UPDATE ON Student FROM U1;"],["q","男同学年龄组>4人排序模板？"],["ans","WHERE Ssex='男' GROUP BY Sage HAVING COUNT(*)>4 ORDER BY 2 DESC,Sage ASC;"],["q","LIKE中_与%？"],["ans","_单字符，%任意串。"],["h3","补充例A · 多表连接查询"],["p","题：查选修了「数据库原理」且成绩≥80的学生姓名、成绩。"],["code","SELECT S.Sname, SC.Grade\nFROM Student S, SC, Course C\nWHERE S.Sno=SC.Sno AND SC.Cno=C.Cno\n AND C.Cname='数据库原理' AND SC.Grade>=80;"],["ans","【答案】见上。\n【得分步骤·本题】两处等值连接+课名+成绩阈值；别名S可省但列要表前缀防歧义。"],["h3","补充例B · 相关子查询"],["p","题：查平均成绩高于全体平均的学生学号。"],["code","SELECT Sno FROM SC\nGROUP BY Sno\nHAVING AVG(Grade) > (SELECT AVG(Grade) FROM SC);"],["ans","【答案】见上。\n【得分步骤·本题】外层GROUP BY学生；子查询算全体平均；HAVING比较。"],["h3","补充例C · 外键与级联"],["code","CREATE TABLE SC(\n Sno CHAR(8),\n Cno CHAR(8),\n Grade SMALLINT CHECK(Grade BETWEEN 0 AND 100),\n PRIMARY KEY(Sno,Cno),\n FOREIGN KEY(Sno) REFERENCES Student(Sno)\n ON UPDATE CASCADE ON DELETE CASCADE,\n FOREIGN KEY(Cno) REFERENCES Course(Cno)\n ON UPDATE CASCADE ON DELETE NO ACTION\n);"],["p","采分：联合主键、两个外键、UPDATE/DELETE动作按题干。"],["h3","补充例D · EXISTS"],["code","SELECT Sname FROM Student S\nWHERE EXISTS(\n SELECT * FROM SC WHERE SC.Sno=S.Sno AND Grade<60\n);"],["p","语义：存在不及格选课记录的学生。NOT EXISTS 则相反。"],["h3","补充例E · 集合运算"],["code","SELECT Sno FROM SC WHERE Cno='C1'\nINTERSECT\nSELECT Sno FROM SC WHERE Cno='C2';\n-- 选修C1且选修C2；也可用自连接或IN嵌套"]]},{"id":"code2","group":"appendix","nav":"限时模拟","title":"第二轮再看 · 限时模拟说明","kicker":"考场节奏","sub":"与套卷四联动","items":[["p","打开套卷四→点开始→右上角120:00。建议：客观40分钟、简答20、SQL40、范式20。"],["btn","开始倒计时","mock-start",120],["bullets",["到点停笔","再展开答案","错题进错题本","下午只订正"]],["q","模拟后第一件事？"],["ans","对答案并标记还不熟，回补漏对应节。"]]},{"id":"teacher","group":"exam","nav":"考前重点","title":"考前重点 · 真题频率清单","kicker":"必考","sub":"选择到综合","items":[["p","按近三年真题出现频率整理。客观题求稳，大题求采分点写全。"],["h3","客观题必打卡（每年几乎都有）"],["bullets",["DBS=DB+DBMS（+应用/DBA/硬件）；口诀「DBS最大」","逻辑独立：外模式/模式映像；物理独立：模式/内模式映像","五种基本运算：并、差、笛卡尔积、选择、投影（无交/连接/除）","自然连接：要有公共属性；结果去重复列","信息世界中间层次=概念模型（E-R）；注意个别卷红字可能印错","E-R三要素：实体、属性、联系","BETWEEN含端点；UNIQUE可空不重复；视图来自基本表或视图","GRANT/REVOKE→安全性；完整性=正确性+相容性","游标协调SQL集合处理与主语言单记录处理","1NF原子；2NF消部分依赖；3NF消传递；BCNF决定因素含码"]],["h3","填空高频标准词"],["bullets",["数据模型三要素：数据结构、数据操作、完整性约束","改结构ALTER / 改数据UPDATE","层次有向树 / 网状有向图 / 关系二维表","WITH CHECK OPTION","ACID：原子性、一致性、隔离性、持续性","候选码闭包=U；主码是候选码之一"]],["h3","大题必考方向"],["bullets",["关系代数：σ→⨝→π，中文属性名对齐题干","SQL：CREATE约束写全；LIKE+ESCAPE；INSERT/DELETE/UPDATE；GROUP/HAVING/ORDER；VIEW","范式：FD→码→1/2/3/BCNF→分解","E-R：局部图画清基数；转表1:1/1:N/M:N三条","简答：三级模式、安全性措施、完整性三功能、事务COMMIT/ROLLBACK、查询优化步骤"]],["h3","易错对照（本站已订正）"],["bullets",["有部分依赖却写「属于2NF」→应以部分依赖为准，最高1NF","DELETE题：审清删Student还是SC","信息世界中间层次：教材B概念模型；某卷红字C","图片选项（关系代数/函数依赖）已按扫描件页面补全"]],["q","默写：五种基本运算与ACID。"],["ans","并、差、笛卡尔积、选择、投影。\n原子性、一致性、隔离性、持续性。"],["q","默写：逻辑/物理独立性各靠什么映像？"],["ans","逻辑：外模式/模式映像。物理：模式/内模式映像。"],["h3","按题型的临场策略"],["p","选择题：先易后难，标记吃不准的回头；涉及运算在草稿纸写一遇再选。填空：只写教材原词，写完检查有无错别字。简答：先写定义句再列条目，条目用①②③。SQL：先写框架再填条件。范式：六步标题先列再填。"],["p","时间分配建议（120分钟）：选择20题约25分钟；填空20分钟；简答20分钟；SQL35分钟；综合/范式20分钟；机动10分钟。"],["h3","高频错题自检表"],["bullets",["是否把交/连接/除当成基本运算？","自然连接是否误选「行/元组」？","逻辑/物理独立性映像是否写反？","DELETE对象是Student还是SC？","GROUP BY与HAVING是否颠倒？","有部分依赖却写成2NF？","M:N是否忘记独立成表？"]]]},{"id":"must","group":"exam","nav":"考前必背","title":"考前必背清单（完整）","kicker":"考前夜","sub":"口诀+默写+模板","items":[["h3","口诀（考前夜大声念）"],["bullets",["DBS最大，装DB和DBMS","外模逻辑独立，模内物理独立","并差积选投——基本五","实体完整性看主码，参照完整性看外码，用户定义看CHECK","一原子、二完全、三不传；BC决定因素都含码","1:1任意端，1:N在N端，M:N独立成表","GRANT安全，完整性=正确+相容","COMMIT提交，ROLLBACK回滚"]],["h3","必须会默写的SQL骨架"],["code","-- 建表\nCREATE TABLE T(\n id CHAR(8) PRIMARY KEY,\n name CHAR(12) NOT NULL UNIQUE,\n sex CHAR(2) CHECK(sex IN('男','女')) DEFAULT '男',\n age INT CHECK(age BETWEEN 15 AND 36) DEFAULT 22\n);\n-- 嵌套改成绩\nUPDATE SC SET Grade=Grade*1.08\nWHERE Cno IN (SELECT Cno FROM Course WHERE Cname='高等数学');\n-- 分组排序\nSELECT Sage,COUNT(*) FROM Student WHERE Ssex='女'\nGROUP BY Sage HAVING COUNT(*)>3\nORDER BY 2 DESC, Sage ASC;\n-- 视图\nCREATE VIEW V(Sno,cnt,avg_g) AS\nSELECT Sno,COUNT(Cno),AVG(Grade) FROM SC\nWHERE Grade IS NOT NULL GROUP BY Sno;"],["h3","必须会默写的关系代数"],["code","π_学号,年龄,院系(Student ⨝ σ_课程号='C5'(SC))\nπ_姓名,学号(Student ⨝ SC ⨝ σ_授课教师='李华'(Course))\nR∩S = R−(R−S)"],["h3","必须会默写的范式六步标题"],["bullets",["①求候选码","②是否1NF","③列出非主属性","④有无部分依赖→2NF","⑤有无传递依赖→3NF","⑥决定因素是否含码→BCNF","⑦需要则无损分解"]],["h3","简答骨架（直接套）"],["code","三级模式：外模式/模式/内模式。好处：①逻辑与物理数据独立；②简化用户视图；③利于安全。\n\n安全性：防不合法使用导致泄露、更改、破坏。措施：身份鉴定、存取控制、视图、审计、加密。\n\n完整性三功能：定义约束、检查违约、违约处理。\n\n查询优化大致步骤：内部表示(语法树)→标准化→选择存取路径→选代价最小计划。"],["h3","考前夜清单"],["pn","①口诀念两遍 ②SQL骨架默写一遍 ③范式六步手写一题 ④错题本只看错题 ⑤不新开难题"],["q","不看答案默写WITH ____ OPTION与完整性定义。"],["ans","WITH CHECK OPTION。完整性：数据的正确性与相容性。"],["h3","必背定义（完整句）"],["code","数据模型：对现实世界数据特征的抽象，三要素为数据结构、数据操作、完整性约束。\n概念模型：信息世界的模型，是现实世界到机器世界的中间层次，常用E-R图表示。\n数据库安全性：保护数据库以防止不合法使用所造成的数据泄露、更改或破坏。\n数据库完整性：数据的正确性与相容性。\n候选码：能唯一标识元组的属性组；若有多个，选一个作主码。\n事务：用户定义的一个数据库操作序列，是不可分割的工作单位。"],["h3","必背转换与依赖"],["code","E-R→关系：\n 1:1 任意端加对方键\n 1:N 在N端加1端键\n M:N 联系独立成表（两端键+联系属性）\n\n依赖口诀：\n 部分依赖破2NF；传递依赖破3NF；决定因素不含码破BCNF。"],["pn","考前一小时只过本页+错题本，不再刷新卷。"],["p","加背：把「概念模型定义句」「自然连接定义句」「视图定义句」「候选码定义句」四句抄在便签贴显示器下角，考前十分钟再看一眼。"],["code","概念模型：信息世界的模型，现实世界到机器世界的中间层次。\n自然连接：在等值连接基础上去掉重复属性列，要求关系含公共属性。\n视图：从一个或几个基本表（或视图）导出的表，数据库中只存定义不存数据。\n候选码：能唯一标识元组的极小属性组。"]]},{"id":"fix","group":"exam","nav":"订正对照","title":"订正汇总 · 资料问题与27份对照","kicker":"铁律","sub":"发现的问题+完整文件名","items":[["h3","本站发现并订正的问题"],["p","下面是通读原卷与站内对照后确认的问题（做题时以本站订正为准）："],["note","套卷一填空「删除基本表/元组」：原卷印 ALTER UPDATE，应为 DROP TABLE / DELETE。"],["note","套卷一选择「信息世界中间层次」：原卷红字 C，教材概念模型应为 B；本站记 B。"],["note","套卷五选择「系统数据库」：原卷印 D(msdb)；系统库是 master/model/msdb/tempdb，pubs 非系统库，应为 C。"],["note","套卷二/五 LIKE「李…华/涛」：原卷模式含多余空格与多余 _，应为 LIKE '李%[华涛]_'。"],["note","套卷二删院系列：原卷 ALTER TABLE student，本题表名是 S，应为 ALTER TABLE S DROP COLUMN Sdept。"],["note","套卷五视图：题干 S_AVG，原卷写成 S_age，已改。"],["note","套卷五建表：原卷 CHECK(Tsex)/CHECK(Tage)、DEFAULT 双引号，已改为 Ssex/Sage 与单对引号。"],["note","套卷五分组排序：原卷漏 ORDER BY；题意人数升序、年龄降序 → ORDER BY 2 ASC, Sage DESC。"],["note","套卷二借阅综合：原卷候选键与「可再借」矛盾，且「有部分依赖又写 2NF」自相矛盾；本站按 1NF 订正。"],["note","套卷五插入王梅：原卷引号错误；默认院系按建表是电子系（详单若写计算机系以建表为准）。"],["h3","27份资料对照（完整文件名）"],["table",{"headers":["#","完整文件名","用在哪一课/哪一节"],"rows":[["1","23年6月_数据库原理期末上机（选择判断编程简答）.pdf","套卷一答案核对与图片选项补全：实为2022—2023第二学期期末扫描件，带红色「正确答案」与得分点；选择题红字答案与docx一致，公式选项以本PDF页面为准"],["2","数据库原理压缩包/数据库原理（计）期末考试.docx","套卷一/二/五（内含三套完整试卷）"],["3","数据库原理压缩包/选填题知识点.pdf","第1—3课；补2；套卷三部分小题（OCR整理）"],["4","数据库原理压缩包/范式级别判断.pdf","第7课；补4；大题步骤版"],["5","数据库原理压缩包/数据库简答题.pdf","补6；套卷七；考前必背"],["6","数据库原理压缩包/SQL语言.pdf","第5—6课；SQL模板；补5"],["7","数据库原理压缩包/大题解题方法.pdf","补3/补4/补7；大题步骤版例题"],["8","数据库原理压缩包/PDF合并.pdf","套卷六补充练习"],["9","数据库原理压缩包/数据库资料.pdf","补2判断；套卷六"],["10","数据库原理压缩包/ppt/第1章 数据库概论.ppt","第1课、第2课"],["11","数据库原理压缩包/ppt/第2章关系数据库.ppt","第3课、第4课"],["12","数据库原理压缩包/ppt/第3章 关系数据库SQL.ppt","第5课、第6课、SQL模板"],["13","数据库原理压缩包/ppt/第4章 数据库安全性.ppt","第10课；补6"],["14","数据库原理压缩包/ppt/第5章 数据库完整性.ppt","第10课；补2"],["15","数据库原理压缩包/ppt/第6章 关系数据理论.ppt","第7课；补4"],["16","数据库原理压缩包/ppt/第7章 数据库设计.ppt","第8课；补7"],["17","数据库原理压缩包/ppt/第8章 数据库编程.ppt","SQL模板；补5"],["18","数据库原理压缩包/ppt/第9章关系查询处理和查询优化.ppt","补6；考前重点"],["19","数据库原理压缩包/ppt/第10章 数据库恢复技术.ppt","第9课"],["20","数据库原理压缩包/ppt/第11章并发控制.ppt","第9课；补2"],["21","数据库原理压缩包/ppt/表的例子.doc","第3课关系例子；SQL练习表结构"],["22","大压缩包_数据库/数据库复习资料.docx","先修课骨架与例题"],["23","大压缩包_数据库/数据库复习资料.html","同上（网页版）"],["24","大压缩包_数据库/数据库复习资料.pdf","同上（PDF版）"],["25","大压缩包_数据库/数据库复习资料与期末预测.md","套卷三整理来源；高频速查"],["26","大压缩包_数据库/数据库期末复习资料.docx","考前必背；补漏"],["27","大压缩包_数据库/数据库期末复习资料_processed.docx","订正汇总"]],"widths":[0.6,5.2,4.2]}],["q","上机PDF与套卷一关系？"],["ans","同卷；PDF为水印扫描件，做题用套卷一（docx）。"],["p","做真题时建议：先按本站订正后的答案练习，再打开原卷红字对照「哪里印错了」，避免把错的印成习惯。"],["p","本轮通读还核对了：简答题拆分（补回数据字典、PL/SQL、优化准则等）、套卷二借阅综合、套卷五并发时间表与系统库判断。"]]}]};
+const SECTIONS = DATA.sections;
+const SEC_BY_ID = {};
+SECTIONS.forEach(s => SEC_BY_ID[s.id] = s);
+
+/* ---------- 本地存储（容错：沙箱里 localStorage 不可用时退回内存） ---------- */
+const mem = {};
+const K = { prog: 'dbSite.progress.v1', quiz: 'dbSite.quiz.v1', last: 'dbSite.last.v1' };
+function lsGet(k){
+  try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; }
+  catch(e){ return mem[k] ?? null; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch(e){ mem[k] = v; }
+}
+function lsLoad(k, d){ try { const v = JSON.parse(lsGet(k)); return v || d; } catch(e){ return d; } }
+
+let progress = lsLoad(K.prog, {});     // sid -> true
+let quizState = lsLoad(K.quiz, {});    // qid -> 'ok' | 'no'
+let lastId = lsGet(K.last) || '';
+
+/* ---------- 文本工具 ---------- */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function md(s){
+  return esc(s)
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hl">$1</span>');
+}
+
+/* ---------- 讲义 DSL -> HTML ---------- */
+function renderTable(spec){
+  const ws = spec.widths || [];
+  const tot = ws.reduce((a,b)=>a+b,0) || 1;
+  const cg = ws.length ? '<colgroup>' + ws.map(w=>`<col style="width:${(w/tot*100).toFixed(1)}%">`).join('') + '</colgroup>' : '';
+  const ncol = spec.headers ? spec.headers.length : ((spec.rows && spec.rows[0]) ? spec.rows[0].length : 0);
+  const hd = spec.headers ? '<thead><tr>' + spec.headers.map(h=>`<th>${md(h)}</th>`).join('') + '</tr></thead>' : '';
+  const rows = (spec.rows || []).map(r => '<tr>' + r.map(c=>`<td>${md(c)}</td>`).join('') + '</tr>').join('');
+  return `<div class="tablewrap"><table class="${ncol>=5?'wide':''}">${cg}${hd}<tbody>${rows}</tbody></table></div>`;
+}
+function ansBox(text){
+  const html = md(String(text)).split(String.fromCharCode(10)).join('<br>');
+  return '<div class="answrap"><button type="button" class="btn-reveal" data-act="reveal" aria-expanded="false">显示答案</button>' +
+         '<div class="ansbody" hidden><span class="tag">答案</span>' + html + '</div></div>';
+}
+
+function renderItem(it, i){
+  const k = it[0], v = it[1];
+  switch(k){
+    case 'h3': return `<h3 id="h-${i}">${md(v)}</h3>`;
+    case 'p': return `<p>${md(v)}</p>`;
+    case 'pn': return `<p class="pn">${md(v)}</p>`;
+    case 'q': return `<p class="q">${md(v)}</p>`;
+    case 'ans': return ansBox(v);
+    case 'note': return `<div class="note"><span class="tag">订正</span>${md(v)}</div>`;
+    case 'tip': return `<div class="tip"><span class="tag">记牢</span>${md(v)}</div>`;
+    case 'btn': {
+      const act = it[2] || 'mock-start';
+      const min = it[3] || 120;
+      return `<p><button type="button" class="btn amber" data-act="${act}" data-min="${min}">${esc(v)}</button></p>`;
+    }
+    case 'code': return `<pre class="code"><code>${esc(v)}</code></pre>`;
+    case 'table': return renderTable(v);
+    case 'bullets': return `<ul class="bl">${v.map(b=>`<li>${md(b)}</li>`).join('')}</ul>`;
+    case 'space': return '';
+    default: return '';
+  }
+}
+
+/* ---------- 题目索引（供刷题 / 错题本使用） ---------- */
+const QUESTIONS = [];
+const QUESTION_COUNTS = {};
+SECTIONS.forEach(s => {
+  const items = s.items;
+  let topic = '';
+  let cnt = 0;
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    if(it[0]==='h3'){ topic = it[1]; continue; }
+    if(it[0]!=='q') continue;
+    let j = i+1, extras = [];
+    while(j<items.length && !['ans','q','h3','h1','h2'].includes(items[j][0])){ extras.push(items[j]); j++; }
+    let ans = null;
+    if(j<items.length && items[j][0]==='ans'){ ans = items[j][1]; }
+    if(ans === null) continue;
+    const qid = s.id + '#' + (cnt++);
+    QUESTIONS.push({
+      qid, sid: s.id, sec: s.nav, secTitle: s.title,
+      topic: topic.replace(/^[一二三四五六七八九十]+、/, ''),
+      q: it[1], extras, ans
+    });
+    i = j;
+  }
+  QUESTION_COUNTS[s.id] = cnt;
+});
+const TOTAL_Q = QUESTIONS.length;
+function countWrong(){ return QUESTIONS.filter(q=>quizState[q.qid]==='no').length; }
+function countOk(){ return QUESTIONS.filter(q=>quizState[q.qid]==='ok').length; }
+
+/* ---------- 状态 ---------- */
+const state = { route: 'home', sid: null };
+const quizUI = { filter: 'all', sec: 'all', qid: null, revealed: false, finished: false };
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if(!parts.length) return { route: 'home' };
+  if(parts[0] === 's') return { route: 's', sid: parts[1] };
+  if(parts[0] === 'quiz') return { route: 'quiz' };
+  if(parts[0] === 'wrong') return { route: 'wrong' };
+  return { route: 'home' };
+}
+function handleRoute(){
+  const r = parseHash();
+  state.route = r.route; state.sid = r.sid || null;
+  if(state.route === 's' && SEC_BY_ID[state.sid]){
+    lastId = state.sid; lsSet(K.last, lastId);
+  } else if(state.route === 's'){
+    state.route = 'home';
+  }
+  window.scrollTo(0,0);
+  renderMain(); updateSidebar();
+}
+
+/* ---------- 侧边栏 ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  const learn = SECTIONS.filter(s=>s.group==='learn');
+  const round2 = SECTIONS.filter(s=>s.group==='round2');
+  const papers = SECTIONS.filter(s=>s.group==='papers');
+  const appendix = SECTIONS.filter(s=>s.group==='appendix');
+  const exam = SECTIONS.filter(s=>s.group==='exam');
+  const item = s => {
+    let tail = '';
+    if((s.group === 'learn' || s.group === 'round2') && s.title.includes('·')) tail = s.title.split('·').slice(1).join('·').trim();
+    const qn = (s.group === 'papers') ? `<span class="cnt">${QUESTION_COUNTS[s.id]||0}题</span>` : '';
+    return `<a class="navitem" href="#/s/${s.id}" data-nav="${s.id}"><span class="nt">${esc(s.nav)}</span>` +
+           (tail?`<span class="ns">${esc(tail)}</span>`:'') +
+           `<span class="nright">${qn}<span class="tick">✓</span></span></a>`;
+  };
+  sb.innerHTML = `
+    <div class="brand"><div class="logo">库</div><div><div class="bname">数据库原理复习站</div><div class="bsub">数据库原理（计）· 期末冲刺</div></div></div>
+    <div class="side-prog"><div class="sp-row"><span>学习进度</span><span id="spText">0 / ${SECTIONS.length} 节</span></div><div class="sp-bar"><div class="sp-fill" id="spFill"></div></div></div>
+    <nav>
+      <div class="ngroup">跟着学</div>${learn.map(item).join('')}
+      <div class="ngroup">真题补漏</div>${round2.map(item).join('')}
+      <div class="ngroup">真题套卷</div>${papers.map(item).join('')}
+      <div class="ngroup">第二轮再看</div>${appendix.map(item).join('')}
+      <div class="ngroup">考前</div>${exam.map(item).join('')}
+    </nav>
+    <div class="side-actions">
+      <a class="btn-quiz" href="#/quiz" data-nav="quiz"><span>刷题模式</span><span class="aq">${TOTAL_Q} 题</span></a>
+      <a class="btn-wrong" href="#/wrong" data-nav="wrong"><span>错题本</span><span class="aw" id="wrongCnt">0</span></a>
+    </div>`;
+}
+function updateSidebar(){
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const active = (state.route === 's' && id === state.sid) || (state.route === 'quiz' && id === 'quiz') || (state.route === 'wrong' && id === 'wrong');
+    el.classList.toggle('active', !!active);
+    if(el.classList.contains('navitem')) el.classList.toggle('done', !!progress[id]);
+  });
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const spT = document.getElementById('spText'), spF = document.getElementById('spFill');
+  if(spT) spT.textContent = done + ' / ' + total + ' 节';
+  if(spF) spF.style.width = (total ? done/total*100 : 0) + '%';
+  const wc = document.getElementById('wrongCnt');
+  if(wc){ const n = countWrong(); wc.textContent = n; wc.classList.toggle('zero', n === 0); }
+  document.querySelectorAll('.navitem[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const c = el.querySelector('.cnt');
+    if(c && progress[id]) c.style.color = '#6ee7a8';
+  });
+}
+
+/* ---------- 视图：章节 ---------- */
+function viewSection(id){
+  const s = SEC_BY_ID[id];
+  if(!s) return viewHome();
+  const idx = SECTIONS.findIndex(x=>x.id === id);
+  const done = !!progress[id];
+  const toc = [];
+  let body = '';
+  s.items.forEach((it,i)=>{
+    if(it[0] === 'h3') toc.push({ id: 'h-'+i, t: it[1] });
+    body += renderItem(it, i);
+  });
+  const tocHtml = toc.length >= 3
+    ? `<div class="toc"><span class="toc-t">本节内容</span>${toc.map(t=>`<button type="button" class="toc-chip" data-act="jump" data-target="${t.id}">${esc(t.t)}</button>`).join('')}</div>`
+    : '';
+  const prev = SECTIONS[idx-1], next = SECTIONS[idx+1];
+  return `
+    <div class="crumb"><span>数据库原理复习站</span><span>/</span><b>${esc(s.nav)}</b></div>
+    <div class="sec-head">
+      <div class="kicker">${esc(s.kicker)}</div>
+      <h1 class="sec-title">${esc(s.title)}</h1>
+      <div class="sec-sub">${esc(s.sub)}</div>
+      <div class="sec-rule"></div>
+    </div>
+    <article class="article">
+      ${tocHtml}
+      ${body}
+      <div class="pager">
+        <div>${prev?`<a class="btn-line" href="#/s/${prev.id}">← ${esc(prev.nav)}</a>`:''}</div>
+        <div class="pager-r">
+          <button type="button" class="btn-done ${done?'done':''}" data-act="toggle-done" data-id="${id}">${done?'✓ 已学完':'标记为已学'}</button>
+          ${next?`<a class="btn-next" href="#/s/${next.id}">${esc(next.nav)} →</a>`:''}
+        </div>
+      </div>
+    </article>`;
+}
+
+/* ---------- 视图：首页 ---------- */
+function viewHome(){
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const pct = Math.round(done/total*100);
+  const C = 2*Math.PI*54;
+  const ring = `<div class="ring"><svg viewBox="0 0 128 128"><circle class="rbg" cx="64" cy="64" r="54"/>` +
+    `<circle class="rfg" cx="64" cy="64" r="54" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(1)}"/></svg>` +
+    `<div class="ring-in"><div class="ring-num">${pct}%</div><div class="ring-lab">学习进度</div></div></div>`;
+
+  const cont = (lastId && SEC_BY_ID[lastId]) ? SEC_BY_ID[lastId] : SEC_BY_ID['l1'];
+  const contLabel = (lastId && SEC_BY_ID[lastId]) ? ('继续学习 · ' + cont.nav) : '从第1课开始';
+  const okN = countOk(), noN = countWrong(), todoN = TOTAL_Q - okN - noN;
+
+  const learns = SECTIONS.filter(s=>s.group==='learn' && s.id!=='start');
+  const road = learns.map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">STEP ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title)}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const rounds = SECTIONS.filter(s=>s.group==='round2').map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">补漏 ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title.replace(/^补\d+ · /,''))}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const papers = SECTIONS.filter(s=>s.group==='papers').map(s=>{
+    const parts = s.sub.split('｜').map(x=>x.trim());
+    const pages = parts.find(x=>x.includes('原卷')) || '';
+    const kinds = parts.filter(x=>!x.includes('原卷')).join(' ｜ ');
+    return `
+    <a class="pcard" href="#/s/${s.id}">
+      <div class="pbadge">${esc(s.nav.replace('套卷','卷'))}</div>
+      <div>
+        <div class="pt">${esc(s.title.split('·').slice(1).join('·').trim())}</div>
+        <div class="pk">${esc(kinds)}</div>
+        <div class="pp">${QUESTION_COUNTS[s.id]||0} 道题 ｜ ${esc(pages)}</div>
+      </div>
+    </a>`;
+  }).join('');
+
+  const barOk = TOTAL_Q ? okN/TOTAL_Q*100 : 0;
+  const barNo = TOTAL_Q ? noN/TOTAL_Q*100 : 0;
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">期末冲刺 · 零基础友好</div>
+        <h1>《数据库原理（计）》<br><em>复习站</em></h1>
+        <p class="lead">给完全没学过的你：先上 11 节零基础先修课（大白话+口诀+小测），再用 7 节「真题补漏」把选择/判断/填空/简答/SQL/范式/E-R 拿分法补齐，然后过真题套卷与限时模拟，最后刷题巩固。目标：通过并尽量拿高分。</p>
+        <div class="hero-cta">
+          <a class="btn amber" href="#/s/${cont.id}">${contLabel} →</a>
+          <a class="btn outline" href="#/quiz">去刷题（${TOTAL_Q} 题）</a>
+        </div>
+      </div>
+      ${ring}
+    </section>
+
+    <a class="startbar" href="#/s/start"><span class="sb-ic">i</span><span><b>第一次来？</b>　先花一分钟看这个站怎么用、按什么顺序学</span><span class="sb-arrow">→</span></a>
+
+    <div class="block">
+      <div class="block-head"><h2>第一轮 · 零基础先修课</h2><span>11 小课，每课 3—5 分钟，学完一课标一课</span></div>
+      <div class="road">${road}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第二轮 · 真题补漏</h2><span>按题型补拿分法 ｜ 7 小课，每课都有小测</span></div>
+      <div class="road">${rounds}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第三轮 · 过真题</h2><span>真题+预测+限时模拟 ｜ 答案默认收起，先想再看</span></div>
+      <div class="papers">${papers}</div>
+    </div>
+
+    <div class="duo">
+      <div class="panel">
+        <h3>考前速查</h3>
+        <a class="qlink" href="#/s/teacher"><b>考前重点</b>　按真题频率划的必考点<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/must"><b>考前必背清单</b>　概念口诀 · SQL模板 · 范式步骤<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/fix"><b>订正与资料对照</b>　答案订正 + 27份资料用在哪<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/hands"><b>第二轮 · 大题步骤版</b>　范式判断、关系代数、E-R转换<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/code"><b>第二轮 · SQL模板</b>　建表/查询/连接/分组必背句式<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/code2"><b>限时模拟说明</b>　按 2 小时考场节奏自测<span class="arr">→</span></a>
+      </div>
+      <div class="panel">
+        <h3>刷题数据</h3>
+        <div class="stat-nums">
+          <div><b>${okN}</b><span>已经会了</span></div>
+          <div><b>${noN}</b><span>还不熟</span></div>
+          <div><b>${todoN}</b><span>还没做</span></div>
+        </div>
+        <div class="mini-bar"><i class="mb-ok" style="width:${barOk}%"></i><i class="mb-no" style="width:${barNo}%"></i></div>
+        <a class="btn navy" href="#/quiz">继续刷题 →</a>
+        ${noN?`　<a class="btn ghostline" href="#/wrong">看错题本（${noN}）</a>`:''}
+      </div>
+    </div>`;
+}
+
+/* ---------- 视图：刷题 ---------- */
+function quizList(){
+  return QUESTIONS.filter(q=>{
+    if(quizUI.sec !== 'all' && q.sid !== quizUI.sec) return false;
+    const st = quizState[q.qid];
+    if(quizUI.filter === 'ok') return st === 'ok';
+    if(quizUI.filter === 'no') return st === 'no';
+    if(quizUI.filter === 'todo') return !st;
+    return true;
+  });
+}
+function quizCard(q, pos, len){
+  const st = quizState[q.qid];
+  const extras = q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('');
+  return `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="badge">${esc(q.sec)}</span>
+        ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+        ${st?`<span class="stchip ${st}">${st==='ok'?'已会':'还不熟'}</span>`:''}
+        <span class="qnum">${pos+1} / ${len}</span>
+      </div>
+      <div class="qbody">${md(q.q)}</div>
+      ${extras}
+      ${quizUI.revealed ? `<div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>` : ''}
+      <div class="qactions">
+        ${!quizUI.revealed
+          ? `<button type="button" class="btn2 amber" data-act="quiz-reveal">显示答案 <kbd>空格</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">先跳过 →</button>`
+          : `<button type="button" class="btn2 ok" data-act="quiz-mark" data-v="ok">会了 <kbd>1</kbd></button>
+             <button type="button" class="btn2 no" data-act="quiz-mark" data-v="no">还不熟 <kbd>2</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">下一题 →</button>`}
+      </div>
+    </div>
+    <div class="quiz-hint">快捷键：空格 显示答案 ｜ 1 会了 ｜ 2 还不熟</div>`;
+}
+function viewQuiz(){
+  const list = quizList();
+  let curPos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(curPos < 0 && !quizUI.finished){
+    quizUI.qid = list.length ? list[0].qid : null;
+    curPos = 0; quizUI.revealed = false;
+  }
+
+  const base = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+  const cnt = { all: base.length, todo: 0, no: 0, ok: 0 };
+  base.forEach(q=>{ const st = quizState[q.qid]; if(st === 'ok') cnt.ok++; else if(st === 'no') cnt.no++; else cnt.todo++; });
+
+  const filters = [['all','全部'],['todo','未做'],['no','还不熟'],['ok','已会']];
+  const seg = `<div class="seg">${filters.map(([v,label])=>`<button type="button" class="${quizUI.filter===v?'on':''}" data-act="qfilter" data-v="${v}">${label}<i>${cnt[v]}</i></button>`).join('')}</div>`;
+
+  const secs = SECTIONS.filter(s=>(QUESTION_COUNTS[s.id]||0) > 0);
+  const opts = `<option value="all">全部范围（${TOTAL_Q} 题）</option>` +
+    secs.map(s=>`<option value="${s.id}" ${quizUI.sec===s.id?'selected':''}>${esc(s.nav)}（${QUESTION_COUNTS[s.id]} 题）</option>`).join('');
+  const sel = `<select class="select" id="qsec" aria-label="选择题库范围">${opts}</select>`;
+
+  let body = '';
+  if(quizUI.finished){
+    const baseAll = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+    const ok = baseAll.filter(q=>quizState[q.qid]==='ok').length;
+    const no = baseAll.filter(q=>quizState[q.qid]==='no').length;
+    const todo = baseAll.length - ok - no;
+    const scope = quizUI.sec === 'all' ? '全部范围' : (SEC_BY_ID[quizUI.sec] ? SEC_BY_ID[quizUI.sec].nav : '');
+    body = `<div class="qcard done-card">
+      <div class="done-ic">✓</div>
+      <h2>这一轮刷完了</h2>
+      <p>${scope}共 ${baseAll.length} 题：已经会了 <b>${ok}</b> 题，还不熟 <b>${no}</b> 题，还没做 <b>${todo}</b> 题。</p>
+      <div class="qactions">
+        <button type="button" class="btn2 amber" data-act="quiz-restart">按当前范围再刷一轮</button>
+        ${no?`<button type="button" class="btn2 no" data-act="quiz-goto-no">只看还不熟的（${no}）</button>`:''}
+      </div>
+    </div>`;
+  } else if(!list.length){
+    const msg = quizUI.filter === 'no' ? '错题本是空的 —— 说明还没有标记为「还不熟」的题。'
+      : quizUI.filter === 'ok' ? '还没有标记为「会了」的题，先去刷几题吧。'
+      : '这个范围里暂时没有题。';
+    body = `<div class="qcard empty-card"><div class="big">这里空空的</div><p>${msg}</p><button type="button" class="btn2 amber" data-act="qfilter" data-v="all">看全部题目</button></div>`;
+  } else {
+    const q = list[curPos];
+    const pct = Math.round((curPos) / list.length * 100);
+    body = `<div class="qbar"><i style="width:${Math.max(pct,2)}%"></i></div>` + quizCard(q, curPos, list.length);
+  }
+
+  return `
+    <div class="crumb"><span>数据库原理复习站</span><span>/</span><b>刷题模式</b></div>
+    <div class="sec-head">
+      <div class="kicker">先想，再看，再自评</div>
+      <h1 class="sec-title">刷题模式</h1>
+      <div class="sec-sub">共 ${TOTAL_Q} 题：真题套卷 + 每课小测。看题 → 心里作答 → 显示答案 → 老实点「会了 / 还不熟」，不会的自动进错题本。</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="quiz-top">${seg}${sel}</div>
+    ${body}`;
+}
+
+/* ---------- 视图：错题本 ---------- */
+function viewWrong(){
+  const list = QUESTIONS.filter(q=>quizState[q.qid] === 'no');
+  let inner = '';
+  if(!list.length){
+    inner = `<div class="qcard empty-card"><div class="done-ic" style="background:#e3f4e9;color:#23684a">✓</div><div class="big">错题本空了</div><p>刷题时点「还不熟」的题会出现在这里。现在没有，去刷几题吧。</p><a class="btn navy" href="#/quiz">去刷题 →</a></div>`;
+  } else {
+    inner = list.map(q=>`
+      <div class="wrong-item qcard">
+        <div class="qmeta">
+          <span class="badge">${esc(q.sec)}</span>
+          ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+          <span class="stchip no">还不熟</span>
+        </div>
+        <div class="qbody">${md(q.q)}</div>
+        ${q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('')}
+        <div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>
+        <div class="wrong-tools">
+          <button type="button" class="btn2 ok" data-act="wrong-ok" data-qid="${q.qid}">会了，移出错题本</button>
+          <a class="btn2 ghost" href="#/quiz" data-act="wrong-quiz" data-qid="${q.qid}">去刷题</a>
+        </div>
+      </div>`).join('');
+  }
+  return `
+    <div class="crumb"><span>数据库原理复习站</span><span>/</span><b>错题本</b></div>
+    <div class="sec-head">
+      <div class="kicker">专门盯住不会的</div>
+      <h1 class="sec-title">错题本</h1>
+      <div class="sec-sub">这里是你标过「还不熟」的题，答案直接展开，方便反复看。看懂了就点「会了，移出错题本」。</div>
+      <div class="sec-rule"></div>
+    </div>
+    ${inner}`;
+}
+
+/* ---------- 渲染 ---------- */
+function renderMain(){
+  const main = document.getElementById('main');
+  let html = '';
+  if(state.route === 's') html = viewSection(state.sid);
+  else if(state.route === 'quiz') html = viewQuiz();
+  else if(state.route === 'wrong') html = viewWrong();
+  else html = viewHome();
+  main.innerHTML = `<div class="page">${html}</div>`;
+}
+
+/* ---------- 交互 ---------- */
+function onReveal(btn){
+  const wrap = btn.closest('.answrap');
+  if(!wrap) return;
+  const body = wrap.querySelector('.ansbody');
+  const willOpen = body.hasAttribute('hidden');
+  if(willOpen){ body.removeAttribute('hidden'); btn.textContent = '收起答案'; btn.setAttribute('aria-expanded','true'); }
+  else { body.setAttribute('hidden',''); btn.textContent = '显示答案'; btn.setAttribute('aria-expanded','false'); }
+}
+function quizReveal(){
+  if(!quizUI.revealed){ quizUI.revealed = true; renderMain(); }
+}
+function quizMark(val){
+  if(!quizUI.qid) return;
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  const next = (pos >= 0 && list[pos+1]) ? list[pos+1].qid : null;
+  quizState[quizUI.qid] = val;
+  lsSet(K.quiz, JSON.stringify(quizState));
+  if(next){ quizUI.qid = next; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain(); updateSidebar();
+  window.scrollTo(0,0);
+}
+function quizSkip(){
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(pos >= 0 && list[pos+1]){ quizUI.qid = list[pos+1].qid; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain();
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.getAttribute('data-act');
+  if(act === 'reveal'){ onReveal(t); }
+  else if(act === 'jump'){
+    const el = document.getElementById(t.getAttribute('data-target'));
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  else if(act === 'toggle-done'){
+    const id = t.getAttribute('data-id');
+    if(progress[id]) delete progress[id]; else progress[id] = true;
+    lsSet(K.prog, JSON.stringify(progress));
+    t.classList.toggle('done', !!progress[id]);
+    t.textContent = progress[id] ? '✓ 已学完' : '标记为已学';
+    updateSidebar();
+  }
+  else if(act === 'mock-start'){ startMockTimer(Number(t.getAttribute('data-min')||120)); }
+  else if(act === 'mock-stop'){ stopMockTimer(); }
+  else if(act === 'quiz-reveal'){ quizReveal(); }
+  else if(act === 'quiz-skip'){ quizSkip(); }
+  else if(act === 'quiz-mark'){ quizMark(t.getAttribute('data-v')); }
+  else if(act === 'quiz-restart'){ quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'quiz-goto-no'){ quizUI.filter = 'no'; quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'qfilter'){ quizUI.filter = t.getAttribute('data-v'); quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'wrong-ok'){
+    const qid = t.getAttribute('data-qid');
+    quizState[qid] = 'ok';
+    lsSet(K.quiz, JSON.stringify(quizState));
+    renderMain(); updateSidebar();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id === 'qsec'){
+    quizUI.sec = e.target.value;
+    quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false;
+    renderMain(); window.scrollTo(0,0);
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(state.route !== 'quiz') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if(!quizUI.revealed && quizUI.qid) quizReveal();
+  } else if(quizUI.revealed && quizUI.qid && (e.key === '1' || e.key === '2')){
+    e.preventDefault();
+    quizMark(e.key === '1' ? 'ok' : 'no');
+  }
+});
+
+window.addEventListener('hashchange', handleRoute);
+
+/* ---------- 限时模拟倒计时（120分钟） ---------- */
+let mockTimer = null;
+function formatMMSS(sec){
+  sec = Math.max(0, sec|0);
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function ensureMockBar(){
+  let bar = document.getElementById('mockBar');
+  if(!bar){
+    bar = document.createElement('div');
+    bar.id = 'mockBar';
+    bar.style.cssText = 'display:none;position:fixed;top:12px;right:12px;z-index:9999;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 14px/1.2 system-ui;align-items:center;gap:10px';
+    bar.innerHTML = '<span>限时模拟</span><b id="mockClock">120:00</b><button type="button" data-act="mock-stop" style="margin-left:8px;border:0;background:#ef4444;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer">结束</button>';
+    document.body.appendChild(bar);
+  }
+  return bar;
+}
+function startMockTimer(minutes){
+  const bar = ensureMockBar();
+  bar.style.display = 'flex';
+  const endAt = Date.now() + (minutes||120)*60*1000;
+  lsSet('dbSite.mockEnd', String(endAt));
+  if(mockTimer) clearInterval(mockTimer);
+  function tick(){
+    const left = Math.floor((Number(lsGet('dbSite.mockEnd')) - Date.now())/1000);
+    const el = document.getElementById('mockClock');
+    if(el) el.textContent = formatMMSS(left);
+    if(left <= 0){
+      clearInterval(mockTimer); mockTimer=null;
+      if(el) el.textContent = '00:00';
+      alert('时间到！请停笔，对照答案订正，把不会的题点进错题本。');
+      stopMockTimer();
+    }
+  }
+  tick();
+  mockTimer = setInterval(tick, 500);
+}
+function stopMockTimer(){
+  if(mockTimer) clearInterval(mockTimer);
+  mockTimer=null;
+  lsSet('dbSite.mockEnd','');
+  const bar = document.getElementById('mockBar');
+  if(bar) bar.style.display='none';
+}
+(function(){
+  const end = Number(lsGet('dbSite.mockEnd')||0);
+  if(end && end > Date.now()){
+    const bar = ensureMockBar(); bar.style.display='flex';
+    if(mockTimer) clearInterval(mockTimer);
+    mockTimer = setInterval(function(){
+      const left = Math.floor((Number(lsGet('dbSite.mockEnd')) - Date.now())/1000);
+      const el = document.getElementById('mockClock');
+      if(el) el.textContent = formatMMSS(left);
+      if(left <= 0){ clearInterval(mockTimer); mockTimer=null; alert('时间到！'); stopMockTimer(); }
+    }, 500);
+  }
+})();
+/* ---------- 启动 ---------- */
+buildSidebar();
+handleRoute();
+
+</script>
+</body>
+</html>

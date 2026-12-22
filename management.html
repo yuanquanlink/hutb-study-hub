@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>管理学通论复习站 · 管理学原理</title>
+<style>
+:root{
+  --paper:#f4efe4; --card:#fffdf8; --ink:#1c2530; --muted:#7b7466; --line:#e9e0cf;
+  --navy:#12283f; --navy2:#0d1c2c; --amber:#e8a33d; --rust:#c2410c; --blue:#1d4e89;
+  --green:#2f7a56; --red:#b3261e;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans SC",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(90,70,40,.045) 1px,transparent 1px);
+  background-size:22px 22px;}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+#app{display:flex;align-items:flex-start;min-height:100vh}
+
+/* ===== 侧边栏 ===== */
+#sidebar{width:278px;flex:0 0 278px;height:100vh;position:sticky;top:0;overflow-y:auto;z-index:40;
+  background:linear-gradient(180deg,#152b42 0%,#0c1b2a 100%);color:#d7e0ea;padding:22px 18px 18px;
+  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#sidebar::-webkit-scrollbar{width:6px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f0b04a,#d97706);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:22px;color:#10202f;box-shadow:0 6px 18px rgba(232,163,61,.28)}
+.bname{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.05em;color:#fff;line-height:1.35}
+.bsub{font-size:11px;color:#8fa3b8;letter-spacing:.08em;margin-top:2px}
+.side-prog{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 14px}
+.sp-row{display:flex;justify-content:space-between;font-size:12.5px;color:#a9bacb;margin-bottom:8px}
+.sp-bar{height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.sp-fill{height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f6c56b);border-radius:99px;transition:width .4s}
+#sidebar nav{display:flex;flex-direction:column;gap:2px}
+.ngroup{font-size:11px;letter-spacing:.2em;color:#7b90a6;padding:12px 10px 6px;font-weight:500}
+.navitem{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;font-size:14px;color:#c4d0dd;
+  position:relative;transition:background .15s,color .15s;min-width:0}
+.navitem:hover{background:rgba(255,255,255,.06);color:#fff}
+.navitem.active{background:rgba(232,163,61,.16);color:#ffd896;font-weight:600}
+.navitem.active::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--amber);border-radius:0 3px 3px 0}
+.nt{white-space:nowrap}
+.ns{color:#8296ab;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.navitem.active .ns{color:#d9b873}
+.nright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cnt{font-size:11px;color:#8ea4ba;background:rgba(255,255,255,.06);padding:0 7px;border-radius:99px;line-height:19px}
+.tick{font-size:12px;font-weight:700;color:#6ee7a8;opacity:0;transition:opacity .2s}
+.navitem.done .tick{opacity:1}
+.side-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.btn-quiz{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1b1508;
+  font-weight:700;padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 8px 20px rgba(217,119,6,.25);transition:.15s}
+.btn-quiz:hover{filter:brightness(1.06)}
+.btn-quiz.active{outline:2px solid #fff3d6;outline-offset:1px}
+.btn-quiz .aq{font-size:12px;font-weight:600;background:rgba(27,21,8,.14);padding:2px 8px;border-radius:99px}
+.btn-wrong{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);color:#c4d0dd;
+  padding:10px 16px;border-radius:12px;font-size:14px;transition:.15s}
+.btn-wrong:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-wrong.active{border-color:var(--amber);color:#ffd896;background:rgba(232,163,61,.12)}
+.btn-wrong .aw{font-size:12px;font-weight:700;background:rgba(232,163,61,.2);color:#f6c56b;padding:1px 8px;border-radius:99px}
+.btn-wrong .aw.zero{opacity:.35}
+
+/* ===== 主区 ===== */
+#main{flex:1;min-width:0;display:flex;justify-content:center;padding:34px 40px 80px}
+.page{width:100%;max-width:890px}
+
+.crumb{font-size:13px;color:#8a7f6d;letter-spacing:.04em;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--rust);font-weight:600}
+.sec-head{margin-bottom:22px}
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:#b45309;font-weight:600;margin-bottom:8px}
+h1.sec-title{font-family:var(--serif);font-size:33px;line-height:1.36;margin:0 0 8px;color:#101f2f;font-weight:900;letter-spacing:.01em}
+.sec-sub{color:#6b6558;font-size:15px}
+.sec-rule{height:3px;width:56px;background:linear-gradient(90deg,var(--rust),var(--amber));border-radius:3px;margin-top:16px}
+
+.article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 42px 34px;box-shadow:0 14px 40px rgba(70,50,20,.06)}
+.toc{background:#f8f4ea;border:1px dashed #dccfb6;border-radius:12px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-t{font-size:12.5px;letter-spacing:.1em;color:#8a7f6d;margin-right:2px}
+.toc-chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid #ddd0b8;background:#fffdf8;color:#5a5245;cursor:pointer;transition:.15s}
+.toc-chip:hover{border-color:var(--rust);color:var(--rust)}
+
+.article h3{font-family:var(--serif);font-size:20px;font-weight:700;color:#123a5e;margin:32px 0 10px;padding-left:15px;position:relative;line-height:1.55;scroll-margin-top:24px}
+.article h3::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:4px;border-radius:4px;background:linear-gradient(#e8a33d,#c2410c)}
+.article p{margin:10px 0;text-align:justify}
+p.q,.qbody{font-weight:600}
+.article p.q{color:#132c44;margin-top:15px}
+
+.answrap{margin:8px 0 15px}
+.btn-reveal{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue);background:#eef3f9;border:1px solid #d6e2ef;
+  padding:6px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn-reveal::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ea6d6}
+.btn-reveal:hover{background:#e3edf8}
+.ansbody{margin-top:9px;background:#f2f7ee;border:1px solid #dbe8d2;border-left:4px solid var(--green);border-radius:10px;padding:11px 16px;
+  font-size:15.5px;line-height:1.85;color:#1f3328;text-align:justify;white-space:pre-wrap}
+.ansbody[hidden]{display:none}
+.tag{display:inline-block;font-weight:700;color:var(--green);margin-right:8px}
+.note{background:#fdf1ec;border:1px solid #f6d5c6;border-left:4px solid var(--rust);border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#7c2d12;font-size:15px}
+.note .tag{color:var(--rust)}
+.tip{background:#fff8e8;border:1px solid #f3e0b5;border-left:4px solid #d99a2b;border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#6b4a12;font-size:15px}
+.tip .tag{color:#b45309}
+.red,.hl{color:var(--red);font-weight:600}
+
+.code{background:#0f1b2b;color:#dfe9f3;border-radius:12px;padding:15px 18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;
+  line-height:1.72;margin:10px 0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
+.code code{white-space:pre;font-family:inherit}
+
+.tablewrap{overflow-x:auto;margin:12px 0 20px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.wide{min-width:680px}
+thead th{background:#eef1f5;text-align:left;font-weight:700;color:#1d3550;padding:10px 12px;border-bottom:1px solid #dbe1e8;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#faf7f0}
+tbody tr:hover{background:#f3f7fb}
+
+ul.bl{margin:10px 0 16px;padding-left:22px}
+ul.bl li{margin:6px 0;text-align:justify}
+ul.bl li::marker{color:var(--rust)}
+
+.pager{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:20px;border-top:1px dashed #e2d6be;flex-wrap:wrap}
+.pager-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-line{font-size:14px;color:#5a5245;padding:9px 14px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;transition:.15s}
+.btn-line:hover{border-color:#b9a888;color:#2b2419}
+.btn-done{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:1px solid #c9d8c6;background:#f3faf4;color:#2f7a56;cursor:pointer;transition:.15s}
+.btn-done:hover{background:#e7f5ec}
+.btn-done.done{background:#2f7a56;border-color:#2f7a56;color:#fff}
+.btn-next{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;background:var(--navy);color:#fff;transition:.15s}
+.btn-next:hover{background:#1c3d5e}
+
+/* ===== 首页 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#12283f 0%,#1b3a5a 55%,#234d73 100%);color:#eaf1f8;
+  border-radius:22px;padding:38px 42px;display:flex;gap:26px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(15,36,58,.25)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.3),transparent 65%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:#f6c56b;font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:37px;line-height:1.3;margin:0 0 12px;font-weight:900;color:#fff;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#f6c56b}
+.lead{color:#b9c9da;font-size:15px;max-width:420px;margin:0 0 22px;line-height:1.78}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;border:0;transition:.15s}
+.btn.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 8px 22px rgba(224,138,30,.3)}
+.btn.amber:hover{transform:translateY(-1px)}
+.btn.outline{border:1px solid rgba(255,255,255,.28);color:#e8eff7;background:rgba(255,255,255,.04)}
+.btn.outline:hover{background:rgba(255,255,255,.1)}
+.ring{position:relative;flex:0 0 146px;height:146px;display:grid;place-items:center;z-index:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+.ring .rfg{fill:none;stroke:#f0b04a;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring-in{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.ring-num{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;line-height:1.1}
+.ring-lab{font-size:11px;letter-spacing:.14em;color:#a9bccf;margin-top:3px}
+
+.startbar{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-size:14px;color:#5a5245;transition:.15s}
+.startbar:hover{border-color:#d9b98a;box-shadow:0 8px 22px rgba(70,50,20,.07)}
+.sb-ic{flex:0 0 26px;height:26px;border-radius:50%;background:#fdf0d8;color:#b45309;font-family:var(--serif);font-weight:900;display:grid;place-items:center;font-size:14px}
+.sb-arrow{margin-left:auto;color:var(--rust);font-weight:700}
+
+.block{margin-top:36px}
+.block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.block-head h2{font-family:var(--serif);font-size:23px;margin:0;color:#12233a;font-weight:700}
+.block-head span{font-size:13px;color:#8a7f6d}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 20px 16px;display:flex;flex-direction:column;gap:5px;transition:.18s;position:relative}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(70,50,20,.1);border-color:#d9c6a4}
+.rcard .num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.08em}
+.rcard .rt{font-family:var(--serif);font-size:18px;font-weight:700;color:#132a42;line-height:1.48}
+.rcard .rs{font-size:13px;color:#7b7466;line-height:1.65;flex:1}
+.rcard .state{font-size:12px;color:#9a9182;margin-top:8px;display:flex;align-items:center;gap:7px}
+.rcard .state i{width:7px;height:7px;border-radius:50%;background:#d6c9b2;display:inline-block}
+.rcard.done{border-color:#bcd9c6;background:#f8fcf8}
+.rcard.done .state{color:#2f7a56}
+.rcard.done .state i{background:#2f9e6a}
+
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start;transition:.18s}
+.pcard:hover{border-color:#d9c6a4;box-shadow:0 12px 26px rgba(70,50,20,.08);transform:translateY(-2px)}
+.pbadge{flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#f6c56b;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1}
+.pcard .pt{font-weight:700;font-size:15px;color:#132a42;line-height:1.55}
+.pcard .pk{font-size:12.5px;color:#7b7466;margin-top:3px;line-height:1.6}
+.pcard .pp{font-size:12px;color:#a39a8a;margin-top:3px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{font-family:var(--serif);font-size:18px;margin:0 0 12px;color:#132a42;font-weight:700}
+.qlink{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:#f9f5ec;margin-bottom:8px;transition:.15s;font-size:14px;color:#3d372c}
+.qlink:hover{background:#f3ecdc}
+.qlink b{font-family:var(--serif);color:#12283f}
+.qlink .arr{margin-left:auto;color:var(--rust)}
+.stat-nums{display:flex;gap:20px;margin:10px 0 14px}
+.stat-nums b{font-family:var(--serif);font-size:26px;color:#12283f;display:block;line-height:1.15}
+.stat-nums span{font-size:12px;color:#8a7f6d}
+.mini-bar{height:6px;border-radius:99px;background:#ece3d1;overflow:hidden;display:flex;margin-bottom:14px}
+.mini-bar i{display:block;height:100%}
+.mb-ok{background:#3d9a6d}.mb-no{background:#d9534a}
+.panel .btn{font-size:13.5px;padding:9px 16px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#1c3d5e}
+.btn.ghostline{border:1px solid #ddd0b8;color:#5a5245;background:#fffdf8}
+.btn.ghostline:hover{border-color:#b9a888}
+
+/* ===== 刷题 ===== */
+.quiz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;background:#ebe2d0;border-radius:11px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font-size:13.5px;padding:6px 13px;border-radius:8px;color:#5c5546;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button.on{background:#fffdf8;color:#12283f;font-weight:700;box-shadow:0 2px 8px rgba(70,50,20,.12)}
+.seg button i{font-style:normal;font-size:11.5px;opacity:.65;margin-left:3px;font-variant-numeric:tabular-nums}
+.select{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;color:#3d372c;max-width:240px}
+.qbar{height:5px;background:#eadfca;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#c2410c);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 36px 28px;box-shadow:0 16px 40px rgba(70,50,20,.07)}
+.qmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:#8a7f6d}
+.qmeta .badge{background:var(--navy);color:#f6c56b;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:.04em}
+.qmeta .qtopic{background:#f3ecdd;color:#6b5f4a;padding:3px 10px;border-radius:99px;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmeta .stchip{padding:2px 9px;border-radius:99px;font-weight:600}
+.qmeta .stchip.ok{background:#e3f4e9;color:#23684a}
+.qmeta .stchip.no{background:#fbe6e3;color:#a52a1e}
+.qmeta .qnum{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:600}
+.qbody{font-size:17px;line-height:1.9;color:#14212f;margin-bottom:10px;text-align:justify}
+.qbody strong{color:#0f3a63}
+.qcard .ansbody{font-size:15.5px;margin-top:14px}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn2{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s;background:#fffdf8}
+.btn2.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 6px 16px rgba(224,138,30,.24)}
+.btn2.amber:hover{filter:brightness(1.04)}
+.btn2.ok{background:#e7f5ec;color:#1c6b45;border-color:#bfe0cc}
+.btn2.ok:hover{background:#d8efdf}
+.btn2.no{background:#fdecea;color:#a52a1e;border-color:#f3c9c3}
+.btn2.no:hover{background:#fbdcd8}
+.btn2.ghost{background:transparent;color:#8a7f6d;border-color:#ddd0b8}
+.btn2.ghost:hover{color:#3d372c;border-color:#b9a888}
+.btn2 kbd{font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.08);border-radius:4px;padding:0 5px;line-height:17px;opacity:.75}
+.quiz-hint{text-align:center;color:#a39a8a;font-size:12.5px;margin-top:16px}
+.done-card{text-align:center;padding:44px 30px 38px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:#e3f4e9;color:#23684a;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;font-weight:700}
+.done-card h2{font-family:var(--serif);font-size:25px;color:#12233a;margin:0 0 8px}
+.done-card p{color:#7b7466;margin:0 0 6px}
+.done-card .qactions{justify-content:center;margin-top:20px}
+.empty-card{text-align:center;padding:46px 30px}
+.empty-card .big{font-family:var(--serif);font-size:22px;color:#12233a;margin-bottom:8px}
+.empty-card p{color:#7b7466;margin:0 0 18px}
+.wrong-item{margin-bottom:16px}
+.wrong-item .qcard{padding:22px 30px 22px}
+.wrong-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== 移动端 ===== */
+@media (max-width:980px){
+  #app{display:block}
+  #sidebar{width:100%;height:auto;position:sticky;top:0;flex:none;padding:9px 12px 9px;gap:6px;display:block;overflow:visible;box-shadow:0 8px 24px rgba(10,25,40,.28)}
+  .brand,.side-prog{display:none}
+  #sidebar nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding:1px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #sidebar nav::-webkit-scrollbar{display:none}
+  .ngroup{display:none}
+  .navitem{width:auto;flex:0 0 auto;white-space:nowrap;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.06);font-size:13px}
+  .navitem.active::before{display:none}
+  .navitem.active{background:var(--amber);color:#1a1408}
+  .ns,.nright{display:none}
+  .side-actions{flex-direction:row;margin-top:2px;padding-top:0;gap:8px}
+  .btn-quiz,.btn-wrong{padding:8px 12px;font-size:13px;border-radius:99px;flex:1;justify-content:center}
+  .btn-quiz .aq,.btn-wrong .aw{margin-left:6px}
+  #main{padding:20px 14px 60px}
+  .hero{padding:26px 22px;flex-direction:column;align-items:flex-start;gap:18px}
+  .hero h1{font-size:28px}
+  .lead{font-size:14px;margin-bottom:18px}
+  .ring{flex:0 0 108px;height:108px;align-self:center}
+  .ring-num{font-size:22px}
+  .road{grid-template-columns:1fr 1fr;gap:10px}
+  .rcard{padding:15px 14px 13px}
+  .rcard .rt{font-size:15.5px}
+  .papers{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .article{padding:20px 17px 24px;border-radius:16px}
+  h1.sec-title{font-size:24px}
+  .article h3{font-size:18px;margin-top:26px;scroll-margin-top:130px}
+  .qcard{padding:20px 17px 22px;border-radius:16px}
+  .qbody{font-size:16px}
+  .btn2{padding:10px 16px;font-size:14px}
+  .btn2 kbd{display:none}
+  .qmeta .qtopic{max-width:190px}
+  .pager{flex-direction:column;align-items:stretch}
+  .pager-r{justify-content:space-between}
+  .btn-line,.btn-done,.btn-next{text-align:center}
+  .wrong-item .qcard{padding:18px 16px}
+}
+@media (max-width:520px){
+  .road{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"><aside id="sidebar"></aside><main id="main"></main></div>
+<script>
+const DATA = {"sections":[{"id":"start","group":"learn","nav":"使用说明","title":"使用说明：从零开始，怎么学这个站","kicker":"先看这一页","sub":"考试 2027-01-14 11:00-13:50 · 博学楼2404 · 闭卷120分钟","items":[["h3","你零基础也能过，而且可以冲高分"],["p","这门课大纲写的是《管理学原理》，课表名「管理学通论」。你一节课都没听过也没关系：这个站用**生活例子 + 大白话 + 口诀 + 表格**把考点讲透，再按真题练到手。目标不是「混个及格」，而是**消化完就能应试拿分**。"],["h3","考试长什么样（大纲分值，必须先记住）"],["table",{"headers":["题型","题量","分值","怎么拿分（一句话）"],"rows":[["单选题","20题","20分","概念/人物/理论对应，选最准的那个"],["多选题","5题","15分","全对才给分；漏选错选常为0，宁缺勿错要慎重"],["简答题","5题","25分","分点写要点词，阅卷按点给分"],["论述题","2题","20分","观点+展开+联系实际，有框架就有分"],["案例分析","1题","20分","先定位理论，再扣材料，最后给建议"]],"widths":[2,1.5,1.5,6]}],["tip","旧卷和题库里还有**判断题**。大纲这学期不考判断，但判断题能帮你抓易错概念，刷题模式里保留了，标了「非大纲题型」。"],["h3","按这个顺序来（五步）"],["bullets",["**第一步**：按顺序上「先修课」第1—13课。每课3—5分钟，看完点底部「标记为已学」。","**第二步**：每课结尾「看看你会不会」，先自己答，再点「显示答案」。","**第三步**：上「真题补漏」（补1—补6），专治人物对应、多选易错、工具混淆。","**第四步**：做「四套真题+限时模拟」。答案默认收起，先想再看；不会就回对应课。","**第五步**：用「刷题模式」每天刷，点「还不熟」进错题本；考前只看必背清单+错题本+订正汇总。"]],["h3","和总计划怎么对齐（重要）"],["p","你前面还有离散(12/26)、高数二(12/29)、算法(1/9)、数据库(1/11)、线代(1/13)；1/14上午还有英语拓展。管理学**不能抢主科白天**，按总计划："],["bullets",["**第三阶段（12/30—1/8）晚上**：从数据库时段里每晚抠 **40—60分钟**，轮流看管理学「使用说明+速成课链接+先修课前几课」（和英语、大物轮换）。","**1/11 数据库考完后到 1/13 晚上**：管理学**集中冲刺**（真题补漏→套卷→模板→刷题→必背）。","**1/14**：08:30-10:30 英语拓展 → **11:00-13:50 管理学** → 15:00 大物。中午抓紧吃东西，进场前只翻必背和错题。"]],["p","详细到「哪天上午/下午/晚上做什么、多久」见左侧「考前」里的 **按天时间安排**；资料怎么用见 **资料使用对照表**。"],["h3","三四个小时能速通的课（链接已核实可打开）"],["links",[{"title":"【B站】管理学期末速通·4小时高分应试","url":"https://www.bilibili.com/video/BV1kD7Pz1EH2/","note":"约4小时；适合先修课前后快速过框架，优先看计划/组织/领导/激励/控制。"},{"title":"【B站】管理学期末考前复习速成（马工程向）","url":"https://www.bilibili.com/video/BV1fkmzYeELf/","note":"合集约数小时；按章节对照本站先修课，缺哪章补哪章。已核实链接可以打开（2026-12-22）。"},{"title":"【中国大学MOOC】管理学原理","url":"https://www.icourse163.org/course/detail.htm?cid=1001864003","note":"系统课；时间紧只看与大纲重合章节的视频+测验。已核实链接可以打开。"},{"title":"【中国大学MOOC】管理学（职能框架）","url":"https://www.icourse163.org/course/detail.htm?cid=1206634829","note":"计划-组织-领导-控制框架清晰；可当查漏补缺。已核实链接可以打开。"}]],["tip","视频是辅助，**本站先修课+真题**才是主线。看视频时对照本站口诀，不要一边看一边记大段原文。"],["h3","各题型怎么拿分（考前再看一遍）"],["table",{"headers":["题型","常见失分","得分动作"],"rows":[["单选","人物记混、易混概念","先排除再选；人物口诀每天过一遍"],["多选","漏选/多选导致0分","先标「肯定对/肯定错」，中间项反复想"],["简答","写成一大段、缺要点词","每点一行，用教材关键词开头"],["论述","只有观点没有展开/没有例子","总—分—总；每点「是什么+为什么+例子」"],["案例","空谈理论不扣材料","每问先写理论名，再引用案例原句，再结论"]],"widths":[1.5,3,4]}],["h3","一句话路线图"],["table",{"headers":["阶段","做什么","在哪"],"rows":[["先修课（第1—13课）","把词听懂，把道理弄通","左侧「跟着学」"],["真题补漏（补1—补6）","人物、多选、判断、工具易错点","左侧「真题补漏」"],["四套真题+模拟","看题→想→看答案和步骤","左侧「四套真题+模拟」"],["答题模板","简答/论述/案例怎么写","左侧「第二轮再看」"],["刷题模式","单题自测，不会的进错题本","左下角按钮"],["考前","必背+错题+订正+时间表","左侧「考前」"]],"widths":[3.2,5.5,3.5]}]]},{"id":"l1","group":"learn","nav":"第1课","title":"第1课 · 管理到底是干什么的","kicker":"从班长说起","sub":"第一章 · 管理的内涵与本质","items":[["p","你当过班长或者组长吗？收作业、排值日、劝架、提醒大家交材料——这些事有个共同点：**让一群人为同一个目标好好配合**。管理干的就是这件事。"],["p","教材里更正式的说法：管理是在特定环境下，对组织所拥有的资源进行有效的计划、组织、领导和控制，以实现组织目标的过程。大白话：**定目标 → 分好工 → 带好人 → 盯进度**。"],["h3","组织 vs 管理（选择题爱考）"],["table",{"headers":["词","大白话","例子"],"rows":[["组织","一群人冲着共同目标凑在一起","班级、公司、学生会"],["管理","让这些人的行动协调起来、少内耗","班长排值日、经理分工"]],"widths":[2,5,4]}],["p","**管理的主体**是管理者（不是「所有人」）；**管理的本质**是**协调**——协调不同人、不同部门的努力。"],["h3","管理的基本内容 / 四大职能（必背）"],["p","口诀：**计组领控**（有的教材把「协调」单列，答题写「计划、组织、领导、控制」最稳；若题目写「基本内容」也可答计划、组织、领导、协调、控制）。"],["table",{"headers":["职能","干什么","生活例子"],"rows":[["计划","定目标、想路径","考试周排复习表"],["组织","搭架子、分岗位、找对人","组队写大作业，谁写谁做PPT"],["领导","激励、指挥、沟通","队友摆烂时你怎么动员"],["控制","对照标准查偏差、纠正","模拟考分数低 → 改方法"]],"widths":[1.5,4,5]}],["h3","科学性 vs 艺术性"],["bullets",["**科学性**：有规律、有理论、可借鉴（所以能学管理学）。","**艺术性**：同样的原则，不同的人用出来不一样，强调**实践性**。","题里问「管理是门艺术，强调的是？」→ 选 **实践性**（不是随意性）。"]],["tip","口诀：主体是管理者；本质是协调；职能记「计组领控」；艺术=实践性。"],["h3","看看你会不会"],["q","1. 管理人员与一般工作人员的根本区别在于？（ ） A. 需要对自己的工作成果负责　B. 需要协调他人的努力以实现组织目标　C. 需要从事具体文件签发　D. 需要与他人配合"],["ans","B。管理者的独特之处是**协调他人**去实现组织目标，而不是只对自己干活负责。出处：25年6月卷 / 题库第一章。"],["q","2. 管理是一门艺术，这是强调管理的（ ） A. 复杂性　B. 有效性　C. 实践性　D. 科学性"],["ans","C。艺术性对应实践性。出处：25年1月A卷。"]]},{"id":"l2","group":"learn","nav":"第2课","title":"第2课 · 五大原理、方法工具和时代背景","kicker":"管人管事的底层逻辑","sub":"第一章 · 原理方法 + 时代背景","items":[["p","你有没有过这种体验：寝室要搞卫生，有人口头喊「大家自觉」，结果没人动；后来定了值日表、谁不做洗碗，马上就转起来了。这背后其实就是管理原理在起作用——**系统怎么搭、人怎么动、责任怎么定、效果怎么看、底线怎么守**。"],["p","原理不是用来背着装的，是考试简答题的「固定得分点」，也是你理解后面决策、组织、激励的底座。"],["h3","五大基本原理（必背，简答常考）"],["table",{"headers":["原理","生活例子","考试怎么写"],"rows":[["系统原理","球队不是五个巨星加一起就赢，要阵型配合","整体性、动态性、开放性、环境适应性、综合性"],["人本原理","只盯KPI不理人，人会用脚投票","依靠人、为了人、发展人"],["责任原理","班长有权排班，也要对寝室卫生结果负责","职、责、权、利对应"],["效益原理","通宵刷题效率低，说明又要效果又要效率","效果与效率统一"],["伦理原理","做题可以，作弊不行","合乎道德与社会责任"]],"widths":[2,4,4]}],["tip","口诀：**系人责效伦**。25年1月卷写「四大基本原理」时，至少写系统、人本、责任、效益；伦理能写上更稳。"],["h3","三种基本方法"],["p","管人管事，手里就这几板斧："],["table",{"headers":["方法","靠什么","宿舍例子"],"rows":[["法律/制度方法","规则、契约","寝室公约"],["行政方法","命令、层级","辅导员通知"],["经济方法","奖罚、利益","迟到罚款 / 卫生评优发红包"]],"widths":[2.5,3,4]}],["h3","时代背景：全球化·信息化·市场化"],["bullets",["**全球化**：竞争对手可能在地球另一端；供应链、人才、市场都跨国。","**信息化**：手机一秒一百条消息——决策更快，也更容易**信息过载**。","**市场化**：资源更多靠竞争配置，不能只靠「等、靠、要」。"]],["h3","看看你会不会"],["q","1. 系统原理强调的核心是（ ） A. 只优化本部门　B. 整体配合与环境适应　C. 个人英雄主义　D. 取消分工"],["ans","**B**。系统原理反对「只见树木不见森林」，强调整体与环境。"],["q","2. 简述管理学的基本原理（先自己列点）"],["ans","系统、人本、责任、效益、伦理。每点一句：整体最优；以人为本；责权利匹配；效益统一；合乎伦理。"]]},{"id":"l3","group":"learn","nav":"第3课","title":"第3课 · 古典管理三巨头 + 霍桑试验","kicker":"泰勒、法约尔、韦伯、梅奥","sub":"第二章 · 古典管理理论 + 行为科学","items":[["p","把管理学史想成「怎么把工厂管明白」的进化史。古典三巨头管「事和结构」，梅奥开始管「人心」。"],["h3","人物—贡献对照表（单选送分题）"],["table",{"headers":["人物","绰号/标签","核心贡献","一句话记住"],"rows":[["泰勒","科学管理之父","工作定额、标准化、一流工人、差别计件工资","中心问题=提高劳动生产率"],["法约尔","经营管理之父","14条原则、5职能（计组指协控）","管的是整个企业"],["韦伯","组织理论/科层制","职权、层级、规章制度","官僚制=理性组织"],["梅奥","霍桑试验","社会人、非正式组织","人不全是为钱"]],"widths":[1.5,2.5,4,3.5]}],["h3","泰勒科学管理六点（论述常考）"],["bullets",["工作定额（合理日工作量）","标准化（工具、动作、环境）","科学选人育人（一流工人）","差别计件工资制","计划与执行分离","管理者与工人合作（精神革命）"]],["h3","霍桑试验结论（多选高频）"],["bullets",["职工是**社会人**，不只是经济人","满足社会欲望是提高效率的关键","企业里存在**非正式组织**","新型领导：提高职工满足感"]],["tip","口诀：**泰科法经韦科层，梅奥霍桑认社会**。被誉「经营管理之父」的是法约尔（不是泰勒）。"],["p","古典三巨头可以记成工厂进化：泰勒教工人怎么干更快，法约尔教总经理怎么管整个企业，韦伯教组织怎么靠制度而不是靠人情运转，梅奥则提醒：人还有感情与小圈子。考试把他们拆开考，你要把故事串起来。"],["h3","看看你会不会"],["q","1. 泰勒认为科学管理的中心问题是（ ） A. 提高工人积极性　B. 提高劳动生产率　C. 制定科学作业方法　D. 差别计件工资"],["ans","B。出处：25年1月A卷、25年6月卷。"],["q","2. 被誉为「经营管理之父」的是（ ） A. 泰勒　B. 法约尔　C. 韦伯　D. 梅奥"],["ans","B。原卷图片里「崔为」实为「誉为」。"],["q","3. 人际关系学派主要观点包括（多选） A. 社会人　B. 非正式组织　C. 满足社会欲望是提高效率关键　D. 人的行为都由动机引起　E. 采用新型管理方法"],["ans","参考答案常见为 ABCE（D更偏一般行为科学表述，以你卷子给的选项组合为准；25年1月多选22为ABCDE全选）。"]]},{"id":"l4","group":"learn","nav":"第4课","title":"第4课 · 现代流派、决策理论与权变","kicker":"西蒙、波特、权变怎么用","sub":"第二章 · 现代管理流派 + 当代","items":[["p","古典三巨头解决的是「工厂怎么设计才有效率」。可现实里常常是：同样的制度，换个环境就失灵。于是现代管理开始问两句更扎心的话：**你凭什么拍板？有没有放之四海皆准的最好办法？**"],["p","把宿舍选班长想成决策：你不可能把全班每个人的心思算尽（有限理性），所以选一个「够好」的，而不是幻想「绝对完美」——这就是西蒙。"],["h3","必须钉死的名字"],["table",{"headers":["人物/理论","一句话","选择题怎么挖坑"],"rows":[["西蒙","管理本质是决策；有限理性；满意准则","别把「最优」安在西蒙头上"],["波特","五力看行业；竞争战略","别和马斯洛搞混"],["权变理论","没有最好，只有最合适","孙子「因敌而变」"],["系统管理","组织是开放系统","和系统原理一个家族"]],"widths":[2.2,4,4]}],["h3","有限理性与满意准则（大白话）"],["bullets",["人不是计算机：信息不全、时间不够、算力有限。","所以决策追求**满意**（够好且可行），不是理论上的全局最优。","考试原句：决策的「满意准则」由**西蒙**提出；西蒙认为管理的本质是**决策**。"]],["h3","权变：同一招，换场景就换打法"],["p","严格打卡在流水线可能有效，对创意设计团队可能致命。权变理论说：管理方式要匹配环境、任务、人员。后面费德勒、情境领导，都是权变家族的具体模型。"],["h3","当代趋势（了解即可，选择题偶尔点名）"],["bullets",["数字化与大数据决策","全球化与跨文化管理","企业伦理与社会责任","创新与组织变革"]],["tip","口诀：**西蒙决策求满意，波特五力看行业；权变没有万能药，系统开放适环境。**"],["h3","看看你会不会"],["q","1. 西蒙认为管理的本质是（ ） A沟通 B组织 C决策 D控制"],["ans","**C**。计划组织领导控制处处充满决策，故言本质是决策。"],["q","2. 「兵无常势，水无常形」更符合（ ） A权变 B系统 C权责对等 D统一指挥"],["ans","**A**。因敌而变=权变。"],["q","3. 决策的满意准则提出者是（ ） A西蒙 B法约尔 C韦伯 D泰勒"],["ans","**A**。对应有限理性。"]]},{"id":"l5","group":"learn","nav":"第5课","title":"第5课 · 决策：从发现问题到拍板","kicker":"决策过程六步","sub":"第三章 · 决策与决策过程","items":[["p","点外卖也是决策：饿了（问题）→想吃什么（目标）→看几家店（备选）→比价格配送（评价）→下单（选择）→看评价（反馈）。管理决策不过是把这套流程做得更自觉、更可检查。"],["h3","决策过程（一般六阶段）"],["table",{"headers":["步骤","大白话","反例（丢分点）"],"rows":[["识别问题","到底哪里不对","还没搞清问题就吵方案"],["诊断原因","为什么会这样","把表象当根因"],["确定目标","想达到什么","目标不可检验"],["拟定方案","至少几个备选","只准备一个方案"],["选择方案","比较后选","忽视风险与资源"],["实施与监督","落地并反馈","开完会当结束"]],"widths":[2,3,4]}],["h3","决策分类（单选高频）"],["table",{"headers":["类型","关键差别","例子"],"rows":[["确定型","结果确定","固定利息"],["风险型","多种结果，概率可知","带概率的投资"],["不确定型","多种结果，概率不知","全新市场"],["程序化","重复有套路","请假审批"],["非程序化","新问题","突然转型"],["个体/群体","谁拍板","日常合同偏个体；重大投资偏群体"]],"widths":[2,3.5,3.5]}],["tip","口诀：**知概率=风险，不知=不确定；大事群体，小事个人。**"],["p","不适宜群体决策的典型题：签订一项常规产品销售合同——责任清、时间紧、不必开大会。"],["p","再举个班会例子：主题班会选不上题（识别问题）→发现大家兴趣分散（诊断）→目标定为「提高参与度」（目标）→列出辩论/游戏/分享三种方案（拟定）→投票选游戏（选择）→会后收反馈（监督）。六步走完，决策才闭环。"],["h3","个体决策 vs 群体决策（优缺点速记）"],["table",{"headers":["","个体","群体"],"rows":[["优点","快、责任清","信息全、接受度高"],["缺点","易主观","慢、从众、责任分散"],["适用","紧急/常规","复杂/重要/需执行支持"]],"widths":[1.5,3.5,4]}],["h3","看看你会不会"],["q","1. 多种结果但概率不知道，称为（ ） A确定型 B风险型 C不确定型 D以上都不对"],["ans","**C**。概率不知是不确定型；可知才是风险型。"],["q","2. 决策过程不包括（ ） A识别问题 B诊断原因 C确定目标 D只制定一个方案"],["ans","**D**。「只制定一个方案」违背科学决策。"],["q","3. 不适宜群体决策的是（ ） A重大项目投资 B重要副职安排 C新产品上市时机 D签订一项产品销售合同"],["ans","**D**。常规合同更适合个体决策。"]]},{"id":"l6","group":"learn","nav":"第6课","title":"第6课 · 环境分析工具箱","kicker":"PEST、五力、SWOT","sub":"第四章 · 环境分析与理性决策","items":[["p","决策前先看清「外面的世界」和「自己几斤几两」。工具题又爱出选择，又爱出简答。"],["h3","环境两层"],["table",{"headers":["层次","包含什么","常用方法"],"rows":[["一般环境（宏观）","政治P、经济E、社会S、技术T等","**PEST**"],["具体/微观环境","消费者、供应商、竞争者等","五力、竞争者分析"]],"widths":[2.5,4,3]}],["p","题：「不属于具体或微观环境的是？」→ **技术环境**（它属一般环境）。「对所有组织都有影响的外部环境」→ **一般环境**。"],["h3","波特五力（简答必背）"],["bullets",["行业新进入者威胁","替代品威胁","购买商议价能力","供应商议价能力","同业竞争者的竞争强度"]],["p","五力用来判断行业吸引力和盈利空间。"],["h3","SWOT（简答必背）"],["table",{"headers":["字母","中文","内外"],"rows":[["S Strengths","优势","内部"],["W Weaknesses","劣势","内部"],["O Opportunities","机会","外部"],["T Threats","威胁","外部"]],"widths":[2,2,2]}],["h3","活动方案生成方法"],["table",{"headers":["方法","要点"],"rows":[["5W2H","What/Why/Who/Where/When/How/How much"],["头脑风暴","不批评、不要求深思熟虑、鼓励奇思妙想、可补充"],["德尔菲法","专家背对背多轮反馈，较准但慢且贵"],["强迫联系法","把固定目标与随机事物硬联想出创意"]],"widths":[2.5,6]}],["note","头脑风暴「不正确」的说法：所发表的建议必须要深思熟虑——这恰恰违反头脑风暴规则。多套卷重复考。"],["p","工具题得分极稳，因为答案几乎不争论。建议你把PEST、五力、SWOT、头脑风暴四条，做成手机备忘录锁屏——比刷短视频有用。"],["h3","看看你会不会"],["q","1. 针对一般环境最常见的分析方法是（ ） A. PEST　B. 五力　C. SWOT　D. 剧本法"],["ans","A。"],["q","2. 简述五力模型的主要内容"],["ans","新进入者威胁、替代品威胁、购买商议价能力、供应商议价能力、同业竞争强度。"],["q","3. 简述SWOT"],["ans","优势、劣势、机会、威胁；内外部结合制定战略。"]]},{"id":"l7","group":"learn","nav":"第7课","title":"第7课 · 计划与PDCA：决策怎样落地","kicker":"戴明环","sub":"第五章 · 决策的实施与调整","items":[["p","决策像选定要去的车站，计划像买票、换乘、闹钟——没有计划，控制也没有尺子。考试周你如果说「我要过」，却不排每天学什么，多半会崩。"],["h3","计划的作用（简答可套）"],["bullets",["指挥的抓手——大家往哪走","控制的标准——拿什么比","降低不确定性——少靠运气","提高效率与效益——少做无用功","激励士气的依据——目标清晰才有劲"]],["h3","计划类型（认识名字即可）"],["bullets",["按时间：长、中、短期","按明确性：指导性 / 具体性","按层次：战略 / 战术 / 作业","按内容：综合 / 专业 / 项目"]],["h3","PDCA（戴明环）——必背"],["table",{"headers":["字母","含义","宿舍卫生例子"],"rows":[["P Plan","计划","定周五大扫除标准"],["D Do","执行","按表打扫"],["C Check","检查","对照照片检查死角"],["A Act","改进","把有效做法写成寝室公约"]],"widths":[1.5,2,5]}],["p","本站套卷二参考答案键将 PDCA「核心环节」定为**计划(P)**：计划给出目标与标准，后面三步都围着它转。答题先看清选项与卷面要求。"],["h3","发现偏差怎么办"],["p","三条路：**维持现状**（正常波动）／**纠正偏差**（执行有问题）／**修订标准**（计划本身不合理）。"],["tip","口诀：**计组领控靠计划，PDCA转起来；偏差三种处理法，维持纠正或改标。**"],["p","PDCA不是四个英文单词，是闭环习惯：计划完就去做，做完就检查，检查完就改进并标准化，然后进入下一轮。组织越大，越需要这种循环，否则问题会重复出现。"],["h3","看看你会不会"],["q","1. 计划是管理者实施控制的（ ） A目的 B标准 C结果 D惩罚依据"],["ans","**B**。控制要有标准，计划提供标准。"],["q","2. PDCA中P的含义是（ ） A计划 B执行 C检查 D改进"],["ans","**A**。Plan=计划。"],["q","3. 执行结果与标准不符且标准合理，应优先（ ） A修订标准 B纠正偏差 C放弃控制 D只表扬"],["ans","**B**。标准合理就纠偏；标准不合理才改标准。"]]},{"id":"l8","group":"learn","nav":"第8课","title":"第8课 · 组织设计：搭班子分权力","kicker":"直线、职能、事业部、矩阵","sub":"第六章 · 组织设计","items":[["p","社团招新后最容易乱：人人都负责等于没人负责。组织设计就是回答：**谁向谁汇报、谁能拍板、按什么标准分部**。"],["h3","四种结构（必背对比）"],["table",{"headers":["结构","特点","优点","缺点/适用"],"rows":[["直线制","一条线指挥","简单责任清","只适小型"],["职能制","按职能设部门","专业分工","易多头指挥"],["事业部制","集中决策、分散经营","多元化、培养经理","重叠、本位主义"],["矩阵制","项目+职能双领导","灵活共享资源","两头领导协调难"]],"widths":[1.8,3,3,3.5]}],["h3","管理幅度与集权分权"],["p","管理幅度=一个领导直接管几个人。下属工作相似、信息手段发达、领导能力强→幅度可加大；下属背景差异大→幅度宜小。集权是决策权上收，分权是下沉。"],["h3","正式组织与非正式组织"],["p","「物以类聚」→非正式组织。它消灭不了，正确态度是**善加引导**，利用积极面、抑制谣言小圈子伤害。"],["p","有机式组织更适合**动态复杂环境**；机械式适合稳定、标准化场景。"],["tip","口诀：**直线小而简，职能易多头；事业部集散，矩阵两头走。**"],["p","想象开一家奶茶店连锁：只有两家店时，老板直线指挥就够；店多了要有营运、采购职能；再大就按区域设事业部；做联名活动时项目组挂在矩阵上——结构是长出来的，不是抄来的。"],["h3","集权与分权怎么选"],["p","环境稳定、决策统一性强→可偏集权；环境变化快、地方信息重要→宜分权。事业部制就是一种制度化分权：总部保留战略与投资，事业部管经营。"],["h3","看看你会不会"],["q","1. 事业部制核心特点（ ） A集中决策、分散经营 B严格统一指挥 C只适小企业 D决策全在高层"],["ans","**A**。这是最常考原句。"],["q","2. 矩阵结构主要特点（ ） A职能权威 B项目与职能双重管理 C降沟通复杂 D适稳定环境"],["ans","**B**。双重领导是特征也是代价。"],["q","3. 「物以类聚」可用（ ）解释 A XY理论 B非正式组织理论 C需要层次 D组织变革"],["ans","**B**。"]]},{"id":"l9","group":"learn","nav":"第9课","title":"第9课 · 领导：权力、行为与权变","kicker":"费德勒、情境领导、路径—目标","sub":"第九章 · 领导的一般理论","items":[["p","领导和管理常被混用。粗分：**管理重制度和事，领导重影响人和方向**。考试更爱考权力来源和权变理论。"],["h3","领导权力五来源"],["table",{"headers":["权力","从哪来","特点"],"rows":[["法定权","职位","在位才有"],["奖励权","能给人好处","职位相关"],["惩罚权/强制权","能给人坏处","职位相关"],["专长权（专家权）","真本事","人走茶不凉的那类"],["参照权","人格魅力、榜样","下属认同"]],"widths":[2.5,3,4]}],["p","题：「人走茶凉」说明在位时主要靠**法定权**等职位权力，而不是专长/参照。专长权来源于**个人能力**。"],["h3","管理方格（布莱克等）"],["table",{"headers":["类型","关心人 / 关心事","形象"],"rows":[["贫乏型","都低","差不多先生"],["俱乐部型","高关心人、低关心事","老好人"],["任务型","低关心人、高关心事","只盯业绩"],["中间型","中中","和稀泥"],["团队型","都高","理想状态"]],"widths":[2,3.5,3]}],["p","「任务完成一般、收入不高，但经理与员工关系很好、员工也没不满」→ 多为**俱乐部型**。"],["h3","费德勒权变理论（案例高频）"],["bullets",["领导风格相对稳定：关系导向 / 任务导向（用LPC量表测）。","情境三因素：**领导者—下属关系、任务结构、职位权力**。","情境很有利或很不利 → 任务导向较有效；中等有利 → 关系导向较有效。"]],["h3","情境领导（赫塞—布兰查德）"],["p","按下属成熟度匹配：告知（低成熟）→ 推销 → 参与 → 授权（高成熟）。广告部高学历、成就动机强 → 更多参与/授权；仓储物流程序化、积极性不高 → 更多告知+严格规范。"],["h3","路径—目标理论（豪斯）"],["p","领导的工作是扫清障碍、澄清路径，让下属看到「努力→绩效→报酬」。"],["tip","口诀：权力分职位与个人；方格看「人/事」；费德勒看三情境；情境领导看下属成熟度。"],["h3","看看你会不会"],["q","1. 专长权来源于（ ） A. 职位权威　B. 个人能力　C. 组织授权　D. 下属认同"],["ans","B。下属认同更偏参照权。"],["q","2. 费德勒权变理论中，情境因素不包括（ ） A. 职位权力　B. 任务结构　C. 个人的特点　D. 领导者与下属关系"],["ans","C。出处：试卷B。"],["q","3. 关系很好但业绩一般的领导，更像管理方格中的（ ） A. 贫乏型　B. 俱乐部型　C. 任务型　D. 中间型"],["ans","B。"]]},{"id":"l10","group":"learn","nav":"第10课","title":"第10课 · 激励：为什么有人拼、有人躺","kicker":"马斯洛、双因素、期望、公平、强化","sub":"第十章 · 激励","items":[["p","激励=点燃并维持人们努力的意愿。案例题几乎必碰激励理论，务必能「点名+扣材料」。"],["h3","人性假设（选择题）"],["table",{"headers":["假设","把人看成","对应管理"],"rows":[["经济人","主要为钱","严管+金钱刺激（X倾向）"],["社会人","要归属与认可","重视关系与非正式组织"],["自我实现人","要成长与成就","授权、丰富工作"],["复杂人","不同人不同时不同","权变"]],"widths":[2,3,4]}],["h3","内容型：马斯洛需要层次"],["p","生理 → 安全 → 社交 → 尊重 → 自我实现。低层基本满足后，高层才更有激励力（考试按「主导需要」分析）。"],["p","案例里：加薪、住房常偏**生理/安全**；职称、认可偏**尊重**；追求挑战偏**自我实现**。"],["note","「陋室中苦攻哥德巴赫猜想」不能用单纯层次论机械解释——高层次需要有时可不依赖低层次完全满足。多套卷原题。"],["h3","双因素（赫茨伯格）"],["table",{"headers":["类型","例子","作用"],"rows":[["保健因素","工资、环境、政策、关系","消除不满，但不能真正激励"],["激励因素","成就、认可、工作本身、责任、成长","带来满意与激励"]],"widths":[2,4,4]}],["h3","过程型"],["bullets",["**期望理论（弗鲁姆）**：激励力=期望值×效价。三条链：努力→绩效、绩效→奖赏、奖赏→个人目标。","**公平理论（亚当斯）**：比的是相对报酬（自己产出/投入 vs 他人或过去）。","**目标设置理论（洛克）**：目标要明确、有挑战、被接受。"]],["h3","强化理论（斯金纳）"],["table",{"headers":["手段","含义","例子"],"rows":[["正强化","给好处让行为更多","奖金、表扬"],["负强化","去掉厌恶刺激以加强行为","达标准后不再唠叨"],["惩罚","给坏处减少行为","罚款、处分"],["自然消退","不理睬使行为减少","取消加班奖后不再加班"]],"widths":[2,4,4]}],["tip","口诀：马斯洛看层次；双因素分保健/激励；期望看三条链；公平爱比较；强化管后果。"],["h3","看看你会不会"],["q","1. 期望理论认为人们对工作态度取决于对（ ）的判断（多选） A. 努力—绩效　B. 努力—奖赏　C. 奖赏—个人目标　D. 绩效—奖赏"],["ans","ACD（也有卷子写作努力—绩效、绩效—奖赏、奖赏—个人目标）。出处：25年1月多选。"],["q","2. 取消加班奖励使加班行为减少，属于（ ） A. 正强化　B. 负强化　C. 惩罚　D. 自然消退"],["ans","D。出处：试卷B。"],["q","3. 工作环境属于（ ） A. 激励因素　B. 保健因素"],["ans","B。"]]},{"id":"l11","group":"learn","nav":"第11课","title":"第11课 · 沟通与冲突","kicker":"说清楚、听明白、少内耗","sub":"第十一章 · 沟通","items":[["p","你有没有过：群里通知「明天交材料」，有人看成「后天」，有人根本没翻到。沟通失败常常不是「没说」，而是**没被正确理解**。"],["h3","沟通过程"],["bullets",["发送者编码 → 渠道传递 → 接收者解码 → 反馈","有效沟通关键：清晰传递、对方理解、及时反馈","「消息的复杂性」本身不是有效沟通的加分项，反而是风险"]],["h3","正式 vs 非正式"],["table",{"headers":["","正式","非正式"],"rows":[["渠道","公文、会议、层级","人际关系网络"],["网络例子","链式、Y式、轮式、全通道","流言式、随机式"],["利弊","可留痕、程序化","快但易失真"]],"widths":[1.5,4,4]}],["h3","沟通障碍（简答得分点）"],["bullets",["表达能力不足","个性与人际关系","选择性知觉（爱听想听的）","信息过载","知识经验差异","情绪","信息过滤（报喜不报忧）"]],["p","克服分三层：人际（听+说+控情绪）／组织（减层级、畅渠道）／文化（尊重差异、培训）。"],["h3","冲突"],["p","现代观点：冲突不是越多越好也不是零最好。建设性冲突可激发讨论；破坏性冲突要干预。策略含回避、迁就、强制、妥协、合作。"],["tip","口诀：**沟通知行反馈清，正式层级非正式网；过载过滤选择性，冲突要分建设性。**"],["p","上课传话游戏：第一人说「周五交开题报告」，传到最后变成「下周五交开题」。这就是编码、噪音、选择性知觉叠在一起。组织层级越多，失真风险越大，所以有人推扁平化。"],["h3","克服障碍的可操作清单"],["bullets",["先问对方复述一遍（反馈）","重要事项书面+口头双通道","情绪激动时先暂停","减少不必要层级转发","跨部门定期对齐信息"]],["h3","看看你会不会"],["q","1. 有效沟通关键要素不包括（ ） A消息的复杂性 B及时反馈 C接收者理解能力 D清晰传递"],["ans","**A**。复杂往往阻碍理解。"],["q","2. 不属于正式沟通网络的是（ ） A Y式 B随机式 C流言式 D单线式"],["ans","**BC**。随机式、流言式属非正式。"],["q","3. 信息过载通常导致（ ） A理解偏差 B反馈更及时 C效率必然提升 D无需过滤"],["ans","**A**。信息太多会理解偏差、决策质量下降。"]]},{"id":"l12","group":"learn","nav":"第12课","title":"第12课 · 控制：别等翻车再踩刹车","kicker":"前馈、同期、反馈","sub":"第十二章 · 控制的类型与过程","items":[["p","导航会一直比对「你在哪」和「该在哪」。控制就是组织里的导航：**定标准、量绩效、纠偏差**。等期末才发现挂科，就是只有反馈、没有前馈。"],["h3","控制过程三步（简答必背）"],["table",{"headers":["步骤","干什么","例子"],"rows":[["确定标准","定尺子","及格线、交付日期"],["衡量绩效","量一量","测验、报表、巡检"],["纠正偏差","维持/纠偏/改标准","加练、改计划"]],"widths":[2,3,4]}],["h3","按时机分类"],["table",{"headers":["类型","何时","比喻"],"rows":[["前馈","事前","讲卫生"],["同期/实时","事中","手术监护"],["反馈","事后","病了再治"]],"widths":[2,2,3]}],["p","「治病不如防病，防病不如讲卫生」→ **前馈控制**。"],["h3","战略层次三类控制"],["p","层级控制、市场控制、团体控制。干扰项「企业控制」不是这一分类。"],["tip","口诀：**标准衡量再纠偏；前馈同期与反馈；治病不如讲卫生。**"],["p","游戏开黑也有控制：开局买装备（前馈）→对线盯小地图（同期）→输了一局复盘改阵容（反馈）。组织控制同理，三种时机都要会，考试最爱考「治病/防病/讲卫生」对应前馈。"],["h3","纠偏三种选择（别只会说「加强管理」）"],["bullets",["维持现状：偏差在允许范围","纠正偏差：执行出了问题，改行为/补资源","修订标准：计划脱离实际，改目标或标准本身"]],["p","战略层次：层级控制靠规章权威；市场控制靠价格竞争机制；团体控制靠共同文化与规范。"],["p","控制与计划是一对：没有计划，控制没有标准；没有控制，计划只是口号。简答若分开考，两边要点都要会；若综合案例，先找「标准是什么、实际怎样、如何纠偏」。"],["h3","看看你会不会"],["q","1. 「治病不如防病，防病不如讲卫生」→（ ） A前馈 B实时 C反馈 D仅反馈"],["ans","**A**。预防为主=前馈。"],["q","2. 简述控制的基本过程"],["ans","确定标准→衡量绩效→纠正偏差（维持现状/纠正偏差/修订标准）。按点写。"],["q","3. 战略层次控制不包括（ ） A层级控制 B市场控制 C团体控制 D企业控制"],["ans","**D**。"]]},{"id":"l13","group":"learn","nav":"第13课","title":"第13课 · 题型得分策略总览","kicker":"把知识换成分数","sub":"闭卷120分钟怎么打","items":[["p","先修课概念过完了。这一课只谈一件事：**考场上分怎么进碗里**。"],["h3","时间分配建议（120分钟）"],["table",{"headers":["板块","建议用时","策略"],"rows":[["单选20","18—22分钟","不会就先蒙标记，别死磕"],["多选5","12—15分钟","先易后难，不确定的项反复权衡"],["简答5","25—30分钟","每题4—6分钟，先写要点"],["论述2","20—25分钟","每题列3—4个小标题再展开"],["案例1","25—30分钟","先读问题再读案例，带着问题找原句"],["检查","5—8分钟","重点查多选和简答漏点"]],"widths":[2,2.5,5]}],["h3","评分点意识"],["bullets",["简答/论述/案例都是**按点给分**：没有关键词就很难给分。","案例一定要**点名理论**（如「根据期望理论……」）。","字迹清楚、分点序号（1）（2）（3）本身就加分。","多选常「错选漏选不得分」——把「可能对」和「肯定对」分开。"]],["p","高分卷面长相：选择题少盲目；多选不贪；简答一眼看见编号要点；论述有小标题；案例每问第一句出现理论名称。"],["h3","主观题「关键词清单」放在草稿纸"],["p","开考先花2分钟在草稿纸写下：五力、SWOT、计组领控、PDCA、马斯洛五层、双因素、期望三条链、费德勒三情境、控制三步。答主观题时当词库用。"],["p","冲高分的关键不在「多写」，在「写在采分点上」。选择题快而准省时间；主观题把关键词放在行首；案例每问第一句点名理论。这三件事做到，80分以上才有基础。"],["h3","看看你会不会"],["q","1. 大纲分值中，案例分析通常是（ ）分 A. 10　B. 15　C. 20　D. 25"],["ans","C。大纲：单选20+多选15+简答25+论述20+案例20。"],["q","2. 简答题最稳的写法是（ ） A. 写成一篇作文　B. 分点列出要点词并略作解释　C. 只写结论　D. 抄案例原文"],["ans","B。"]]},{"id":"r1","group":"round2","nav":"补1","title":"补1 · 人物与理论速记表","kicker":"把名字钉死","sub":"对照四套卷的高频单选","items":[["p","先修课人物散在各章，真题却专爱「张冠李戴」。你可以把这一课当成游戏：遮住一列，强迫自己回忆另一列。目标不是「看过」，而是看到选项能反射。"],["p","生活类比：记综艺嘉宾要先记「外号」。泰勒的外号是科学管理之父，法约尔是经营管理之父——外号记混，整题就没了。"],["h3","总表（先整体扫一遍）"],["table",{"headers":["人物","贡献","易混","口诀"],"rows":[["泰勒","科学管理；生产率","≠经营管理之父","泰科"],["法约尔","一般管理；14原则；经营管理之父","≠泰勒","法经"],["韦伯","科层制","理性规章","韦科层"],["梅奥","霍桑；社会人；非正式组织","≠经济人","梅社会"],["西蒙","决策；有限理性；满意","≠最优","西满意"],["波特","五力","≠马斯洛","波五力"],["马斯洛","需要层次","内容型","马层次"],["赫茨伯格","双因素","保健≠激励","赫双因"],["弗鲁姆","期望；E×V","≠公平","弗期望"],["亚当斯","公平；相对报酬","≠期望","亚公平"],["洛克","目标设置","目标要明确","洛目标"],["斯金纳","强化","正负惩罚消退","斯强化"],["费德勒","权变；三情境","风格难改","费权变"],["赫塞等","情境领导","按成熟度","情成熟"],["豪斯","路径—目标","澄清路径","豪路径"],["戴明","PDCA","戴环","戴环"],["巴纳德","协作三要素","不含领导风格","巴三要"]],"widths":[1.6,3.2,2.6,1.6]}],["h3","易混对决"],["table",{"headers":["题干关键词","选","别选"],"rows":[["提高劳动生产率（中心问题）","泰勒","法约尔"],["经营管理之父","法约尔","泰勒"],["满意准则","西蒙","泰勒"],["非正式组织/社会人","梅奥","泰勒"],["五力","波特","马斯洛"],["相对报酬","亚当斯","弗鲁姆"],["下属成熟度","情境领导","费德勒三情境（相关但不同）"]],"widths":[3.5,2,3.5]}],["p","巴纳德三要素务必背熟：**协作意愿、共同目标、信息沟通**。看见「领导风格」就排除。"],["p","刷题法：第1天只刷人物单选；第2天只刷「谁提出」；第3天混合干扰项。错题进错题本。"],["tip","口诀：**泰产法经韦规章，梅社会西满意；波五力弗期望，亚公平斯强化；费三境情成熟，巴三要记心间。**"],["p","很多人记人物靠「感觉」，一到选项就糊。正确练法是建立条件反射：看见「生产率」手指已指向泰勒，看见「满意」指向西蒙。你可以把本表打印或手抄一页贴桌前，饭前饭后各看两分钟，比一次性死背一小时更管用。"],["p","真题统计直觉：四套卷里，泰勒/法约尔/西蒙/梅奥几乎必现；费德勒三情境、期望与公平、五力与SWOT在简答论述里高频。人物表背熟，选择节省时间，主观题定位更快。"],["p","若仍然混淆泰勒与法约尔：记住泰勒泡在车间里抠动作与工资，法约尔站在总经理视角谈计划组织和指挥。一个向上管效率，一个向下管企业整体。"],["h3","整卷扫描：这些题其实在考人物表"],["p","套卷一：西蒙—决策本质；泰勒—生产率；巴纳德—三要素；复杂人假设。套卷二：法约尔—经营管理之父；西蒙—满意；孙子—权变；专长权—个人能力。试卷A/B：梅奥—社会人；费德勒不含个人特点；取消奖励—自然消退。你把人物表背熟，上面这些题基本变成阅读题。"],["p","建议你此刻立刻做一件事：合上屏幕，默写「泰科法经韦科层，梅奥霍桑认社会……」整段口诀。默写不出的空，就是你的失分点。"],["q","4. 专长权来源于（ ） A职位 B个人能力 C授权文件 D下属畏惧"],["ans","**B**。专长权来自真本事；下属认同更接近参照权。"],["h3","看看你会不会"],["q","1. 巴纳德协作系统三要素不包括（ ） A协作意愿 B领导风格 C共同目标 D信息沟通"],["ans","**B**。三要素是意愿、共同目标、信息沟通，不含领导风格。"],["q","2. 公平理论提出者（ ） A弗鲁姆 B亚当斯 C洛克 D斯金纳"],["ans","**B**。弗鲁姆=期望；洛克=目标设置；斯金纳=强化。"],["q","3. 被誉为经营管理之父的是（ ） A泰勒 B法约尔 C韦伯 D梅奥"],["ans","**B**。泰勒是科学管理之父，外号不能对调。"]]},{"id":"r2","group":"round2","nav":"补2","title":"补2 · 多选题易错点清单","kicker":"全对才有分","sub":"四套卷+题库高频","items":[["p","多选15分是「沉默杀手」：一题3分，错选漏选常常整题0分。策略不是胆子大，而是**分层确认**。"],["h3","作答三步"],["bullets",["先标「肯定对」——教材原句级确定","再标「肯定错」——明显张冠李戴、以偏概全","犹豫项用排除法：是否偷换概念、是否把子项抬成父项"]],["h3","高频坑位详解"],["bullets",["**期望链条**：努力—绩效、绩效—奖赏、奖赏—个人目标。出现「努力—奖赏」直达，多半是干扰。","**人际关系学派**：社会人、非正式组织、满足社会欲望、新型领导。「自我实现人」不是霍桑直接结论。","**系统原理**：整体性、动态性、开放性、环境适应性、综合性。卷面「开发性」当开放性。","**长短期决策**：日常营销偏短期；投资方向、规模、数字化战略偏长期。","**沟通网络**：链式/Y式/轮式/全通道偏正式；流言式、随机式非正式。","**古典共同点**：效率、科学代经验、专业化；「重视人的情感需求」不是古典共同点。","**明茨伯格三大角色类**：人际、信息、决策。「领导者」是子角色，不宜与三大类并列当「主要角色包括」。","**卡茨技能**：技术、人际、概念；诊断技能常作干扰。"]],["h3","套卷二原题：摩西岳父的故事"],["p","分层设长、大事呈报小事自决 → 体现**授权、例外管理、管理权力划分**，不是「做计划」。计划是事先安排目标路径，故事核心是分权处理事务。"],["p","为什么「计划」像陷阱？因为任何管理故事都能被牵强说成「有计划」。多选要选**最贴切、材料直接支撑**的项。"],["tip","口诀：**链条别跳步，网络分正式；古典不谈情，角色看三类；摩西三分权，例外加授权。**"],["p","多选训练建议：每天只做10道多选，做完必须写「我为什么划掉某选项」。划掉理由写不出来，说明还在猜。猜对的题进不了长期记忆，考场换个表述就会错。"],["p","关于「全对才给分」：有的学校规则是漏选给部分分，但大纲卷常见表述是漏选错选不得分。稳妥策略按「错选零分」来，不要赌。对没有把握的第三、第四个选项，宁可回到教材原句再定。"],["p","把套卷一、二的多选各做两遍：第一遍计时，第二遍只分析错项。错项往往比正确项更有教学价值。"],["h3","多选「子项冒充父项」专练"],["p","出题人常用手法：把某个具体角色、具体技能、具体网络，抬到与「大类」并列。例如把「领导者角色」与「人际关系角色」并列勾选——实际上前者属于后者。再如把「诊断技能」与卡茨三项并列。你的反制：先回忆教材的「标准分类名单」，不在名单里的具体项先怀疑。"],["p","另一手法：把正确句子改一个字。如系统原理「开放性」印成「开发性」——意思仍对，要会翻译；又如把「未满足需要才有激励」改成「满足后的需要更有激励」——直接变错。"],["q","4. 卡茨认为管理者主要技能包括（ ） A技术 B人际 C概念 D诊断"],["ans","**ABC**。诊断常作干扰，不是卡茨经典三项。"],["h3","看看你会不会"],["q","1. 系统原理要点（ ） A整体性 B动态性 C开放性 D环境适应性 E综合性"],["ans","**ABCDE**。按教材要点理解；「开发性」按开放性。"],["q","2. 不属于正式沟通网络（ ） A Y式 B随机式 C流言式 D单线式 E全通道"],["ans","**BC**。随机、流言属非正式。"],["q","3. 摩西故事体现（ ） A计划 B授权 C例外管理 D管理权力划分"],["ans","**BCD**。不选A。"]]},{"id":"r3","group":"round2","nav":"补3","title":"补3 · 判断题易错点","kicker":"非大纲题型但超能抓概念","sub":"题库+旧卷","items":[["p","大纲不考判断，但判断句往往是选择题干扰项的「原形」。练判断=给单选排雷。"],["p","口诀式审题：看见「一定」「只」「越大越好」「只有坏处」先怀疑；管理学结论多数权变。"],["h3","对错速查表"],["table",{"headers":["句子","对错","理由"],"rows":[["艺术性强调实践性","对","不是随意性"],["常高估自己投入、低估报酬","对","公平理论"],["保健因素搞好就能激励","错","只能防不满"],["非正式组织应消灭","错","应引导"],["幅度越大越好","错","权变"],["西蒙主张最优化","错","满意"],["矩阵避免双重领导","错","矩阵就是双重领导"],["统一指挥=专业化分工","错","统一指挥=一个上级"],["亡羊补牢→反馈可有效","对","事后仍可补"],["X理论：人懒需严管","对","与Y相对"],["有效幅度有固定值","错","无固定最优"],["零冲突最理想","错","适度冲突有益"]],"widths":[4,1,3]}],["h3","为什么这些错得多人"],["p","因为日常语言会误导：比如「激励一下」把发工资也叫激励，但双因素里工资常是保健。又比如「最优决策」听起来很励志，但西蒙说人做不到绝对最优。"],["p","判断题是概念的「非题形式」。把本课速查表当成改错练习：把对的句子改成错句，把错句改成对句，能改才算真会。例如把「艺术性强调实践性」改成「强调随意性」就是典型干扰。"],["p","与单选联动：当你在单选里看到「管理是艺术，强调随意性」，你应立刻判定干扰——因为判断课已经打过预防针。这就是为什么大纲不考判断，我们仍坚持练。"],["h3","把判断改成单选干扰项"],["p","练习：将「西蒙主张满意原则」改成干扰项「西蒙主张最优化原则」——这就是单选里常见的错项。再将「矩阵存在双重领导」改成「矩阵避免双重领导」——又是一个错项。你会发现：判断课练的每一句错，都在未来单选里等着你。"],["p","再强调X/Y：认为工人懒、必须严管=X；相信人能自我管理与承担责任=Y。材料里「不催不做、密切监督」=X，不是Y。"],["h3","与真题判断题的对应"],["p","试卷A判断：科层制最理性（对）；泰勒重视社会因素（错）；供应商属微观（对）；销售不畅后改结构属前馈（错，偏反馈）；严密监督=Y理论（错，是X）；(9,9)属俄亥俄四分图（错，属方格）；行为决策求最优（错）；幅度无固定值（对）；矩阵双重领导（对）；不满因素=激励因素（错）。把这一串吃透，试卷A判断全拿下。"],["p","试卷B判断：管理学不精确（对）；泰勒重视社会因素（错）；管理目的实现组织目标（对）；激励定义（对）；层级受规模幅度影响（对）；冲突过高导致缺乏生机（错，描述混了过低）；西蒙最优化（错）；亡羊补牢反馈有效（对）；专业化分工=一个上级（错，那是统一指挥）；目标管理全/半分解（对）。"],["h3","逐句讲透：为什么对、为什么错"],["p","**① 工资属于保健因素。** 赫茨伯格把影响员工的因素分成两类：保健因素和激励因素。保健因素包括工资、福利、工作条件、人际关系、公司政策等，大多和工作环境有关。它们做不好，员工会不满；做好了，只能消除不满，让员工「没有意见」，但不会让员工格外努力。激励因素包括成就、认可、工作本身、责任、晋升等，大多和工作内容有关，它们才会真正激发积极性。所以「把工资提高就能激励员工」是错的；判断句「保健因素搞好就能激励」也是错的。"],["p","**② 非正式组织不能消灭，要善加引导。** 非正式组织是人们在共同工作中因为感情、兴趣、地缘等自然形成的小群体，比如一起吃饭的同事圈。它有积极作用：增进感情、帮助传递信息、满足社交需要；也有消极作用：传播小道消息、抵制变革。管理者消灭不了它，正确态度是正视它、利用它的积极作用、引导它与组织目标一致。套卷二第17题「企业管理者对待非正式组织的正确态度」答案就是「善加引导」。"],["p","**③ 西蒙主张满意准则，不是最优化。** 传统经济学假设人是完全理性的，能找到最优方案。西蒙提出人是「有限理性」的：信息不全、时间有限、能力有限，所以决策者往往在找到「足够好、可以接受」的方案时就停止搜索，这叫满意准则。看到「西蒙—最优化」直接判错。"],["p","**④ 矩阵制恰恰是双重领导。** 矩阵制把职能部门和项目小组交叉起来，项目成员既要听职能经理的，又要听项目经理的，所以一个人有两个上级。这是它灵活、便于协作的原因，也是它容易出现多头指挥、权责不清的原因。说「矩阵避免双重领导」正好说反了。"],["p","**⑤ 管理幅度没有固定最优值。** 管理幅度是一个管理者直接指挥的下级人数。幅度大小受管理者能力、下级能力、工作复杂程度、沟通手段等因素影响，要具体情况具体分析，所以「幅度越大越好」和「存在固定最优值」都错。幅度小，层级就多（高耸结构）；幅度大，层级就少（扁平结构）。"],["p","**⑥ 亡羊补牢体现反馈控制。** 控制按时间分为前馈控制（事前预防，如「治病不如防病」）、现场控制（事中监督）、反馈控制（事后检查纠偏）。羊丢了再补牢，是事后采取措施防止再丢，属于反馈控制，而且仍然能减少以后的损失，所以说它「可能有效」是对的。"],["p","**⑦ 一个上级＝统一指挥；专业化分工＝每人专做一件事。** 这两个原则常被混在一起考。专业化分工是把工作分成若干部分，让每个人专做其中一部分，提高熟练程度；统一指挥是每个下级只接受一个上级的命令，避免多头指挥。试卷B判断第9题「专业化分工原则要求每位下属只有一个上级」就是把两者偷换，所以错。"],["p","**⑧ 冲突过高、过低都不好。** 冲突水平过低，组织缺乏生机和活力，难以变革；冲突水平过高，组织陷入混乱和内耗。试卷B判断第6题把「冲突水平过高」和「缺乏生机和活力」连在一起，描述的其实是冲突过低的后果，所以错。"],["table",{"headers":["易混说法","正确说法","记忆办法"],"rows":[["泰勒既重视技术，也重视人的社会因素","泰勒重视技术因素，忽视社会因素","泰勒＝机器旁的秒表；梅奥＝关心人"],["严密监督体现Y理论","严密监督体现X理论","X＝不催不做要盯着；Y＝自觉负责"],["(9,9)属于俄亥俄四分图","(9,9)是管理方格中的团队型","方格有数字1—9；四分图只有高低两档"],["管理是艺术，强调随意性","管理是艺术，强调实践性","艺术＝灵活运用，不是随便"],["行为决策理论追求最优","行为决策理论主张满意","西蒙＝有限理性＝满意"]]}],["p","**做判断题的三步**：第一步找「绝对词」，看到「一定、只、都、越大越好、只有坏处」先怀疑；第二步找「偷换」，看句子有没有把甲的观点安到乙身上（泰勒和梅奥、X和Y、统一指挥和专业化分工最常被偷换）；第三步找「因果颠倒」，看前半句和后半句是不是对不上（冲突过高却说缺乏生机）。三步过一遍，再下判断。"],["h3","看看你会不会"],["q","1. 工资属于激励因素。（对/错）"],["ans","**错**。工资一般属于**保健因素**：没有它或太低，员工会不满；提高了，只能消除不满，未必能让员工更积极。真正的激励因素是成就、认可、工作本身、责任、晋升等。"],["q","2. 矩阵制优点是避免双重领导。（对/错）"],["ans","**错**。双重领导正是矩阵特征与难点。"],["q","3. 西蒙认为最优化是决策基本原则。（对/错）"],["ans","**错**。西蒙强调有限理性与满意准则。"],["q","4. 有效管理幅度存在固定最优值。（对/错）"],["ans","**错**。管理幅度受管理者能力、下级能力、工作复杂程度、沟通手段等因素影响，要视具体情况而定，没有固定的最优值。"],["q","5. 亡羊补牢说明反馈控制可能有效。（对/错）"],["ans","**对**。事后控制仍可减少未来损失。"]]},{"id":"r4","group":"round2","nav":"补4","title":"补4 · 决策与环境工具易混","kicker":"PEST/五力/SWOT/头脑风暴","sub":"四套卷重复原题区","items":[["p","工具题不难，难在「拿错锤子」。先问工具在回答什么问题，再选名字。"],["h3","问题→工具"],["table",{"headers":["我的问题","用","不要用它来"],"rows":[["宏观大势怎样","PEST","分析五力"],["这行业好不好做","五力","代替SWOT全部"],["我该扬长避短吗","SWOT","只分析宏观"],["怎么快速出点子","头脑风暴","要求深思熟虑"],["专家预测怎么收敛","德尔菲","当辩论会"],["方案要素齐不齐","5W2H","当战略分析"]],"widths":[3,2.5,3.5]}],["h3","环境分层"],["p","一般/宏观：PEST（含技术）。具体/微观：顾客、供应商、竞争者等。内部环境：资源能力文化。政府管制常放宏观，不是五力。"],["h3","头脑风暴 vs 德尔菲"],["table",{"headers":["","头脑风暴","德尔菲"],"rows":[["形式","小组发散","背对背多轮"],["批评","禁止","统计反馈"],["速度","快","慢且成本高"],["目标","创意数量","意见收敛"]],"widths":[1.5,3.5,3.5]}],["p","SWOT最易错：S/W内部，O/T外部。把市场机会写成S、把设备陈旧写成T，属于内外颠倒。"],["tip","口诀：**宏PEST行五力，自我盘点SWOT；风暴求量德尔菲，5W2H补要素。**"],["p","工具混淆的根因是「都跟分析有关」。给你一个强制口令：写答案前先在草稿纸写三个字「宏/行/我」。宏观→PEST，行业→五力，我（组织）→SWOT。写完这三个字再选题，错误率会明显下降。"],["p","头脑风暴在四套卷反复以「不正确的是」出现，正确选项几乎总是「必须深思熟虑」这类违背发散原则的句子。看见「不正确」先找「违反四原则」的那一项。"],["h3","一套30秒自测"],["p","给自己念题：①分析国家政策与技术趋势用啥？②判断奶茶行业打不打得过用啥？③新创企业找方向盘点自己优劣势用啥？④开会禁止批评疯狂提想法用啥？答案应脱口而出：PEST、五力、SWOT、头脑风暴。若你要想三秒，说明工具还没长成肌肉记忆。"],["p","不确定型 vs 风险型再钉一次：两者都会遇到多种可能结果；差别只在概率知不知道——概率可以估计是风险型，概率无法估计是不确定型。注意：套卷二第9题原卷题干写的是「并且可预估出每种结果的决策被称为」，按字面应选风险型，但卷面参考答案给的是不确定型，疑为原卷题干漏字或答案有误，详见订正汇总，考试以老师讲的为准。"],["h3","五力不是PEST，SWOT不是五力"],["p","五力盯的是「行业竞争结构」：进入者、替代品、买方、供方、同行。PEST盯的是「大环境」：政治经济社会技术。SWOT是「镜子」：照自己内外。三者连用才完整：先PEST看天，再五力看赛道，再SWOT看自己怎么打。考试分开考时，不要串台。"],["p","德尔菲法常考「背对背、多轮反馈、较准但慢且贵」。看见「当面激烈辩论」就不是德尔菲。强迫联系法是把固定目标与随机事物硬联想，考得少但出现在重点资料里。"],["h3","不确定型决策的四个选择准则"],["p","不确定型决策的特点是：每个方案可能遇到几种自然状态，但每种状态发生的概率无法知道。这时决策者只能根据自己的态度来选方案，常见有四个准则："],["table",{"headers":["准则","怎么选","适合的人"],"rows":[["乐观准则（大中取大）","先找出每个方案在最好情况下的结果，再从这些「最好结果」里选最大的那个方案","敢冒险、看好前景的人"],["悲观准则（小中取大）","先找出每个方案在最坏情况下的结果，再从这些「最坏结果」里选相对最好的那个方案","保守、怕损失的人"],["折中准则","给最好结果和最坏结果按乐观系数加权平均，再比较","介于乐观与悲观之间的人"],["最小后悔值准则","先算出每个方案在各状态下的后悔值（该状态下最好结果减去本方案结果），找出每个方案的最大后悔值，再选「最大后悔值」最小的方案","事后不想太后悔的人"]]}],["p","**小例子**：某商店考虑进货多、中、少三种方案，遇到旺季、平季、淡季三种情况。乐观的老板看每个方案「最多能赚多少」，选最多的；悲观的老板看每个方案「最少能赚多少」，选最少里相对多的。考试若给收益表，先判断题目说的是哪个准则，再按上表的步骤算。试卷A多选第2题考的就是这几个准则的描述：乐观准则选最好结果中最好的；悲观准则选最坏结果中最好的；最小后悔值准则又叫最小最大后悔值准则。"],["h3","风险型决策：期望值法"],["p","风险型决策知道各种自然状态发生的概率，常用**期望值法**：把每个方案在各种状态下的结果乘以对应概率，再相加，得到该方案的期望值，选期望值最大（收益）或最小（损失）的方案。例如某方案旺季赚100万（概率0.6）、淡季亏20万（概率0.4），期望值＝100×0.6＋(－20)×0.4＝52万。期望值法体现的是「平均意义上」哪个方案更好。"],["h3","决策方法小清单"],["p","除了头脑风暴和德尔菲，重点资料还提到几种方法：**名义小组法**——成员先各自独立写下想法，再轮流发言、讨论、投票排序，既避免少数人主导，又能集中意见；**电子会议法**——借助电脑匿名发言，速度快、减少顾虑；**强迫联系法**——把要解决的问题和随机选取的事物硬联系起来，激发新想法。做题时抓住各自的关键词：头脑风暴＝禁止批评、追求数量；德尔菲＝背对背、多轮反馈；名义小组＝先独立思考再集中讨论。"],["h3","看看你会不会"],["q","1. 不属于微观环境（ ） A消费者 B供应者 C竞争者 D技术环境"],["ans","**D 技术环境**。消费者、供应者、竞争者都与企业直接打交道，属于微观（具体）环境；技术环境属于宏观（一般）环境，是PEST中的T。"],["q","2. 头脑风暴不正确（ ） A不评论 B必须深思熟虑 C鼓励奇思 D可补充"],["ans","**B**。深思熟虑违背发散。"],["q","3. 一般环境最常见方法（ ） A PEST B五力 C SWOT D剧本"],["ans","**A PEST**。一般环境就是宏观环境，最常用的分析方法是PEST，即政治（P）、经济（E）、社会（S）、技术（T）。五力模型分析的是行业竞争环境，SWOT综合分析内部条件和外部环境。"]]},{"id":"r5","group":"round2","nav":"补5","title":"补5 · 组织·领导·激励线索对照","kicker":"案例理论定位","sub":"四套案例通用","items":[["p","案例得分密码：理论名要写在第一句。选错外套（理论），后面缝纫再漂亮也难救。"],["h3","线索→理论"],["table",{"headers":["线索","理论","第一句"],"rows":[["工资/住房/职称","马斯洛","根据需要层次理论……"],["只表扬不给实惠","双因素+期望","保健不足/奖赏链断裂……"],["两部门成熟度不同","情境领导","按下属成熟度匹配……"],["取消奖励后行为消失","自然消退","根据强化理论……"],["关系好业绩差","俱乐部型","根据管理方格……"],["是否开会表决","个体/群体决策","从决策主体看……"],["人走茶凉","法定权","权力主要来自职位……"],["严惩抱怨行为","惩罚/强化","根据强化理论……"]],"widths":[3,2.5,3.5]}],["h3","迷你案例"],["q","公司只发奖状不加工资，骨干离职。优先哪些理论？"],["ans","双因素（保健不足）+公平（比较失衡）+期望（绩效—奖赏断裂）。先点名再引「只发奖状」。"],["q","新经理对仓储严打卡，对设计部只定目标，两者都还行。为什么？"],["ans","情境领导/权变：任务与成熟度不同，匹配不同行为；没有唯一最好风格。"],["p","费德勒补充：风格相对稳定，关键是人与情境匹配，或调整关系、任务结构、职位权力。"],["p","李文案例（试卷B）标准思路：广告部→参与/授权；仓储部→告知+规范；同时用费德勒三情境分别评估。"],["p","案例题最怕「理论堆砌」：一口气写马斯洛双因素期望公平，却不扣材料。阅卷老师要的是「理论×材料」的乘积，不是理论名单。建议每点固定句式：理论名 + 「材料中……」 + 结论。"],["p","两部门对比题（李文案例）几乎是送分结构：一定要分段写广告部/仓储部，不要混在一段里。分段本身就在向阅卷人展示「你在匹配」。"],["h3","完整微型案例（练定位）"],["p","材料：设计师小周任务弹性大、成就感强；仓管老刘工作刻板、常迟到。新总监对两人采用完全相同的「每周详细汇报」制度，结果小周抱怨束缚，老刘仍然迟到。问：错在哪？应如何改？"],["p","定位：情境领导（也可提权变）。小周成熟度高→应参与/授权，减少过程汇报；老刘成熟度低、任务需规范→告知+检查考勤，而不是只加汇报。相同制度忽视匹配，所以双输。"],["q","3. 上述案例优先理论（ ） A仅科学管理 B情境领导/权变 C仅双因素 D仅SWOT"],["ans","**B**。核心是领导行为与下属/任务匹配。"],["h3","激励三条理论在同一案例里怎么并存"],["p","张明案可以同时用三条而不打架：马斯洛解释「他缺什么」；双因素解释「为什么不满强烈」（保健长期差）；公平/期望解释「为什么最终走」（比较不公或奖赏链断）。并存的关键是每条都扣不同材料句，而不是重复同一句。"],["p","蓝天公司欧阳剑案：领导方式用专制→民主；工资削减用双因素保健；留下/辞职用期望三要素；对销售经理用强化；敬而远之用领导距离。一案五问，理论不要重复使用同一套。"],["h3","案例答题三步法（套卷一张明案例示范）"],["p","**第一步：圈线索。** 读材料时把关键句画出来。张明案例的线索有：业务能力强、多次被公开表扬；工资和普通工人差不多；住房条件差；评职称时名额给了资历老但业绩平平的人；最后离职。"],["p","**第二步：选理论。** 按题目要求选理论。题目说「选择3种激励理论」，资料答案选的是马斯洛需求层次理论、公平理论、期望理论。如果题目没限定，也可以用双因素理论。"],["p","**第三步：理论 × 材料 × 结论。** 每种理论写三句话：先点名理论并写出理论要点，再引用材料中的具体事实，最后得出结论。例如：「根据马斯洛需求层次理论，人的需要由低到高分为生理、安全、社交、尊重、自我实现五个层次。材料中张明工资低、住房条件简陋，生理和安全需要没有得到满足；职称晋升落空，自我实现需要也没有满足。因此张明选择离开。」"],["h3","三个激励理论的「答题句式」对照"],["table",{"headers":["理论","理论要点一句话","扣材料","结论句式"],"rows":[["马斯洛需求层次","需要由低到高：生理、安全、社交、尊重、自我实现；未满足的需要才有激励作用","工资低、住房差→生理、安全需要；职称落空→尊重或自我实现需要","……需要未得到满足，导致离职"],["公平理论","员工把自己的付出与回报之比和别人比较，感到不公平就会心理失衡","业务能力强、努力工作，待遇却与表现一般的员工差不多","感到不公平，最终辞职"],["期望理论","激励力＝期望值×效价；努力→绩效→奖赏→个人需要","多次被表扬，却没有加薪、晋升等实质奖励","绩效与奖赏脱节，失去动力"],["双因素理论","保健因素防不满，激励因素促积极","工资、住房属于保健因素，长期不足","保健因素不足引起强烈不满"]]}],["p","**建议部分怎么写**：建议要和前面分析的原因一一对应。原因是基本需要没满足，建议就写提高工资、改善住房；原因是不公平，建议就写建立透明的薪酬和晋升制度、按绩效分配；原因是只有表扬没有实惠，建议就写精神激励与物质激励相结合。这样写既有条理，又能拿全得分点。"],["h3","看看你会不会"],["q","1. 两部门成熟度不同，领导方式应（ ） A完全一样 B分别匹配 C都强制 D都放任"],["ans","**B**。情境领导核心即匹配。"],["q","2. 取消年终奖后加班消失，优先（ ） A正强化 B负强化 C自然消退 D仅公平"],["ans","**C**。撤走奖励物致行为减少=消退。"]]},{"id":"r6","group":"round2","nav":"补6","title":"补6 · 简答高频题干串讲","kicker":"先会列点再展开","sub":"四套卷简答合并","items":[["p","简答按点给分。训练目标：看到题干，90秒内写出全部要点词。解释可以短，点不能少。"],["h3","默写总表"],["table",{"headers":["题干","要点词"],"rows":[["五力","新进入者、替代品、买方、供方、同业"],["基本原理","系统、人本、责任、效益、伦理"],["SWOT","优势劣势机会威胁"],["管理内容","计划组织领导控制"],["控制过程","标准、衡量、纠偏"],["科学管理","定额、标准化、选人、差别计件、计划执行分离、合作"],["事业部","集中决策分散经营；优缺点"],["沟通障碍","表达、关系、选择性知觉、过载、经验、情绪、过滤"],["计划作用","抓手、标准、降不确定、效率、激励"],["霍桑结论","社会人、非正式组织、情绪士气、新型领导"],["期望M=E×V","激励力、期望、效价；三条链"],["目标管理","定目标、执行、考核、反馈"]],"widths":[3,6]}],["h3","三天默写计划"],["bullets",["D1：五力+SWOT+控制过程+原理","D2：科学管理六点+霍桑+事业部优缺点","D3：期望三条链+沟通障碍+计划作用+目标管理步骤"]],["p","临场句式：「XX是指……主要内容包括：（1）…（2）…」——先保点，再补半句解释。"],["p","简答默写不要追求文采。考试是计件工资：一个要点一分左右。你写得优美但漏点，不如干巴巴但点齐。默写时用手机计时，强迫自己在90秒内写完五点。"],["p","考前一晚不要再开拓新题，只默写本表左列。默写完毕对照右列，漏点抄三遍。这是性价比最高的主观题冲刺法。"],["h3","得分点意识（按分值拆）"],["p","5分简答：通常3—5个点，每点约1分。你写两点再优美也难超2—3分。10分旧卷简答：点要全，且每点补一句。论述10分：内容与意义（或理论与应用）两块都要有。案例20分：按小问分数分配篇幅，4分小问写五六行即可，不要把字数全堆某一问。"],["p","默写检查清单：五力是否五项？控制是否三步？期望是否三条链？原理是否至少四点？霍桑是否含非正式组织？缺一项就扣一分的节奏。"],["h3","简答「差一分」常见原因"],["p","差一分通常不是整段不会，而是漏了一个固定点：五力少写「替代品」；控制过程写成两步；原理只写三个；霍桑不写非正式组织；期望只写公式不写三条关系。所以默写要以「对照表右列」为验收，而不是自我感觉良好。"],["p","建议考前制作一张A4「要点盲测纸」：只印题干，自己写要点，写完用红笔补漏。这张纸比反复看书更接近考场。"],["h3","高频简答完整答案示范（可直接照着背）"],["p","**① 简述霍桑试验的主要结论。**（1）员工是「社会人」，不只追求金钱，还有社会和心理需要；（2）企业中存在非正式组织，它对员工行为有重要影响；（3）员工的士气影响生产率，士气取决于人际关系是否协调；（4）需要新型的领导，善于了解员工情绪、沟通感情，使经济需要和社会需要取得平衡。"],["p","**② 什么是目标管理？其实施步骤有哪些？** 目标管理是以目标为导向、让员工参与设定目标并按目标考核的管理方法。（1）目标制定：上下级协商确定总目标并逐级分解；（2）执行：员工自主开展工作，管理者提供支持；（3）考核：按目标评价绩效并与奖惩挂钩；（4）反馈：总结经验，调整下一期目标。"],["p","**③ 简述决策的基本过程。**（1）识别问题；（2）诊断原因；（3）确定目标；（4）拟定备选方案；（5）分析评价方案；（6）选择方案；（7）实施方案并反馈。每一步后面补半句解释，例如「识别问题：比较现状与期望，发现差距」。"],["p","**④ 简述马斯洛需求层次理论的基本观点。**（1）人的需要分为生理、安全、社交、尊重、自我实现五个层次；（2）需要大致由低到高依次出现；（3）未满足的需要才有激励作用；（4）同一时期可以有多种需要，但有一种主导需要起决定作用；（5）管理启示：了解员工的主导需要，有针对性地激励。"],["p","**背诵方法**：每个答案先背「要点词」，再给每个要点配一句自己的话。比如控制过程，先记「标准、衡量、纠偏」，再说「标准是衡量成绩的尺度」「衡量是把实际结果与标准比较」「纠偏有维持现状、纠正偏差、修订标准三种对策」。考试时按「要点＋一句解释」写，就能把分数拿满。"],["h3","看看你会不会"],["q","1. 默写控制过程三点"],["ans","（1）**确定控制标准**：标准是衡量工作成绩的尺度；\n（2）**衡量执行绩效**：把实际结果与标准比较，确定是否有偏差；\n（3）**纠正偏差**：根据情况选择维持现状、纠正偏差或修订标准。"],["q","2. 默写五力"],["ans","（1）行业新进入者的威胁；（2）替代品的威胁；（3）购买者的议价能力；（4）供应商的议价能力；（5）现有竞争者之间的竞争。五种力量共同决定行业的竞争强度和盈利水平。"],["q","3. 期望理论三条关系"],["ans","（1）**努力与绩效的关系**：让员工相信努力能取得好成绩，目标要明确适度并提供支持；\n（2）**绩效与奖赏的关系**：让员工相信好成绩能得到奖励，奖励要及时公平；\n（3）**奖赏与个人需要（目标）的关系**：奖励要对员工有吸引力，按员工需要设计奖励。"]]},{"id":"p1","group":"papers","nav":"套卷一","title":"套卷一 · 2024-2025-1 管理学原理 A卷","kicker":"先想再看答案","sub":"25年1月 · 全校通开","items":[["p","出处：管理学原理，2024-2025-1学期 A卷。闭卷120分钟。选择题由卷面照片转录；答案来自资料附页。"],["note","个别选项原图略糊：第17题D项、第7题题干开头曾被裁切，已据常理与平行卷补全；若与纸质卷不一致以纸质为准。"],["h3","一、单选题（每题1分，共20分）答案总表：1-10 BCDBB CDDCD；11-20 CABDB DACDB"],["q","1. 下列几项活动中，不属于管理活动的是（ ）\nA 部队班长与战士谈心　B 高中生制定自己的学习计划　C 企业总经理了解副总生活工作　D 医院外科主任主持会诊"],["ans","**B**. 个人自学计划通常不属组织中的管理活动。"],["q","2. 管理是门艺术，这是强调管理的（ ）\nA 复杂性　B 有效性　C 实践性　D 科学性"],["ans","**C**."],["q","3. 领导人员对组织成员在人性上的不同假设会采取不同领导方式，这体现（ ）\nA 社会人　B 经济人　C 自我实现人　D 复杂人假设"],["ans","**D**. 复杂人强调因人因时而变。"],["q","4. 矩阵结构的主要特点是（ ）\nA 强调职能部门权威　B 实现项目和职能双重管理　C 降低沟通复杂性　D 适用于稳定环境"],["ans","**B**."],["q","5. 泰勒认为科学管理的中心问题是（ ）\nA 提高工人积极性　B 提高劳动生产率　C 制定科学作业方法　D 差别计件工资"],["ans","**B**."],["q","6. 西蒙认为，管理的本质是（ ）\nA 沟通　B 组织　C 决策　D 控制"],["ans","**C**."],["q","7. 巴纳德协作系统的三个基本要素不包括（ ）\nA 协作的意愿　B 领导的风格　C 共同的目标　D 信息的沟通"],["ans","**B**."],["q","8. 不适宜采取群体决策的是（ ）\nA 重大项目投资　B 重要副职安排　C 新产品上市时机　D 签订一项产品销售合同"],["ans","**D**."],["q","9. 多种结果但概率不知道，称为（ ）\nA 确定型　B 风险型　C 不确定型　D 以上都不对"],["ans","**C**."],["q","10. 不属于具体或微观环境的是（ ）\nA 消费者　B 供应者　C 竞争者　D 技术环境"],["ans","**D**."],["q","11. 对所有组织均能产生影响的外部环境因素称为（ ）\nA 物质环境　B 文化环境　C 一般环境　D 具体环境"],["ans","**C**."],["q","12. 针对一般环境最常见的分析方法是（ ）\nA PEST　B 五力　C SWOT　D 剧本法"],["ans","**A**."],["q","13. 关于头脑风暴法，不正确的是（ ）\nA 不评论别人建议　B 建议必须深思熟虑　C 鼓励奇思妙想　D 可补充完善"],["ans","**B**."],["q","14. 一般决策过程六个阶段中不包括（ ）\nA 识别问题　B 诊断原因　C 确定目标　D 只制定一个方案"],["ans","**D**."],["q","15. 重视非正式组织的作用，企业应该（ ）\nA 只关心工作　B 加强内部沟通　C 不鼓励管理者参与非正式组织　D 营造有利于整合的组织文化氛围"],["ans","**D**. 答案键为D；B也有一定道理，按官方键D。"],["q","16. 直线制组织结构一般只适用于（ ）\nA 小型组织　B 需要职能专业化的组织　C 大型组织　D 没有必要按职能专业化管理的小型组织"],["ans","**D**. 答案键D（强调小而无需职能专业化）。若选项只有A也常被接受，以卷面键为准。"],["q","17. 有效沟通的关键要素不包括（ ）\nA 消息的复杂性　B 及时反馈　C 接收者理解能力　D 清晰传递"],["ans","**A**. D项原图略糊，按常用题干理解。"],["q","18. 正式沟通与非正式沟通的区别在于（ ）\nA 正式遵循层级，非正式经人际网络　B 正式一定更高效　C 非正式完全无层级互动　D 正式不受时空限制"],["ans","**A**."],["q","19. 战略层次控制三类不包括（ ）\nA 层级控制　B 市场控制　C 团体控制　D 企业控制"],["ans","**D**."],["q","20. 「物以类聚」可用（ ）解释\nA X-Y理论　B 非正式组织理论　C 需求层次　D 组织变革"],["ans","**B**."],["h3","二、多选题（每题3分，共15分）"],["q","21. 期望理论认为人们对工作的态度取决于对（ ）的判断\nA 努力—绩效　B 努力—奖赏　C 奖赏—个人目标　D 绩效—奖赏　E 绩效—个人目标"],["ans","**ACD**. "],["q","22. 人际关系学派的主要观点\nA 社会人　B 满足社会欲望是提高效率关键　C 非正式组织　D 行为由动机引起　E 新型管理方法"],["ans","**ABC（按资料答案键）**。人际关系学派（梅奥，霍桑试验）的主要观点：员工是「社会人」（A）；满足社会欲望是提高效率的关键（B）；企业中存在非正式组织（C）。D「行为由动机引起」是行为科学的一般观点，E「新型管理方法／新型领导」虽常列入霍桑试验结论，但本题资料答案键只给 ABC，考试按老师讲的为准。详见订正汇总。"],["q","23. 系统原理的要点包括\nA 整体性　B 动态性　C 开发性（开放性）　D 环境适应性　E 综合性"],["ans","**ABCDE**. 卷面作「开发性」，按开放性理解。"],["q","24. 不属于企业短期决策的是\nA 投资方向选择　B 人力资源开发　C 组织规模确定　D 企业日常营销　E 数字化战略"],["ans","**ABC（按资料答案键）**。日常营销（D）属于短期决策，不选。投资方向选择（A）、人力资源开发（B）、组织规模确定（C）属于长期决策，符合题干「不属于短期」。E 数字化战略通常也属长期战略，按道理也可以选，但资料答案键为 ABC，本站统一按答案键写；考试以老师讲的为准。详见订正汇总。"],["q","25. 不属于正式沟通网络\nA Y式　B 随机式　C 流言式　D 单线式　E 全通道式"],["ans","**BC**. "],["h3","三、简答题（每题5分，共25分）"],["q","1. 请简述迈克尔·波特提出的五力模型的主要内容。"],["ans","迈克尔·波特提出了最具影响力的战略分析模型——五力模型，用来分析企业在行业中的竞争地位和行业可能达到的最终资本回报率；这五种力量共同决定企业的最终盈利能力。这五力分别是：\n（1）**行业新进入者威胁**：新进入者会带来新的产能，争夺市场份额，压低行业利润；\n（2）**替代品威胁**：能满足同样需求的其他产品或服务，会限制本行业产品的价格和利润；\n（3）**购买商议价能力**：购买者压价、要求更高质量或更多服务的能力，会压缩企业收益；\n（4）**供应商议价能力**：供应商提价或降低质量的能力，会抬高企业的投入成本；\n（5）**同业竞争者的竞争强度**：行业内现有企业之间的竞争越激烈，行业利润越低。\n【得分点】五力名称各约1分，写出名称并略作解释即可拿满；开头的总起句可不写。"],["q","2. 请简述管理学的四大基本原理。"],["ans","管理学的基本原理包括系统原理、人本原理、责任原理、效益原理、伦理原理等。题目问「四大基本原理」，写前四个即可；把伦理原理一并写出更完整。\n（1）**系统原理**：管理活动是一个整体，要把组织看成一个系统，协调各个部分之间的关系，追求整体最优，而不是只顾局部；\n（2）**人本原理**：强调管理活动中人的作用，管理要依靠人、为了人，注重人的激励和发展；\n（3）**责任原理**：要求管理者明确自己的职责，做到责、权、利相统一，并对结果负责；\n（4）**效益原理**：追求管理活动的效率和效果，即以尽量少的投入获得尽量多的产出，兼顾经济效益和社会效益；\n（5）**伦理原理**：要求管理活动符合社会伦理和道德规范，承担社会责任。\n【得分点】每个原理「名称 + 一句解释」约1分；名称写错不得分，所以先把名称写准。"],["q","3. 请简述SWOT分析法的主要内容。"],["ans","（按资料答案整理并补全）\nSWOT分析法是一种战略规划工具，主要用于评估组织的**优势（Strengths）、劣势（Weaknesses）、机会（Opportunities）和威胁（Threats）**，帮助组织了解自身的竞争地位，制定相应的战略。\n（1）**S（优势）**：组织内部的有利因素，如技术领先、品牌好、资金充足；\n（2）**W（劣势）**：组织内部的不利因素，如设备陈旧、人才不足、管理混乱；\n（3）**O（机会）**：外部环境中的有利条件，如政策支持、市场需求增长；\n（4）**T（威胁）**：外部环境中的不利因素，如竞争加剧、原材料涨价、政策收紧。\n通过这种分析，组织可以利用优势、改善劣势、抓住机会和应对威胁，形成SO、WO、ST、WT四种组合战略。\n记忆：S、W看自己（内部），O、T看外面（外部）。\n【得分点】四个字母及含义各约1分，写出用途可拿满。"],["q","4. 请简述管理的基本内容。"],["ans","管理的基本内容包括计划、组织、领导、协调和控制。\n（1）**计划**：确定组织的目标，并制定实现目标的途径和方案；\n（2）**组织**：建立有效的内部结构，进行分工、配备人员、分配资源，以保证计划的实现；\n（3）**领导**：指导和激励员工，调动他们的积极性，为实现组织目标而努力；\n（4）**协调**：使组织内部各部门、各成员的工作协调一致，减少矛盾和内耗；\n（5）**控制**：监控组织的各项活动，把实际结果与计划对照，发现并纠正偏差，确保活动按计划进行。\n【得分点】五个内容各约1分，每个写「名称 + 一句解释」。若只写计划、组织、领导、控制四大职能，也能得到大部分分数，但按资料答案写全五项最稳。"],["q","5. 请简述控制的基本过程。"],["ans","控制的基本过程包括三个步骤：\n（1）**确定控制标准**：标准是评定工作成绩的尺度，是衡量实际成果与预计状况之间偏差的依据和基础；\n（2）**衡量执行绩效**：管理者按照控制标准，对受控系统的资源配置、运行情况、工作成果等进行监测，把计划执行结果与计划目标进行比较，确定是否存在偏差，为采取纠正措施提供依据；\n（3）**纠正偏差**：根据衡量绩效的结果，管理者在三种对策中选择：维持现状（偏差在允许范围内）、纠正偏差（执行中出现问题）、修订标准（标准本身不合理）。\n【得分点】三个步骤各约1.5分，第三步写出三种对策可拿满。"],["h3","四、论述题（每题10分，共20分）"],["q","1. 阐述科学管理思想的主要内容，并指出其对现代管理的意义。"],["ans","（资料答案页此题题干写作「简述管理思想的主要内容」，按卷面题目「阐述科学管理思想的主要内容，并指出其对现代管理的意义」作答。）\n科学管理理论由泰勒提出，其主要内容包括以下六个方面：\n（1）**工作定额**：规定每个工人每天必须完成的最低工作量，即所谓「合理的日工作量」；\n（2）**标准化**：对作业环境、工具、机器和材料、操作方法、程序等做出明确规定，使一切制度化、明确化和科学化，不因人而异；\n（3）**合理用人**：根据工人的能力把他们分配到相应的岗位上（工作与能力相适应），并进行培训和激励，为工作挑选「第一流的工人」；\n（4）**有差别的计件工资制**：按工人完成定额的程度采用不同的工资率。用时短、质量高的工人按较高工资率付酬，用时长、质量差的按低工资率计算，以此激励工人努力工作；\n（5）**计划职能与执行职能分离**：实行专业分工。计划职能实质上就是管理职能，由管理者设立专门的计划部门来承担；执行职能是工人的劳动职能，由工人和部分工长按计划进行生产；\n（6）**例外原则**：高层管理者把例行的日常事务授权给下级管理者处理，自己只保留对例外事项或重大事项的决策权和监督权。\n**对现代管理的意义**：泰勒认为一切管理问题都可以而且应当用科学方法解决，从而否定了靠经验办事的传统管理思想，把管理从经验上升为理论，对当代管理实践具有重要指导意义：\n（1）在管理过程中要用精确的调查研究和科学知识寻求标准化，代替个人经验，追求最高效率；\n（2）在管理实践中要精心选人、用人并加以培训，使能力与工作相适应，让每个人做最适宜、效率最高的工作；\n（3）要实行专业分工、适当授权等。\n【得分点】内容部分约6分（六点，每点约1分），意义部分约4分（总起 + 三点）。答题时可补一句局限：科学管理忽视了人的社会心理需要，后来的行为科学对此作了补充。"],["q","2. 请论述事业部制组织结构的特点，并结合实际评析其优缺点。"],["ans","（1）**特点**：事业部制组织结构是按照「集中政策，分散经营」的原则设计的，也就是在集中领导下实行分权管理。企业按产品、地区或经营部门分别成立若干事业部；该产品或地区的全部业务，从产品设计、原料采购、产品制造到产品销售，全部由事业部负责。各事业部实行独立经营、单独核算。企业高层管理者保留人事决策权、财务控制权和战略管理权等，并利用利润等指标对事业部进行控制。\n（2）**优点**：组织最高层管理者摆脱了具体的日常事务，可以集中精力做好战略决策和长远规划；提高了组织的灵活性和适应性；增强了各事业部领导者的责任心；有利于培养和训练全面的管理人才。\n（3）**缺点**：由于机构重叠，机构庞大、结构臃肿，容易造成管理人员的浪费；削弱了各事业部之间的协作联系；各事业部自主权较大，容易产生本位主义，较多考虑本部门利益而忽视整个组织的利益，使管理失去控制；由于不容易获得全面的管理人才，还可能增加事业部经营的风险，进而影响组织的整体发展。\n（4）**结合实际**：例如大型家电集团按冰箱、洗衣机、空调等产品设立事业部，各事业部自己负责研发、生产和销售，对利润负责；集团总部负责战略、资金和重要人事。这样各事业部能快速响应各自市场的变化，但也容易出现事业部之间争资源、重复建设的问题，需要总部加强协调。\n【得分点】特点约3分（集中决策、分散经营，按产品/地区划分，独立核算），优点约3分，缺点约3分，联系实际约1分。"],["h3","五、案例分析题（20分）"],["p","案例摘要：张明业务强，被李总公开表扬，但工资与普通工人差不多、住房差；想提加薪/分房又因「面子」和被推荐入党等精神激励而作罢；评职称名额给了资历老但业绩平平者，最终离职。"],["q","(1) 根据马斯洛理论，住房、评职称、提高工资对张明分别属于什么需要？（5分）"],["ans","提高工资：生理需要；住房：生理需要；评职称：尊重需要。（5分，按资料答案；详见订正汇总。）"],["q","(2) 选择3种激励理论，分析为何离开，并给优化建议。（15分）"],["ans","【按资料答案（25年1月A卷答案页「五2」）整理，并补得分点】\n（一）张明离开的原因（约9分，每种理论约3分）\n（1）**马斯洛需求层次理论**：张明的生理需求和安全需求没有得到满足，例如工资低、住房条件简陋，使他经济压力大，基本需求无法得到保障；同时他的自我实现需求（如职称晋升）也没有满足，长期得不到应有的认可和回报，最终导致离职。\n（2）**公平理论（亚当斯）**：张明把自己的付出（专业能力和努力工作）与回报（工资、住房、晋升）相比较，发现自己与表现一般的员工得到的待遇相差无几，感到不公平。这种不公平感造成心理失衡，最终选择辞职。\n（3）**期望理论（弗鲁姆）**：张明期望自己的努力（投入）能得到合理回报（高薪、住房、晋升），但实际结果与期望不符。公司多次表扬张明，却没有给予实质性激励（加薪和晋升机会），「绩效→奖赏」这一环断了，他因此失去动力，最终离开。\n（二）激励管理的优化建议（约6分，每点约2分）\n（1）**满足基本需求**：提高骨干员工的工资水平，改善居住条件，优先解决员工的生理和安全需求，让员工感受到企业的关怀。\n（2）**完善公平机制**：建立透明的薪酬和晋升制度，按能力和绩效分配资源，避免单纯按资历优先，增强员工的公平感。\n（3）**精神激励与物质激励相结合**：除了口头表扬，还要配合实际利益（奖金、职务晋升、资源倾斜），提升员工的成就感和归属感，增强他们长期发展的信心。\n【得分点】三种理论各要「点名理论 + 扣材料（工资低、住房简陋、职称落空、只表扬不给实惠）+ 得出离职结论」；建议要与前面的原因对应。若改用双因素理论也可以：工资、住房属于保健因素，长期不足引起强烈不满。"]]},{"id":"p2","group":"papers","nav":"套卷二","title":"套卷二 · 2024-2025-6 管理学原理期末（完整原题）","kicker":"先想再看答案","sub":"25年6月卷 · 含官方参考答案键","items":[["p","出处：管理学原理2024-2025年6月期末试卷（已优化）。题目按原卷页面图片逐题转录；参考答案来自卷末「答案仅供参考」（单选键 1-20：CCAAB BAACB CBAAB ACDBA；多选：ABCD / BCD / ABD / ACD / ABCD）。"],["note","文字校正：誉为（原「崔为」）；权责对等；善加引导（原图片识别有误）。第9题按原卷图片原文收录（「并且可预估出每种结果的」），答案按卷面答案键 C，题干与答案的矛盾见该题讲解和订正汇总。"],["h3","一、单选题（每题1分，共20分）"],["q","1. 管理人员与一般工作人员的根本区别在于：（ ）\nA 需要与他人配合完成组织目标\nB 需要从事具体的文件签发审阅工作\nC 需要协调他人的努力以实现组织目标\nD 需要对自己的工作成果负责"],["ans","**C**。管理者的独特价值是**协调他人**去完成组织目标，而不是只对自己的活负责。一般工作人员也可以「与他人配合」，但那不等于管理工作。"],["q","2. 「经济人」假设认为，员工工作的主要动机是（ ）\nA 追求良好的人际关系\nB 实现自我价值\nC 获得经济报酬\nD 满足社会认同"],["ans","**C**。经济人假设把人主要看成追求物质利益的；社会人、自我实现人分别对应人际与自我价值。"],["q","3. 事业部制组织结构的核心特点是：（ ）\nA 集中决策、分散经营\nB 严格遵循统一指挥原则\nC 仅适用于单一业务的小型组织\nD 决策权完全集中于高层管理者"],["ans","**A**。口诀：事业部=总部抓大事（集中决策）+各事业部独立经营（分散经营）。"],["q","4. 《孙子兵法》指出「兵无常势，水无常形，能因敌变化而取胜者，谓之神」。这与现代管理中的（ ）相符合。\nA 权变理论原则\nB 系统理论原则\nC 权责对等原则\nD 统一指挥原则"],["ans","**A**。「因敌而变」=没有放之四海皆准的一招，要看情境——正是权变思想。"],["q","5. 泰勒认为科学管理的中心问题是（ ）\nA 提高工人的劳动积极性\nB 提高劳动生产率\nC 制定科学的作业方法\nD 实行有差别的计件工资制"],["ans","**B**。标准化、计件工资等都是手段，中心问题是提高劳动生产率。"],["q","6. 被誉为「经营管理之父」的是（ ）\nA 泰勒\nB 法约尔\nC 韦伯\nD 梅奥"],["ans","**B**。泰勒=科学管理之父；法约尔=经营管理之父；韦伯=科层制。"],["q","7. 决策的「满意准则」由（ ）提出\nA 西蒙\nB 法约尔\nC 韦伯\nD 泰勒"],["ans","**A**。西蒙：有限理性→追求满意解而非绝对最优。"],["q","8. 沟通中「信息过载」会导致（ ）\nA 理解偏差\nB 渠道堵塞\nC 反馈及时\nD 效率提升"],["ans","**A**。信息太多处理不过来，理解和筛选就会出错；不会让反馈更及时或效率提升。"],["q","9. 如果每个方案实施以后都会遇到几个不同的可能结果，并且可预估出每种结果的决策被称为（ ）\nA 确定型决策\nB 风险型决策\nC 不确定型决策\nD 以上都不对"],["ans","**C（按卷面参考答案键）**。\n⚠️ 注意：按题干字面「可预估出每种结果的（概率）」，这道题应选 **B 风险型决策**——风险型决策是「有多种可能结果，且每种结果发生的概率可以估计」；不确定型决策是「有多种可能结果，但概率无法估计」。卷面参考答案给的是 C，疑为原卷题干漏字（例如漏了「概率未知」之类的限定）或答案有误。本站保留原卷题干原文，不替原卷改题；考试时以老师讲的为准。\n记忆：概率可知＝风险型，概率不知＝不确定型。"],["q","10. 领导权力中的「专长权」来源于（ ）\nA 职位权威\nB 个人能力\nC 组织授权\nD 下属认同"],["ans","**B**。专长权=因为你懂；下属认同更接近参照权；职位权威是法定权。"],["q","11. 以下哪种现象不能在需要层次理论中得到合理的解释（ ）\nA 一个饥饿的人会冒着生命危险去寻找食物\nB 穷人很少参加排场讲究的社交活动\nC 在陋室中苦攻「哥德巴赫猜想」的陈景润\nD 一个安全需要占主导地位的人，可能因为担心失败而拒绝接受富有挑战性的工作"],["ans","**C**。层次论通常假设低层满足后才追求高层；陈景润在物质条件很差时追求极高层次成就，机械套层次论解释不了。"],["q","12. 某企业多年来生产任务完成一直都不太好，员工收入也不算很高，但经理与员工的关系却很好，员工也没有对领导表示不满。该领导很可能是管理方格中所说的（ ）\nA 贫乏型\nB 俱乐部型\nC 任务型\nD 中间型"],["ans","**B**。高关心人、低关心生产/任务 → 俱乐部型（老好人）。"],["q","13. 「治病不如防病，防病不如讲卫生」，根据这一说法，最适合的控制方式是：（ ）\nA 前馈控制\nB 实时控制\nC 反馈控制\nD 进行反馈"],["ans","**A**。讲卫生=事前预防=前馈；治病=事后补救=反馈。"],["q","14. 针对一般环境最常见的分析方法是（ ）\nA PEST法\nB 五力模型\nC SWOT\nD 脚本法"],["ans","**A**。一般/宏观环境用PEST；五力看行业；SWOT综合内外。"],["q","15. 以下关于头脑风暴法的说法，不正确的是（ ）\nA 相关专家或人员各自发表自己的意见，对别人的建议不作评论\nB 所发表的建议必须要深思熟虑\nC 鼓励独立思考、奇思妙想\nD 可以补充完善已有的建议"],["ans","**B**。头脑风暴恰恰**不要**苛求深思熟虑，先求数量与发散，禁止批评。"],["q","16. 有效沟通的关键要素不包括（ ）\nA 消息的复杂性\nB 及时反馈\nC 信息接收者的理解能力\nD 清晰传递"],["ans","**A**。越复杂越容易沟不通；关键是清晰传递、对方能懂、及时反馈。（D项卷面文字略拗口，按「清晰传递」理解。）"],["q","17. 企业管理者对待非正式组织的正确态度应该是（ ）\nA 设法消除\nB 严加管制\nC 善加引导\nD 积极鼓励"],["ans","**C**。非正式组织消灭不了，正确做法是**善加引导、利用其积极作用**；既不是简单消灭，也不等于无原则地「积极鼓励」一切小圈子行为。"],["q","18. 直线制组织结构，一般只适用于（ ）\nA 小型组织\nB 需要职能专业化管理的组织\nC 大型组织\nD 没有必要按职能专业化管理的小型组织"],["ans","**D**。卷面答案键为**D**：强调「小」且「不必职能专业化」。只选A不够精确，因为有的小型组织也可能开始职能分工。"],["q","19. 有机式组织更适合（ ）\nA 稳定环境\nB 动态复杂环境\nC 标准化生产\nD 集权管理"],["ans","**B**。有机式=灵活、分权、低标准化，匹配动荡环境；机械式匹配稳定环境。"],["q","20. PDCA循环的核心环节是（ ）\nA 计划(Plan)\nB 执行(Do)\nC 检查(Check)\nD 改进(Act)"],["ans","**A**。卷面参考答案键为**A计划**。计划决定方向与标准，后续执行检查改进都围绕计划展开。不同教材表述或有出入，答题以本卷答案键为准。"],["h3","二、多项选择题（每小题3分，全对给满分，漏选、错选不给分，共15分）"],["q","1. 组织结构的形式包括（ ）\nA 直线制\nB 职能制\nC 事业部制\nD 矩阵制"],["ans","**ABCD**。四种都是经典结构形式，全部入选。"],["q","2. 圣经中摩西的岳父建议他从百姓中挑选能干的人，封为千夫长、百夫长、五十夫长和十夫长，大事呈报、小事自决。这一故事较为充分体现了下列哪些管理思想（ ）\nA 计划\nB 授权\nC 例外管理\nD 管理权力划分"],["ans","**BCD**。挑选下级审理案件=授权；大事呈报小事自决=例外管理；分层设长=权力划分。故事重点不是「做计划」，故不选A。"],["q","3. 管理者的角色包括（ ）\nA 信息传递角色\nB 人际关系角色\nC 领导者角色\nD 决策制定角色"],["ans","**ABD**。明茨伯格三大类角色：人际关系、信息传递、决策制定。「领导者」是人际关系类下的一个具体角色，不是与三大类并列的独立大类，故不选C。"],["q","4. 管理的主要技能包括（ ）\nA 人际关系技能\nB 诊断技能\nC 概念技能\nD 技术技能"],["ans","**ACD**。卡茨提出的三项核心技能：技术、人际、概念。诊断技能有时被补充讨论，但不在本卷「主要技能」标准三项内，故不选B。"],["q","5. 下列属于计划编制流程的有（ ）\nA 确定目标\nB 环境分析\nC 拟定备选方案\nD 选择方案"],["ans","**ABCD**。都是编制计划的常见环节。"],["h3","三、简答题（每小题5分，共25分）"],["q","1. 请简述迈克尔·波特提出的五力模型的主要内容。"],["ans","（按资料参考答案整理并补全）\n迈克尔·波特提出的五力模型用于分析行业竞争态势。五种力量是：\n（1）**供应商议价能力**：供应商提价或降低质量的能力，影响企业的投入成本；\n（2）**购买者议价能力**：购买者压价或要求更好服务的能力，关系到企业的收益；\n（3）**潜在进入者威胁**：新进入者会分走市场份额，加剧竞争；\n（4）**替代品威胁**：替代产品会抢占需求，限制本行业的价格；\n（5）**现有竞争者之间的竞争**：同行之间争夺市场，竞争越激烈，行业利润越低。\n五种力量共同决定行业的竞争强度和盈利水平。\n【得分点】五力名称各约1分，每点加半句说明更稳。"],["q","2. 请简述管理的四大基本原理。"],["ans","（按资料参考答案整理）\n（1）**系统原理**：把组织看作一个系统，各部分相互联系，管理要追求整体最优；\n（2）**人本原理**：重视人的作用，管理依靠人、为了人，要满足员工的合理需求，调动人的积极性；\n（3）**责任原理**：明确各岗位的责任，合理授权，做到责、权、利相统一；\n（4）**效益原理**：以尽量少的投入获得尽量多的产出，追求经济效益与社会效益的统一。\n（可补充：伦理原理——管理活动要符合道德规范和社会责任。）\n【得分点】每个原理「名称 + 一句解释」约1分。"],["q","3. 请简述SWOT分析法的主要内容。"],["ans","（按资料参考答案整理）\nSWOT分析法是把组织内部条件和外部环境综合起来分析的战略分析工具：\n（1）**S（优势）**：企业内部的有利因素；\n（2）**W（劣势）**：企业内部的不利因素；\n（3）**O（机会）**：外部环境中的有利条件；\n（4）**T（威胁）**：外部环境中的不利影响。\n通过综合分析，可以形成SO、WO、ST、WT四种战略思路，发挥优势、克服劣势、抓住机会、应对威胁。\n【得分点】四项各约1分，写出内外之分和用途可拿满。"],["q","4. 简述管理工作的主要内容。"],["ans","（按资料参考答案整理）\n（1）**计划**：确定目标、制订方案，回答「做什么、怎么做」；\n（2）**组织**：配置资源、建立结构，把人和事安排到位；\n（3）**领导**：带领团队、沟通激励，促进协作，调动员工积极性；\n（4）**控制**：监督进程、纠正偏差，保证活动按计划进行。\n【得分点】四项各约1分，每项写「名称 + 一句解释」。"],["q","5. 什么是目标管理？其实施步骤有哪些？"],["ans","（按资料参考答案整理）\n**含义**：目标管理是一种以目标为导向、让员工参与设定目标，并按目标进行考核的管理制度和方法。\n**实施步骤**：\n（1）**目标制定**：上下级协商确定组织总目标，并逐级分解为部门目标和个人目标；\n（2）**执行**：员工自主开展工作，管理者提供资源和必要的支持；\n（3）**考核**：按预定目标评价工作绩效，并把考核结果与奖惩挂钩；\n（4）**反馈**：总结经验教训，据此调整下一期的目标或策略。\n【得分点】含义约1分，四个步骤各约1分。"],["h3","四、论述题（每小题10分，共20分）"],["q","1. 阐述科学管理思想的主要内容，并指出其对现代管理的意义。"],["ans","（按资料参考答案整理）\n科学管理思想是由美国管理学家泰勒在20世纪初提出的管理理论体系，是现代管理理论的奠基石之一。其核心是通过科学方法提高劳动生产率，实现管理活动的标准化与制度化。\n**一、科学管理思想的主要内容**\n（1）**科学代替经验**：管理应建立在科学分析的基础上，反对凭经验和拍脑袋决策。例如通过时间研究和动作研究，寻找最优的工作方法；\n（2）**科学选人与培训**：按科学标准选拔员工，并进行专业化培训，使员工能力与岗位要求相匹配；\n（3）**明确分工**：主张管理者与工人之间明确分工，管理者负责计划与组织，工人负责执行，避免职责混淆（计划与执行分离）；\n（4）**激励制度设计**：提出「差别计件工资制」，按员工完成工作的数量和质量给予不同报酬，调动员工积极性；\n（5）**建立良好的合作关系**：主张管理者与工人之间要有合作精神（精神革命），共同追求效率和利润最大化。\n**二、对现代管理的意义**\n（1）奠定了现代管理科学的基础，把管理活动提升为一门系统的科学；\n（2）推动了标准化和流程化管理，为企业流程优化、制度规范和绩效考核提供了理论依据；\n（3）通过精细分工与科学方法，显著提高了组织效率和劳动生产率；\n（4）重视人员选拔与培训，是现代人力资源管理制度的前身；\n（5）启发了后续管理理论的发展，如法约尔的一般管理理论和行为科学学派都受到它的影响。\n尽管科学管理存在把人当作机器的附属、忽视人性化管理的问题，但它「以效率为中心」的原则和科学精神仍是现代管理的重要基础。\n【得分点】主要内容约6分（五点，每点带一句解释），意义约4分（至少写三点，能指出局限更好）。"],["q","2. 结合实例（如买手机、选专业等）论述科学决策的过程及关键影响因素。"],["ans","（按资料参考答案整理，以「大学新生选专业」为例）\n科学决策是指在系统分析和科学方法的基础上，结合实际情况，制定出合理解决方案的过程。在管理活动中，科学决策是提高组织效率和实现目标的关键。\n**一、科学决策的一般过程**\n（1）**识别问题**：明确需要解决的核心问题。例如某大学新生面临选专业，要判断哪个专业更符合自己的兴趣和发展方向；\n（2）**收集信息**：系统收集与决策相关的内外部信息，如各专业的课程设置、发展前景、就业情况，以及个人兴趣和能力；\n（3）**提出备选方案**：列出多个可供选择的方案，如A专业（计算机科学）、B专业（金融学）、C专业（心理学）；\n（4）**评估方案**：按评价标准（兴趣匹配度、就业前景、课程难度、发展潜力）比较各方案；\n（5）**选择方案**：综合分析后做出选择，例如选金融学，因为就业率高、与兴趣匹配、将来可跨领域发展；\n（6）**执行方案**：正式报考该专业并进入学习阶段；\n（7）**反馈与修正**：在后续学习中不断反思决策是否正确，如果不适应，可以调整专业或辅修其他方向。\n**二、科学决策的关键影响因素**\n（1）**信息的完整性与准确性**：信息越充分，决策越科学，如了解就业数据和性格测试结果有助于选专业；\n（2）**决策者的理性程度**：理性分析比情绪冲动更能做出明智选择，过于感性容易短视或产生偏差；\n（3）**价值观与目标偏好**：对「发展前景」和「兴趣爱好」的重视程度不同，会影响最终选择；\n（4）**时间与资源限制**：填报志愿时间有限、信息来源不足，都会影响决策质量；\n（5）**外部环境**：政策变动、行业趋势、家长意见等也会产生影响。\n**结论**：科学决策不仅适用于个人选择，也广泛用于组织战略、项目管理、市场开发等领域。掌握科学决策的方法、理解其影响因素，是提升管理效率和决策质量的关键。\n【得分点】过程约6分（步骤齐全、顺序合理、结合例子），影响因素约4分（至少四点）。"],["h3","五、案例题（20分）蓝天公司：从危机到辉煌"],["p","案例摘要：蓝天公司曾超常规增长后陷入困境，董事会请作风严谨的欧阳剑任常务经理。他要求例会准时、颁布指令性规定、要求重大事务经审批、削减高管工资10%，引发部分辞职；对研究/生产/采购/销售采取不同做法；公司走出低谷后，对设计研究放松管控，对生产采购仍严格要求。"],["q","1. 欧阳剑进入蓝天公司时采取了何种领导方式？工作走向正轨后应如何改变？为什么？（4分）"],["ans","（按资料参考答案整理）\n（1）**进入时的领导方式**：欧阳剑进入蓝天公司时采取的是**专制型领导方式**（也称任务型或命令控制型）。他通过严格指令、强力整顿、明确分工等手段，迅速提高了组织效率和规范性。这种方式适用于公司处于「危机」、急需重建秩序的阶段。（约2分）\n（2）**走上正轨后的转变**：当蓝天公司各方面工作逐渐走上正轨后，他的领导方式应当转向**民主型或参与型**。因为在稳定发展阶段，员工更需要归属感、激励和参与感；如果仍采用高压管理，可能导致员工流失、创新受阻。领导方式应由「控制」向「激励」与「协作」过渡，以提高组织凝聚力和员工积极性。（约2分）\n【得分点】方式名称 + 材料依据 + 原因。"],["q","2. 工资被削减导致辞职：按双因素理论工资属保健还是激励？研究部主任的话反映何种需要？（4分）"],["ans","（按资料参考答案整理）\n（1）按赫茨伯格的**双因素理论**，工资属于**保健因素**。它的作用是防止员工产生不满，而不是直接激励员工的积极性。因此工资被削减时，员工的不满是对保健因素缺失的反应，从而导致辞职。（约2分）\n（2）研究部主任说「不喜欢这里的管理风格，但工作极具挑战性」，说明他重视工作带来的成就感和挑战性，这属于马斯洛需求层次理论中的**自我实现需要**，反映他在较高层次的心理动机驱动下追求成就感。（约2分）"],["q","3. 生产部经理愿留、采购部经理想辞，用期望理论分析。（4分）"],["ans","（按资料参考答案整理）\n根据弗鲁姆的**期望理论**，员工的动机强度取决于三个要素：**效价**（目标对个人的价值）、**期望**（努力能否带来绩效）、**工具性**（绩效能否带来奖励）。\n（1）**生产部经理愿意留下**：他认为自己努力能够达到绩效目标（期望较高），而且完成目标后能得到他所期望的回报，如参与公司改革、获得认可等（工具性和效价都较强），所以愿意留下跟着干。（约2分）\n（2）**采购部经理选择辞职**：他感到在当前管理体制下，个人努力不一定能带来绩效——「削减原料成本20%简直不可能」（期望低）；即使完成绩效，也未必获得合理回报（工具性低）；而且这个目标本身不被他认同（效价低）。因此他缺乏继续工作的动力。（约2分）"],["q","4. 用强化理论说明对销售部经理的激励方式。（4分）"],["ans","（按资料参考答案整理，并补充辨析）\n根据斯金纳的**强化理论**，强化方式分为正强化、负强化、惩罚和消退。\n（1）欧阳剑对销售部经理的做法是：先让他在门外等候半小时，见面后不回应他对其它部门的指责，而是一针见血指出他工作中的销售问题。不久后，胡经理开始主动深入基层，不再跑到欧阳剑办公室抱怨。\n（2）这种通过批评、冷处理等手段，使不符合要求的行为（到处抱怨、指责其它部门）减少的方式，属于**惩罚**（资料参考答案写作「惩罚性激励方式」「负强化或惩罚机制」）。（约3分）\n（3）**辨析**：严格来说，负强化是「撤销不愉快的刺激，使期望行为增加」，惩罚才是「施加不愉快的后果，使不良行为减少」。本题是让抱怨行为减少，所以应归为惩罚。这种方式短期内可能有效，但长期容易引起抵触和怨恨，应配合正强化（表扬、奖励主动深入基层的行为）。（约1分）"],["q","5. 如何看待「敬而远之最好、亲密无间会松懈纪律」？欧阳剑属于这种领导吗？（4分）"],["ans","（按资料参考答案整理）\n（1）**对这种观点的看法**：这种观点有一定道理，但过于片面。领导者需要在「权威」与「亲和」之间取得平衡：如果完全「敬而远之」，可能导致沟通障碍、员工疏离，降低团队凝聚力；如果「亲密无间」不设底线，又可能削弱纪律性，造成管理松散。有效的管理应当情感领导与制度管理并重，既保持应有的管理距离、明确上下级职责，又建立信任与协作关系，激发员工积极性。（约2分）\n（2）**欧阳剑是否属于这种领导**：欧阳剑明显属于「敬而远之」型领导者。他风格严厉、制度化程度高、与下属很少有情感交流，而且办公地点远离一线部门，加大了等级距离。这种方式虽然有助于短期控制，但不利于长期激励和组织氛围的健康发展。（约2分）"]]},{"id":"p3","group":"papers","nav":"套卷三","title":"套卷三 · 管理学通论试卷A（2023-2024）完整版","kicker":"先想再看答案","sub":"大压缩包·试卷A · 参考答案","items":[["p","出处：大压缩包_管理学 / 管理学_试卷A.docx/.pdf（2023—2024-1，管理学通论 A卷）。资料**未附标准答案**，下列为按教材与平行真题整理的**参考答案**，已在订正汇总说明。"],["note","本题型含判断题10道：大纲本学期不考判断，但仍完整收录以便抓易错概念。"],["h3","一、单选题（每小题2分，共20分）"],["q","1. 古典学者主张窄小的幅度以便对下属保持紧密控制，但近些年越来越多组织正努力扩大管理幅度。下列哪种情况不会导致管理幅度变大。（ ）\nA 下属工作相似性高　B 管理者个人能力强　C 下属背景差异性大　D 信息手段发达"],["ans","**C**（参考）。下属差异大→沟通协调更难→幅度宜小，不会变大。"],["q","2. 法约尔等人把管理定义为：管理就是实行计划、组织、协调、（ ）、控制。\nA 领导　B 指导　C 决策　D 指挥"],["ans","**D**（参考）。法约尔五职能：计划、组织、**指挥**、协调、控制。"],["q","3. 科学管理理论以（ ）为中心。\nA 提高劳动生产率　B 减少劳动时间　C 降低劳动成本　D 减少劳动强度"],["ans","**A**（参考）。与泰勒「中心问题是提高劳动生产率」一致。"],["q","4. 头脑风暴法尤其不能违背的原则是（ ）\nA 无批评原则　B 系统原则　C 灵活性原则　D 客观原则"],["ans","**A**（参考）。禁止批评是头脑风暴第一原则。"],["q","5. 把环境分成三大层次，以下哪个不属于其中一类。（ ）\nA 一般或宏观环境　B 具体或微观环境　C 组织内部环境　D 人文环境"],["ans","**D**（参考）。常见三分：宏观、微观、内部；人文环境不是这一分类框架中的独立一层。"],["q","6. 以下不属于波特五力模型中的是（ ）\nA 买方讨价还价的能力　B 政府机构的管制　C 替代品生产者的威胁　D 潜在进入者的威胁"],["ans","**B**（参考）。五力不含「政府管制」（政府属PEST宏观环境）。"],["q","7. 布莱克和莫顿管理方格理论认为，最有效的领导方式是（ ）\nA 中庸型　B 乡村俱乐部型　C 团队型　D 任务型"],["ans","**C**（参考）。(9,9)团队型：高关心人且高关心事。"],["q","8. 取消加班奖励制度，按强化理论属于（ ）\nA 正强化　B 负强化　C 惩罚　D 自然消退"],["ans","**D**（参考）。去掉原先的奖励物，使加班行为减弱=自然消退。"],["q","9. 有反馈的信息传递的沟通是（ ）\nA 单向沟通　B 双向沟通　C 上行沟通　D 非正式沟通"],["ans","**B**（参考）。有反馈=双向。"],["q","10. 许多企业奖金变成工资一部分、变成保健因素，这说明（ ）\nA 双因素理论在中国不适用　B 保健和激励因素内容各国不同　C 防止激励因素向保健因素转化是管理者重要责任　D 将奖金设计成激励因素本身错误"],["ans","**C**（参考）。激励因素可「退化」成保健因素，管理者要设计好、用好激励，防止习以为常。"],["h3","二、多选题（每小题2分，共10分）"],["q","1. 霍桑试验的结论有（ ）\nA 员工是「社会人」　B 企业中存在「非正式组织」　C 员工士气与绩效受情绪影响　D 人是自我实现人"],["ans","**ABC**（参考）。自我实现人是更晚的人性假设，不是霍桑试验直接结论。"],["q","2. 不确定性情境下决策准则描述正确的是（ ）\nA 乐观准则：估计每个方案最好结果并选最好\nB 悲观准则：在最坏结果中选最好\nC 最小后悔值准则目标是确保避免较大损失而非机会损失\nD 最小后悔值准则又叫最小最大后悔值准则"],["ans","**ABD**（参考）。C表述不当：最小后悔值关注的是机会损失/后悔值最小化，不是「而非机会损失」。"],["q","3. 直线职能制适用于（ ）\nA 组织规模不大　B 产品种类不多　C 外部环境不稳定　D 内外环境较稳定"],["ans","**ABD**（参考）。直线职能制较适稳定环境与不太复杂的产品结构；环境不稳定时更宜弹性结构。"],["q","4. 常见的沟通障碍包括（ ）\nA 环境的不确定性　B 知识和经验差异　C 选择性知觉　D 组织氛围不和谐"],["ans","**ABCD**（参考）。均为常见障碍来源。"],["q","5. 赫茨伯格双因素理论中，被称作激励因素的是（ ）\nA 工资水平　B 人际关系　C 成就感　D 对未来发展的期望"],["ans","**CD**（参考）。工资、人际关系属保健因素；成就感、成长发展属激励因素。"],["h3","三、判断题（每小题1分，共10分）（非大纲题型，训练用）"],["q","1. 韦伯认为官僚制（科层制）是最理性、最有效率的组织。（对/错）"],["ans","**对**（参考）。韦伯强调科层制的理性与效率。"],["q","2. 泰罗的科学管理既重视技术因素，也重视人的社会因素。（对/错）"],["ans","**错**（参考）。科学管理侧重技术/效率，对人的社会因素重视不足，这正是霍桑试验要补的。"],["q","3. 供应商属于具体或微观环境中的要素。（对/错）"],["ans","**对**（参考）。供应商、顾客、竞争者等属具体环境。"],["q","4. 「企业根据现有产品销售不畅决定改变产品结构」属于前馈控制。（对/错）"],["ans","**错**（参考）。依据已发生的销售不畅再调整，更偏反馈控制。"],["q","5. 王力认为工人几乎没动力、必须催促并严密监控——他奉行Y理论。（对/错）"],["ans","**错**（参考）。这是X理论假设；Y理论相信人能自我激励。"],["q","6. 俄亥俄州立大学领导行为四分图认为(9,9)型效果最佳。（对/错）"],["ans","**错**（参考）。(9,9)是管理方格（布莱克莫顿）的团队型；俄亥俄研究用结构维度与关怀维度，并不等同方格坐标表述。"],["q","7. 行为决策理论认为决策目标就是找出最优方案。（对/错）"],["ans","**错**（参考）。行为决策强调有限理性与满意解；最优是古典理性决策观。"],["q","8. 通常有效的管理幅度不存在一个固定值。（对/错）"],["ans","**对**（参考）。幅度权变，无固定最优值。"],["q","9. 矩阵制组织结构的显著特征是存在双重领导。（对/错）"],["ans","**对**（参考）。项目与职能双重领导是矩阵典型特征。"],["q","10. 根据双因素理论，使人们感到不满意的因素属于激励因素。（对/错）"],["ans","**错**（参考）。引起不满的是保健因素；激励因素关乎满意与激励。"],["h3","四、简答题（每题10分，共20分）"],["q","1. 简述泰勒科学原理的主要内容。（10分）"],["ans","**泰勒科学管理原理的主要内容**：\n（1）**制定科学的工作方法（工作定额）**：通过时间研究和动作研究，找出完成一项工作「最好的方法」，据此确定每个工人一天合理的工作量，代替凭经验干活；\n（2）**实行标准化**：使工人使用的工具、机器、材料、操作方法、工作环境等标准化，让工作按统一的标准进行；\n（3）**科学地挑选和培训工人**：为每项工作挑选「第一流的工人」，也就是能力和体力适合这项工作的人，并按标准方法进行培训，使人与工作相匹配；\n（4）**实行有差别的计件工资制**：完成定额的按较高工资率付酬，完不成定额的按较低工资率付酬，用报酬鼓励工人按标准方法提高效率；\n（5）**计划职能与执行职能分开**：管理者承担计划、研究等管理职能，工人按计划执行操作，实现管理与劳动的专业分工；\n（6）**提倡管理者与工人合作（精神革命）**：劳资双方把注意力从分配转向增加盈余，通过提高效率使双方都能获益。管理者还应把例行事务授权给下级，自己只处理例外事项（例外原则）。\n【得分点】10分题：六点内容，每点「名称 + 一句解释」约1.5分；5分题：写出四至五点即可拿满分。"],["q","2. 弗鲁姆期望理论 M=E×V，简述公式含义及激励中要处理好的三方面关系。（10分）"],["ans","**一、公式含义（约4分）**\n弗鲁姆的期望理论认为：激励力量 ＝ 期望值 × 效价，即 **M ＝ E × V**。\n（1）**M（激励力）**：激发人内部潜力的强度，也就是调动人积极性的大小；\n（2）**E（期望值）**：个人根据经验判断，自己经过努力达到某种工作绩效的可能性，取值一般在0到1之间；\n（3）**V（效价）**：个人对所要达到的结果（目标或奖赏）的重视程度和价值评价。\n公式说明：只有当一个人认为努力能带来好的绩效，并且这个结果对自己很有价值时，激励力才会大；两者中任何一个接近零，激励作用就很弱。\n**二、激励过程中要处理好的三方面关系（约6分）**\n（1）**努力与绩效的关系**：员工要相信「只要努力就能达到绩效」，所以管理者要设定明确而适度的目标，并提供培训和资源支持；\n（2）**绩效与奖赏的关系**：员工要相信「达到绩效就能得到奖励」，所以组织要及时、公平地兑现奖励，让绩效与报酬挂钩；\n（3）**奖赏与个人需要的关系**：奖励要对员工有吸引力，所以要根据员工的不同需要设计奖励，提高奖励的效价。\n【得分点】公式及三个符号的含义约4分；三方面关系各约2分，每点写「名称 + 一句怎么办」。"],["h3","五、论述题（15分）"],["q","「授权型领导风格能最大限度激发下属，是最有效的，应大力提倡。」正确吗？请用领导生命周期理论（情境领导模型）论述。"],["ans","**一、观点判断（约2分）**\n这种观点**不正确**，或者说是片面的。授权型领导并不是在任何情况下都最有效，领导方式是否有效取决于下属的成熟程度，要根据情境灵活选择。\n**二、领导生命周期理论（情境领导模型）的主要内容（约6分）**\n领导生命周期理论认为，有效的领导方式要随着下属成熟度的变化而变化。成熟度指下属对自己的行为承担责任的能力和意愿，包括工作成熟度和心理成熟度。随着下属由不成熟走向成熟，领导方式应按以下顺序调整：\n（1）**命令式（告知型）**：下属成熟度很低时，既无能力又无意愿，领导者应多指示、少授权，明确规定做什么、怎么做；\n（2）**说服式（推销型）**：下属成熟度较低时，有意愿但能力不足，领导者既要给出明确指示，又要多沟通、多鼓励，争取下属的理解和支持；\n（3）**参与式**：下属成熟度较高时，有能力但缺乏信心或意愿，领导者应减少命令，多与下属商量，鼓励参与决策；\n（4）**授权式（授权型）**：下属成熟度很高时，既有能力又有意愿，领导者可以放手让下属自主决定和执行。\n**三、结论（约5分）**\n（1）授权型领导只适合**成熟度很高**的下属。对这类下属充分授权，确实能激发他们的积极性和潜能；\n（2）对成熟度低的下属直接授权，下属会因能力不足或缺乏指导而无所适从，工作失控，反而降低效率；\n（3）所以没有一种领导风格在任何情况下都最有效，领导者应根据下属的成熟度选择合适的方式，而不是一律「大力提倡」授权。\n（4）**举例**：刚入职的新员工还不熟悉工作，需要明确指导和督促；能独当一面的老员工则可以放手授权，只看结果。\n【得分点】判断并说明片面约2分；成熟度概念和四种领导方式约6分；结合情境说明授权的适用条件并举例约5—7分。"],["h3","六、案例分析题（25分）佳迪饮料厂"],["p","案例：王厂长4年前在多数人反对下强推引进二手设备（个人决策），使工厂走出困境；现又提议引进最先进设备，改由大家举手表决，约70%赞成（群体决策）。"],["q","问题一：两次决策各属什么类型？优劣势？（4+6=10分）"],["ans","**（1）两次决策的类型（4分，每个2分）**\n① 4年前购买二手设备：王厂长在多数人反对的情况下，坚持自己作出决定并推行，属于**个人决策**；\n② 这次引进最先进设备：王厂长召集各部门主管开会，说「今天这一项决策完全由大家决定」，最后举手表决，约70%赞成，属于**群体决策**（集体决策）。\n**（2）两种决策的优劣势（6分）**\n**个人决策**：\n① 优点：决策速度快，效率高；责任明确，不会出现互相推诿；决策者能果断抓住时机。\n② 缺点：受决策者个人知识、经验、情绪的限制，容易主观片面；下属没有参与，认同感和执行积极性较低；信息来源单一。\n**群体决策**：\n① 优点：能集思广益，信息更全面，方案更多；成员参与讨论和表决，认同度高，有利于决策的贯彻执行。\n② 缺点：决策速度慢，耗费时间和成本；可能出现从众、少数人服从多数、责任分散（「大家都同意所以没人负责」）的情况；为达成一致可能产生折中妥协的方案。\n【得分点】类型各2分；两种决策各写优点和缺点约3分。"],["q","问题二：影响决策的因素有哪些？如何优化？（8+7=15分）"],["ans","**（1）案例中影响决策的因素（8分，每点约1—2分）**\n① **决策者的经验和成功路径依赖**：4年前王厂长引进二手设备获得成功，这次他说「4年前我们不就是这样做的吗」，过去的成功经验影响了他对新决策的判断；\n② **决策者的风险态度和个性**：王厂长敢于在多数人反对时坚持己见，属于敢于冒险、有决断力的人，影响决策方式；\n③ **过去决策方式的影响和成员心理**：部门领导「心有余悸」，4年前的反对经历使他们对这次表决有顾虑，影响他们表达真实意见；\n④ **信息和调查研究**：4年前王厂长用三个月对市场、政策、技术人员、资金等内外环境作了调查研究；这次会上并没有展示这样的调查，信息充分程度影响决策质量；\n⑤ **外部环境**：当年很多厂家引进设备后因不配套、技术达不到而使设备闲置；如今同行竞争、追求「世界一流」的目标，都是影响决策的外部因素；\n⑥ **决策方式和群体压力**：采用举手表决，成员可能受厂长地位和多数人意见的影响而从众，影响表决结果的真实性。\n**（2）按科学决策原则优化两次决策（7分）**\n科学决策的原则包括目标明确、信息充分、方案多样、评价科学、及时反馈等。\n① **明确决策目标**：先说清楚「引进设备」要解决什么问题、达到什么标准，而不是笼统地说「力争世界一流」；\n② **充分收集信息**：像4年前那样，对市场、政策、技术配套、资金等内外环境做系统调查，用数据说话；\n③ **拟定多个备选方案**：除了「引进最先进设备」，还可以考虑技术改造、引进二手设备、与先进企业合作等，避免只在「引进」与「不引进」之间二选一；\n④ **科学评估方案**：从可行性、成本、风险、技术配套等方面比较各方案，避免重蹈其他厂家设备闲置的覆辙；\n⑤ **合理选择决策方式**：第一次个人决策虽成功，但多数人反对，执行中可能缺乏支持，应增加沟通和说服；第二次虽是群体表决，但只有「举手表决」，容易从众，应改为充分讨论、匿名表决或专家论证，让大家敢说真话；\n⑥ **实施后跟踪反馈**：决策执行后及时检查效果，发现问题及时调整。\n【得分点】影响因素结合案例材料写四至六点约8分；优化措施对应科学决策原则写四至六点约7分。"]]},{"id":"p4","group":"papers","nav":"套卷四","title":"套卷四 · 管理学通论试卷B（2022-2023）完整版","kicker":"先想再看答案","sub":"大压缩包·试卷B · 参考答案","items":[["p","出处：大压缩包_管理学 / 管理学_试卷B.docx/.pdf（2022—2023-1，管理学通论）。资料**未附标准答案**，下列为**参考答案**。"],["h3","一、单项选择题（每题2分，共20分）"],["q","1. 管理是一种艺术，是强调管理的（ ）\nA 精确性　B 延续性　C 随意性　D 实践性"],["ans","**D**（参考）。艺术性=同样原则不同人用起来不同，强调实践性，不是随意性。"],["q","2. 必须具有专门知识和技能、成为行家里手，表现管理者应具有（ ）\nA 概念技能　B 人际技能　C 工作技能　D 技术技能"],["ans","**D**（参考）。技术技能=专业本事；概念技能偏整体思维；人际技能偏跟人打交道。"],["q","3. 梅奥通过霍桑试验得出，人是（ ）\nA 经济人　B 社会人　C 理性人　D 复杂人"],["ans","**B**（参考）。霍桑→社会人。"],["q","4. 不确定型决策与风险性决策的区别在于（ ）\nA 是否有两种以上自然状态　B 各自然状态发生的概率是否可知　C 最终哪种状态是否确定　D 是否经常重复"],["ans","**B**（参考）。二者都有多种可能结果；差别在概率知不知道。"],["q","5. 各自把观点写下来不去评估，处于决策过程哪一阶段（ ）\nA 形成备选方案　B 分析备选方案　C 确定决策标准　D 选择一个方案"],["ans","**A**（参考）。只发散不评估=形成备选。"],["q","6. 哪种情况不会导致管理幅度变大（ ）\nA 下属工作相似性高　B 管理者个人能力强　C 信息手段发达　D 下属背景差异性大"],["ans","**D**（参考）。差异大→幅度宜小。"],["q","7. 「人走茶凉」说明在位时权力来源是（ ）\nA 法定权　B 奖励权　C 专家权　D 参照权"],["ans","**A**（参考）。人走就没了，说明主要靠职位带来的法定权（而非专长/人格）。"],["q","8. 费德勒权变理论中，情境因素不包括（ ）\nA 职位权力　B 任务结构　C 个人的特点　D 领导者与下属的关系"],["ans","**C**（参考）。三情境：上下级关系、任务结构、职位权力；不含「个人特点」。"],["q","9. 取消加班奖励属于（ ）\nA 正强化　B 负强化　C 惩罚　D 自然消退"],["ans","**D**（参考）。撤走奖励物→消退。"],["q","10. 不能在需要层次理论中得到合理解释的是（ ）\nA 饥饿者冒险觅食　B 穷人少参加排场社交　C 陋室中的陈景润　D 安全需要主导者拒挑战"],["ans","**C**（参考）。同套卷二第11题逻辑。"],["h3","二、多选题（每题2分，共10分）"],["q","1. 泰勒、法约尔和韦伯古典管理思想的共同点（ ）\nA 都聚焦如何提高效率　B 都主张用科学代替经验　C 都认为要将管理专业化、职能化　D 都提出管理应注意人的需求"],["ans","**ABC**（参考）。注意人的需求是行为科学/霍桑之后的强调，不是古典三家共同点。"],["q","2. 关于马斯洛需求层次理论论述正确的是（ ）\nA 人类需要以层次形式出现　B 自尊需求高于自我实现需求　C 各层次是一种刚性结构　D 未得到满足的需求才能产生激励作用"],["ans","**AD**（参考）。自我实现高于尊重；层次并非完全刚性不可跨越。"],["q","3. 关于事业部制说法正确的是（ ）\nA 提高组织对环境适应能力　B 有利于管理者专注战略规划与决策　C 机构重复设置导致管理成本上升　D 有利于培养专才"],["ans","**ABC**（参考）。事业部更利于培养综合经理人（通才），「专才」表述不当，故不选D。"],["q","4. 减少沟通障碍的方法（ ）\nA 简化语言并注意非语言提示　B 抑制情绪、暂停沟通　C 积极倾听　D 多运用反馈"],["ans","**ABCD**（参考）。情绪强烈时暂停沟通也是常用建议。"],["q","5. 钟南山成为偶像，主要基于他的（ ）\nA 法定权　B 奖励权　C 专家权　D 参照权"],["ans","**CD**（参考）。专业权威→专家权；人格榜样与认同→参照权。"],["h3","三、判断题（每题1分，共10分）（非大纲题型）"],["q","1. 管理学是一门不精确的科学。（对/错）"],["ans","**对**（参考）。管理既有科学性也有艺术性，许多结论依赖情境。"],["q","2. 泰罗科学管理既重视技术因素，也重视人的社会因素。（对/错）"],["ans","**错**（参考）。同试卷A。"],["q","3. 管理的目的是有效地实现组织预定的目标。（对/错）"],["ans","**对**（参考）。效率与效果服务于组织目标。"],["q","4. 激励是组织为激发员工内在潜力等而采取的措施或手段。（对/错）"],["ans","**对**（参考）。符合激励定义的基本表述。"],["q","5. 组织层级多少受组织规模和管理幅度影响。（对/错）"],["ans","**对**（参考）。规模大、幅度小→层级往往更多。"],["q","6. 当组织冲突水平过高时，组织会缺乏生机和活力……（对/错）"],["ans","**错**（参考）。冲突过高导致混乱敌对；缺乏生机通常对应冲突过低。题干描述不准确。"],["q","7. 西蒙认为最优化是决策的基本原则。（对/错）"],["ans","**错**（参考）。西蒙主张满意原则，而非最优化。"],["q","8. 「亡羊补牢」体现了反馈控制也可能有效。（对/错）"],["ans","**对**（参考）。事后补救属于反馈控制，仍可减少未来损失。"],["q","9. 专业化分工原则要求每位下属只有一个上级、形成清晰指挥链。（对/错）"],["ans","**错**（参考）。这是统一指挥原则，不是专业化分工原则。"],["q","10. 按目标是否最终分解到个人，目标管理可分为全分解式与半分解式。（对/错）"],["ans","**对**（参考）。常见分类表述。"],["h3","四、简答题（共20分）"],["q","1. 简述泰勒科学管理原理的基本思想。（5分）"],["ans","**泰勒科学管理原理的主要内容**：\n（1）**制定科学的工作方法（工作定额）**：通过时间研究和动作研究，找出完成一项工作「最好的方法」，据此确定每个工人一天合理的工作量，代替凭经验干活；\n（2）**实行标准化**：使工人使用的工具、机器、材料、操作方法、工作环境等标准化，让工作按统一的标准进行；\n（3）**科学地挑选和培训工人**：为每项工作挑选「第一流的工人」，也就是能力和体力适合这项工作的人，并按标准方法进行培训，使人与工作相匹配；\n（4）**实行有差别的计件工资制**：完成定额的按较高工资率付酬，完不成定额的按较低工资率付酬，用报酬鼓励工人按标准方法提高效率；\n（5）**计划职能与执行职能分开**：管理者承担计划、研究等管理职能，工人按计划执行操作，实现管理与劳动的专业分工；\n（6）**提倡管理者与工人合作（精神革命）**：劳资双方把注意力从分配转向增加盈余，通过提高效率使双方都能获益。管理者还应把例行事务授权给下级，自己只处理例外事项（例外原则）。\n【得分点】10分题：六点内容，每点「名称 + 一句解释」约1.5分；5分题：写出四至五点即可拿满分。"],["q","2. 简述决策的基本过程。（5分）"],["ans","**决策的基本过程**一般包括以下几个步骤：\n（1）**识别问题**：通过比较现状与期望状态，发现需要解决的问题；\n（2）**诊断原因**：分析问题产生的原因，找出问题的症结；\n（3）**确定目标**：明确决策要达到的结果，为拟定和评价方案提供依据；\n（4）**拟定备选方案**：围绕目标提出多个可行方案，方案越多，选择余地越大；\n（5）**分析评价方案**：按一定标准比较各方案的优劣、成本和风险；\n（6）**选择方案**：从备选方案中选出最满意的方案；\n（7）**实施方案并反馈**：把方案付诸实施，跟踪执行结果，发现问题及时调整。\n【得分点】5分题写出五至六步并按顺序排列即可；每步带一句解释更稳。"],["q","3. 简述马斯洛需求层次理论的基本观点。（10分）"],["ans","**马斯洛需求层次理论的基本观点**：\n（1）**人的需要分为五个层次**：由低到高依次是生理需要（衣食住等基本生存需要）、安全需要（人身、职业、生活保障等）、社交需要（归属、友谊、爱情等）、尊重需要（自尊和他人的尊重）、自我实现需要（发挥潜能、实现理想）。\n（2）**需要大致由低到高依次出现**：一般来说，较低层次的需要得到基本满足后，较高层次的需要才会成为主导需要。\n（3）**未满足的需要才有激励作用**：已经满足的需要不再是行为的动力，未被满足的需要才会推动人去行动。\n（4）**同一时期可以有多种需要，但有一种主导需要**：人在同一时期可能同时存在几种需要，其中强度最大的主导需要对行为起决定作用。\n（5）**高层次需要的满足方式更多样**：低层次需要主要靠外部条件（工资、保障）满足；高层次需要主要靠内在因素（成就、成长）满足，而且永远不会完全满足。\n**管理启示**：管理者应了解员工当前的主导需要，有针对性地采取激励措施；对不同层次的员工采用不同的激励方式。\n【得分点】10分题：五个层次名称及顺序约4分，其余观点每点约1.5分，管理启示可加分。"],["h3","五、论述题（15分）"],["q","某公司：年度优秀员工可参加14天带薪欧洲10国游。用期望理论分析员工可能反应（5分）；并论述激励中应处理哪些关系（10分）。"],["ans","**一、用期望理论分析员工可能的行为反应（5分）**\n弗鲁姆的期望理论认为，激励力量 ＝ 期望值 × 效价（M ＝ E × V）。期望值是员工认为自己努力能获得「优秀员工」称号的可能性；效价是「14天带薪欧洲10国游」对员工个人的吸引力。\n（1）**积极反应**：如果员工认为评选标准清楚、公平，自己努力工作就能被评为优秀员工（期望值高），并且很向往欧洲游（效价高），就会提高工作积极性，努力争取获奖；\n（2）**消极反应（期望值低）**：如果员工认为评选不公平、名额早已内定，或者标准太高自己怎么努力也评不上，就会觉得努力没有用，积极性不升反降；\n（3）**消极反应（效价低）**：如果员工对出国旅游不感兴趣，或因家庭、身体等原因无法出行，这项奖励对他没有吸引力，激励作用就很弱；\n（4）**可能的副作用**：部分员工可能只为争当优秀员工而只顾个人业绩，忽视与同事的协作。\n**二、激励过程中应处理好的几种关系（10分）**\n（1）**努力与绩效的关系**：让员工相信「努力就能干出好成绩」。管理者要设定明确、合理、可达到的优秀员工评选标准，并为员工提供培训、指导和必要的资源；\n（2）**绩效与奖赏的关系**：让员工相信「干出好成绩就能获得奖励」。组织要公开评选程序，做到公平、公正、透明，并及时兑现奖励，避免「干好干坏一个样」；\n（3）**奖赏与个人需要的关系**：让奖励对员工有吸引力。不同员工的需要不同，欧洲游对有的人效价很高，对有的人却未必；可以采用「奖励菜单」，让获奖者在旅游、奖金、培训机会、晋升等之间选择，提高奖励的效价；\n（4）**结合材料**：公司还应关注评选的公平性和奖励的覆盖面，使大多数员工都觉得「努力有希望、奖励有价值」，从而激发更多员工努力工作。\n【得分点】反应部分约5分，写出积极、消极两类反应并结合期望值和效价分析；关系部分三种关系各约3分，结合「欧洲游」材料约1分。"],["h3","六、案例分析题（25分）李文与两部门"],["p","案例要点：广告制作部学历高、成就动机强、工作连续弹性；仓储物流部学历低、工作分散单调、程序化可定量、必须准点在岗。前任批评教育成效不大，关系一般。"],["q","（1）用情境领导模型匹配两部门领导行为。（10分）"],["ans","情境领导模型（领导生命周期理论）认为，领导者应根据下属的成熟度选择领导方式。成熟度包括工作成熟度（能力和经验）和心理成熟度（意愿和信心）。\n**（1）广告制作部（约5分）**\n① 材料依据：员工全是大专以上文化程度，工作认真，有较强的创新意识和成就动机，有任务时经常加班加点；工作有较强的连续性，有时需要加班才能完成。\n② 判断：员工能力较强、工作意愿也较强，属于**成熟度较高**的下属。\n③ 匹配的领导行为：采用**参与式或授权式**。少盯过程，多给目标和资源支持，鼓励他们参与决策，发挥创新意识；同时注意劳动纪律问题，用目标和沟通来引导，而不是一味批评。\n**（2）仓储物流部（约5分）**\n① 材料依据：员工文化程度普遍较低，工作环境分散、工作单调，积极性不高；工作是程序化的，必须严格按规章制度执行，工作量可以定量考核，要求上下班准时、不能脱岗。\n② 判断：员工能力和积极性相对不足，属于**成熟度较低**的下属，而且工作本身要求严格规范。\n③ 匹配的领导行为：采用**命令式（告知型）或说服式**。明确规定工作标准、纪律和考核办法，加强检查和督促，对做得好的及时表扬，同时多沟通、多关心，提高他们的积极性。\n【得分点】点名情境领导模型及成熟度概念约2分；两个部门各结合材料判断成熟度并给出匹配的领导行为约4分。"],["q","（2）用费德勒权变理论分析如何选择领导风格。（10分）"],["ans","费德勒权变理论认为，领导效果取决于领导风格与领导情境的匹配程度。领导风格分为**任务导向型**和**关系导向型**两种。领导情境由三个因素决定：\n① **上下级关系**：下属对领导者的信任、喜爱和尊重程度；\n② **任务结构**：工作任务的明确程度和程序化程度；\n③ **职位权力**：领导者在聘用、奖惩等方面拥有的权力大小。\n一般来说，情境非常有利或非常不利时，**任务导向型**领导更有效；情境中等有利时，**关系导向型**领导更有效。\n**（1）仓储物流部（约4分）**：工作是程序化的，内容固定，必须严格按规章制度执行，工作量可以定量考核，所以**任务结构高**；前任领导和员工关系很一般，**上下级关系一般**；工作要求准时在岗、按章办事，领导者可以通过制度和考核进行约束，**职位权力较强**。综合来看，情境偏向有利，适合采用**任务导向型**领导，强调制度、标准和考核。\n**（2）广告制作部（约4分）**：工作有较强的连续性，需要创新，任务不像仓储物流那样固定和可量化，所以**任务结构相对较低**；前任领导与员工关系一般；员工具有较强的创新意识和成就动机。综合来看，情境属于**中等有利**，适合采用**关系导向型**领导，注重沟通、信任和支持，激发员工的主动性和创造性。\n**（3）结论（约2分）**：两个部门的情境不同，应选择不同的领导风格；李文还可以设法改善上下级关系、明确职位权力，使情境更有利于所选的领导风格。\n【得分点】写出情境三因素和两种风格约3分；两个部门各结合材料分析情境并给出风格建议约3分；结论约1分。"],["q","（3）如果你是李文，怎样实施有效领导？（5分）"],["ans","如果我是李文，我会这样实施有效领导：\n（1）**先调查研究，了解真实情况**：像案例中那样深入两个部门，了解员工的文化水平、工作特点和积极性不高的原因，而不是一上来就批评；\n（2）**重建信任与沟通**：前任领导与下属关系一般，我应主动与员工交流，听取意见，改善上下级关系；\n（3）**分类施策**：对广告制作部采用参与式、授权式或关系导向型领导，给予挑战性目标和资源支持；对仓储物流部采用命令式、说服式或任务导向型领导，明确制度和考核，加强检查；\n（4）**用激励代替单纯批评**：前任多次批评教育成效不大，应建立公平的考核和奖惩制度，对表现好的员工及时表扬和奖励；\n（5）**协调与下级主管的关系**：李文的职位高于两个部门的直属领导，应明确各自职权，通过部门主管开展工作，避免多头指挥。\n【得分点】写出四点以上、结合案例材料即可。"]]},{"id":"mock","group":"papers","nav":"限时模拟","title":"限时模拟卷 · 按大纲120分钟组卷","kicker":"严格计时再对答案","sub":"题库+真题重组 · 附参考答案","items":[["p","**限时模拟：120分钟，按大纲分值。** 建议严格计时：单选20+多选15+简答25+论述20+案例20。做完再对答案。题目主要从题库与真题重组，避免与套卷一完全重复。"],["tip","模拟规则：一次做完再看答案；错题进错题本；对照先修课回看。"],["h3","一、单选题（每题1分，共20分）"],["q","1. 管理的主体是（ ） A领导者 B管理者 C人 D领导"],["ans","**B**"],["q","2. 管理工作的本质是（ ） A效率最高 B协调不同对象 C利润最大 D分工"],["ans","**B**"],["q","3. 管理艺术强调（ ） A精确性 B延续性 C随意性 D实践性"],["ans","**D**"],["q","4. 泰勒科学管理中心问题（ ） A积极性 B劳动生产率 C作业方法 D计件工资"],["ans","**B**"],["q","5. 经营管理之父（ ） A泰勒 B法约尔 C韦伯 D梅奥"],["ans","**B**"],["q","6. 西蒙：管理本质（ ） A沟通 B组织 C决策 D控制"],["ans","**C**"],["q","7. 满意准则提出者（ ） A西蒙 B法约尔 C韦伯 D泰勒"],["ans","**A**"],["q","8. 概率未知的多结果决策（ ） A确定型 B风险型 C不确定型 D程序化"],["ans","**C**"],["q","9. 一般环境分析方法（ ） A PEST B五力 C SWOT D剧本"],["ans","**A**"],["q","10. 头脑风暴不正确（ ） A不评论 B必须深思熟虑 C鼓励奇思 D可补充"],["ans","**B**"],["q","11. 事业部核心特点（ ） A集中决策分散经营 B统一指挥 C只适小企业 D决策全在高层"],["ans","**A**"],["q","12. 矩阵特点（ ） A职能权威 B项目与职能双重管理 C降沟通复杂 D适稳定环境"],["ans","**B**"],["q","13. 专长权来源（ ） A职位 B个人能力 C授权文件 D下属畏惧"],["ans","**B**"],["q","14. 俱乐部型领导（ ） A低人低事 B高人低事 C低人高事 D高人高事"],["ans","**B**"],["q","15. 治病不如防病→（ ） A前馈 B同期 C反馈 D无控制"],["ans","**A**"],["q","16. 有效沟通不含（ ） A消息复杂性 B及时反馈 C理解能力 D清晰传递"],["ans","**A**"],["q","17. 物以类聚→（ ） A XY理论 B非正式组织 C需要层次 D变革"],["ans","**B**"],["q","18. 取消奖励使行为减少（ ） A正强化 B负强化 C惩罚 D自然消退"],["ans","**D**"],["q","19. 有机式组织更适（ ） A稳定 B动态复杂 C标准化 D高度集权"],["ans","**B**"],["q","20. 控制过程第一步（ ） A衡量绩效 B确定标准 C纠正偏差 D惩罚"],["ans","**B**"],["h3","二、多选题（每题3分，共15分）全对才得分"],["q","21. 期望理论关注的关系包括（ ） A努力—绩效 B绩效—奖赏 C奖赏—个人目标 D努力—运气"],["ans","**ABC**"],["q","22. 五力模型包括（ ） A新进入者 B替代品 C买方议价 D供方议价 E同业竞争"],["ans","**ABCDE**"],["q","23. 正式沟通网络包括（ ） A链式 B Y式 C全通道 D流言式"],["ans","**ABC**"],["q","24. 双因素中激励因素包括（ ） A成就 B认可 C工作本身 D工资 E责任"],["ans","**ABCE**"],["q","25. 古典三家共同点（ ） A提高效率 B科学代经验 C管理专业化 D重视情感需求"],["ans","**ABC**"],["h3","三、简答题（每题5分，共25分）"],["q","1. 简述管理的基本职能。"],["ans","管理的基本职能包括**计划、组织、领导、控制**（也可补充协调）。\n（1）**计划**：确定组织目标，并制定实现目标的方案和步骤，解决「做什么、怎么做」的问题；\n（2）**组织**：设计组织结构，进行分工，配备人员和资源，保证计划落实；\n（3）**领导**：通过指挥、沟通和激励，引导和影响员工，调动他们的积极性去实现目标；\n（4）**控制**：检查工作进展，把实际结果与计划标准比较，发现并纠正偏差；\n（5）（可补充）**协调**：使各部门、各环节的工作相互配合、协调一致。\n【得分点】四项职能各约1分，每项写「名称 + 一句解释」；只写名称拿不到满分。"],["q","2. 简述波特五力。"],["ans","迈克尔·波特提出的**五力模型**用来分析行业的竞争态势，五种力量共同决定行业的盈利水平：\n（1）**行业新进入者的威胁**：新进入者带来新的产能，争夺市场份额，压低行业利润；\n（2）**替代品的威胁**：能满足同样需求的其他产品，会限制本行业产品的价格；\n（3）**购买者的议价能力**：购买者压价、要求更高质量或更多服务的能力，会压缩企业收益；\n（4）**供应商的议价能力**：供应商提价或降低质量的能力，会抬高企业成本；\n（5）**现有竞争者之间的竞争强度**：同行之间的竞争越激烈，行业利润越低。\n【得分点】五力名称各约1分，每点加半句解释更稳。"],["q","3. 简述SWOT。"],["ans","SWOT分析法是把组织**内部条件**和**外部环境**综合起来分析的战略分析工具：\n（1）**S（优势）**：组织内部的有利因素，如技术、品牌、资金；\n（2）**W（劣势）**：组织内部的不利因素，如设备陈旧、人才不足；\n（3）**O（机会）**：外部环境中的有利条件，如政策支持、市场增长；\n（4）**T（威胁）**：外部环境中的不利因素，如竞争加剧、成本上升。\n在此基础上可形成四种组合战略：SO（发挥优势、抓住机会）、WO（利用机会、弥补劣势）、ST（利用优势、回避威胁）、WT（减少劣势、回避威胁）。\n【得分点】四项各约1分，写出「S、W属内部，O、T属外部」更完整。"],["q","4. 简述控制过程。"],["ans","控制的基本过程包括三个步骤：\n（1）**确定控制标准**：标准是衡量工作成绩的尺度，是判断实际成果与计划之间是否存在偏差的依据，标准要具体、可衡量；\n（2）**衡量执行绩效**：按照控制标准，对工作的执行情况和结果进行检查和监测，把实际结果与标准比较，确定是否存在偏差；\n（3）**纠正偏差**：根据衡量结果选择对策——偏差在允许范围内就**维持现状**；执行中出现问题就**纠正偏差**；标准本身不合理就**修订标准**。\n【得分点】三个步骤各约1.5分，第三步写出三种对策可拿满。"],["q","5. 简述霍桑试验主要结论。"],["ans","霍桑试验由梅奥等人在美国西方电气公司霍桑工厂进行，其主要结论是：\n（1）**员工是「社会人」**：员工不只追求金钱，还有社会和心理方面的需要，人际关系会影响工作效率；\n（2）**企业中存在非正式组织**：正式组织之外还存在由感情和兴趣形成的非正式组织，它对员工行为有重要影响；\n（3）**员工的满意度（士气）影响生产率**：生产率的高低主要取决于员工的士气，而士气取决于员工在家庭、企业和社会生活中的人际关系是否协调；\n（4）**需要新型的领导**：领导者不仅要懂生产技术，还要善于了解员工的情绪，听取意见，沟通感情，使正式组织的经济需要与非正式组织的社会需要取得平衡。\n霍桑试验开创了管理研究中重视人的因素的新阶段，为行为科学的产生奠定了基础。\n【得分点】四条结论各约1分，每条写一句解释；最后一句意义可加分。"],["h3","四、论述题（每题10分，共20分）"],["q","1. 论述期望理论的主要内容，并说明激励中应处理好哪些关系。"],["ans","**一、期望理论的主要内容（约5分）**\n期望理论由美国心理学家弗鲁姆提出，其基本公式是：\n**激励力量 ＝ 期望值 × 效价（M ＝ E × V）**\n（1）**M（激励力）**：激发人的内部潜力的强度，也就是调动积极性的大小；\n（2）**E（期望值）**：个人根据经验判断，经过努力达到某种工作绩效的可能性，介于0与1之间；\n（3）**V（效价）**：个人对所要达到的结果（目标或奖赏）的重视程度。\n公式表明：只有当员工相信努力能带来好的绩效，并且这个结果对自己很有价值时，激励力才大；两者中任何一个很低，激励作用都很弱。\n期望理论还描述了一个激励过程：**努力 → 绩效 → 奖赏 → 个人需要的满足**。这个过程中的每个环节是否连接得上，决定了激励是否有效。\n**二、激励中应处理好的关系（约5分）**\n（1）**努力与绩效的关系**：让员工相信「只要努力就能取得好成绩」。管理者要设定明确、适度、经过努力可以达到的目标，并提供培训和资源支持；\n（2）**绩效与奖赏的关系**：让员工相信「取得好成绩就能得到奖励」。组织要把奖励与绩效挂钩，及时、公平地兑现奖励，避免「干好干坏一个样」；\n（3）**奖赏与个人需要（目标）的关系**：让奖励对员工有吸引力。不同员工的需要不同，管理者应根据员工的需要设计奖励，例如奖金、晋升、培训机会、荣誉等，提高奖励的效价；\n（4）**奖励要公平**：奖励的分配要让员工感到公平，否则会挫伤积极性。\n**三、举例**：学校设立奖学金，如果学生认为只要努力学习就有机会获得（期望高），而且奖学金对自己很有吸引力（效价高），就会努力学习；如果认为名额早已内定，或者奖学金金额太少，激励作用就很小。\n【得分点】公式及三个符号含义约3分，激励过程约2分；三种关系各约1.5分，举例约0.5分。"],["q","2. 结合实际论述如何克服组织中的沟通障碍。"],["ans","沟通障碍是指信息在传递和理解过程中受到干扰，使信息失真或无法到达。克服组织中的沟通障碍，可以从以下几个方面入手：\n**一、个人层面（约3分）**\n（1）**提高表达能力**：发送者要明确沟通目的，使用对方能理解的语言，条理清楚地表达；\n（2）**学会倾听**：接收者要专心听取对方意见，不随意打断，并通过提问确认自己的理解；\n（3）**控制情绪**：情绪激动时容易产生误解，沟通时应保持冷静，避免在情绪不好时做决定；\n（4）**克服心理障碍**：注意克服选择性知觉、成见和先入为主，避免只听自己想听的内容。\n**二、组织层面（约4分）**\n（1）**减少组织层级**：层级过多会使信息在传递中层层过滤、失真，应适当压缩层级，使信息流通更顺畅；\n（2）**建立畅通的沟通渠道**：完善上行、下行和平行沟通渠道，例如设立意见箱、开通内部沟通平台，鼓励员工反映真实情况；\n（3）**选择合适的沟通方式**：重要或复杂的信息宜采用面对面等沟通方式，便于及时反馈；简单信息可以用书面形式；\n（4）**健全反馈机制**：沟通要有反馈，确认对方是否收到并正确理解了信息。\n**三、环境与文化层面（约3分）**\n（1）**营造良好的沟通氛围**：建立相互信任、开放的组织文化，让员工敢于说真话；\n（2）**加强沟通培训**：通过培训提高员工的沟通技巧和跨部门协作意识；\n（3）**尊重差异**：注意不同部门、不同背景员工在知识和经验上的差异，必要时加以解释和说明。\n**四、举例**：例如学校里学生向老师反映问题，如果层级多、老师不倾听，学生的意见就传不上去；可以设立班会、意见箱，老师主动倾听并及时反馈，就能减少沟通障碍。\n【得分点】三个层面各写两至三点，每点「做法 + 一句说明」；结合实际例子约1分。"],["h3","五、案例分析题（20分）"],["p","材料：某公司设「优秀员工欧洲游」奖励。用弗鲁姆期望理论分析员工可能反应，并论述激励中应处理的关系。（结构同25年6月类似题）"],["q","(1) 员工可能反应（约8—10分）"],["ans","弗鲁姆的**期望理论**认为：激励力量 ＝ 期望值 × 效价（M ＝ E × V）。**期望值**是员工认为自己努力能被评为优秀员工的可能性；**效价**是「欧洲游」这项奖励对员工个人的吸引力。员工的反应取决于这两个因素：\n（1）**积极反应**：如果员工认为评选标准清楚、公平，自己努力工作就有机会被评为优秀员工（期望值高），并且很向往欧洲游（效价高），就会提高工作积极性，努力争取获奖；\n（2）**消极反应——期望值低**：如果员工认为评选不公平、名额早已内定，或者标准太高，自己怎么努力也评不上，就会觉得努力没有用，积极性下降甚至产生不满；\n（3）**消极反应——效价低**：如果员工对出国旅游不感兴趣，或者因为家庭、身体等原因无法出行，这项奖励对他没有吸引力，激励作用就很弱；\n（4）**可能出现公平性质疑**：没有获奖的员工会把自己的付出和回报与获奖者比较，如果认为评选不公，也会降低积极性；\n（5）**可能的副作用**：有些员工可能只为争当优秀员工而只顾个人业绩，忽视与同事的协作。\n【得分点】写出公式并解释期望值、效价约2分；积极反应约2分；消极反应结合期望值、效价分析约4分；公平性或副作用约1—2分。"],["q","(2) 激励中应处理的关系（约10—12分）"],["ans","根据期望理论，激励过程是「努力 → 绩效 → 奖赏 → 个人需要的满足」，激励中应处理好以下关系：\n（1）**努力与绩效的关系**：让员工相信「只要努力就能干出好成绩」。管理者要制定明确、合理、经过努力可以达到的优秀员工评选标准，并为员工提供培训、指导和必要的资源支持；如果员工觉得努力也达不到标准，就不会去努力；\n（2）**绩效与奖赏的关系**：让员工相信「干出好成绩就能获得奖励」。组织要公开评选程序，做到公平、公正、透明，并及时兑现「欧洲游」奖励，避免「干好干坏一个样」；如果员工觉得绩效与奖励没有联系，积极性就会下降；\n（3）**奖赏与个人需要的关系**：让奖励对员工有吸引力。不同员工的需要不同，欧洲游对有的人效价很高，对有的人却未必；可以采用「奖励菜单」，让获奖者在旅游、奖金、培训机会、晋升等之间选择，提高奖励的效价；\n（4）**兼顾公平**：评选结果要让大多数员工感到公平，使没有获奖的员工也觉得「下次努力还有机会」，从而激发更多员工努力工作。\n【得分点】三种关系各约3分，每点写「名称 + 为什么重要 + 怎么做」；结合「欧洲游」材料约1—2分。"]]},{"id":"tpl_short","group":"appendix","nav":"简答模板","title":"第二轮再看 · 简答题答题模板（加厚）","kicker":"分点 · 要点词","sub":"每题约5分 · 按点给分","items":[["p","阅卷老师几秒扫一行：**先看见要点词才给分**。散文式答法最吃亏。"],["h3","万能结构"],["bullets",["总起一句（可选）","（1）（2）（3）每个要点单独成行，**关键词开头**","每点后半句解释，不展开成论述","写完数点：是否覆盖教材固定点"]],["h3","真题完整示范：简述五力模型（5分）"],["p","差的答法：波特觉得竞争很复杂有很多力量……（0—1分）"],["p","示范答卷："],["bullets",["迈克尔·波特的五力模型用于分析行业竞争结构与盈利能力，五种力量是：","（1）行业新进入者的威胁；","（2）替代品的威胁；","（3）购买商的议价能力；","（4）供应商的议价能力；","（5）同业竞争者的竞争强度。","五力越强，行业平均盈利通常越受挤压。"]],["p","得分点：五力名称各约1分；总起/总结可再稳一点。"],["p","练习法：把补6表格左列当题干，只写要点词，计时90秒一道。写完对照右列，漏的点用红笔补。"],["h3","再示范一题：简述沟通障碍"],["bullets",["（1）表达能力不足导致信息失真；","（2）个性与人际关系影响沟通意愿；","（3）选择性知觉；","（4）信息过载；","（5）知识经验差异；","（6）情绪干扰；","（7）信息过滤。","（答出5点以上且用词准确，基本可拿满5分。）"]],["p","阅卷现场想象：老师一边对答案一边打钩。你的（1）（2）（3）如果正好撞上采分点，钩就来了。所以关键词必须裸露在行首，不要埋在长句中间。"],["h3","看看你会不会"],["q","用模板默写：控制的基本过程"],["ans","（1）确定控制标准；（2）衡量执行绩效；（3）纠正偏差（维持现状/纠正偏差/修订标准）。"]]},{"id":"tpl_essay","group":"appendix","nav":"论述模板","title":"第二轮再看 · 论述题答题模板（加厚）","kicker":"观点+展开+联系实际","sub":"每题约10分","items":[["p","论述=简答升级：要点还在，但要**展开理由+联系实际**。建议总分总，主体3个小标题。"],["h3","框架"],["table",{"headers":["部分","写什么","分值感"],"rows":[["开头","定义/亮明观点","1—2分"],["主体","3点：是什么→为什么→例子","6—7分"],["结尾","意义/局限/启示","1—2分"]],"widths":[2,5,2]}],["h3","真题完整示范：科学管理思想及现代意义（10分）"],["bullets",["开头：科学管理由泰勒提出，核心是用科学方法提高劳动生产率。","主体：（1）科学代替经验（时间动作研究）；（2）科学选人培训；（3）计划与执行分离；（4）差别计件工资；（5）劳资合作。","意义：奠定管理科学化；推动标准化与绩效管理；启发后续理论；局限是对人的社会需求重视不足。","例子：现代流水线标准作业、绩效工资设计。","结尾：应与行为科学等结合，效率与人性并重。"]],["p","论述常见丢分：只有定义没有展开；只有展开没有例子；例子与理论对不上。检查清单：每点是否有「因为」；全文是否至少1个具体例子。"],["h3","再示范开头金句"],["bullets",["「该观点有一定道理，但不全面。根据XX理论……」","「XX理论由X提出，其核心观点是……对管理实践的意义在于……」"]],["p","论述题想冲满分：在意义部分写一点「局限」或「适用条件」，显得你不是只会背优点。例如科学管理忽视社会人需求——这正是老师爱给的「辩证分」。"],["h3","看看你会不会"],["q","列大纲：论述事业部制特点与优缺点"],["ans","特点：集中决策、分散经营；按产品/地区设部。优点：响应快、培养经理、总部聚焦战略。缺点：机构重叠、本位主义。例子：大型家电集团产品事业部。结尾：适用多元化、环境较复杂的大型组织。"]]},{"id":"tpl_case","group":"appendix","nav":"案例模板","title":"第二轮再看 · 案例分析答题模板（加厚）","kicker":"理论定位→材料→建议","sub":"约20分 · 综合题","items":[["p","案例不是读后感。公式：**点名理论 → 引用材料 → 结论/建议**。"],["h3","三步法"],["bullets",["定位：题目暗示哪一理论？","扣材料：写「材料中……表明……」","落地：分点给可操作建议"]],["h3","真题完整示范：张明离职案（套卷一）"],["p","材料：张明业务强，被公开表扬，但工资偏低、住房差；评职称落空后离职。"],["p","（1）按资料参考答案：提高工资→生理需要；住房→生理需要；评职称→尊重需要。（5分，按点给）"],["p","（2）示范："],["bullets",["马斯洛：主导的生理/尊重需要长期未满足；","双因素：工资住房属保健因素不足→强烈不满；","公平理论：投入高但报酬/职称不公→离开；","建议：物质与精神激励结合；公开公平的薪酬与晋升；表扬要有制度性回报。"]],["note","部分同学易把住房写成安全需要；本卷资料答案将住房与加薪同归生理需要。答题以资料为准，详见订正汇总。"],["p","读案例技巧：先看问题再读材料，带着问题去材料里找原句，用笔（或草稿）标「工资/住房/职称/成熟度」等线索词。"],["h3","李文案例答题骨架（试卷B）"],["bullets",["（1）情境领导：广告部→参与/授权；仓储部→告知+规范；各扣材料。","（2）费德勒：写三情境，分别评估两部门，给任务/关系导向建议。","（3）综合：分类施策、制度+激励、沟通反馈、理顺职权。"]],["p","案例最后一问常是「你怎么办」。别写空话「加强管理」。写成可执行动作：谁、做什么、做到什么标准。例如「对仓储部公布到岗考核表，按周公示，达标给予小额奖励」。"],["h3","看看你会不会"],["q","案例问用情境领导分析两部门，第一步写什么？"],["ans","先写：情境领导按下属成熟度匹配告知/推销/参与/授权；再分别用材料描述两部门特征并匹配。"]]},{"id":"bankq","group":"appendix","nav":"题库练习","title":"题库练习（全部272题，按章分组）","kicker":"有答案","sub":"题库全部272题 · 按章分组 · 保留原答案","items":[["p","以下是《管理学题库有答案》的**全部 272 题**，按题库原章节分组：单选题 224 道、多选题 15 道、判断题 33 道。每题保留题库原答案，并附一句针对本题的解释。题库里有少量重复题，重复的题保留并注明「与题库第X题重复」，方便对照。判断题不是本学期大纲题型，但可以用来检查概念是否记牢。"],["note","做法：先遮住答案自己做，再点「显示答案」核对。做错或拿不准的题，可以到「刷题模式」里再刷一遍，点「还不熟」会自动进入错题本。题库原答案有明显可疑的地方，解释里已用「注意」标出，并汇总在「订正汇总」。"],["table",{"headers":["章节","题数","题库题号"],"rows":[["第一章 管理导论","26 题（单选17、多选4、判断5）","第1题—第26题"],["第二章 管理理论的历史演变","45 题（单选25、多选4、判断16）","第27题—第73题"],["第3-5章 决策篇","67 题（单选66、多选0、判断1）","第74题—第144题"],["第六章 组织设计","24 题（单选16、多选0、判断8）","案例小题(1)—(8)，第146题—第161题"],["第九章 领导的一般理论","27 题（单选25、多选2、判断0）","第162题—第189题"],["第十章 激励","58 题（单选53、多选5、判断0）","第190题—第247题"],["第11章 沟通","25 题（单选22、多选0、判断3）","第248题—第272题"]]}],["h3","第一章 管理导论（26题）"],["q","1、【单选题】管理的主体是(    )\nA、 领导者\nB、 管理者\nC、 人\nD、 领导"],["ans","**B**（题库原答案）。管理的主体是管理者，不是一般的领导者或所有的人；D项「领导」是一种活动或职能，不是主体。"],["q","2、【单选题】管理工作的本质是?( )\nA、 为了使自己的活动取得比较高的效率\nB、 为了对参与组织活动的不同对象进行协调\nC、 为了使组织利益最大化\nD、 为了进行分工合作"],["ans","**B**（题库原答案）。管理工作的本质是协调，即把参与组织活动的不同对象的努力协调起来，以实现组织目标。效率、利益最大化是管理追求的结果，不是本质。"],["q","3、【单选题】下列说法不正确的是?(    )\nA、 组织中的成员为了某种共同的目的而走到一起协调行动\nB、 不同的成员参与组织的具体目标可能是不相同的\nC、 组织活动的内容是由组织目标的性质决定的\nD、 管理理论和管理工具明显地表现出艺术性特征"],["ans","**D**（题库原答案）。D项说理论和工具「明显表现出艺术性」，但艺术性主要体现在管理实践中因人而异地运用，理论与工具本身体现的是科学性，所以D不对。A、B、C关于组织成员、目标和活动内容的说法都成立。"],["q","4、【单选题】下列不属于管理的基本特征的是?(  )\nA、 管理的目的是有效地实现组织预定的目标\nB、 管理是一个包括多阶段、多项工作的综合过程\nC、 管理的主体是具有专门知识、利用专门技术和方法来进行专门活动的管理者\nD、 管理的主体是组织活动及其参与的要素"],["ans","**D**（题库原答案）。「组织活动及其参与的要素」是管理的客体（对象），不是管理的基本特征；管理的主体才是管理者。"],["q","5、【单选题】下列哪一项是关于决策职能是描述?(    )\nA、 把招募到的人员安排在恰当的岗位后,要尽力让他们持续地表现出积极的行为\nB、 对不同成员的行为进行及时的追踪和检查\nC、 组织在未来众多的行动可能中选择一个比较合理的方案\nD、 根据目标活动的要求设计合理的职位系统、招募合适的人员"],["ans","**C**（题库原答案）。决策职能就是在未来众多的行动方案中选择一个比较合理的方案。A说的是领导，B说的是控制，D说的是组织。"],["q","6、【单选题】把组织的每个成员安排在适当的岗位上去后,努力使每一个成员以高昂的士气、饱满的热情投身到组织活动中去,这与哪项职能有关?(    )\nA、 计划\nB、 组织\nC、 领导\nD、 控制"],["ans","**C**（题库原答案）。调动成员士气、让他们积极投入工作，属于领导职能；领导的核心就是影响和激励人。"],["q","7、【单选题】什么是为了保证组织系统按预定要求运作而进行的一系列工作,包括根据预先制定的标准检查和监督各部门、各环节的工作,判断工作结果和目标要求是否相符?(    )\nA、 计划\nB、 组织\nC、 领导\nD、 控制"],["ans","**D**（题库原答案）。按预定标准检查监督、判断结果是否与目标相符，这是控制职能的定义。"],["q","8、【单选题】下列不属于管理科学性的内容是?(  )\nA、 管理是科学的人通常强调管理研究总结了管理活动的一般规律,产生了系统的管理理论\nB、 在管理工作中,我们也可以借助许多科学的手段、工具以及方法。\nC、 对于相同的理论、相同的原则、相同的手段,不同的人有不同的理解\nD、 以上都不是"],["ans","**C**（题库原答案）。C项「不同的人对同样的理论有不同的理解」说的是管理的艺术性（实践性），不属于管理科学性的内容。"],["q","9、【单选题】下列说法不正确的是?(  )\nA、 管理是为了达到预期目的而进行的特殊活动\nB、 管理的预期目标是管理主体的利益和意志的体现\nC、 具体组织的具体管理总是为一定的管理主体或他们所代表的社会阶级的利益服务的\nD、 管理为管理主体利益服务、是管理主体为实现其预期目的而需借助手段的特点决定了管理具有特殊的自然属性。\n（题干与题库第3题相同、选项不同）"],["ans","**D**（题库原答案）。题库答案为D：管理为主体利益服务，是由管理活动本身的目的性决定的，不是「手段」决定的，所以D的说法不正确。"],["q","10、【单选题】管理是一种艺术,是强调管理的?(      )\nA、 精确性\nB、 延续性\nC、 随意性\nD、 实践性"],["ans","**D**（题库原答案）。管理是一门艺术，强调的是管理的实践性：同样的原理，不同的人、不同的情境用出来效果不同。不是随意性。"],["q","11、【单选题】将实际业绩和预先设定的目标进行对比可视为?(    )\nA、 计划\nB、 组织\nC、 领导\nD、 控制"],["ans","**D**（题库原答案）。把实际业绩与预定目标对比，是控制的核心环节「衡量绩效」。"],["q","12、【单选题】管理是一种艺术,是强调管理的(     ) ?\nA、 精确性\nB、 延续性\nC、 随意性\nD、 实践性\n（与题库第10题重复）"],["ans","**D**（题库原答案）。与第10题重复：管理是艺术，强调实践性。"],["q","13、【单选题】要想避免多头领导和多头指挥,就必须做好组织中的哪项工作(    )\nA、 计划\nB、 组织\nC、 领导\nD、 控制"],["ans","**B**（题库原答案）。避免多头领导和多头指挥，要靠组织工作，明确分工、职权关系和指挥链，落实统一指挥原则。"],["q","14、【单选题】管理的(  )告诉我们,可以大胆借鉴其他国家、地区、企业成功的管理模式。\nA、 科学性\nB、 艺术性\nC、 自然属性\nD、 社会属性"],["ans","**C**（题库原答案）。自然属性指管理规律具有普遍性，可以跨国家、跨企业借鉴；社会属性则提醒借鉴时要考虑制度和背景差异。"],["q","15、【单选题】管理活动的本质是(     )\nA、 对人的管理\nB、 对物的管理\nC、 对资金的管理\nD、 对技术的管理"],["ans","**A**（题库原答案）。管理活动归根到底是对人的管理，物、资金、技术都要通过人去发挥作用。"],["q","16、【多选题】以下关于管理的属性说法正确的是( )\nA、 管理理论和管理工具毫问疑问是科学的或者可以是科学的;\nB、 管理实践明显地表现出艺术性的特征;\nC、 管理的自然属性是指,在不同背景实践中抽象出的与之相关的管理理论与方法具有一般的借鉴意义;\nD、 管理的社会属性是指,在应用其它社会背景产生的理论与方法时,需要考虑到社会制度、主体性质等背景方面的差异"],["ans","**ABCD**（题库原答案）。四项都对：理论工具体现科学性，实践体现艺术性；自然属性说明可借鉴，社会属性说明借鉴时要考虑背景差异。"],["q","17、【多选题】管理是通过(  )等活动协调组织所拥有的人、财、物、信息、技术等资源,以有效实现组织目标的过程。\nA、 决策\nB、 组织\nC、 领导\nD、 控制"],["ans","**ABCD**（题库原答案）。决策、组织、领导、控制是管理的基本职能，管理正是通过这些活动协调各种资源实现目标。"],["q","18、【单选题】沟通、激励,提高员工积极性,解决合作中的矛盾与冲突,是以下管理职能中(  )\nA、 决策\nB、 组织\nC、 领导\nD、 控制"],["ans","**C**（题库原答案）。沟通、激励、提高积极性、解决矛盾冲突，都是领导职能的内容。"],["q","19、【单选题】分工、授权、分配资源,安排合作,维持组织结构,是以下管理职能中(      )\nA、 决策\nB、 组织\nC、 领导\nD、 控制"],["ans","**B**（题库原答案）。分工、授权、分配资源、维持组织结构，属于组织职能。"],["q","20、【多选题】以下关于管理的特征,描述正确的有: （    ）\nA、 管理的目的是有效地实现组织预定的目标。\nB、 管理的主体是具有专门知识、利用专门技术和方法来进行专门活动的管理者。\nC、 管理的客体是组织活动及其参与要素。\nD、 管理是一个包括多阶段、多项工作的综合过程:决策、组织、领导、控制、创新……"],["ans","**ABCD**（题库原答案）。四项分别对应管理的目的、主体、客体和过程性，都是管理的基本特征。"],["q","21、【多选题】如果说管理的本质是规范和协调人的行为,那么管理者影响人的行为的两种手段是(   )\nA、 权力\nB、 组织文化\nC、 沟通\nD、 协调"],["ans","**AB**（题库原答案）。管理者影响人的行为，一靠权力（正式的影响力），二靠组织文化（潜移默化的影响）。"],["q","22、【判断题】组织是指利用组织赋予的权力和自身的能力去指挥和影响下属为实现组织目标而努力工作的管理活动过程。 （    ）"],["ans","**错误**（题库原答案）。题干描述的是「领导」，不是「组织」；组织是为共同目标而协作的人群及其结构。"],["q","23、【判断题】控制是为了保证组织系统按预定要求运作而进行的一系列工作,包括根据预先制定的标准检查和监督各部门、各环节的工作,判断工作结果与目标要求是否相符。 （    ）"],["ans","**正确**（题库原答案）。这正是控制的定义：按标准检查监督，判断结果与目标是否相符。"],["q","24、【判断题】管理的主体是具有专门知识、利用专门技术和方法来进行专门活动的领导者。 （    ）"],["ans","**错误**（题库原答案）。管理的主体是「管理者」，不是「领导者」，两者概念不同。"],["q","25、【判断题】管理的目的是有效地实现组织预定的目标。 （    ）"],["ans","**正确**（题库原答案）。管理的目的就是有效地实现组织预定的目标。"],["q","26、【判断题】在组织和协调群体活动的过程中,管理者必须依循人本、系统、效益及适度等基本原理,利用理性分析和直觉判断等基本方法,借助权力和文化等基本工具。 （    ）"],["ans","**正确**（题库原答案）。题库答案认为该表述成立：依循基本原理、运用理性分析与直觉判断等方法、借助权力和文化等工具。"],["h3","第二章 管理理论的历史演变（45题）"],["q","27、【单选题】一般认为科学管理之父是(      )\nA、 泰勒\nB、 法约尔\nC、 韦伯\nD、 德克鲁"],["ans","**A**（题库原答案）。泰勒提出科学管理，被称为「科学管理之父」；法约尔是经营管理之父，韦伯是组织理论之父。"],["q","28、【单选题】提出要改进分配方法,实行差别计件工资制的是哪位管理学者?(    )\nA、 孔茨\nB、 法约尔\nC、 韦伯\nD、 泰勒"],["ans","**D**（题库原答案）。差别计件工资制是泰勒科学管理的重要内容，按完成定额的程度实行不同工资率。"],["q","29、【单选题】法国著名管理学者法约尔等人把管理定义为:管理就是实行计划、组织、协调、()、控制。\nA、 领导\nB、 指导\nC、 决策\nD、 指挥"],["ans","**D**（题库原答案）。法约尔的五大管理职能是计划、组织、指挥、协调、控制，空缺处是「指挥」。"],["q","30、【单选题】韦伯认为哪一种权力产生于动乱与危机之中,崩溃于稳定秩序条件下的日常事务管理以及使这种权力制度化的尝试之中?(  )\nA、 传统型\nB、 个人魅力型\nC、 法理型\nD、 天赋型"],["ans","**B**（题库原答案）。个人魅力型权力来自领导者的非凡魅力，常产生于动乱与危机之中，在稳定秩序和制度化过程中容易消退。"],["q","31、【单选题】最早对管理的具体职能加以概括和系统论述的是 (    )\nA、 泰勒\nB、 法约尔\nC、 孔茨\nD、 韦伯"],["ans","**B**（题库原答案）。法约尔最早系统论述管理的具体职能（计划、组织、指挥、协调、控制）。"],["q","32、【单选题】梅奥等人通过霍桑试验得出结论,人们的生产效率不仅受到物理的、生理的因素的影响而且还受到社会环境、社会心理因素的影响。由此创立了(    )\nA、 科学管理学说\nB、 人文关系学说\nC、 人际关系学说\nD、 管理行为说"],["ans","**C**（题库原答案）。梅奥通过霍桑试验创立了人际关系学说，指出社会心理因素影响生产效率。"],["q","33、【单选题】哪一种权力是依据对标准规制模式的合法化信念,或对那些按照标准规制被提升到指挥地位的人的权力的信念?(    )\nA、 传统型\nB、 个人魅力型\nC、 法理型\nD、 天赋型"],["ans","**C**（题库原答案）。法理型权力建立在对规章制度合法性的信念之上，是科层组织的基础。"],["q","34、【单选题】行为科学理论认为,人是 (    )\nA、 经济人\nB、 自我实现人\nC、 复杂人\nD、 社会人"],["ans","**D**（题库原答案）。行为科学（人际关系学说）认为人是「社会人」，除了经济利益还追求社交、尊重等社会需要。"],["q","36、【单选题】(    )是泰勒科学管理理论的重要内容之一\nA、 作业管理\nB、 产品管理\nC、 质量管理\nD、 信息管理"],["ans","**A**（题库原答案）。作业管理（动作研究、时间研究、工作标准化）是泰勒科学管理的重要内容。"],["q","37、【单选题】泰勒的科学管理理论中的哪一项原则为后来的分权化管理和事业部制准备了理论依据?(    )\nA、 管理原则\nB、 例外原则\nC、 受益原则\nD、 跳板原则"],["ans","**B**（题库原答案）。例外原则主张高层只管例外事项，把例行事务授权给下级，为后来的分权管理和事业部制提供了理论依据。"],["q","38、【单选题】韦伯认为,人类社会存在三种为社会所接受的权力,除了(   )\nA、 职能权力\nB、 传统权力\nC、 个人魅力型权力\nD、 法理型权力"],["ans","**A**（题库原答案）。韦伯的三种合法权力是传统型、个人魅力型、法理型；「职能权力」不在其中。"],["q","39、【单选题】1924-1932年间,美国国家研究委员会和西方电气公司合作,由(     )负责进行了著名的霍桑试验。\nA、 泰勒\nB、 梅奥\nC、 甘特\nD、 弗兰克"],["ans","**B**（题库原答案）。霍桑试验由梅奥负责进行。"],["q","40、【单选题】所谓(     )就是传统管理理论所指出的,为了有效地实现企业的目标,规定企业各成员之间相互关系和职责范围的一定组织体系。\nA、 非正式组织\nB、 正式组织\nC、 小团体\nD、 社会组织"],["ans","**B**（题库原答案）。按规章明确成员相互关系和职责范围的组织体系是正式组织；非正式组织是自发形成的。"],["q","41、【单选题】下列哪项不符合梅奥主张对待非正式组织的态度(   )\nA、 正视和重视非正式组织的存在\nB、 应对非正式组织及其成员的行为进行引导\nC、 注意在正式组织的效率的逻辑同非正式组织的感情的逻辑之间保持平衡\nD、 非正式组织并没有正式组织重要,可以忽视"],["ans","**D**（题库原答案）。D项「非正式组织不重要、可以忽视」不符合梅奥的主张；梅奥认为应正视、引导非正式组织，平衡效率逻辑与感情逻辑。"],["q","43、【单选题】泰罗为了解决分配制度不合理,工人采取压低产量的办法来对付资本家,从而造成劳动生产效率低下的问题,采用了什么方法?(  )\nA、 差别计件制\nB、 职能制\nC、 职能工长制\nD、 无差别计件制"],["ans","**A**（题库原答案）。泰勒用差别计件工资制，让效率高的工人拿高工资率，解决工人故意压低产量的问题。"],["q","44、【单选题】法约尔定义的一系列职能中,被定义为监视资金的合理运用而对其运动过程中的变化状况进行记录、归类和分析活动的是哪项职能?(    )\nA、 技术职能\nB、 商业职能\nC、 会计职能\nD、 财务职能"],["ans","**C**（题库原答案）。对资金运动进行记录、归类和分析的是会计职能；财务职能侧重资金的筹集与运用。"],["q","45、【单选题】在理想的科层组织体系中,只有什么权力才能成为科层组织的基础?(    )\nA、 传统型\nB、 个人魅力型\nC、 法理型\nD、 天赋型"],["ans","**C**（题库原答案）。理想的科层组织以法理型权力为基础，靠规章和职位而不是个人关系来管理。"],["q","46、【单选题】一个下属人员只应接受一个领导人的命令,体现了哪一条管理原则?(    )\nA、 统一指挥\nB、 人员稳定\nC、 秩序\nD、 等级制度"],["ans","**A**（题库原答案）。一个下属只接受一个上级的命令，是统一指挥原则。"],["q","47、【单选题】维系非正式组织的主要因素是 (     )\nA、 情感\nB、 制度\nC、 态度\nD、 经济利益"],["ans","**A**（题库原答案）。非正式组织是人们在交往中因感情而自然形成的，维系它的主要因素是情感。"],["q","48、【单选题】下列哪项不属于法约尔一般管理理论的基本内容(   )\nA、 六类经营活动\nB、 五大管理职能\nC、 三大类权力\nD、 十四条管理原则"],["ans","**C**（题库原答案）。法约尔一般管理理论的基本内容包括六类经营活动、五大管理职能、十四条管理原则；「三大类权力」是韦伯的内容。"],["q","49、【单选题】对经营与管理进行明确界定的管理学家是(   )。\nA、 弗雷德里克•泰勒\nB、 埃尔顿•梅奥\nC、 彼得•德鲁克\nD、 亨利•法约尔"],["ans","**D**（题库原答案）。法约尔明确区分了经营与管理，把管理看作经营活动之一。"],["q","50、【单选题】法约尔被后人称为经营管理理论之父,他的代表作是(     )\nA、 《工业文明的人类问题》\nB、 《国民财富的性质和原因》\nC、 《工业管理与一般管理》\nD、 《管理科学原理》"],["ans","**C**（题库原答案）。法约尔的代表作是《工业管理与一般管理》。"],["q","51、【单选题】泰勒被后人称为科学管理之父,他的代表作是(     )\nA、 《工业文明的人类问题》\nB、 《国民财富的性质和原因》\nC、 《工业管理与一般管理》\nD、 《科学管理原理》"],["ans","**D**（题库原答案）。泰勒的代表作是《科学管理原理》。"],["q","52、【单选题】管理的(   )告诉我们,在大胆借鉴其他国家、地区、企业成功的管理模式的同时,还需结合企业自身情况进行改进。 (     )\nA、 科学性\nB、 艺术性\nC、 自然属性\nD、 社会属性"],["ans","**D**（题库原答案）。社会属性说明管理受社会制度、主体利益等背景影响，借鉴别国经验时要结合自身情况改进。"],["q","53、【单选题】“道法自然,无为而治”是我国古代哪位先贤的主张?(  )\nA、 孔子\nB、 老子\nC、 孟子\nD、 孙子"],["ans","**B**（题库原答案）。「道法自然，无为而治」是老子的主张。"],["q","54、【多选题】泰勒的主要观点有(  )\nA、 改进工作方法,并根据工作要求挑选和培训工人\nB、 改进分配方法,实行差别计件工资制\nC、 改进生产组织,加强企业管理\nD、 根据员工的成熟度,实行不同的领导风格"],["ans","**ABC**（题库原答案）。A、B、C都是泰勒的观点；D「根据员工成熟度选择领导风格」是情境领导理论的内容，不是泰勒的观点。"],["q","55、【多选题】霍桑试验的结论有(      )\nA、 职工是“社会人”\nB、 企业中存在着“非正式组织”\nC、 领导的一个能力在于通过提高职工的满意度来提高士气\nD、 人是自我实现人"],["ans","**ABC**（题库原答案）。霍桑试验得出：职工是社会人、存在非正式组织、提高满意度能提高士气。D「自我实现人」是后来的人性假设，不是霍桑结论。"],["q","56、【多选题】泰勒的科学管理局限性表现在:(         )\nA、 主张劳资双方的精神革命\nB、 重视技术因素而不重视人的社会因素\nC、 把人看成只会说话的机器\nD、 局限在车间管理"],["ans","**BCD**（题库原答案）。科学管理的局限是重技术轻社会因素、把人当机器、局限于车间管理。A「精神革命」是泰勒的主张，不算局限性。"],["q","57、【多选题】正式组织与非正式组织的区别主要体现在:(        )\nA、 目标不同\nB、 行为逻辑不同\nC、 结合紧密程度不同\nD、 权威来源不同"],["ans","**ABCD**（题库原答案）。正式组织与非正式组织在目标、行为逻辑（效率逻辑与感情逻辑）、结合紧密程度、权威来源上都不同。"],["q","58、【判断题】梅奥认为,在共同的工作过程中,人们必然发生相互之间的联系,产生感情,自然形成一种行为准则或惯例,要求个人服从,这就形成了正式组织。(    )"],["ans","**错误**（题库原答案）。题干描述的是非正式组织的形成，不是正式组织。"],["q","59、【判断题】泰罗的科学管理既重视技术因素,也重视人的社会因素。"],["ans","**错误**（题库原答案）。泰勒的科学管理重视技术因素，忽视人的社会因素。"],["q","60、【判断题】所谓正式组织就是传统管理理论所指出的,为了有效地实现企业的目标,规定企业各成员之间相互关系和职责范围的一定组织体系。"],["ans","**正确**（题库原答案）。这是正式组织的定义。"],["q","61、【判断题】程序化决策解决的是例外问题,非程序化决策解决的是例行问题。(  )"],["ans","**错误**（题库原答案）。程序化决策解决例行问题，非程序化决策解决例外问题，题干说反了。"],["q","62、【判断题】梅奥认为,在共同的工作过程中,人们必然发生相互之间的联系,产生感情,自然形成一种行为准则或惯例,要求个人服从,这就形成了非正式组织。(    )"],["ans","**正确**（题库原答案）。这是非正式组织的形成过程。"],["q","63、【判断题】法约尔区分经营与管理,并把管理视为经营的一部分"],["ans","**正确**（题库原答案）。法约尔区分经营与管理，认为管理是经营活动的一部分。"],["q","64、【判断题】法约尔提出了管理的五大职能为:计划、组织、指挥、领导、协调和控制。"],["ans","**正确**（题库原答案）。题库答案为「正确」。提示：教材中法约尔的五大职能通常写作计划、组织、指挥、协调、控制，题干多列了「领导」，与常见表述不完全一致，可向老师确认。"],["q","65、【判断题】韦伯提出设置计划部门,将计划与执行职能分离,实行职能工长制,进行例外管理 。"],["ans","**错误**（题库原答案）。设置计划部门、计划与执行分离、职能工长制、例外管理都是泰勒的主张，不是韦伯的。"],["q","66、【判断题】泰勒提出设置计划部门,将计划与执行职能分离,实行职能工长制,进行例外管理"],["ans","**正确**（题库原答案）。这些都是泰勒科学管理的内容。"],["q","67、【判断题】泰勒被称为“科学管理之父”,其代表作有《计件工资制》、《工厂管理》和《科学管理原理》"],["ans","**正确**（题库原答案）。泰勒的代表作包括《计件工资制》《工厂管理》《科学管理原理》。"],["q","68、【判断题】韦伯认为官僚制(科层制)是最理性,最高效率的组织"],["ans","**正确**（题库原答案）。韦伯认为官僚制（科层制）是最理性、效率最高的组织形式。"],["q","69、【判断题】古典管理理论是以“经济人”为基本假设,以效率最大化为目标"],["ans","**正确**（题库原答案）。古典管理理论以「经济人」假设为基础，以效率最大化为目标。"],["q","70、【判断题】梅奥认为工人是“社会人”,而非纯“经济人”。"],["ans","**正确**（题库原答案）。梅奥认为工人是社会人，不是单纯追求经济利益的经济人。"],["q","71、【判断题】泰勒在搬运生铁块实验中发现组织中存在“非正式组织”"],["ans","**错误**（题库原答案）。发现非正式组织的是梅奥的霍桑试验，不是泰勒的搬运生铁块实验。"],["q","72、【判断题】梅奥发现工人的土气或情绪是决策生产效率的重要因素"],["ans","**正确**（题库原答案）。霍桑试验发现工人的士气和情绪是影响生产效率的重要因素（题干「土气」应为「士气」）。"],["q","73、【判断题】行为科学是指应用现代科学知识来研究人类行为的一般理论"],["ans","**正确**（题库原答案）。行为科学是运用现代科学知识研究人类行为的理论。"],["h3","第3-5章 决策篇（67题）"],["q","74、【单选题】对于一个完整的决策过程来说，第一步是(   )\nA. 明确目标\nB. 筛选方案\nC. 诊断问题(识别机会)\nD. 集思广益"],["ans","**C**（题库原答案）。完整的决策过程从诊断问题（识别机会）开始，先弄清问题，再确定目标、拟定方案。"],["q","75、【单选题】以下有关决策描述错误的是(   )\nA. 广义的决策是一个过程，包括在做出最后选择之前必须进行的一切活动。\nB. 决策主体是决策构成的核心要素，可以是单个决策者，也可以是多个决策者组成的群体。\nC. 狭义的决策是一种行为，是在几种行动方案中做出选择。\nD. 组织只有在面临经营问题的时候才需要做决策"],["ans","**D**（题库原答案）。D错。组织不仅在遇到问题时需要决策，面临机会时同样需要决策，决策贯穿管理全过程。"],["q","76、【单选题】非程序化决策的决策者主要是(   )\nA、 高层管理者\nB、 中层管理者\nC、 基层管理者\nD、 以上都不是"],["ans","**A**（题库原答案）。非程序化决策处理的是新的、例外的问题，主要由高层管理者做出。"],["q","77、【单选题】决策遵行的原则是(    )\nA、 最优原则\nB、 最好原则\nC、 满意原则\nD、 效率优先原则"],["ans","**C**（题库原答案）。西蒙提出有限理性，认为决策遵循的是满意原则，而不是最优原则。"],["q","78、【判断题】程序化决策解决的是例外问题，非程序化决策解决的是例行问题。(  )\n（与题库第61题重复）"],["ans","**错误**（题库原答案）。与第61题重复：程序化决策解决例行问题，非程序化决策解决例外问题。"],["q","79、【单选题】某公司为了寻找改进管理的途径召开头脑风暴法的会议。在会议上大家各抒己见，但是少数人提出的方法荒诞不经，甚至有时让人感觉离题太远。对于这种情况你应该如何处理?\nA、 委婉地打断他，让别人发言\nB、 让大家畅所欲言，不应该干预\nC、 及时打断他，这样才可以防止其他人也犯同样的错误\nD、 只有在他谈论和主题无关的话题时才打断他"],["ans","**B**（题库原答案）。头脑风暴法禁止批评、鼓励畅所欲言，即使想法荒诞也不应干预，所以让大家继续说。"],["q","80、【单选题】下列哪项不属于定性决策方法(  )\nA、 头脑风暴法\nB、 专家会议法\nC、 量本利分析法\nD、 德尔菲法"],["ans","**C**（题库原答案）。量本利分析法用数量关系计算，是定量方法；头脑风暴、专家会议、德尔菲法都是定性方法。"],["q","81、【单选题】下列属于不确定型定量决策方法的是(     )。\nA、 最小最大后悔值法\nB、 量本利分析法\nC、 决策树法\nD、 德尔菲法"],["ans","**A**（题库原答案）。最小最大后悔值法是不确定型决策的定量方法；决策树用于风险型决策，量本利是盈亏分析，德尔菲是定性方法。"],["q","82、【单选题】如果决策者对未来持悲观态度，遇到不确定型决策时一般采取(  )  决策法。\nA、 大中取大\nB、 小中取大\nC、 等概率\nD、 最小最大后悔值"],["ans","**B**（题库原答案）。悲观的决策者采用「小中取大」法：先看每个方案最坏的结果，再从中选最好的。"],["q","83、【单选题】非程序化决策的决策者主要是(  )\nA、 高层管理者\nB、 中层管理者\nC、 基层管理者\nD、 以上都不是\n（与题库第76题重复）"],["ans","**A**（题库原答案）。与第76题重复：非程序化决策主要由高层管理者做出。"],["q","84、【单选题】某企业如果改进生产线，市场情况销路好、销路一般和销路差出现的概率为:0.2、0.3、0.5三种情况下的收益分别为:180万元、70万元、-50万元，则该方案的期望收益为 (  )  万元。\nA、 50\nB、 82\nC、 32\nD、 57"],["ans","**C**（题库原答案）。期望收益=0.2×180+0.3×70+0.5×(-50)=36+21-25=32万元。"],["q","85、【单选题】某企业有甲乙丙丁方案供选择，在销路好的市场情况下每种方案的收益为150万元、130万元、200万元、160万元，在该市场情况下，丁方案的后悔值为（  ）。\nA、 10万元\nB、 30万元\nC、 70万元\nD、 40万元"],["ans","**D**（题库原答案）。销路好时最优方案是丙的200万元，丁方案160万元，后悔值=200-160=40万元。"],["q","86、【单选题】决策按决策所涉及的问题分类有(    )\nA、 战略决策和战术决策\nB、 经验决策和科学决策\nC、 肯定决策和非肯定决策\nD、 程序化决策和非程序化决策"],["ans","**D**（题库原答案）。按决策问题是否重复出现、有无固定程序，分为程序化决策和非程序化决策。"],["q","87、【单选题】盈亏平衡分析是用来研究下列那几种量之间的关系的(  )\nA、 产量、成本、利润\nB、 产量、利润\nC、 产量、成本\nD、 产量、成本、价格"],["ans","**A**（题库原答案）。盈亏平衡分析研究产量、成本、利润三者之间的关系，找出不亏不盈的产量点。"],["q","88、【单选题】不确定型决策与风险性决策的区别在于(   )\nA、 可供选择的方案中是否存在两种或两种以上的自然状态\nB、 各种自然状态发生的概率是否可知\nC、 哪种自然状态最终发生是否确定\nD、 决策是否经常重复进行"],["ans","**B**（题库原答案）。两者都有多种自然状态，区别在于各种自然状态发生的概率是否可知：可知是风险型，不可知是不确定型。"],["q","89、【单选题】你正面临是否购买某种奖券的决策。你知道每张奖券的售价以及该期共发行奖券的总数、奖项和相应的奖金额。在这样的情况下，该决策的类型是什么?加入何种信息以后该决策将变成一个风险性决策?(    )\nA、 确定型决策;各类奖项的数量\nB、 风险性决策;不需要加其他任何信息\nC、 不确定型决策;各类奖项的数量\nD、 不确定型决策;可能购买该奖券的人数"],["ans","**C**（题库原答案）。不知道各类奖项的数量，就不知道中奖概率，所以是不确定型决策；知道各类奖项数量后概率可求，就变成风险型决策。"],["q","90、【单选题】集体决策和个人决策相比较(    )\nA、 集体决策优势比较明显\nB、 个人决策优势比较明显\nC、 究竟哪种决策有利，要视具体情况而定\nD、 集体决策的有利因素一定是个人决策不利因素的表现"],["ans","**C**（题库原答案）。集体决策和个人决策各有优缺点，哪种更合适要看决策问题的性质、时间和重要性等具体情况。"],["q","91、【单选题】乐观决策原则的理论基础是(  )\nA、 假定未来状态中的最有利情况必然发生\nB、 假定未来状态中的最不利情况必然发生\nC、 假定未来状态中的最有利情况肯定不发生\nD、 假定未来状态中的各种情况以同等可能发生"],["ans","**A**（题库原答案）。乐观原则（大中取大）假定未来最有利的情况必然发生，因此选各方案最好结果中最大的那个。"],["q","92、【单选题】喜好风险的人往往会选择风险程度( )而收益  (  )  的行动方案\nA、 较高，较高\nB、 较高，较低\nC、 较低，较低\nD、 不确定"],["ans","**A**（题库原答案）。喜好风险的人愿意承担较高风险，以换取较高的收益。"],["q","93、【单选题】下列关于头脑风暴法的说法，不正确的是(  )\nA、 相关专家或人员各自发表自己的意见，对别人的建议不作评论\nB、 所发表的建议必须要深思熟虑\nC、 鼓励独立思考、奇思妙想\nD、 可以补充完善已有的建议"],["ans","**B**（题库原答案）。头脑风暴法不要求建议深思熟虑，鼓励大胆设想，所以B的说法不正确。"],["q","94、【单选题】“小中取大”法又被称为是(  )\nA、 悲观法\nB、 乐观法\nC、 最小后悔值法\nD、 最大后悔值法"],["ans","**A**（题库原答案）。「小中取大」是悲观法：假设最坏情况发生，从各方案最坏结果中选最好的。"],["q","95、【单选题】先找出各方案的最大值，然后从中选择最大值的决策方法是(  )\nA、 悲观法\nB、 乐观法\nC、 最小后悔值法\nD、 最大后悔值法"],["ans","**B**（题库原答案）。先找出各方案的最大值，再从中选最大的，是乐观法（大中取大）。"],["q","96、【单选题】企业面临的环境越来越复杂，企业的决策难以靠个人的经验来应付了，因此现代化决策更多地开始依靠( A )\nA、 集体决策\nB、 决策树法\nC、 动态规划法\nD、 下级意见"],["ans","**A**（题库原答案）。环境越复杂，越需要集思广益，现代化决策更多依靠集体决策。"],["q","97、【单选题】某企业有甲、乙、丙三种新产品待选择，三种方案在“销路好” “销路一般”和“销路差”的情况下收益值分别为:40、20、-10;90、40、-50和30、20、-4，按照乐观准则的决策方法，决策者应该选择哪种产品?\nA. 甲\nB. 乙\nC. 丙\nD.任一产品"],["ans","**B**（题库原答案）。乐观准则比较各方案的最好结果：甲40、乙90、丙30，选乙。"],["q","98、【单选题】某企业有甲、乙、丙三种新产品待选择，三种方案在“销路好” “销路一般”和“销路差”的情况下收益值分别为:40、20、-10;90、40、-50和30、20、-4，按照悲观准则的决策方法，决策者应该选择哪种产品?\nA. 甲\nB. 乙\nC. 丙\nD. 任一产品"],["ans","**C**（题库原答案）。悲观准则比较各方案的最坏结果：甲-10、乙-50、丙-4，丙最大，选丙。"],["q","99、【单选题】例，某企业有甲、乙、丙三种新产品待选择，三种方案在“销路好” “销路一般”和“销路差”的情况下收益值分别为:40、20、-10;90、40、-50和30、20、-4，按照等概率的决策方法，决策者应该选择哪种产品?\nA. 甲\nB. 乙\nC. 丙\nD. 任一产品"],["ans","**B**（题库原答案）。等概率法把三种状态各按1/3计算：甲(40+20-10)/3≈16.7，乙(90+40-50)/3≈26.7，丙(30+20-4)/3≈15.3，选乙。"],["q","100、【单选题】某企业有甲、乙、丙三种新产品待选择，三种方案在“销路好” “销路一般”和“销路差”的情况下收益值分别为:40、20、-10;90、40、-50和30、20、-4，按照最小最大后悔值的决策方法，决策者应该选择哪种产品?\nA. 甲\nB. 乙\nC. 丙\nD. 任一产品"],["ans","**B**（题库原答案）。按最小最大后悔值法计算各方案最大后悔值后，乙的最大后悔值最小，选乙。"],["q","101、【单选题】某企业有甲、乙、丙、丁四种方案供选择，在销路好的市场情况下每种方案的收益为60万元、0万元、140万元和100万元，在该市场情况下，甲方案的后悔值为(    )。\nA.60万元\nB.80万元\nC.140万元\nD.0万元"],["ans","**B**（题库原答案）。销路好时最优是丙的140万元，甲方案60万元，后悔值=140-60=80万元。"],["q","102、【单选题】某企业有甲、乙、丙、丁四种方案供选择，在销路好的市场情况下每种方案的收益为60万元、0万元、140万元和100万元，在该市场情况下，乙方案的后悔值为( )。\nA.60万元\nB.80万元\nC.140万元\nD.0万元"],["ans","**C**（题库原答案）。销路好时最优是140万元，乙方案0万元，后悔值=140-0=140万元。"],["q","103、【单选题】某企业有甲、乙、丙、丁四种方案供选择，在销路好的市场情况下每种方案的收益为60万元、0万元、140万元和100万元，在该市场情况下，丙方案的后悔值为(    )。\nA.60万元\nB.80万元\nC.140万元\nD.0万元"],["ans","**D**（题库原答案）。丙方案就是最优的140万元，后悔值为0万元。"],["q","104、【单选题】德尔菲法的特征不包括(     ) 选做\nA. 被动性\nB. 匿名性\nC. 反馈性\nD. 收敛性"],["ans","**A**（题库原答案）。德尔菲法的特征是匿名性、反馈性、收敛性；「被动性」不是其特征。"],["q","105、【单选题】近年来，绿色食品越来越受到人们的欢迎，在企业决策中，这一因素的变化属于外部环境因素的(  )。\nA、 经济因素\nB、 技术因素\nC、 社会因素\nD、 政治因素"],["ans","**C**（题库原答案）。绿色食品受欢迎反映的是人们消费观念、生活方式的变化，属于社会因素。"],["q","106、【单选题】环境是由众多因素交错而成的整体，即把环境分成三大层次或三个大类，以下哪个不属于其中一类 （    ）\nA、 一般或宏观环境\nB、 具体或微观环境\nC、 组织内部环境。\nD、 人文环境"],["ans","**D**（题库原答案）。环境通常分为一般（宏观）环境、具体（微观）环境、组织内部环境三类；「人文环境」不是其中一类。"],["q","107、【单选题】以下哪项不属于具体或微观环境 （    ）\nA、 顾客\nB、 供应商\nC、 竞争者\nD、 国际环境"],["ans","**D**（题库原答案）。顾客、供应商、竞争者属于具体环境；国际环境属于一般（宏观）环境。"],["q","108、【单选题】以下属于宏观环境分析的方法是: （    ）\nA、 PEST\nB、 波特五力分析\nC、 SWOT分析\nD、 组织内部环境分析"],["ans","**A**（题库原答案）。PEST分析宏观环境中的政治、经济、社会、技术因素；五力分析具体环境，SWOT是综合分析。"],["q","109、【单选题】PEST环境分析中的P是指: （    ）\nA、 政治环境\nB、 经济环境\nC、 社会与文化环境\nD、 技术环境"],["ans","**A**（题库原答案）。PEST中的P是Political，指政治环境。"],["q","110、【单选题】PEST环境分析中的E是指: （    ）\nA、 政治环境\nB、 经济环境\nC、 社会与文化环境\nD、 技术环境"],["ans","**B**（题库原答案）。PEST中的E是Economic，指经济环境。"],["q","111、【单选题】(  )人们的价值观念、 生活方式、 风俗习惯、文化传统、 信仰、 消费习惯、道德伦理、商业习惯等等，这些方面的环境因素对于企业的经营活动同样有着很大的影响。\nA、 政治环境\nB、 经济环境\nC、 社会与文化环境\nD、 技术环境"],["ans","**C**（题库原答案）。价值观念、生活方式、风俗习惯、信仰等属于社会与文化环境。"],["q","112、【单选题】在影响企业经营的众多外部环境因素中，(   )是最基本、最重要的因素。国家的宏观经济政策走向、 居民的收入水平、 通货膨胀走势、货币供应量与利率水平;产业结构的变化等等， 都会对企业的经营产生很大的影响。\nA、 政治环境\nB、 经济环境\nC、 社会与文化环境\nD、 技术环境"],["ans","**B**（题库原答案）。题干列举的是宏观经济政策、收入水平、通货膨胀、利率等，属于经济环境，它是最基本、最重要的外部环境因素。"],["q","113、【单选题】以下属于具体环境分析的方法是 (     )\nA、 PEST法\nB、 波特五力分析\nC、 SWOT分析\nD、 组织内部环境分析"],["ans","**B**（题库原答案）。波特五力模型分析行业内的竞争结构，属于具体环境分析方法。"],["q","114、【单选题】以下不属于波特五力模型的是(     )\nA、 潜在竞争者进入的威胁\nB、 买方讨价还价的能力\nC、 政府机关对企业的监管力\nD、 现有竞争者的竞争的能力"],["ans","**C**（题库原答案）。五力是潜在进入者、替代品、买方议价、供方议价、现有竞争者；政府监管属于宏观环境，不属于五力。"],["q","115、【单选题】以下属于综合环境分析的方法是 (     )\nA、 PEST\nB、 波特五力分析\nC、 SWOT分析\nD、 组织内部环境分析"],["ans","**C**（题库原答案）。SWOT把内部的优势、劣势与外部的机会、威胁结合起来，是综合环境分析方法。"],["q","116、【单选题】SWOT分析的S是指 (     )\nA、 优势\nB、 劣势\nC、 机会\nD、 威胁"],["ans","**A**（题库原答案）。SWOT中的S是Strengths，指优势。"],["q","118、【单选题】SWOT分析的 O是指: （    ）\nA、 优势\nB、 劣势\nC、 机会\nD、 威胁"],["ans","**C**（题库原答案）。SWOT中的O是Opportunities，指机会。"],["q","119、【单选题】SWOT分析的T是指: （    ）\nA、 优势\nB、 劣势\nC、 机会\nD、 威胁"],["ans","**D**（题库原答案）。SWOT中的T是Threats，指威胁。"],["q","120、【单选题】一般来说，如果一家公司目前所处的环境是优势大于劣势，机会大于威胁，就应该实施(    )。\nA、 SO战略\nB、 ST战略\nC、 WO战略\nD、 WT战略"],["ans","**A**（题库原答案）。优势大于劣势、机会大于威胁，是SO组合，应实施增长型的SO战略，发挥优势抓住机会。"],["q","121、【单选题】如果一家公司目前所处的环境是机会大于威胁，但是公司内部资源与能力相对不足，劣势大于优势，就应该实施(    )。\nA、 SO战略\nB、 ST战略\nC、 WO战略\nD、 WT战略"],["ans","**C**（题库原答案）。机会大于威胁但自身劣势大于优势，是WO组合，应利用外部机会弥补内部劣势。"],["q","122、【单选题】如果一家公司目前所处的环境是威胁大于机会，但是公司内部资源与能力是优势大于劣势，就应该实施(    )。\nA、 SO战略\nB、 ST战略\nC、 WO战略\nD、 WT战略"],["ans","**B**（题库原答案）。威胁大于机会但自身优势大于劣势，是ST组合，应利用优势回避或减轻外部威胁。"],["q","123、【单选题】如果一家公司目前所处的环境是威胁大于机会，并且公司内部资源与能力是劣势大于优势，就应该实施(    )\nA、 SO战略\nB、 ST战略\nC、 WO战略\nD、 WT战略"],["ans","**D**（题库原答案）。威胁大于机会且劣势大于优势，是WT组合，应采取防御型战略，减少劣势、回避威胁。"],["q","124、【单选题】以下不属于企业整体战略的是(     ) 选做\nA、 成长战略\nB、 稳定（维持）战略\nC、 收缩战略\nD、 混合战略"],["ans","**D**（题库原答案）。企业整体战略一般分为成长战略、稳定（维持）战略、收缩战略；「混合战略」不是整体战略的基本类型。"],["q","126、【单选题】根据计划的范围大小，可以把计划分类为(   )\nA、 长期计划和短期计划\nB、 战略性计划和战术性计划\nC、 具体性计划和指导性计划\nD、 程序性计划和非程序性计划"],["ans","**B**（题库原答案）。题库答案为B。提示：按重要性程度，计划分为战略性计划和战术性计划；按范围大小常见的分法是综合计划、专业计划等。此题分类说法可向老师确认。"],["q","127、【单选题】以下哪项不是做计划的理由(  )\nA、 计划提供指导\nB、 计划能替代直觉\nC、 计划设定控制标准\nD、 计划能减少变化的冲击"],["ans","**B**（题库原答案）。计划可以为直觉判断提供依据，但不能替代直觉和经验，所以B不是做计划的理由。"],["q","128、【单选题】《礼记·中庸》“凡事预则立，不预则废”中的“预”指的是(  )\nA、 计划\nB、 组织\nC、 领导\nD、 创新"],["ans","**A**（题库原答案）。「预」就是事先谋划，指的是计划。"],["q","129、【单选题】提出目标管理理论的是(    )\nA、 德鲁克\nB、 戴明\nC、 法约尔\nD、 韦伯"],["ans","**A**（题库原答案）。目标管理理论由德鲁克提出。"],["q","130、【单选题】“目标管理”思想是由(    )提出的。\nA、 波特\nB、 卡耐基\nC、 德鲁克\nD、 西蒙"],["ans","**C**（题库原答案）。「目标管理」思想由德鲁克提出。"],["q","131、【单选题】根据计划的重要性程度，可以把计划分类为(     )\nA、 长期计划和短期计划\nB、 战略计划和战术计划\nC、 具体性计划和指导性计划\nD、 一次性计划和经常性计划"],["ans","**B**（题库原答案）。按重要性程度，计划分为战略计划和战术计划。"],["q","132、【单选题】根据计划的频次特征，可以把计划分类为(  )\nA、 长期计划和短期计划\nB、 战略计划和战术计划\nC、 具体性计划和指导性计划\nD、 一次性计划和经常性计划"],["ans","**D**（题库原答案）。按使用频次，计划分为一次性计划和经常性计划（例行计划）。"],["q","133、【单选题】使计划数字化的工作被称为(    )\nA、 规划\nB、 决策\nC、 预测\nD、 预算"],["ans","**D**（题库原答案）。预算就是用数字形式表示的计划，使计划数字化。"],["q","134、【单选题】根据计划的详略程度，可以把计划分类为(     )\nA、 长期计划和短期计划\nB、 战略性计划和战术性计划\nC、 具体性计划和指导性计划\nD、 程序性计划和非程序性计划"],["ans","**C**（题库原答案）。按详略程度，计划分为具体性计划和指导性计划。"],["q","135、【单选题】以下关于计划与决策区别与联系，错误的为()\nA、 决策是对组织活动方向、内容以及方式的选择\nB、 计划则是对组织内部不同部门和不同成员在一定时期内的行动任务的具体安排\nC、 决策是计划的前提，计划是决策的逻辑延续\nD、 在实际工作中，决策与计划是分离的"],["ans","**D**（题库原答案）。D错。决策与计划相互联系、相互渗透：决策是计划的前提，计划是决策的逻辑延续，实际工作中二者并不分离。"],["q","137、【单选题】根据计划对企业经营范围影响程度和影响时间长短的不同，计划可以分为(    ):\nA、 战略计划、战术计划、作业计划\nB、 长期计划、中期计划、短期计划\nC、 综合计划、专业计划、项目计划\nD、 月度计划、季度计划、年度计划"],["ans","**A**（题库原答案）。按对企业经营范围的影响程度和影响时间长短，计划分为战略计划、战术计划、作业计划。"],["q","138、【单选题】根据组织目标是否最终分解到个人，目标管理可以分为(    )\nA、 全分解式目标管理和半分解式目标管理\nB、 一次性目标管理和滚动目标管理\nC、 个人目标管理和团队目标管理\nD、 个人目标管理和科室目标管理"],["ans","**A**（题库原答案）。按组织目标是否最终分解到个人，目标管理分为全分解式和半分解式目标管理。"],["q","139、【单选题】以下有关目标管理，描述错误的是(    ):\nA、 目标管理(MBO)鼓励组织成员积极参加工作目标的制定\nB、 目标管理(MBO)鼓励工作中实行自我控制、自觉完成工作任务的管理方法或管理制度。\nC、 目标管理理论假设所有下属能够积极参加目标的制定，在实施中能够进行自我控制。\nD、 目标管理要求将所有目标分解到个人，形成个人目标。"],["ans","**D**（题库原答案）。D错。目标管理并不要求所有目标都分解到个人，可以是半分解式。"],["q","140、【单选题】PDCA循环又叫戴明环。A分别代表(    )\nA、 计划(plan)\nB、 实施(do)\nC、 检查(check)\nD、 改进(action)"],["ans","**D**（题库原答案）。PDCA中的A是Action，指改进（处理）。"],["q","141、【单选题】PDCA循环又叫戴明环。PDCA分别代表计划(plan)、实施(do)、检查(check)和改进(action)四个基本阶段。推动PDCA循环的关键环节是(    ):\nA、 计划(plan)\nB、 实施(do)\nC、 检查(check)\nD、 改进(action)"],["ans","**D**（题库原答案）。题库答案为D改进。提示：PDCA中计划决定方向，检查发现偏差，改进（A）使循环螺旋上升；不同资料对「关键环节」的说法不完全一致，以老师讲的为准。"],["q","142、【单选题】PDCA循环又叫戴明环。C分别代表(    )\nA、 计划(plan)\nB、 实施(do)\nC、 检查(check)\nD、 改进(action)"],["ans","**C**（题库原答案）。PDCA中的C是Check，指检查。"],["q","144、【单选题】按预算的内容，预算可分为(    )\nA、 经营预算管理、投资预算管理和财务预算管理\nB、 刚性预算与弹性预算\nC、 滚动预算与一次性预算\nD、 详细预算与指导性预算"],["ans","**A**（题库原答案）。按预算的内容，预算分为经营预算、投资预算和财务预算。"],["h3","第六章 组织设计（24题）"],["p","**案例材料（A公司组织结构调整）**：A公司是一家生产经营日用清洁用品的公司，由于其新颖的产品，别具一格的销售方式和优质的服务，其产品备受消费者的青睐。在公司总裁D先生的带领下发展迅速。然而，随着公司的发展，公司总裁逐步发现，一向运行良好的组织结构，现在已经不能适应该公司内外环境变化的需要。公司原先是根据职能来设计组织结构的，财务、营销、生产、人事、采购、研究与开发等构成了公司的各个职能部门。随着公司的壮大发展，产品已从洗发水扩展到护发素、沐浴露、乳液、防晒霜、护手霜、洗手液等诸多日化用品上。产品的多样性对公司的组织结构提出了新的要求。旧的组织结构严重阻碍了公司的发展，职能部门之间矛盾重重，因此，总裁D先生做出决定，即根据产品种类将公司分成8个独立经营的分公司，每一个分公司对各自经营的产品负有全部责任，在营利的前提下，分公司的具体运作自行决定，总公司不再干涉。但是重组后的公司，没过多久，公司内又涌现出许多新的问题。各分公司经理常常不顾总公司的方针、政策，各自为政;而且分公司在采购、人事等职能方面也出现了大量重复。在总裁面前逐步显示出，公司正在瓦解成一些独立部门。在此情况下，总裁意识到自己在分权的道路上走得太远了。于是，总裁D先生又下令收回分公司经理的一些职权，强调以后总裁拥有下列决策权:超过10万元的资本支出;新产品的研发;发展战略的制定;关键人员的任命等。然而，职权被收回后，分公司经理纷纷抱怨公司的方针摇摆不定，甚至有人提出辞职。总裁意识到了这一举措大大地挫伤了分公司经理的积极性和工作热情，但他感到十分无奈，因为他实在想不出更好的办法。"],["p","根据以上材料，回答下列(1)—(8)题："],["q","(1)【单选题】A公司组织结构调整之前的组织结构是(    ):\nA、 直线制\nB、 职能制\nC、 矩阵制\nD、 事业部制"],["ans","**B**（题库原答案）。A公司原先按职能设置财务、营销、生产等部门，是职能制。"],["q","(2)【单选题】A公司由于产品多样性需求重组后的组织结构是(    ):\nA、 直线制\nB、 职能制\nC、 矩阵制\nD、 事业部制"],["ans","**D**（题库原答案）。重组后按产品种类分成8个独立经营的分公司，属于事业部制。"],["q","(3)【单选题】事业部制的特点为(    ):\nA、 统一决策、分散经营\nB、 事业部制适合超大型企业\nC、 各事业部通常是独立核算的利润中心\nD、 以上三者都是"],["ans","**D**（题库原答案）。事业部制的特点是统一（集中）决策、分散经营，适合大型企业，各事业部通常是独立核算的利润中心，三项都对。"],["q","(4)【单选题】对于公司总裁从集权到分权的做法，你认为最合理的评价是(    ):\nA、 他在一开始分权是对的，公司发展到一定程度后，通常都会要求组织结构进行调整\nB、 他在一开始就不应该分权，分权通常都会导致失控\nC、 他的分权和组织结构调整的思路是正确的，但在具体操作上有些急躁\nD、 他后来撤回分公司经理某些职权的做法是对的，避免了一场重大危机"],["ans","**C**（题库原答案）。分权和按产品调整结构的方向是对的，但一下子分成8个独立分公司、权责划分不清，操作上过于急躁。"],["q","(5)【单选题】总裁在设立8个分公司时，你认为其最大的失误是 (    )\nA、 没有考虑矩阵结构等组织结构\nB、 没有周密的考虑总公司和分公司的职权职责划分问题\nC、 根本就不应该设立独立的分公司\nD、 既没有找顾问咨询，也没有和分公司经理进行广泛沟通"],["ans","**B**（题库原答案）。设立分公司时没有周密考虑总公司与分公司之间职权和职责的划分，导致分公司各自为政。"],["q","(6)【单选题】当总裁意识到在分权的道路上走的太远时，他撤回了分公司经理的某些职权，这是行使了(    ):\nA、 直线职权\nB、 参谋职权\nC、 职能职权\nD、 个人职权"],["ans","**A**（题库原答案）。总裁收回分公司经理的职权，是作为上级行使指挥命令的直线职权。"],["q","(7)【单选题】你认为本案例最能说明的管理原则是(    ):\nA、 管理幅度原则\nB、 指挥链原则\nC、 集权与分权相结合原则\nD、 权责对等原则"],["ans","**C**（题库原答案）。案例说明分权既要放权又要保持必要的控制，体现集权与分权相结合的原则。"],["q","(8)【单选题】公司总裁决定收回分公司经理的一些职权，强调以后总裁拥有以下决策权:超过10万元的资本支出;新产品的研发;发展战略制定;关键人员任命等。这些事项的决策最可能属于(    ):\nA、 程序性决策\nB、 非程序性决策\nC、 战术决策\nD、 业务决策"],["ans","**B**（题库原答案）。资本支出、新产品研发、发展战略、关键人员任命都是非例行的重大决策，属于非程序性决策。"],["q","146、【判断题】组织设计的实质是对管理人员的管理活动进行横向和纵向的分工。"],["ans","**正确**（题库原答案）。组织设计就是把管理活动在横向（部门）和纵向（层级）上分工。"],["q","147、【判断题】专业化分工原则要求每位下属应该有一个并且仅有一个上级,要求在上下级之间形成一条清晰的指挥链。"],["ans","**错误**（题库原答案）。要求每位下属只有一个上级、形成清晰指挥链的是统一指挥原则，不是专业化分工原则。"],["q","148、【判断题】组织结构是组织中正式确定的,使工作任务得以分解、组合和协调的框架体系 （    ）"],["ans","**正确**（题库原答案）。这是组织结构的定义。"],["q","149、【判断题】直线制组织结构的专业化水平低且对管理人员的要求不高。（    ）"],["ans","**错误**（题库原答案）。直线制对管理者要求高，管理者要通晓多种业务，是「全能型」管理者。"],["q","150、【判断题】矩阵组织是一种由纵横两套系统交叉形成的复合结构组织。纵向的是项目系统:横向的是为完成某项专门任务(如新产品开发)而组成的职能系统。"],["ans","**错误**（题库原答案）。矩阵组织中纵向一般是职能部门系统，横向是为完成某项任务组成的项目系统，题干把两者说反了。"],["q","151、【判断题】组织层级的多少受到组织规模和管理幅度的影响。（    ）"],["ans","**正确**（题库原答案）。组织规模越大、管理幅度越小，层级往往越多。"],["q","152、【判断题】一般来说，机械式组织适用于外部环境相对稳定的情况，而有机式组织则适用于外部环境不稳定的情况。（    ）"],["ans","**正确**（题库原答案）。机械式组织适合稳定环境，有机式组织灵活，适合不稳定环境。"],["q","153、【判断题】参谋人员向直线管理者提出建议,并承担决策结果的责任。 （  ）"],["ans","**错误**（题库原答案）。参谋人员只提供建议，不承担决策结果的责任，决策责任由直线管理者承担。"],["q","154、【单选题】知识经济、全球化给现代组织管理提供了新的机遇,也带来了新的挑战。企业在不断对组织结构进行动态调整,下列不属于组织结构演进趋势的是。\nA、 扁平化\nB、 柔性化\nC、 边界化\nD、 虚拟化"],["ans","**C**（题库原答案）。组织结构演进趋势包括扁平化、柔性化、虚拟化等；「边界化」不是演进趋势。"],["q","155、【单选题】随着环境不确定性的增加,组织需要增加柔性以应对环境变化。增强组织结构的柔性通常有两种方式:一是充分发挥非正式组织的作用;二是_ 。\nA、 加强纵向沟通\nB、 增加管理幅度\nC、 增强成员的自我管理能力\nD、 加强横向沟通"],["ans","**D**（题库原答案）。增强组织柔性的两种方式：发挥非正式组织的作用，加强横向沟通。"],["q","156、【单选题】一家产品单一的跨国公司在世界许多地区拥有客户和分支机构,该公司的组织结构应考虑按什么因素来划分部门?(     ) 。\nA、 职能\nB、 产品\nC、 地区\nD、 矩阵结构"],["ans","**C**（题库原答案）。产品单一但在世界各地有客户和分支机构，适合按地区划分部门。"],["q","157、【单选题】矩阵制组织的主要缺点是(     )    。\nA、 分权不充分\nB、 组织稳定性差\nC、 对项目经理要求高\nD、 协调难度大"],["ans","**B**（题库原答案）。矩阵制实行双重领导，协调难度大是其主要缺点。"],["q","158、【单选题】某企业的员工在工作中经常接到来自上边的两个有时甚至是相互冲突的命令，以哪种说法指出了导致这种现象的本质原因(     ) 。\nA、 该公司在组织设计上采取了职能结构\nB、 该公司在组织运作中出现了越权指挥的问题\nC、 该公司的组织层次设计过多\nD、 该公司组织运行中有意或无意地违背了统一指挥的原则"],["ans","**D**（题库原答案）。接到两个上级的命令，本质上是违背了统一指挥原则。"],["q","159、【单选题】企业中管理干部的管理幅度,是指他__。\nA、 直接管理的下属数量\nB、 所管理的部门数量\nC、 所管理的全部下属数量\nD、 B和C"],["ans","**A**（题库原答案）。管理幅度是一个管理者直接管理的下属数量。"],["q","160、【单选题】下列不属于影响组织分权程度的因素是(     ) 。\nA、 组织成员的决策参与度\nB、 政策的统一性\nC、 成员的自我管理能力\nD、 组织的可控性"],["ans","**A**（题库原答案）。政策的统一性、成员的自我管理能力、组织的可控性都会影响分权程度；「组织成员的决策参与度」不是影响分权程度的因素。"],["q","161、【单选题】某公司随着经营范围的扩大,其由总经理直辖的营销队伍人员也从3人增加到100人，最近,公司发现营销队伍似乎有点松散,对公司的一些做法也有异议，但又找不到确切的原因,从管理的角度看,你认为出现这种情况的重要原因最大可能在于 ______\nA、 营销人员太多,产生了鱼龙混杂的情况\nB、 总经理投入的管理时间不够，致使营销人员产生了看法\nC、 总经理的管理幅度太宽，以致无法对营销队伍进行有效的管理\nD、 营销队伍的管理层次太多,使得总经理无法与营销人员有效沟通"],["ans","**C**（题库原答案）。总经理直接管100名营销人员，管理幅度太宽，无法有效管理，导致队伍松散。"],["h3","第九章 领导的一般理论（27题）"],["q","162、【单选题】领导特质理论忽略了______\nA、 领导者的身体特质\nB、 诚实和正直的行为表现\nC、 领导者和成员间的交往以及情境因素\nD、 领导者应该能够制定愿景并解决问题"],["ans","**C**（题库原答案）。特质理论只研究领导者个人特质，忽略了领导者与成员的交往以及情境因素。"],["q","163、【单选题】根据俄亥俄州立大学的研究，领导行为的_______维度被定义为管理者在工作中尊重下属看法与情感并与下属建立相互信任的程度\nA、 定规\nB、 关怀\nC、 文化\nD、 物理"],["ans","**B**（题库原答案）。俄亥俄州立大学研究中的「关怀」维度，指尊重下属看法与情感、建立相互信任的程度。"],["q","164、【单选题】根据爱荷华大学的研究，关于群体成员的满意度水平，_________\nA、 从长远看，独裁型领导者所领导群体的群体满意度水平更高\nB、 当领导者是生产导向时满意度水平会提高\nC、 在短期内，独裁型领导者所领导的群体的满意度水平不变\nD、 相比独裁型领导风格，民主型领导者所领导的群体满意度更高"],["ans","**D**（题库原答案）。爱荷华大学的研究发现，民主型领导所领导的群体满意度高于独裁型领导。"],["q","165、【单选题】某企业多年来任务完成的比较好，职工经济收入也很高，但领导和职工的关系却很差，该领导很可能是管理方格中所说的: (     )\nA、 乡村俱乐部\nB、 贫乏型\nC、 任务型\nD、 中庸型"],["ans","**C**（题库原答案）。任务完成好、收入高，但领导与职工关系差，说明高关心生产、低关心人，是任务型领导。"],["q","166、【单选题】(     )研究得出结论，(9,9)型管理者工作效果最佳。\nA、 俄亥俄州立大学\nB、 密歇根大学\nC、 爱荷华大学\nD、 管理方格"],["ans","**D**（题库原答案）。管理方格理论认为(9,9)团队型管理者工作效果最佳。"],["q","167、【单选题】管理者在处理与组织成员和其他利益相关者的关系时，他们就在扮演(     )\nA、 人际角色\nB、 信息角色\nC、 决策角色\nD、 组织角色"],["ans","**A**（题库原答案）。处理与组织成员和其他利益相关者的关系，扮演的是人际角色。"],["q","168、【单选题】沟通、了解、激励下属的管理技能是(     )\nA、 技术技能\nB、 诊断技能\nC、 人际关系技能\nD、 分析技能"],["ans","**C**（题库原答案）。沟通、了解、激励下属，属于人际关系技能。"],["q","169、【单选题】“只注重任务的完成，不重视人的因素”是管理方格理论的(    )方式。\nA、 9.1型方式(任务型)\nB、 1.9型方式(乡村俱乐部型)\nC、 5.5型方式(中庸之道型)\nD、 以上都不是"],["ans","**A**（题库原答案）。9.1型高关心生产、低关心人，「只重任务不重人」，是任务型。"],["q","170、【单选题】( )采取一个更为广阔的视野，既考虑了领导者的风格特性，又包含了组织环境的其他变量因素。\nA、 领导权变理论\nB、 领导特质理论\nC、 管理方格理论\nD、 以上都不是"],["ans","**A**（题库原答案）。领导权变理论视野更广，既考虑领导风格，也考虑组织环境等变量。"],["q","171、【单选题】如果一个领导者决断力很强，并且信奉X理论，他很可能采取()的领导方式。\nA、 民主型\nB、 独裁型\nC、 放任型\nD、 以上都不是"],["ans","**B**（题库原答案）。信奉X理论的人认为员工天生懒惰，加上决断力强，很可能采取独裁型领导方式。"],["q","172、【单选题】如果一个追随者的独立性较强，工作水平较高，而且工作态度较好，那么采取(  )领导方式比较适合。\nA、 民主型\nB、 专制型\nC、 放任型\nD、 以上都不是"],["ans","**C**（题库原答案）。追随者独立性较强、水平较高、态度较好，适合放任型领导方式，给予充分自主。"],["q","173、【单选题】法定性权力取决于(   )。\nA、 人格魅力\nB、 个人在组织中的地位\nC、 继承的权力\nD、 以上都不是"],["ans","**B**（题库原答案）。法定性权力取决于个人在组织中的地位（职位）。"],["q","174、【单选题】(    )是指领导者由个人的特殊技能或某些专业知识而形成的权力。\nA、 专家性权力\nB、 法定性权力\nC、 强制性权力\nD、 以上都不是"],["ans","**A**（题库原答案）。因特殊技能或专业知识而形成的权力是专家性权力。"],["q","175、【单选题】(  )是指领导者由个人的品质、魅力、资历、背景等相关的权力。\nA、 专家性权力\nB、 法定性权力\nC、 参照权力\nD、 以上都不是"],["ans","**C**（题库原答案）。因个人品质、魅力、资历、背景而形成的权力是参照权力。"],["q","176、【单选题】你的部门因预算的限制，有必要进行整编。你请了本部门中一位经验丰富的人负责这项工作。他在你部门的每个领域都工作过，你感到他有能力完成这一任务，可他却似乎对这项任务的重要性反应漠然。此时，你应当采取哪种领导方式?(  )\nA、 高任务、高关系\nB、 高任务、低关系\nC、 低任务、高关系\nD、 低任务、低关系"],["ans","**C**（题库原答案）。下属有能力但积极性不高，属于有能力但缺乏意愿的情况，应采用低任务、高关系的参与式领导。"],["q","177、【单选题】某公司总裁刘华个性坚强，在工作中注重强化规章制度和完善组织结构，对员工很冷漠，尽管有些技术人员反应刘华的做法有些生硬，但几年下来企业还是得到了很大的发展，根据管理方格理论，刘华的工作作风最接近于(  )\nA、 1.1型(贫乏型)\nB、 1.9型(乡村俱乐部)\nC、 9.1型(任务型)\nD、 9.9型"],["ans","**C**（题库原答案）。强调规章制度、对员工冷漠但企业发展好，是高关心生产、低关心人的9.1型（任务型）。"],["q","178、【单选题】某大型企业的程先生多年担任总工程师职务，前不久正式退居二线，但他的继任者在进行重大工程技术决策前，总还是要主动前去征询他的意见。你认为程先生拥有以下哪方面的影响力(    )\nA、 任职多年\nB、 德高望重\nC、 势力较大\nD、 技术专长"],["ans","**D**（题库原答案）。继任者征询他的意见是因为他有技术专长，属于专家权力的影响。"],["q","179、【单选题】费德勒通过调查研究，得出结论，当领导者处于环境有利或不利的情况下，应采用(   )\nA、 关系导向方式\nB、 任务导向方式\nC、 人际导向方式\nD、 高LPC型"],["ans","**B**（题库原答案）。费德勒认为，情境非常有利或非常不利时，任务导向型领导更有效。"],["q","180、【单选题】领导者和非领导者的差异在于领导者具有一些可以被确认的基本特质，持有这种观点的理论被称为( )\nA、 领导特质理论\nB、 管理方格理论\nC、 领导权变理论\nD、 领导行为理论"],["ans","**A**（题库原答案）。认为领导者与非领导者的区别在于某些可确认的特质，这是领导特质理论。"],["q","181、【单选题】管理方格图理论认为，最好的领导方式是(   )\nA、 1.1型(贫乏型)\nB、 1.9型(俱乐部型)\nC、 5.5型(中庸之道)\nD、 9.9型(团队协作)"],["ans","**D**（题库原答案）。管理方格理论认为最好的领导方式是9.9型（团队协作型）。"],["q","183、【单选题】一个人因具有威胁、批准或惩罚的能力而拥有的权力是(    )。\nA、 强制权力\nB、 奖赏权力\nC、 专家权力\nD、 参照权力"],["ans","**A**（题库原答案）。因具有威胁、处罚能力而拥有的权力是强制权力。"],["q","184、【单选题】“经济人”假设下的激励理论认为(  )\nA、 职工受到尊敬后会被激励\nB、 职工得到足够报酬则会努力工作\nC、 被激励的职工会感到满意\nD、 精神上的激励比物质报酬更能收到好的效果"],["ans","**B**（题库原答案）。经济人假设认为人主要为经济利益而工作，得到足够报酬就会努力工作。"],["q","185、【单选题】锥形组织结构有利于降低管理成本，提高管理的效率(  )\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**B**（题库原答案）。题库答案为「错误的」（B）。提示：锥形（高耸）组织结构管理层次多，通常管理成本较高、信息传递慢，题库判断可向老师确认。"],["q","186、【单选题】某大型企业的组织结构表现为有多个按产品设立的分厂(分公司)，同时还有在各地设立的经销公司，这种组织结构常常被称为(    )\nA、 矩阵制\nB、 事业部制\nC、 直线职能制\nD、 网络结构"],["ans","**B**（题库原答案）。按产品设立分厂，同时在各地设经销公司，是事业部制。"],["q","187、【单选题】在关心生产为横抽的管理方格图中，位于1.9的是(  )领导方式\nA、 任务型\nB、 乡村俱乐部型\nC、 贫乏型\nD、 团队型"],["ans","**B**（题库原答案）。1.9型低关心生产、高关心人，是乡村俱乐部型。"],["q","188、【多选题】菲德勒将领导环境具体化为(  )。\nA、 领导行为\nB、 领导者特性\nC、 上下级关系\nD、 职位权力\nE、 任务结构"],["ans","**CDE**（题库原答案）。费德勒的三个情境因素是上下级关系、职位权力、任务结构。"],["q","189、【多选题】属于领导者个人权力的是(   )。\nA、 法定权\nB、 奖赏权\nC、 强制权\nD、 专家权\nE、 感召权"],["ans","**DE**（题库原答案）。领导者个人权力包括专家权和感召权（参照权）；法定权、奖赏权、强制权属于职位权力。"],["h3","第十章 激励（58题）"],["q","190、【单选题】X理论认为人是(     )\nA、 积极的\nB、 消极的\nC、 中性的\nD、 都不对"],["ans","**B**（题库原答案）。X理论认为人是消极的，天生懒惰、逃避责任。"],["q","191、【单选题】Y理论认为人是(    )\nA、 积极的\nB、 消极的\nC、 中性的\nD、 都不对"],["ans","**A**（题库原答案）。Y理论认为人是积极的，愿意承担责任、能够自我控制。"],["q","192、【单选题】小王的行为受到了上司的口头表扬，这在激励中称为(   )\nA、 正强化\nB、 负强化\nC、 惩罚\nD、 自然消退"],["ans","**A**（题库原答案）。给予口头表扬以鼓励好的行为，是正强化。"],["q","193、【单选题】X理论类似于(    )\nA、 孔子的性善论\nB、 孟子的性善论\nC、 荀子的性恶论\nD、 韩非子的性善论"],["ans","**C**（题库原答案）。X理论认为人本性懒惰，类似于荀子的性恶论。"],["q","194、【单选题】员工小王的迟到行为受到上级的严厉批评，这称为(    )\nA、 正强化\nB、 负强化\nC、 惩罚\nD、 自然消退"],["ans","**C**（题库原答案）。对迟到行为给予严厉批评，以减少这种行为，是惩罚。"],["q","195、【单选题】根据激励的公平理论，( )能使员工得到激励。\nA. Qp＞Qx\nB. Qp/Ip>Qx/Ix\nC. Qp/Ip＜Qx/Ix\nD. Qp/Ip=Qx/Ix"],["ans","**D**（题库原答案）。公平理论认为，当自己的所得/投入与他人的所得/投入相等时，人们感到公平，从而得到激励。"],["q","196、【单选题】下列对马斯洛的需要层次理论的描述中，不正确的是:(  )\nA、 人的需要从低到高可分为五种，分别是生理需要、安全需要、尊重需要、社交需要和自我实现需要\nB、 低层次的需要通过外部条件就可以满足，高层次的需要通过内部因素才能满足\nC、 任何一种需要并不由于高一层次需要的出现而消失，各层次需要之间是相互依赖并以重叠波浪形式演进的\nD、 未满足的需要才具有激励作用，已基本得到满足的非优势需要对人不再具有激励作用"],["ans","**A**（题库原答案）。A项把尊重需要排在社交需要前面，顺序错了；正确顺序是生理、安全、社交、尊重、自我实现。"],["q","197、【单选题】中国古代政治家管仲有一句名言，即“仓廪实知礼仪，衣食足知荣辱”他的这一论述，在某种程度上与西方国家哪一理论，在观念上有明显的相似之处(   )\nA、 法约尔的管理过程理论\nB、 麦格雷戈的XY理论\nC、 布兰查德的领导生命周期理论\nD、 马斯洛的需要层次理论"],["ans","**D**（题库原答案）。「仓廪实知礼仪，衣食足知荣辱」说明先满足基本需要，再追求更高需要，与马斯洛需要层次理论相似。"],["q","198、【单选题】如果一个领导者决断力很强，并且信奉X理论，他很可能采取( )的领导方式。\n(A) 民主型(B)独裁型(C)放任型(D)以上都不是\n（题干与题库第171题相同、选项不同）"],["ans","**B**（题库原答案）。与第171题重复：信奉X理论且决断力强的领导很可能采取独裁型领导方式。"],["q","199、【多选题】赫茨伯格提出的双因素理论中，被称作激励因素的是:()\nA、 工资水平\nB、 人际关系\nC、 成就感\nD、 对未来发展的期望"],["ans","**CD**（题库原答案）。成就感和对未来发展的期望属于激励因素；工资水平和人际关系属于保健因素。"],["q","200、【多选题】霍桑试验的结论有(      )\nA、 职工是“社会人”\nB、 企业中存在着“非正式组织”\nC、 领导的一个能力在于通过提高职工的满意度来提高士气\nD、 人是自我实现人\n（与题库第55题重复）"],["ans","**ABC**（题库原答案）。与第55题重复：霍桑试验结论是社会人、非正式组织、提高满意度能提高士气。"],["q","201、【多选题】马斯洛的需要层次理论认为高层次的需要包括:()\nA、 安全需要\nB、 社交需要\nC、 尊重需要\nD、 自我实现需要"],["ans","**CD**（题库原答案）。高层次需要包括尊重需要和自我实现需要。"],["q","202、【多选题】马斯洛的需要层次理论认为低层次的需要包括:(     )\nA、 安全需要\nB、 社交需要\nC、 生理需要\nD、 自我实现需要"],["ans","**ABC**（题库原答案）。题库答案为ABC，即安全需要、社交需要、生理需要。提示：常见说法是低层次需要包括生理、安全需要，社交需要介于高低之间，此处以题库答案为准。"],["q","203、【多选题】赫茨伯格在双因素理论中提出的观点包括(  )\nA、 引起人们对工作满意和不满意的因素不属于同一类别;\nB、 使用人们感到不满意 的因素往往都属于工作环境或外界因素方面，被称为保健因素;\nC、 使人们感到满意的因素往往都是属于工作本身或工作内容方面，被称为激励因素;\nD、 保健因素只能消除不满意，激励因素才是调动人们积极性的关键。"],["ans","**ABCD**（题库原答案）。四项都是双因素理论的观点：满意与不满意因素不同类，保健因素消除不满，激励因素调动积极性。"],["q","204、【单选题】行为科学理论认为，人是 (    )\nA、 经济人\nB、 自我实现人\nC、 复杂人\nD、 社会人\n（与题库第34题重复）"],["ans","**D**（题库原答案）。与第34题重复：行为科学理论认为人是社会人。"],["q","205、【单选题】“士为知己者死”这一古训反映了有效的领导始于(  )\nA、 上下级之间的友情\nB、 为下属设定崇高的目标\nC、 为下属的利益不惜牺牲自己\nD、 了解下属的欲望和需要"],["ans","**D**（题库原答案）。「士为知己者死」说明领导要了解下属的欲望和需要，才能有效激励和领导。"],["q","206、【单选题】马斯洛的需要层次理论有两个基本出发点，它们是(    )\nA、 人是有需要的动物，已获得满足的需要不再起激励作用\nB、 人是有需要的动物，人的需要是有层次的\nC、 人的需要是有层次的，某一层需要得到满足后另一层需要才会出现\nD、 人是有需要的动物，满足最主要的需要比满足其他需要更迫切"],["ans","**B**（题库原答案）。马斯洛需要层次理论的两个基本出发点：人是有需要的动物，人的需要是有层次的。"],["q","207、【单选题】对于一个以自我实现需要占据主导地位的员工来说，最有效的激励措施是(    )\nA、 提高工资\nB、 改善工作环境\nC、 颁发奖状\nD、 委以重任"],["ans","**D**（题库原答案）。以自我实现需要为主导的员工，最有效的激励是委以重任，提供施展才能的机会。"],["q","208、【单选题】在赫茨伯格的双因素理论中，提到了保健因素的概念，关于保健因素，可以有如下解释，哪种提法是正确的?(    )\nA、 保健因素能预防和减少职工的不满，但不能使其对工作非常满意\nB、 保健因素最大的作用是确保人的生理与心理健康\nC、 保健因素的满足，能使职工对工作非常满意\nD、 保健因素的满足，有助于职工潜力的发挥"],["ans","**A**（题库原答案）。保健因素只能预防和减少不满，不能使人非常满意，真正的满意来自激励因素。"],["q","209、【单选题】激励的期望理论可定量地描述为(     )\nA、 激励力=效价×期望\nB、 激励力=动机×报酬\nC、 效价=激励力×报酬\nD、 报酬=效价×绩效"],["ans","**A**（题库原答案）。期望理论的公式是：激励力=效价×期望。"],["q","210、【单选题】激励可以定义为:是组织为激发员工的内在潜力，开发员工的能力，调动员工的积极性和创造性，提高组织效率，实现组织目标而采取的某种或多种措施或手段。这句话是(    )。\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。这是激励的定义。"],["q","211、【单选题】所谓(     )是指个人对达到某种预期成果的偏爱程度，或某种预期成果可能给行为者个人带来的满足程度。\nA、 期望\nB、 效价\nC、 激励\nD、 动机"],["ans","**B**（题库原答案）。效价是个人对预期成果的偏爱程度或满足程度。"],["q","212、【单选题】(     )则是某一具体行动可带来某种预期成果的概率。\nA、 期望\nB、 效价\nC、 激励\nD、 动机"],["ans","**A**（题库原答案）。期望是某一行动带来某种预期成果的概率（可能性）。"],["q","213、【单选题】能够满足某一需要的行动对特定个人的激励力是效价与实现可能性的综合作用的结果。这一观点是(        )\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。激励力是效价与期望（实现可能性）共同作用的结果。"],["q","214、【单选题】(  )要求劳动安全、职业安全、生活稳定、希望免于灾难、希望未来有保障等。\nA、 安全需要\nB、 尊重需要\nC、 生理需要\nD、 自我实现需要"],["ans","**A**（题库原答案）。劳动安全、生活稳定、希望未来有保障，属于安全需要。"],["q","215、【单选题】社交的需要比生理和安全需要更细微、更难把握。它与个人性格、经历、生活区域、民族、生活习惯、宗教信仰等都有关系。这一表达是(       )\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。社交需要受性格、经历、民族、习惯、信仰等影响，比生理、安全需要更细微。"],["q","216、【单选题】(      )是最高层次的需要。这种需要就是希望在工作上有所成就，在事业上有所建树，实现自己的理想或抱负。\nA、 安全需要\nB、 尊重需要\nC、 自我实现需要\nD、 归属需要"],["ans","**C**（题库原答案）。自我实现需要是最高层次的需要，即在工作事业上有所成就、实现理想抱负。"],["q","217、【单选题】马斯洛的需求层次理论认为人的需求是层层递进的，底层需要得到满足就会产生高层需要。这一表达是(       )\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。马斯洛认为需要由低到高递进，低层需要满足后会产生更高层次的需要。"],["q","218、【单选题】使职工感到满意的都是属于工作本身或工作内容方面的，叫做(    )\nA、 激励因素\nB、 保健因素\nC、 满意因素\nD、 双因素"],["ans","**A**（题库原答案）。使职工满意的、属于工作本身或工作内容的因素叫激励因素。"],["q","219、【单选题】使职工感到不满的，都是属于工作环境或工作关系方面的，叫做(    )。\nA、 激励因素\nB、 保健因素\nC、 满意因素\nD、 双因素"],["ans","**B**（题库原答案）。使职工不满的、属于工作环境或工作关系的因素叫保健因素。"],["q","220、【单选题】(  )认为只要员工以自己的知觉确认自己经过努力工作就能达到所需求的绩效，达到绩效后能得到具有吸引力的奖赏，他就会努力工作。\nA、 双因素激励理论\nB、 需求层次理论\nC、 期望理论\nD、 强化理论"],["ans","**C**（题库原答案）。强调努力→绩效→奖赏关系的是期望理论。"],["q","221、【单选题】(    )认为公平感直接影响员工的工作动机和行为。\nA、 公平理论\nB、 需求层次理论\nC、 期望理论\nD、 强化理论"],["ans","**A**（题库原答案）。公平理论认为公平感直接影响员工的工作动机和行为。"],["q","222、【单选题】人们总是倾向于过高评估自己的投入量，而过低评估自己所得到的报酬，对别人的投入量及所得报酬的估计则与此相反。这句话是(  )。\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。人们往往高估自己的投入、低估自己的报酬，对别人则相反，所以容易产生不公平感。"],["q","223、【单选题】成功后的喜悦比薪酬更重要，这是人们的(    )\nA、 生理需要\nB、 安全需要\nC、 社交需要\nD、 自我实现"],["ans","**D**（题库原答案）。成功后的喜悦来自实现理想抱负，属于自我实现需要。"],["q","224、【单选题】赫兹伯格认为，下列因素中不属于激励因素的是(    )\nA、 领导认可\nB、 工作成就感\nC、 工作责任感\nD、 工作环境"],["ans","**D**（题库原答案）。工作环境属于保健因素，不属于激励因素；认可、成就感、责任感都是激励因素。"],["q","225、【单选题】管理者激发员工的工作热情，使他们产生满意情绪，要利用(      )\nA、 保健因素\nB、 维持因素\nC、 激励因素\nD、 薪酬"],["ans","**C**（题库原答案）。要激发热情、使人满意，要利用激励因素。"],["q","226、【单选题】就马斯洛的“需要层次论”和赫兹伯格的“双因素理论”相比较而言 (      )\nA、 生理需要相当于保健因素\nB、 生理&安全需要相当于保健因素\nC、 生理、安全&社交需要相当于保健因素\nD、 生理、安全、社交&尊重需要相当于保健因素"],["ans","**C**（题库原答案）。生理、安全、社交需要大体相当于保健因素；尊重和自我实现需要相当于激励因素。"],["q","227、【单选题】某公司年终进行奖励时，发给受奖员工每人一台电风扇，结果许多员工很不满意，认为公司花钱给他们买了个没用又占地方的东西。造成这种现象的原因是(     )\nA、 公司没有做到奖罚分明\nB、 奖励不够及时\nC、 公司没有做到奖人所需、形式多变\nD、 员工太挑剔"],["ans","**C**（题库原答案）。奖励没有考虑员工的需要，奖品不是员工想要的，说明没有做到奖人所需、形式多样。"],["q","228、【单选题】中国企业引入奖金机制的目的是发挥奖金的激励作用，但到目前，许多企业的奖金已经成为工资的一部分，资金变成了保健因素，这说明(      )\nA、 双因素理论在中国不怎么适用\nB、 保健和激励因素的具体内容在不同国家是不一样的\nC、 防止激励因素向保健因素转化是管理者的重要责任\nD、 将奖金设计成激励因素本身就是错误的"],["ans","**C**（题库原答案）。奖金变成固定收入后失去激励作用，说明管理者要防止激励因素转化为保健因素。"],["q","229、【单选题】在一次管理知识和技能培训班上，就如何调动企业员工积极性的问题展开讨论时，学员们众说纷纭，这里归纳四种不同的主张。假如四种主张都能切切实实做好，你认为哪一种应成为首选的主张(    )\nA、 成立员工之家，开展文体活动等\nB、 从关心员工需要出发，激发员工的主人翁责任感，从而做好本职工作\nC、 表扬先进员工，树立学习榜样\nD、 批评后进员工，促使其增强工作责任心"],["ans","**B**（题库原答案）。首选的是从关心员工需要出发，激发主人翁责任感；激励的根本是满足员工的需要。"],["q","230、【单选题】“经济人”假设下的激励理论认为(  )\nA、 职工受到尊敬后会被激励\nB、 职工得到足够报酬则会努力工作\nC、 被激励的职工会感到满意\nD、 精神上的激励比物质报酬更能收到好的效果\n（与题库第184题重复）"],["ans","**B**（题库原答案）。与第184题重复：经济人假设下，得到足够报酬就会努力工作。"],["q","231、【单选题】“挨饿的艺术家”与下属哪一理论相矛盾(       )\nA、 马斯洛的需求层次理论\nB、 期望理论\nC、 双因素理论\nD、 公平理论"],["ans","**A**（题库原答案）。「挨饿的艺术家」在基本需要未满足时仍追求艺术（自我实现），与马斯洛需要层次理论的递进规律相矛盾。"],["q","232、【单选题】根据双因素理论，下列哪些因素可激励员工(    )\nA、 报酬、成就、认可、责任\nB、 报酬、工作条件、工作环境\nC、 成就、责任、人际关系\nD、 成长、成就、责任"],["ans","**D**（题库原答案）。成长、成就、责任属于激励因素；报酬、工作条件、人际关系属于保健因素。"],["q","233、【单选题】激励的合理性原则包括:一是激励要适度，二是(    )\nA、 激励要公平\nB、 激励报酬不分层次\nC、 激励要有力度\nD、 激励要频繁"],["ans","**A**（题库原答案）。激励的合理性原则包括激励要适度、激励要公平。"],["q","234、【单选题】马克思虽然生活十分贫困，但仍然坚持完成《资本论》的创作，这主要是出于其(  )\nA、 生理需要\nB、 尊重需要\nC、 社交需要\nD、 自我实现需要"],["ans","**D**（题库原答案）。马克思在贫困中坚持完成《资本论》，是出于实现理想抱负的自我实现需要。"],["q","235、【单选题】时下一些青年白领员工虽然有高报酬、好前景却频繁跳槽，原因主要是(     )\nA、 追求更高的报酬\nB、 寻找更好的工作伙伴\nC、 寻找更适合自己发展，实现梦想的位置\nD、 寻找更佳的工作环境"],["ans","**C**（题库原答案）。高报酬、好前景仍跳槽，主要是为了寻找更适合自己发展、实现梦想的位置，追求自我实现。"],["q","236、【单选题】对于一个以自我实现需要占主导地位的职工来说，最有效的激励措施是(      )\nA、 提高工资\nB、 改善工作环境\nC、 颁发奖状\nD、 委以重任\n（与题库第207题类似）"],["ans","**D**（题库原答案）。与第207题类似：自我实现需要为主导时，最有效的激励是委以重任。"],["q","237、【单选题】近来年，许多高等学校为了提高教学质量，对学生考试作弊都采取了严厉的措施，规定凡考试违纪者，一旦发现，成绩将以零分计，并不准再参加重修。这项规定发布后，作弊现象大大减少。从强化理论分析，它是属于(       )\nA、 正强化\nB、 负强化\nC、 惩罚\nD、 消退"],["ans","**B**（题库原答案）。题库原答案为B负强化。按强化理论的一般分类，对作弊者处以零分、不准重修，是施加不利后果使作弊行为减少，更接近惩罚；负强化是撤销不愉快的刺激来加强期望行为。此处保留题库原答案，可向老师确认。"],["q","238、【单选题】期望理论中的效价是指(        )\nA、 管理措施在员工心目中的效果和价值\nB、 投入和收益之间是否均衡\nC、 个人对所从事的工作和所要达到目标的估价\nD、 个人根据过去经验判断一定行为能够满足某种需要的可能性"],["ans","**C**（题库原答案）。效价是个人对所从事的工作和所要达到目标的估价，即目标对个人的价值。"],["q","239、【单选题】如果职工A认为和职工B相比，自己报酬很低，觉得不合理，因为自己与B做出的贡献是一样的。根据公平理论，A会采取以下哪种行为?( )\nA、 增加自己的投入\nB、 减少自己的投入\nC、 努力增加B的报酬\nD、 使(B)减少投入"],["ans","**B**（题库原答案）。感到报酬不公时，人们通常会减少自己的投入，以恢复心理平衡。"],["q","240、【单选题】某公司改善了职员A的工作条件，职员A的积极性和主动性并没有提高，不久职员A接到了一项具有挑战性的任务，他工作特别卖力，这可运用哪一种激励理论来解释(       )\nA、 期望理论\nB、 双因素理论\nC、 公平理论\nD、 强化理论"],["ans","**B**（题库原答案）。改善工作条件（保健因素）没有提高积极性，而挑战性任务（激励因素）让他卖力，这是双因素理论。"],["q","241、【单选题】某企业规定，员工上班迟到一次，扣发当月50%的奖金，自此规定出台之后，员工迟到现象基本消除，这是哪一种强化方式?(    )\nA、 正强化\nB、 负强化\nC、 惩罚\nD、 消退"],["ans","**B**（题库原答案）。题库答案为B负强化。提示：迟到被扣奖金，是对不良行为施加不利后果，按强化理论的一般分类更接近惩罚；此处按题库答案保留，可向老师确认。"],["q","242、【单选题】一位父亲为了鼓励小孩用功学习，向小孩提出:如果在下学期每门功课都考试95分以上，就给物质奖励。在下述什么情况下，小孩会受到激励而用功学习?(    )\nA、 平时成绩较好，有可能各门功课都考95分以上\nB、 奖励的东西是小孩最想要的\nC、 父亲说话向来都是算数的\nD、 上述三种情况都存在"],["ans","**D**（题库原答案）。小孩要觉得目标能达到（期望高）、奖励是自己想要的（效价高）、父亲会兑现（工具性高），三种情况都具备时激励作用最大。"],["q","243、【单选题】当某人力图同他人交往，建立亲近和睦关系时，表现出的是对(    )的需要\nA、 权力\nB、 成就\nC、 安全需要\nD、 社交"],["ans","**D**（题库原答案）。力图与他人交往、建立亲近和睦关系，是社交需要。"],["q","244、【单选题】公司好几个青年大学生在讨论明年报考MBA的事情。大家最关心的是英语考试的难度，据说明年将会有很大提高。请根据激励理论中的期望理论，判断以下四人中谁向公司提出报考的可能性最大?(  )\nA、 小郑大学学的是日语，两年前来公司后，才开始跟着电视台初级班业余学了些英语\nB、 小齐英语不错，本科就学管理但他妻子年底就要分娩，家中又无老人可依靠\nC、 小吴被公认为\"\"高材生\"\"，英语棒，数学强，知识面广，渴望深造，又无家庭负担\nD、 小冯素来冷静多思，不做没把握的事。她自信MBA联考每门过关绝对没问题，但认为公司里想报考的人太多，领导最多只能批准1人，而自己与领导关系平平，肯定没希望获得领导批准"],["ans","**C**（题库原答案）。小吴英语好、渴望深造、无家庭负担，期望值、效价都高，提出报考的可能性最大；其他人分别受能力、家庭或获批可能性限制。"],["q","245、【单选题】根据马斯洛的需要层次论，下列需求哪项是按从低到高顺序排列的(  )(1)就业保障;(2)上司对自己工作的赞扬;(3)工作的挑战性;(4)同事关系友好;(5)满足标准热量摄入量的食品\nA、 5-1- 4-2-3\nB、 5-4- 1-3-2\nC、 5-4- 1-2-3\nD、 5-1- 3-4-2"],["ans","**A**（题库原答案）。从低到高：食品（生理）→就业保障（安全）→同事关系（社交）→上司赞扬（尊重）→工作挑战性（自我实现），即5-1-4-2-3。"],["q","246、【单选题】某电脑公司市场开发部经理今年26岁，思路敏锐，干劲十足，不久前刚获得某名牌大学硕士学位，目前工资待遇相当高。假如你是她的主管，你认为以下哪一种激励方式最能增进她的工作绩效?(    )\nA、 采取以个人工作绩效为考核依据的奖励制度\nB、 减少对她的监督，使她有更多的决策和行动自由\nC、 对她的成绩给予公开表扬\nD、 提高她地位的象征(例如，更豪华的办公室，新的头衔，专用秘书等)"],["ans","**B**（题库原答案）。年轻、能力强、待遇高的硕士，更看重自主发展，减少监督、给予更多决策和行动自由最能增进绩效。"],["q","247、【单选题】高级工程师老王在一家研究所工作，该所拥有一流的研究设备，根据双因素理论，你认为下列哪一种措施最能对老王的工作起到激励作用(    )\nA、 调整设计工作流程，使老王可以完成完整的产品设计而不是总重复做局部的设计\nB、 调整工资水平和福利措施\nC、 给老王配备性能更为先进的个人电脑\nD、 以上各条都起不到激励作用"],["ans","**A**（题库原答案）。让老王完成完整的产品设计而不是重复局部工作，属于工作丰富化，是激励因素；工资和设备属于保健因素。"],["h3","第11章 沟通（25题）"],["q","248、【单选题】人际沟通中会受到各种来自于(    )“噪音干扰”的影响\nA、 沟通的全过程\nB、 信息传递过程\nC、 信息解码过程\nD、 信息编码过程"],["ans","**A**（题库原答案）。噪音干扰可能出现在编码、传递、解码、反馈等沟通的全过程。"],["q","249、【单选题】如果发现一个组织中小道消息很多，而正式渠道的消息较少，这意味着该组织:\nA、 非正式沟通渠道中信息传递很通畅，运作良好\nB、 正式沟通渠道中信息传递存在问题，需要调整\nC、 其中有部分人特别喜欢在背后乱发议论，传递小道消息\nD、 充分运用了非正式沟通渠道的作用，促进了信息的传递"],["ans","**B**（题库原答案）。小道消息多而正式渠道消息少，说明正式沟通渠道存在问题，需要调整。"],["q","250、【单选题】信息沟通的速度和准确度高，中心成员控制力强，但其他成员满意度低的正式沟通网络形式是(     )。\nA. 轮式\nB.Y式\nC.环式\nD.全通道式"],["ans","**A**（题库原答案）。轮式沟通中信息集中到中心成员，速度快、准确度高、中心控制力强，但其他成员满意度低。"],["q","251、【单选题】信息交流的路线要尽可能的直接和缩短，如防止信息传递的层次过多、速度(    )\nA、 过慢\nB、 过快\nC、 过多\nD、 过少"],["ans","**A**（题库原答案）。信息传递层次过多会导致速度过慢，所以交流路线要尽量直接、简短。"],["q","252、【单选题】在(     )领导方式下，组织沟通通常以下行沟通为主。\nA、 独裁式\nB、 民主式\nC、 放任式\nD、 组织沟通方式实际上与领导方式无关"],["ans","**A**（题库原答案）。独裁式领导方式下，信息主要由上级向下级传达，沟通以单向的下行沟通为主。"],["q","253、【单选题】不属于口头沟通方式优点的是(  )\nA、 时间、地点具有灵活性\nB、 表达方式具有灵活性\nC、 具有严肃性，规范性\nD、 快速实现沟通"],["ans","**C**（题库原答案）。口头沟通灵活、快速，但不像书面沟通那样严肃、规范，所以「严肃性、规范性」不是口头沟通的优点。"],["q","254、【单选题】没有沟通核心，各沟通主体只能和左右两个沟通对象进行沟通属于(  )\nA、 链式沟通\nB、 轮式沟通\nC、 环式沟通\nD、 Y式沟通"],["ans","**C**（题库原答案）。没有沟通核心，每人只与左右两人沟通，形成环形，是环式沟通。"],["q","255、【单选题】某单位为了突出管理者的地位，设置一个沟通主体分别与其他几个沟通主体进行沟通。这种沟通方式是(       )\nA、 链式沟通\nB、 轮式沟通\nC、 环式沟通\nD、 全通道沟通"],["ans","**B**（题库原答案）。一个主体分别与其他几个主体沟通，呈放射状，是轮式沟通。"],["q","256、【单选题】如果发现一个组织中小道消息很多，而正式渠道的消息较少，这意味着该组织(    )\nA、 非正式沟通渠道中信息传递很通畅，运作良好\nB、 正式沟通渠道中信息传递存在问题，需要调整\nC、 其中有部分人特别喜欢在背后乱发议论，传递小道消息\nD、 充分运用了非正式沟通渠道的作用，促进了信息的传递\n（与题库第249题重复）"],["ans","**B**（题库原答案）。与第249题重复：小道消息多说明正式沟通渠道存在问题。"],["q","257、【单选题】吴总经理出差两个星期才回到公司，许多中层干部及办公室人员，马上就围拢过来。大家站在那里，七嘴八舌一下子就开成了一个热烈的自发办公会，有人向吴总汇报近日工作进展情况，另有人向吴总请求下一步工作的指示，还有人向吴总反映公司内外环境中出现的新动态。根据这种情况，你认为下述说法中哪一种最适当地反映了该公司的组织与领导特征(      )\nA、 链式沟通、民主式管理\nB、 轮式沟通、集权式管理\nC、 环式沟通、民主式管理\nD、 全通道式沟通、集权式管理。"],["ans","**B**（题库原答案）。大家都围着吴总汇报请示，是轮式沟通；信息集中于一人，体现集权式管理。"],["q","258、【单选题】信息沟通在上下级之间进行，而并不与链条两端的人员直接进行的沟通方式属于(    )\nA、 轮式沟通\nB、 “Y”式沟通\nC、 链式沟通\nD、 全通道沟通"],["ans","**C**（题库原答案）。信息沿一条链在上下级之间逐级传递，是链式沟通。"],["q","259、【单选题】我们通常所说的“小道消息”属于(    )\nA、 下行沟通\nB、 非正式沟通\nC、 上行沟通\nD、 正式沟通"],["ans","**B**（题库原答案）。「小道消息」通过非正式渠道传播，属于非正式沟通。"],["q","260、【单选题】单向沟通与双向沟通的区别是(       )\nA、 有无目标\nB、 有无反馈\nC、 媒介不同\nD、 作用不同"],["ans","**B**（题库原答案）。单向沟通与双向沟通的区别在于有无反馈。"],["q","261、【单选题】以下哪一个不是书面沟通的缺点(    )\nA、 信息在传递的过程中存在着失真的可能性\nB、 有形展示\nC、 即时反馈\nD、 语言严密性较低"],["ans","**A**（题库原答案）。题库答案为A。书面沟通的缺点包括反馈不及时、可能失真等；「信息在传递过程中存在失真的可能性」本身是缺点，所以A「不是缺点」的说法与题库答案一致。"],["q","262、【单选题】资料表明，语言表达作为管理沟通的有效手段，可分为三种类型:体态语言、口头语言、书面语言，他们所占的比例分别为:50%、43%、7%。你认为下述哪种观点正确(     )\nA、 资料有谬误，文件存档最常用的是书面语言\nB、 体态语言太原始，可忽略\nC、 人与人之间的沟通还是口头语言好，体态语言太难理解\nD、 在管理沟通中，体态语言起着重要作用"],["ans","**D**（题库原答案）。体态语言占沟通比例约一半，说明在管理沟通中体态语言起着重要作用。"],["q","263、【单选题】关于沟通的说法，正确的是(    )\nA、 指人与人之间传达思想转移信息的过程\nB、 沟通是一个人获得他人思想、感情、见解、价值观的一种途径\nC、 人与人之间交往的一座桥梁\nD、 以上都正确"],["ans","**D**（题库原答案）。三种说法都对：沟通是传达思想、转移信息的过程，是了解他人的途径，是交往的桥梁。"],["q","264、【单选题】一个管理者与四个下级进行沟通，而四个下级之间没有相互沟通的形式，属于(  )\nA、 环型沟通\nB、 Y型沟通\nC、 轮式沟通\nD、 链式沟通"],["ans","**C**（题库原答案）。一个管理者分别与四个下级沟通、下级之间不沟通，是轮式沟通。"],["q","265、【单选题】若目标是为了让员工有高度满意感，则采取(   )网络进行沟通为佳。\nA、 轮式\nB、 全通道式\nC、 Y式\nD、 链式"],["ans","**B**（题库原答案）。全通道式沟通中人人都能相互交流，成员满意度高，适合以提高满意度为目标的沟通。"],["q","266、【单选题】沟通中信息所囊括的内容不仅包括事实和消息，还有发送者的情感、价值观和对具体事物的观点。   (     )\nA、 正确的\nB、 错误的\nC、 不确定"],["ans","**A**（题库原答案）。沟通传递的不仅是事实，还包括情感、价值观和观点。"],["q","267、【单选题】各种沟通方式中，快速传递，快速反馈，信息量很大，但传递中经过层次愈多信息失真愈严重，核实越困难的沟通方式是(    )。\nA、 电子媒介\nB、 非语言\nC、 书面\nD、 口头"],["ans","**D**（题库原答案）。口头沟通传递快、反馈快、信息量大，但经过的层次越多，失真越严重，越难核实。"],["q","268、【单选题】有反馈的信息传递的沟通是(      )。\nA、 单向沟通\nB、 双向沟通\nC、 上行沟通\nD、 非正式沟通"],["ans","**B**（题库原答案）。有反馈的信息传递是双向沟通。"],["q","269、【判断题】当组织的冲突水平过高时，组织会缺乏生机和活力，会进入变革困难时期，组织停滞不前，难以适应环境，绩效低下。  （     ）"],["ans","**错误**（题库原答案）。错误。冲突水平过高时组织会陷入混乱、内耗，而不是「缺乏生机」；缺乏生机是冲突水平过低的表现。"],["q","270、【判断题】当组织的冲突水平过低时，组织会缺乏生机和活力，会进入变革困难时期，组织停滞不前，难以适应环境，绩效低下。  （     ）"],["ans","**对**（题库原答案）。冲突水平过低时，组织缺乏生机和活力，难以变革。"],["q","271、【判断题】冲突管理的合作策略是指:是通过彼此公开而具诚意的沟通，来了解彼此双方的差异所在，并努力找出可能的双赢方案，以使双方都获得最大的可能利益。因此，合作策略是解决冲突的最佳策略。 （     ）"],["ans","**错**（题库原答案）。题库答案为「错」。题干前半部分对合作策略的描述正确，但题库认为整句判断为错，可能是因为冲突处理没有绝对「最佳」的策略，需视情况而定（参见第272题）。"],["q","272、【判断题】没有一种适合任何情况的、理想的冲突解决策略，使用哪种策略要视具体情况而定。 （     ）"],["ans","**正确**（题库原答案）。没有适合任何情况的理想冲突解决策略，要根据具体情况选择。"]]},{"id":"focus","group":"exam","nav":"老师划重点","title":"重点压缩包（加厚）","kicker":"考前反复扫","sub":"来自重点(1)(2)+知识点汇总","items":[["p","整合自：管理学原理—重点(1)(2)、管理学通论_期末复习知识点汇总。下面按大纲章压缩为「只看这些也能串起来」。"],["h3","一—二章"],["bullets",["管理定义、主体、本质=协调；职能计组领控；科学性/艺术性","五大原理；三方法；全球化信息化市场化","泰勒/法约尔/韦伯/梅奥；西蒙满意；权变；波特五力"]],["h3","决策与环境、计划"],["bullets",["决策过程六步；确定/风险/不确定；个体群体","PEST/五力/SWOT；头脑风暴/德尔菲/5W2H","计划作用与类型；PDCA；偏差三种处理"]],["h3","组织"],["bullets",["直线/职能/事业部/矩阵对比表","幅度、集权分权","正式与非正式；机械式与有机式"]],["h3","领导·激励·沟通·控制"],["bullets",["权力五源；方格；费德勒/情境领导/路径目标","马斯洛/双因素/期望/公平/强化","沟通障碍与网络；冲突观念","前馈同期反馈；控制三步；战略三控制"]],["tip","若只剩3小时：背必背清单 + 做套卷一选择 + 默写五力/SWOT/控制过程/期望三条链 + 看一张案例模板。"],["h3","选择题「人物—贡献」每日10题来源"],["p","优先刷：套卷一、二单选 + 题库第一、二、九、十章。刷完看错题本，不要只看正确率数字。"],["p","重点不是「都重要」，而是「反复考」。人物对应、五力SWOT、决策类型、结构形式、激励三条理论、控制三步、沟通障碍——这些构成得分基本盘。基本盘不丢，冲高分才有资格谈案例发挥。"]]},{"id":"must","group":"exam","nav":"考前必背","title":"考前必背清单（加厚）","kicker":"考试开始前两小时只看这个","sub":"默写级","items":[["h3","人物口诀（每天早晚各一遍）"],["p","**泰科法经韦科层，梅奥霍桑认社会；西蒙决策求满意，波特五力看行业；马斯洛层双因素，期望公平加强化；费德勒权变三情境，情境领导看成熟；巴纳德三要素记牢，意愿目标加沟通。**"],["h3","公式与链条"],["bullets",["激励力=期望值×效价","公平：比产出/投入（横向纵向）","PDCA：计划—执行—检查—改进","控制：标准—衡量—纠偏","五力五项、SWOT四格","巴纳德：意愿、共同目标、信息沟通","费德勒三情境：关系、任务结构、职位权力"]],["h3","题型骨架"],["bullets",["简答：分点+要点词","论述：总分总+例子","案例：理论名+材料句+建议"]],["h3","易错红灯（看一眼就能排雷）"],["bullets",["艺术=实践性不是随意性","经营管理之父=法约尔","科学管理中心=生产率","头脑风暴不要求深思熟虑","技术环境属一般环境","流言/随机不是正式网络","陈景润例子层次论解释不了","取消奖励≈自然消退","非正式组织→善加引导","直线制精确项常选D（小且无需职能专业化）","本卷PDCA核心环节按键选计划P"]],["h3","考场120分钟提醒"],["p","单选约20分钟→多选15分钟→简答25—30→论述20—25→案例25—30→留5分钟检查多选与简答漏点。"],["h3","主观题60秒自检"],["bullets",["简答有没有编号？","论述有没有例子？","案例有没有理论名+材料原句？","多选有没有把「可能对」误当成「肯定对」？"]],["p","进考场前30分钟只做三件事：①默写人物口诀一遍；②默写五力、SWOT、控制三步、期望三条链；③翻错题本里标注的多选易错项。不要再刷新题激怒自己。"],["p","答题顺序建议：先打单选建立手感→多选认真→简答抢点→论述框架→案例（案例放后半段，头脑清醒时定位理论更准）。若某题卡超过3分钟，先跳。"]]},{"id":"fix","group":"exam","nav":"订正汇总","title":"原卷答案订正与说明（加厚）","kicker":"有疑点的地方集中看","sub":"避免背错","items":[["note","25年6月卷文字校正：「崔为」→誉为；《孙子兵法》；信息过载题干按沟通障碍理解；第17题选项为「善加引导」。参考答案键：单选CCAAB BAACB CBAAB ACDBA；多选ABCD、BCD、ABD、ACD、ABCD。"],["note","套卷二（25年6月）单选第9题：原卷图片题干为「如果每个方案实施以后都会遇到几个不同的可能结果，并且可预估出每种结果的决策被称为（ ）」。按字面「可预估出概率」应选 B 风险型决策，但卷面参考答案给的是 C 不确定型决策，疑为原卷题干漏字或答案有误。本站按原卷原文收录、答案照卷面答案键写 C，考试时以老师讲的为准。第18题答案键为 D；第20题 PDCA 核心环节答案键为 A（计划）。"],["note","25年1月A卷选择由照片转录；第17题D项原图不清。答案键来自资料附页。"],["note","套卷一案例(1)：资料答案为——住房：生理需要；评职称：尊重需要；提高工资：生理需要。本站已按资料改正（不再把住房写成安全需要）。若课堂老师强调住房偏安全，以课堂为准。"],["note","套卷一多选24（不属于企业短期决策）：资料答案键为 ABC。E 数字化战略通常也属长期，按道理可以选，本站按资料答案键统一写 ABC；考试以老师讲的为准。\n套卷一多选22（人际关系学派的主要观点）：资料答案键为 ABC（社会人、满足社会欲望是提高效率的关键、非正式组织），本站按资料答案键写 ABC；E「新型管理方法」常被列为霍桑试验结论，如老师另有说法以老师为准。"],["note","试卷A/B未附官方答案：套卷三、四为参考答案。"],["note","重点资料附录题型分值与大纲不完全相同。**以考试大纲为准**：单选20+多选15+简答25+论述20+案例20。"],["note","题库(1)与(2) md5完全相同，已合并使用，对照表仍分别登记。"],["p","使用订正汇总的方法：先按本站答案做，再看本页「有争议/文字校正」条目。若课堂老师明确给过不同答案，以课堂为准，并在错题本注明「以老师」。"]]},{"id":"schedule","group":"exam","nav":"按天安排","title":"按天按时段时间安排","kicker":"对齐期末突击总计划","sub":"北京时间 · 北京时间","items":[["p","总原则：前期（12/30—1/8）每晚只给管理学 **40—60分钟**打地基；**1/11数据库考完后到1/13晚**集中冲刺；1/14上午英语，中午接管理学。"],["h3","第三阶段：轻量铺垫（每晚40—60分钟，与英语/大物轮换）"],["table",{"headers":["日期","晚上管理学做什么","约多久"],"rows":[["12/30 周三","使用说明+速成课链接打开看框架（B站4小时课先看目录与前30—40分钟）","40—50分钟"],["12/31 周四","先修课第1—2课+小测","45—60分钟"],["1/1 周五","先修课第3—4课+小测","45—60分钟"],["1/2 周六","先修课第5—6课","45—60分钟"],["1/3 周日","先修课第7—8课","45—60分钟"],["1/4 周一","先修课第9—10课","45—60分钟"],["1/5 周二","先修课第11—12课","45—60分钟"],["1/6 周三","第13课题型策略+补1人物表","40—50分钟"],["1/7 周四","补2—补3多选/判断易错","40—50分钟"],["1/8 周五","补4—补6；算法考前为主，管理学只扫必背人物","30—40分钟"]],"widths":[2.2,5.5,2]}],["h3","1/9—1/10（仍以算法/数据库为主）"],["bullets",["1/9 算法考试日：管理学可不看或只看10分钟人物口诀。","1/10：若有余力，刷题模式做20题管理学；否则留给1/11后。"]],["h3","集中冲刺（1/11下午—1/13晚）"],["table",{"headers":["日期","上午","下午","晚上"],"rows":[["1/11 周一","08:30-10:30 数据库考试","线代启动为主；若提前完成线代使用说明，可插60分钟管理学套卷一单选多选","管理学：套卷一主观题+简答模板 90分钟"],["1/12 周二","线代","线代真题","英语拓展启动；管理学：套卷二+案例模板 70—90分钟"],["1/13 周三","08:30-10:30 线代考试","英语拓展练习 + **管理学先修薄弱课回看+套卷三/四选做**（140分钟量力）","大物先修；管理学：**限时模拟120分钟**（若太晚则1/12晚做模拟，当晚只订正+必背）"],["1/14 周四","08:30-10:30 英语拓展","**11:00-13:50 管理学通论 博学楼2404**；考前30分钟只看必背+错题本","15:00 大物"]],"widths":[2,3,3,4]}],["tip","如果某一天主科崩了，压缩管理学主观题阅读量，但**人物口诀+五力+SWOT+控制三步+激励三条链**不能断。"]]},{"id":"materials","group":"exam","nav":"资料对照表","title":"资料使用对照表（13份全登记）","kicker":"袁全铁律1","sub":"每份资料用在哪里","items":[["p","资料来自共享复习资料文件夹「07_管理学」（另有大压缩包里的管理学资料）。本站只读取，未改动原文件。"],["table",{"headers":["#","文件","用在哪里"],"rows":[["1","管理学原理 考试大纲-240529.docx","使用说明分值题型；第13课；按天安排；模拟卷结构"],["2","管理学原理2024-2025年6月期末试卷(已优化)(1).pdf","套卷二全文；补漏案例决策；订正汇总识别校正说明"],["3","管理学原理—重点(1).doc","先修课各章要点；考前重点压缩包"],["4","管理学原理—重点(2).doc","激励/沟通/控制等后半重点；答题模板素材"],["5","管理学原理，25年1月。24-25-1，A卷.pdf(1).pdf","套卷一全文（选择照片+答案页）"],["6","管理学题库有答案(1).docx","刷题模式题库；各课小测素材"],["7","管理学题库有答案(2).docx","与(1) **md5一致**，内容相同，已合并使用，仍单独登记"],["8","大压缩包_管理学 / 管理学_试卷A.docx","套卷三来源之一"],["9","大压缩包_管理学 / 管理学_试卷A.pdf","与试卷A.docx内容对应，另计一份；用于核对排版"],["10","大压缩包_管理学 / 管理学_试卷B.docx","套卷四来源之一"],["11","大压缩包_管理学 / 管理学_试卷B.pdf","与试卷B.docx内容对应，另计一份"],["12","大压缩包_管理学 / 管理学通论_期末复习知识点汇总.docx","先修课表格口诀；重点压缩包"],["13","大压缩包_管理学 / 管理学通论_期末复习知识点汇总.pdf","与汇总.docx内容对应，另计一份"]],"widths":[0.8,4.5,4.5]}],["note","补齐说明：答题模板框架、情境领导与费德勒案例步骤、部分试卷A/B参考答案，在资料不足处按马工程《管理学》（高教社，2019）体系与公开平行真题整理，并在订正汇总标明「参考答案」。速成课链接见使用说明，均已核实可以打开（2026-12-22）。"]]}]};
+;
+const SECTIONS = DATA.sections;
+const SEC_BY_ID = {};
+SECTIONS.forEach(s => SEC_BY_ID[s.id] = s);
+
+/* ---------- 本地存储（容错：沙箱里 localStorage 不可用时退回内存） ---------- */
+const mem = {};
+const K = { prog: 'mgmtSite.progress.v1', quiz: 'mgmtSite.quiz.v1', last: 'mgmtSite.last.v1' };
+function lsGet(k){
+  try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; }
+  catch(e){ return mem[k] ?? null; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch(e){ mem[k] = v; }
+}
+function lsLoad(k, d){ try { const v = JSON.parse(lsGet(k)); return v || d; } catch(e){ return d; } }
+
+let progress = lsLoad(K.prog, {});     // sid -> true
+let quizState = lsLoad(K.quiz, {});    // qid -> 'ok' | 'no'
+let lastId = lsGet(K.last) || '';
+
+/* ---------- 文本工具 ---------- */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function md(s){
+  return esc(s)
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]\n]+?)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hl">$1</span>');
+}
+
+/* ---------- 讲义 DSL -> HTML ---------- */
+function renderTable(spec){
+  const ws = spec.widths || [];
+  const tot = ws.reduce((a,b)=>a+b,0) || 1;
+  const cg = ws.length ? '<colgroup>' + ws.map(w=>`<col style="width:${(w/tot*100).toFixed(1)}%">`).join('') + '</colgroup>' : '';
+  const ncol = spec.headers ? spec.headers.length : ((spec.rows && spec.rows[0]) ? spec.rows[0].length : 0);
+  const hd = spec.headers ? '<thead><tr>' + spec.headers.map(h=>`<th>${md(h)}</th>`).join('') + '</tr></thead>' : '';
+  const rows = (spec.rows || []).map(r => '<tr>' + r.map(c=>`<td>${md(c)}</td>`).join('') + '</tr>').join('');
+  return `<div class="tablewrap"><table class="${ncol>=5?'wide':''}">${cg}${hd}<tbody>${rows}</tbody></table></div>`;
+}
+function ansBox(text){
+  return `<div class="answrap"><button type="button" class="btn-reveal" data-act="reveal" aria-expanded="false">显示答案</button>` +
+         `<div class="ansbody" hidden><span class="tag">答案</span>${md(text)}</div></div>`;
+}
+function renderItem(it, i){
+  const k = it[0], v = it[1];
+  switch(k){
+    case 'h3': return `<h3 id="h-${i}">${md(v)}</h3>`;
+    case 'p': return `<p>${md(v)}</p>`;
+    case 'pn': return `<p class="pn">${md(v)}</p>`;
+    case 'q': return `<p class="q">${md(v)}</p>`;
+    case 'ans': return ansBox(v);
+    case 'note': return `<div class="note"><span class="tag">订正</span>${md(v)}</div>`;
+    case 'tip': return `<div class="tip"><span class="tag">记牢</span>${md(v)}</div>`;
+    case 'code': return `<pre class="code"><code>${esc(v)}</code></pre>`;
+    case 'table': return renderTable(v);
+    case 'bullets': return `<ul class="bl">${v.map(b=>`<li>${md(b)}</li>`).join('')}</ul>`;
+    case 'links': return '<ul class="bl">' + (v||[]).map(function(L){
+      if(typeof L==='string') return '<li>'+md(L)+'</li>';
+      return '<li><a href="'+esc(L.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(L.title||L.url)+'</strong></a>'+(L.note?(' — '+md(L.note)):'')+'</li>';
+    }).join('') + '</ul>';
+    case 'space': return '';
+    default: return '';
+  }
+}
+
+/* ---------- 题目索引（供刷题 / 错题本使用） ---------- */
+const QUESTIONS = [];
+const QUESTION_COUNTS = {};
+SECTIONS.forEach(s => {
+  const items = s.items;
+  let topic = '';
+  let cnt = 0;
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    if(it[0]==='h3'){ topic = it[1]; continue; }
+    if(it[0]!=='q') continue;
+    let j = i+1, extras = [];
+    while(j<items.length && !['ans','q','h3','h1','h2'].includes(items[j][0])){ extras.push(items[j]); j++; }
+    let ans = null;
+    if(j<items.length && items[j][0]==='ans'){ ans = items[j][1]; }
+    if(ans === null) continue;
+    const qid = s.id + '#' + (cnt++);
+    QUESTIONS.push({
+      qid, sid: s.id, sec: s.nav, secTitle: s.title,
+      topic: topic.replace(/^[一二三四五六七八九十]+、/, ''),
+      q: it[1], extras, ans
+    });
+    i = j;
+  }
+  QUESTION_COUNTS[s.id] = cnt;
+});
+const TOTAL_Q = QUESTIONS.length;
+function countWrong(){ return QUESTIONS.filter(q=>quizState[q.qid]==='no').length; }
+function countOk(){ return QUESTIONS.filter(q=>quizState[q.qid]==='ok').length; }
+
+/* ---------- 状态 ---------- */
+const state = { route: 'home', sid: null };
+const quizUI = { filter: 'all', sec: 'all', qid: null, revealed: false, finished: false };
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if(!parts.length) return { route: 'home' };
+  if(parts[0] === 's') return { route: 's', sid: parts[1] };
+  if(parts[0] === 'quiz') return { route: 'quiz' };
+  if(parts[0] === 'wrong') return { route: 'wrong' };
+  return { route: 'home' };
+}
+function handleRoute(){
+  const r = parseHash();
+  state.route = r.route; state.sid = r.sid || null;
+  if(state.route === 's' && SEC_BY_ID[state.sid]){
+    lastId = state.sid; lsSet(K.last, lastId);
+  } else if(state.route === 's'){
+    state.route = 'home';
+  }
+  window.scrollTo(0,0);
+  renderMain(); updateSidebar();
+}
+
+/* ---------- 侧边栏 ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  const learn = SECTIONS.filter(s=>s.group==='learn');
+  const round2 = SECTIONS.filter(s=>s.group==='round2');
+  const papers = SECTIONS.filter(s=>s.group==='papers');
+  const appendix = SECTIONS.filter(s=>s.group==='appendix');
+  const exam = SECTIONS.filter(s=>s.group==='exam');
+  const item = s => {
+    let tail = '';
+    if((s.group === 'learn' || s.group === 'round2') && s.title.includes('·')) tail = s.title.split('·').slice(1).join('·').trim();
+    const qn = (s.group === 'papers') ? `<span class="cnt">${QUESTION_COUNTS[s.id]||0}题</span>` : '';
+    return `<a class="navitem" href="#/s/${s.id}" data-nav="${s.id}"><span class="nt">${esc(s.nav)}</span>` +
+           (tail?`<span class="ns">${esc(tail)}</span>`:'') +
+           `<span class="nright">${qn}<span class="tick">✓</span></span></a>`;
+  };
+  sb.innerHTML = `
+    <div class="brand"><div class="logo">管</div><div><div class="bname">管理学通论复习站</div><div class="bsub">管理学原理 · 期末冲刺</div></div></div>
+    <div class="side-prog"><div class="sp-row"><span>学习进度</span><span id="spText">0 / ${SECTIONS.length} 节</span></div><div class="sp-bar"><div class="sp-fill" id="spFill"></div></div></div>
+    <nav>
+      <div class="ngroup">跟着学</div>${learn.map(item).join('')}
+      <div class="ngroup">真题补漏</div>${round2.map(item).join('')}
+      <div class="ngroup">四套真题+模拟</div>${papers.map(item).join('')}
+      <div class="ngroup">第二轮再看</div>${appendix.map(item).join('')}
+      <div class="ngroup">考前</div>${exam.map(item).join('')}
+    </nav>
+    <div class="side-actions">
+      <a class="btn-quiz" href="#/quiz" data-nav="quiz"><span>刷题模式</span><span class="aq">${TOTAL_Q} 题</span></a>
+      <a class="btn-wrong" href="#/wrong" data-nav="wrong"><span>错题本</span><span class="aw" id="wrongCnt">0</span></a>
+    </div>`;
+}
+function updateSidebar(){
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const active = (state.route === 's' && id === state.sid) || (state.route === 'quiz' && id === 'quiz') || (state.route === 'wrong' && id === 'wrong');
+    el.classList.toggle('active', !!active);
+    if(el.classList.contains('navitem')) el.classList.toggle('done', !!progress[id]);
+  });
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const spT = document.getElementById('spText'), spF = document.getElementById('spFill');
+  if(spT) spT.textContent = done + ' / ' + total + ' 节';
+  if(spF) spF.style.width = (total ? done/total*100 : 0) + '%';
+  const wc = document.getElementById('wrongCnt');
+  if(wc){ const n = countWrong(); wc.textContent = n; wc.classList.toggle('zero', n === 0); }
+  document.querySelectorAll('.navitem[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const c = el.querySelector('.cnt');
+    if(c && progress[id]) c.style.color = '#6ee7a8';
+  });
+}
+
+/* ---------- 视图：章节 ---------- */
+function viewSection(id){
+  const s = SEC_BY_ID[id];
+  if(!s) return viewHome();
+  const idx = SECTIONS.findIndex(x=>x.id === id);
+  const done = !!progress[id];
+  const toc = [];
+  let body = '';
+  s.items.forEach((it,i)=>{
+    if(it[0] === 'h3') toc.push({ id: 'h-'+i, t: it[1] });
+    body += renderItem(it, i);
+  });
+  const tocHtml = toc.length >= 3
+    ? `<div class="toc"><span class="toc-t">本节内容</span>${toc.map(t=>`<button type="button" class="toc-chip" data-act="jump" data-target="${t.id}">${esc(t.t)}</button>`).join('')}</div>`
+    : '';
+  const prev = SECTIONS[idx-1], next = SECTIONS[idx+1];
+  return `
+    <div class="crumb"><span>管理学通论复习站</span><span>/</span><b>${esc(s.nav)}</b></div>
+    <div class="sec-head">
+      <div class="kicker">${esc(s.kicker)}</div>
+      <h1 class="sec-title">${esc(s.title)}</h1>
+      <div class="sec-sub">${esc(s.sub)}</div>
+      <div class="sec-rule"></div>
+    </div>
+    <article class="article">
+      ${tocHtml}
+      ${body}
+      <div class="pager">
+        <div>${prev?`<a class="btn-line" href="#/s/${prev.id}">← ${esc(prev.nav)}</a>`:''}</div>
+        <div class="pager-r">
+          <button type="button" class="btn-done ${done?'done':''}" data-act="toggle-done" data-id="${id}">${done?'✓ 已学完':'标记为已学'}</button>
+          ${next?`<a class="btn-next" href="#/s/${next.id}">${esc(next.nav)} →</a>`:''}
+        </div>
+      </div>
+    </article>`;
+}
+
+/* ---------- 视图：首页 ---------- */
+function viewHome(){
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const pct = Math.round(done/total*100);
+  const C = 2*Math.PI*54;
+  const ring = `<div class="ring"><svg viewBox="0 0 128 128"><circle class="rbg" cx="64" cy="64" r="54"/>` +
+    `<circle class="rfg" cx="64" cy="64" r="54" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(1)}"/></svg>` +
+    `<div class="ring-in"><div class="ring-num">${pct}%</div><div class="ring-lab">学习进度</div></div></div>`;
+
+  const cont = (lastId && SEC_BY_ID[lastId]) ? SEC_BY_ID[lastId] : SEC_BY_ID['l1'];
+  const contLabel = (lastId && SEC_BY_ID[lastId]) ? ('继续学习 · ' + cont.nav) : '从第1课开始';
+  const okN = countOk(), noN = countWrong(), todoN = TOTAL_Q - okN - noN;
+
+  const learns = SECTIONS.filter(s=>s.group==='learn' && s.id!=='start');
+  const road = learns.map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">STEP ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title)}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const rounds = SECTIONS.filter(s=>s.group==='round2').map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">补漏 ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title.replace(/^补\d+ · /,''))}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const papers = SECTIONS.filter(s=>s.group==='papers').map(s=>{
+    const parts = s.sub.split('｜').map(x=>x.trim());
+    const pages = parts.find(x=>x.includes('原卷')) || '';
+    const kinds = parts.filter(x=>!x.includes('原卷')).join(' ｜ ');
+    return `
+    <a class="pcard" href="#/s/${s.id}">
+      <div class="pbadge">${esc(s.nav.replace('套卷','卷'))}</div>
+      <div>
+        <div class="pt">${esc(s.title.split('·').slice(1).join('·').trim())}</div>
+        <div class="pk">${esc(kinds)}</div>
+        <div class="pp">${QUESTION_COUNTS[s.id]||0} 道题 ｜ ${esc(pages)}</div>
+      </div>
+    </a>`;
+  }).join('');
+
+  const barOk = TOTAL_Q ? okN/TOTAL_Q*100 : 0;
+  const barNo = TOTAL_Q ? noN/TOTAL_Q*100 : 0;
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">期末冲刺 · 零基础友好</div>
+        <h1>《管理学通论》<br><em>复习站</em></h1>
+        <p class="lead">给完全没听过课的你：先上零基础先修课（大白话+生活例子+口诀），再用「真题补漏」把高频易错点补齐，然后过四套真题和限时模拟，最后刷题进错题本，考前只看必背清单。</p>
+        <div class="hero-cta">
+          <a class="btn amber" href="#/s/${cont.id}">${contLabel} →</a>
+          <a class="btn outline" href="#/quiz">去刷题（${TOTAL_Q} 题）</a>
+        </div>
+      </div>
+      ${ring}
+    </section>
+
+    <a class="startbar" href="#/s/start"><span class="sb-ic">i</span><span><b>第一次来？</b>　先花一分钟看这个站怎么用、按什么顺序学</span><span class="sb-arrow">→</span></a>
+
+    <div class="block">
+      <div class="block-head"><h2>第一轮 · 零基础先修课</h2><span>11 小课，每课 3—5 分钟，学完一课标一课</span></div>
+      <div class="road">${road}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第二轮 · 真题补漏</h2><span>对照四套卷，哪里没讲补哪里 ｜ 7 小课，每课都有小测</span></div>
+      <div class="road">${rounds}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第三轮 · 过真题</h2><span>四套卷 ｜ 答案默认收起，先想再看</span></div>
+      <div class="papers">${papers}</div>
+    </div>
+
+    <div class="duo">
+      <div class="panel">
+        <h3>考前速查</h3>
+        <a class="qlink" href="#/s/teacher"><b>老师划重点</b>　12·21 课堂录音里能辨认出的重点<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/must"><b>考前必背清单</b>　人物口诀 · 原理公式 · 答题骨架<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/fix"><b>原卷订正汇总</b>　原卷 8 处印错，以这里为准<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/tpl_short"><b>第二轮 · 简答题模板</b>　分点 · 要点词 · 真题示范<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/tpl_essay"><b>第二轮 · 论述题模板</b>　观点+展开+联系实际<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/tpl_case"><b>第二轮 · 案例分析模板</b>　理论定位→材料→建议<span class="arr">→</span></a>
+      </div>
+      <div class="panel">
+        <h3>刷题数据</h3>
+        <div class="stat-nums">
+          <div><b>${okN}</b><span>已经会了</span></div>
+          <div><b>${noN}</b><span>还不熟</span></div>
+          <div><b>${todoN}</b><span>还没做</span></div>
+        </div>
+        <div class="mini-bar"><i class="mb-ok" style="width:${barOk}%"></i><i class="mb-no" style="width:${barNo}%"></i></div>
+        <a class="btn navy" href="#/quiz">继续刷题 →</a>
+        ${noN?`　<a class="btn ghostline" href="#/wrong">看错题本（${noN}）</a>`:''}
+      </div>
+    </div>`;
+}
+
+/* ---------- 视图：刷题 ---------- */
+function quizList(){
+  return QUESTIONS.filter(q=>{
+    if(quizUI.sec !== 'all' && q.sid !== quizUI.sec) return false;
+    const st = quizState[q.qid];
+    if(quizUI.filter === 'ok') return st === 'ok';
+    if(quizUI.filter === 'no') return st === 'no';
+    if(quizUI.filter === 'todo') return !st;
+    return true;
+  });
+}
+function quizCard(q, pos, len){
+  const st = quizState[q.qid];
+  const extras = q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('');
+  return `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="badge">${esc(q.sec)}</span>
+        ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+        ${st?`<span class="stchip ${st}">${st==='ok'?'已会':'还不熟'}</span>`:''}
+        <span class="qnum">${pos+1} / ${len}</span>
+      </div>
+      <div class="qbody">${md(q.q)}</div>
+      ${extras}
+      ${quizUI.revealed ? `<div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>` : ''}
+      <div class="qactions">
+        ${!quizUI.revealed
+          ? `<button type="button" class="btn2 amber" data-act="quiz-reveal">显示答案 <kbd>空格</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">先跳过 →</button>`
+          : `<button type="button" class="btn2 ok" data-act="quiz-mark" data-v="ok">会了 <kbd>1</kbd></button>
+             <button type="button" class="btn2 no" data-act="quiz-mark" data-v="no">还不熟 <kbd>2</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">下一题 →</button>`}
+      </div>
+    </div>
+    <div class="quiz-hint">快捷键：空格 显示答案 ｜ 1 会了 ｜ 2 还不熟</div>`;
+}
+function viewQuiz(){
+  const list = quizList();
+  let curPos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(curPos < 0 && !quizUI.finished){
+    quizUI.qid = list.length ? list[0].qid : null;
+    curPos = 0; quizUI.revealed = false;
+  }
+
+  const base = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+  const cnt = { all: base.length, todo: 0, no: 0, ok: 0 };
+  base.forEach(q=>{ const st = quizState[q.qid]; if(st === 'ok') cnt.ok++; else if(st === 'no') cnt.no++; else cnt.todo++; });
+
+  const filters = [['all','全部'],['todo','未做'],['no','还不熟'],['ok','已会']];
+  const seg = `<div class="seg">${filters.map(([v,label])=>`<button type="button" class="${quizUI.filter===v?'on':''}" data-act="qfilter" data-v="${v}">${label}<i>${cnt[v]}</i></button>`).join('')}</div>`;
+
+  const secs = SECTIONS.filter(s=>(QUESTION_COUNTS[s.id]||0) > 0);
+  const opts = `<option value="all">全部范围（${TOTAL_Q} 题）</option>` +
+    secs.map(s=>`<option value="${s.id}" ${quizUI.sec===s.id?'selected':''}>${esc(s.nav)}（${QUESTION_COUNTS[s.id]} 题）</option>`).join('');
+  const sel = `<select class="select" id="qsec" aria-label="选择题库范围">${opts}</select>`;
+
+  let body = '';
+  if(quizUI.finished){
+    const baseAll = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+    const ok = baseAll.filter(q=>quizState[q.qid]==='ok').length;
+    const no = baseAll.filter(q=>quizState[q.qid]==='no').length;
+    const todo = baseAll.length - ok - no;
+    const scope = quizUI.sec === 'all' ? '全部范围' : (SEC_BY_ID[quizUI.sec] ? SEC_BY_ID[quizUI.sec].nav : '');
+    body = `<div class="qcard done-card">
+      <div class="done-ic">✓</div>
+      <h2>这一轮刷完了</h2>
+      <p>${scope}共 ${baseAll.length} 题：已经会了 <b>${ok}</b> 题，还不熟 <b>${no}</b> 题，还没做 <b>${todo}</b> 题。</p>
+      <div class="qactions">
+        <button type="button" class="btn2 amber" data-act="quiz-restart">按当前范围再刷一轮</button>
+        ${no?`<button type="button" class="btn2 no" data-act="quiz-goto-no">只看还不熟的（${no}）</button>`:''}
+      </div>
+    </div>`;
+  } else if(!list.length){
+    const msg = quizUI.filter === 'no' ? '错题本是空的 —— 说明还没有标记为「还不熟」的题。'
+      : quizUI.filter === 'ok' ? '还没有标记为「会了」的题，先去刷几题吧。'
+      : '这个范围里暂时没有题。';
+    body = `<div class="qcard empty-card"><div class="big">这里空空的</div><p>${msg}</p><button type="button" class="btn2 amber" data-act="qfilter" data-v="all">看全部题目</button></div>`;
+  } else {
+    const q = list[curPos];
+    const pct = Math.round((curPos) / list.length * 100);
+    body = `<div class="qbar"><i style="width:${Math.max(pct,2)}%"></i></div>` + quizCard(q, curPos, list.length);
+  }
+
+  return `
+    <div class="crumb"><span>管理学通论复习站</span><span>/</span><b>刷题模式</b></div>
+    <div class="sec-head">
+      <div class="kicker">先想，再看，再自评</div>
+      <h1 class="sec-title">刷题模式</h1>
+      <div class="sec-sub">共 ${TOTAL_Q} 题：四套真题+模拟 + 每课小测。看题 → 心里作答 → 显示答案 → 老实点「会了 / 还不熟」，不会的自动进错题本。</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="quiz-top">${seg}${sel}</div>
+    ${body}`;
+}
+
+/* ---------- 视图：错题本 ---------- */
+function viewWrong(){
+  const list = QUESTIONS.filter(q=>quizState[q.qid] === 'no');
+  let inner = '';
+  if(!list.length){
+    inner = `<div class="qcard empty-card"><div class="done-ic" style="background:#e3f4e9;color:#23684a">✓</div><div class="big">错题本空了</div><p>刷题时点「还不熟」的题会出现在这里。现在没有，去刷几题吧。</p><a class="btn navy" href="#/quiz">去刷题 →</a></div>`;
+  } else {
+    inner = list.map(q=>`
+      <div class="wrong-item qcard">
+        <div class="qmeta">
+          <span class="badge">${esc(q.sec)}</span>
+          ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+          <span class="stchip no">还不熟</span>
+        </div>
+        <div class="qbody">${md(q.q)}</div>
+        ${q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('')}
+        <div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>
+        <div class="wrong-tools">
+          <button type="button" class="btn2 ok" data-act="wrong-ok" data-qid="${q.qid}">会了，移出错题本</button>
+          <a class="btn2 ghost" href="#/quiz" data-act="wrong-quiz" data-qid="${q.qid}">去刷题</a>
+        </div>
+      </div>`).join('');
+  }
+  return `
+    <div class="crumb"><span>管理学通论复习站</span><span>/</span><b>错题本</b></div>
+    <div class="sec-head">
+      <div class="kicker">专门盯住不会的</div>
+      <h1 class="sec-title">错题本</h1>
+      <div class="sec-sub">这里是你标过「还不熟」的题，答案直接展开，方便反复看。看懂了就点「会了，移出错题本」。</div>
+      <div class="sec-rule"></div>
+    </div>
+    ${inner}`;
+}
+
+/* ---------- 渲染 ---------- */
+function renderMain(){
+  const main = document.getElementById('main');
+  let html = '';
+  if(state.route === 's') html = viewSection(state.sid);
+  else if(state.route === 'quiz') html = viewQuiz();
+  else if(state.route === 'wrong') html = viewWrong();
+  else html = viewHome();
+  main.innerHTML = `<div class="page">${html}</div>`;
+}
+
+/* ---------- 交互 ---------- */
+function onReveal(btn){
+  const wrap = btn.closest('.answrap');
+  if(!wrap) return;
+  const body = wrap.querySelector('.ansbody');
+  const willOpen = body.hasAttribute('hidden');
+  if(willOpen){ body.removeAttribute('hidden'); btn.textContent = '收起答案'; btn.setAttribute('aria-expanded','true'); }
+  else { body.setAttribute('hidden',''); btn.textContent = '显示答案'; btn.setAttribute('aria-expanded','false'); }
+}
+function quizReveal(){
+  if(!quizUI.revealed){ quizUI.revealed = true; renderMain(); }
+}
+function quizMark(val){
+  if(!quizUI.qid) return;
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  const next = (pos >= 0 && list[pos+1]) ? list[pos+1].qid : null;
+  quizState[quizUI.qid] = val;
+  lsSet(K.quiz, JSON.stringify(quizState));
+  if(next){ quizUI.qid = next; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain(); updateSidebar();
+  window.scrollTo(0,0);
+}
+function quizSkip(){
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(pos >= 0 && list[pos+1]){ quizUI.qid = list[pos+1].qid; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain();
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.getAttribute('data-act');
+  if(act === 'reveal'){ onReveal(t); }
+  else if(act === 'jump'){
+    const el = document.getElementById(t.getAttribute('data-target'));
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  else if(act === 'toggle-done'){
+    const id = t.getAttribute('data-id');
+    if(progress[id]) delete progress[id]; else progress[id] = true;
+    lsSet(K.prog, JSON.stringify(progress));
+    t.classList.toggle('done', !!progress[id]);
+    t.textContent = progress[id] ? '✓ 已学完' : '标记为已学';
+    updateSidebar();
+  }
+  else if(act === 'quiz-reveal'){ quizReveal(); }
+  else if(act === 'quiz-skip'){ quizSkip(); }
+  else if(act === 'quiz-mark'){ quizMark(t.getAttribute('data-v')); }
+  else if(act === 'quiz-restart'){ quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'quiz-goto-no'){ quizUI.filter = 'no'; quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'qfilter'){ quizUI.filter = t.getAttribute('data-v'); quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'wrong-ok'){
+    const qid = t.getAttribute('data-qid');
+    quizState[qid] = 'ok';
+    lsSet(K.quiz, JSON.stringify(quizState));
+    renderMain(); updateSidebar();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id === 'qsec'){
+    quizUI.sec = e.target.value;
+    quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false;
+    renderMain(); window.scrollTo(0,0);
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(state.route !== 'quiz') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if(!quizUI.revealed && quizUI.qid) quizReveal();
+  } else if(quizUI.revealed && quizUI.qid && (e.key === '1' || e.key === '2')){
+    e.preventDefault();
+    quizMark(e.key === '1' ? 'ok' : 'no');
+  }
+});
+
+window.addEventListener('hashchange', handleRoute);
+
+/* ---------- 启动 ---------- */
+buildSidebar();
+handleRoute();
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

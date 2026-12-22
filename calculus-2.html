@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高等数学（二）复习站 · 湖工商期末冲刺</title>
+<style>
+
+:root{
+  --paper:#f4efe4; --card:#fffdf8; --ink:#1c2530; --muted:#7b7466; --line:#e9e0cf;
+  --navy:#12283f; --navy2:#0d1c2c; --amber:#e8a33d; --rust:#c2410c; --blue:#1d4e89;
+  --green:#2f7a56; --red:#b3261e;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans SC",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(90,70,40,.045) 1px,transparent 1px);
+  background-size:22px 22px;}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+#app{display:flex;align-items:flex-start;min-height:100vh}
+
+/* ===== 侧边栏 ===== */
+#sidebar{width:278px;flex:0 0 278px;height:100vh;position:sticky;top:0;overflow-y:auto;z-index:40;
+  background:linear-gradient(180deg,#152b42 0%,#0c1b2a 100%);color:#d7e0ea;padding:22px 18px 18px;
+  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#sidebar::-webkit-scrollbar{width:6px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f0b04a,#d97706);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:22px;color:#10202f;box-shadow:0 6px 18px rgba(232,163,61,.28)}
+.bname{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.05em;color:#fff;line-height:1.35}
+.bsub{font-size:11px;color:#8fa3b8;letter-spacing:.08em;margin-top:2px}
+.side-prog{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 14px}
+.sp-row{display:flex;justify-content:space-between;font-size:12.5px;color:#a9bacb;margin-bottom:8px}
+.sp-bar{height:6px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.sp-fill{height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f6c56b);border-radius:99px;transition:width .4s}
+#sidebar nav{display:flex;flex-direction:column;gap:2px}
+.ngroup{font-size:11px;letter-spacing:.2em;color:#7b90a6;padding:12px 10px 6px;font-weight:500}
+.navitem{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;font-size:14px;color:#c4d0dd;
+  position:relative;transition:background .15s,color .15s;min-width:0}
+.navitem:hover{background:rgba(255,255,255,.06);color:#fff}
+.navitem.active{background:rgba(232,163,61,.16);color:#ffd896;font-weight:600}
+.navitem.active::before{content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--amber);border-radius:0 3px 3px 0}
+.nt{white-space:nowrap}
+.ns{color:#8296ab;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.navitem.active .ns{color:#d9b873}
+.nright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cnt{font-size:11px;color:#8ea4ba;background:rgba(255,255,255,.06);padding:0 7px;border-radius:99px;line-height:19px}
+.tick{font-size:12px;font-weight:700;color:#6ee7a8;opacity:0;transition:opacity .2s}
+.navitem.done .tick{opacity:1}
+.side-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.btn-quiz{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1b1508;
+  font-weight:700;padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 8px 20px rgba(217,119,6,.25);transition:.15s}
+.btn-quiz:hover{filter:brightness(1.06)}
+.btn-quiz.active{outline:2px solid #fff3d6;outline-offset:1px}
+.btn-quiz .aq{font-size:12px;font-weight:600;background:rgba(27,21,8,.14);padding:2px 8px;border-radius:99px}
+.btn-wrong{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);color:#c4d0dd;
+  padding:10px 16px;border-radius:12px;font-size:14px;transition:.15s}
+.btn-wrong:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-wrong.active{border-color:var(--amber);color:#ffd896;background:rgba(232,163,61,.12)}
+.btn-wrong .aw{font-size:12px;font-weight:700;background:rgba(232,163,61,.2);color:#f6c56b;padding:1px 8px;border-radius:99px}
+.btn-wrong .aw.zero{opacity:.35}
+
+/* ===== 主区 ===== */
+#main{flex:1;min-width:0;display:flex;justify-content:center;padding:34px 40px 80px}
+.page{width:100%;max-width:890px}
+
+.crumb{font-size:13px;color:#8a7f6d;letter-spacing:.04em;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--rust);font-weight:600}
+.sec-head{margin-bottom:22px}
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:#b45309;font-weight:600;margin-bottom:8px}
+h1.sec-title{font-family:var(--serif);font-size:33px;line-height:1.36;margin:0 0 8px;color:#101f2f;font-weight:900;letter-spacing:.01em}
+.sec-sub{color:#6b6558;font-size:15px}
+.sec-rule{height:3px;width:56px;background:linear-gradient(90deg,var(--rust),var(--amber));border-radius:3px;margin-top:16px}
+
+.article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 42px 34px;box-shadow:0 14px 40px rgba(70,50,20,.06)}
+.toc{background:#f8f4ea;border:1px dashed #dccfb6;border-radius:12px;padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-t{font-size:12.5px;letter-spacing:.1em;color:#8a7f6d;margin-right:2px}
+.toc-chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid #ddd0b8;background:#fffdf8;color:#5a5245;cursor:pointer;transition:.15s}
+.toc-chip:hover{border-color:var(--rust);color:var(--rust)}
+
+.article h3{font-family:var(--serif);font-size:20px;font-weight:700;color:#123a5e;margin:32px 0 10px;padding-left:15px;position:relative;line-height:1.55;scroll-margin-top:24px}
+.article h3::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:4px;border-radius:4px;background:linear-gradient(#e8a33d,#c2410c)}
+.article p{margin:10px 0;text-align:justify}
+p.q,.qbody{font-weight:600}
+.article p.q{color:#132c44;margin-top:15px}
+
+.answrap{margin:8px 0 15px}
+.btn-reveal{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue);background:#eef3f9;border:1px solid #d6e2ef;
+  padding:6px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn-reveal::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ea6d6}
+.btn-reveal:hover{background:#e3edf8}
+.ansbody{margin-top:9px;background:#f2f7ee;border:1px solid #dbe8d2;border-left:4px solid var(--green);border-radius:10px;padding:11px 16px;
+  font-size:15.5px;line-height:1.85;color:#1f3328;text-align:justify;white-space:pre-wrap}
+.ansbody[hidden]{display:none}
+.tag{display:inline-block;font-weight:700;color:var(--green);margin-right:8px}
+.note{background:#fdf1ec;border:1px solid #f6d5c6;border-left:4px solid var(--rust);border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#7c2d12;font-size:15px}
+.note .tag{color:var(--rust)}
+.tip{background:#fff8e8;border:1px solid #f3e0b5;border-left:4px solid #d99a2b;border-radius:10px;padding:10px 16px;margin:10px 0 16px;color:#6b4a12;font-size:15px}
+.tip .tag{color:#b45309}
+.red,.hl{color:var(--red);font-weight:600}
+
+.code{background:#0f1b2b;color:#dfe9f3;border-radius:12px;padding:15px 18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;
+  line-height:1.72;margin:10px 0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
+.code code{white-space:pre;font-family:inherit}
+
+.tablewrap{overflow-x:auto;margin:12px 0 20px;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+table.wide{min-width:680px}
+thead th{background:#eef1f5;text-align:left;font-weight:700;color:#1d3550;padding:10px 12px;border-bottom:1px solid #dbe1e8;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#faf7f0}
+tbody tr:hover{background:#f3f7fb}
+
+ul.bl{margin:10px 0 16px;padding-left:22px}
+ul.bl li{margin:6px 0;text-align:justify}
+ul.bl li::marker{color:var(--rust)}
+
+.pager{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:20px;border-top:1px dashed #e2d6be;flex-wrap:wrap}
+.pager-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-line{font-size:14px;color:#5a5245;padding:9px 14px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;transition:.15s}
+.btn-line:hover{border-color:#b9a888;color:#2b2419}
+.btn-done{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:1px solid #c9d8c6;background:#f3faf4;color:#2f7a56;cursor:pointer;transition:.15s}
+.btn-done:hover{background:#e7f5ec}
+.btn-done.done{background:#2f7a56;border-color:#2f7a56;color:#fff}
+.btn-next{font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;background:var(--navy);color:#fff;transition:.15s}
+.btn-next:hover{background:#1c3d5e}
+
+/* ===== 首页 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#12283f 0%,#1b3a5a 55%,#234d73 100%);color:#eaf1f8;
+  border-radius:22px;padding:38px 42px;display:flex;gap:26px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(15,36,58,.25)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.3),transparent 65%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:#f6c56b;font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:37px;line-height:1.3;margin:0 0 12px;font-weight:900;color:#fff;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#f6c56b}
+.lead{color:#b9c9da;font-size:15px;max-width:420px;margin:0 0 22px;line-height:1.78}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;border:0;transition:.15s}
+.btn.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 8px 22px rgba(224,138,30,.3)}
+.btn.amber:hover{transform:translateY(-1px)}
+.btn.outline{border:1px solid rgba(255,255,255,.28);color:#e8eff7;background:rgba(255,255,255,.04)}
+.btn.outline:hover{background:rgba(255,255,255,.1)}
+.ring{position:relative;flex:0 0 146px;height:146px;display:grid;place-items:center;z-index:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+.ring .rfg{fill:none;stroke:#f0b04a;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring-in{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.ring-num{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;line-height:1.1}
+.ring-lab{font-size:11px;letter-spacing:.14em;color:#a9bccf;margin-top:3px}
+
+.startbar{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-size:14px;color:#5a5245;transition:.15s}
+.startbar:hover{border-color:#d9b98a;box-shadow:0 8px 22px rgba(70,50,20,.07)}
+.sb-ic{flex:0 0 26px;height:26px;border-radius:50%;background:#fdf0d8;color:#b45309;font-family:var(--serif);font-weight:900;display:grid;place-items:center;font-size:14px}
+.sb-arrow{margin-left:auto;color:var(--rust);font-weight:700}
+
+.block{margin-top:36px}
+.block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.block-head h2{font-family:var(--serif);font-size:23px;margin:0;color:#12233a;font-weight:700}
+.block-head span{font-size:13px;color:#8a7f6d}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 20px 16px;display:flex;flex-direction:column;gap:5px;transition:.18s;position:relative}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(70,50,20,.1);border-color:#d9c6a4}
+.rcard .num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.08em}
+.rcard .rt{font-family:var(--serif);font-size:18px;font-weight:700;color:#132a42;line-height:1.48}
+.rcard .rs{font-size:13px;color:#7b7466;line-height:1.65;flex:1}
+.rcard .state{font-size:12px;color:#9a9182;margin-top:8px;display:flex;align-items:center;gap:7px}
+.rcard .state i{width:7px;height:7px;border-radius:50%;background:#d6c9b2;display:inline-block}
+.rcard.done{border-color:#bcd9c6;background:#f8fcf8}
+.rcard.done .state{color:#2f7a56}
+.rcard.done .state i{background:#2f9e6a}
+
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start;transition:.18s}
+.pcard:hover{border-color:#d9c6a4;box-shadow:0 12px 26px rgba(70,50,20,.08);transform:translateY(-2px)}
+.pbadge{flex:0 0 44px;height:44px;border-radius:12px;background:var(--navy);color:#f6c56b;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1}
+.pcard .pt{font-weight:700;font-size:15px;color:#132a42;line-height:1.55}
+.pcard .pk{font-size:12.5px;color:#7b7466;margin-top:3px;line-height:1.6}
+.pcard .pp{font-size:12px;color:#a39a8a;margin-top:3px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{font-family:var(--serif);font-size:18px;margin:0 0 12px;color:#132a42;font-weight:700}
+.qlink{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:#f9f5ec;margin-bottom:8px;transition:.15s;font-size:14px;color:#3d372c}
+.qlink:hover{background:#f3ecdc}
+.qlink b{font-family:var(--serif);color:#12283f}
+.qlink .arr{margin-left:auto;color:var(--rust)}
+.stat-nums{display:flex;gap:20px;margin:10px 0 14px}
+.stat-nums b{font-family:var(--serif);font-size:26px;color:#12283f;display:block;line-height:1.15}
+.stat-nums span{font-size:12px;color:#8a7f6d}
+.mini-bar{height:6px;border-radius:99px;background:#ece3d1;overflow:hidden;display:flex;margin-bottom:14px}
+.mini-bar i{display:block;height:100%}
+.mb-ok{background:#3d9a6d}.mb-no{background:#d9534a}
+.panel .btn{font-size:13.5px;padding:9px 16px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#1c3d5e}
+.btn.ghostline{border:1px solid #ddd0b8;color:#5a5245;background:#fffdf8}
+.btn.ghostline:hover{border-color:#b9a888}
+
+/* ===== 刷题 ===== */
+.quiz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;background:#ebe2d0;border-radius:11px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font-size:13.5px;padding:6px 13px;border-radius:8px;color:#5c5546;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button.on{background:#fffdf8;color:#12283f;font-weight:700;box-shadow:0 2px 8px rgba(70,50,20,.12)}
+.seg button i{font-style:normal;font-size:11.5px;opacity:.65;margin-left:3px;font-variant-numeric:tabular-nums}
+.select{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:10px;border:1px solid #ddd0b8;background:#fffdf8;color:#3d372c;max-width:240px}
+.qbar{height:5px;background:#eadfca;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#c2410c);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 36px 28px;box-shadow:0 16px 40px rgba(70,50,20,.07)}
+.qmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:#8a7f6d}
+.qmeta .badge{background:var(--navy);color:#f6c56b;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:.04em}
+.qmeta .qtopic{background:#f3ecdd;color:#6b5f4a;padding:3px 10px;border-radius:99px;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmeta .stchip{padding:2px 9px;border-radius:99px;font-weight:600}
+.qmeta .stchip.ok{background:#e3f4e9;color:#23684a}
+.qmeta .stchip.no{background:#fbe6e3;color:#a52a1e}
+.qmeta .qnum{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:600}
+.qbody{font-size:17px;line-height:1.9;color:#14212f;margin-bottom:10px;text-align:justify}
+.qbody strong{color:#0f3a63}
+.qcard .ansbody{font-size:15.5px;margin-top:14px}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn2{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s;background:#fffdf8}
+.btn2.amber{background:linear-gradient(135deg,#f0b04a,#e08a1e);color:#1d1505;box-shadow:0 6px 16px rgba(224,138,30,.24)}
+.btn2.amber:hover{filter:brightness(1.04)}
+.btn2.ok{background:#e7f5ec;color:#1c6b45;border-color:#bfe0cc}
+.btn2.ok:hover{background:#d8efdf}
+.btn2.no{background:#fdecea;color:#a52a1e;border-color:#f3c9c3}
+.btn2.no:hover{background:#fbdcd8}
+.btn2.ghost{background:transparent;color:#8a7f6d;border-color:#ddd0b8}
+.btn2.ghost:hover{color:#3d372c;border-color:#b9a888}
+.btn2 kbd{font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.08);border-radius:4px;padding:0 5px;line-height:17px;opacity:.75}
+.quiz-hint{text-align:center;color:#a39a8a;font-size:12.5px;margin-top:16px}
+.done-card{text-align:center;padding:44px 30px 38px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:#e3f4e9;color:#23684a;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;font-weight:700}
+.done-card h2{font-family:var(--serif);font-size:25px;color:#12233a;margin:0 0 8px}
+.done-card p{color:#7b7466;margin:0 0 6px}
+.done-card .qactions{justify-content:center;margin-top:20px}
+.empty-card{text-align:center;padding:46px 30px}
+.empty-card .big{font-family:var(--serif);font-size:22px;color:#12233a;margin-bottom:8px}
+.empty-card p{color:#7b7466;margin:0 0 18px}
+.wrong-item{margin-bottom:16px}
+.wrong-item .qcard{padding:22px 30px 22px}
+.wrong-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== 移动端 ===== */
+@media (max-width:980px){
+  #app{display:block}
+  #sidebar{width:100%;height:auto;position:sticky;top:0;flex:none;padding:9px 12px 9px;gap:6px;display:block;overflow:visible;box-shadow:0 8px 24px rgba(10,25,40,.28)}
+  .brand,.side-prog{display:none}
+  #sidebar nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding:1px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #sidebar nav::-webkit-scrollbar{display:none}
+  .ngroup{display:none}
+  .navitem{width:auto;flex:0 0 auto;white-space:nowrap;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.06);font-size:13px}
+  .navitem.active::before{display:none}
+  .navitem.active{background:var(--amber);color:#1a1408}
+  .ns,.nright{display:none}
+  .side-actions{flex-direction:row;margin-top:2px;padding-top:0;gap:8px}
+  .btn-quiz,.btn-wrong{padding:8px 12px;font-size:13px;border-radius:99px;flex:1;justify-content:center}
+  .btn-quiz .aq,.btn-wrong .aw{margin-left:6px}
+  #main{padding:20px 14px 60px}
+  .hero{padding:26px 22px;flex-direction:column;align-items:flex-start;gap:18px}
+  .hero h1{font-size:28px}
+  .lead{font-size:14px;margin-bottom:18px}
+  .ring{flex:0 0 108px;height:108px;align-self:center}
+  .ring-num{font-size:22px}
+  .road{grid-template-columns:1fr 1fr;gap:10px}
+  .rcard{padding:15px 14px 13px}
+  .rcard .rt{font-size:15.5px}
+  .papers{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .article{padding:20px 17px 24px;border-radius:16px}
+  h1.sec-title{font-size:24px}
+  .article h3{font-size:18px;margin-top:26px;scroll-margin-top:130px}
+  .qcard{padding:20px 17px 22px;border-radius:16px}
+  .qbody{font-size:16px}
+  .btn2{padding:10px 16px;font-size:14px}
+  .btn2 kbd{display:none}
+  .qmeta .qtopic{max-width:190px}
+  .pager{flex-direction:column;align-items:stretch}
+  .pager-r{justify-content:space-between}
+  .btn-line,.btn-done,.btn-next{text-align:center}
+  .wrong-item .qcard{padding:18px 16px}
+}
+@media (max-width:520px){
+  .road{grid-template-columns:1fr}
+}
+
+a.ext{color:#1a5fb4;text-decoration:underline;word-break:break-all;}
+a.ext:hover{color:#0b3d8c;}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+<script>
+
+const DATA = {"sections": [{"id": "start", "group": "learn", "nav": "使用说明", "title": "使用说明：从零开始，怎么学这个站", "kicker": "先看这一页", "sub": "考试 12·29 15:00–17:00 · 追光楼3401", "items": [["h3", "目标"], ["p", "消化完这个站，目标是**过期末，并尽量拿高分**。你一节课都没听过也没关系：先上预备课把高中和上学期的求导、积分捡回来，再学高数（二）的内容，然后做湖工商真题。"], ["h3", "考试考什么（已用湖工商真题核实）"], ["p", "我找到了两份湖南工商大学第二学期的期末卷，并逐页看了题目："], ["bullets", ["《高等数学（二）》2021—2022 学年度第 2 学期 A 卷，120 分钟：选择题 30 分、判断题 14 分、计算题 56 分。https://www.scribd.com/document/827624755/1-2022%E5%B9%B4%E6%98%A5%E9%AB%98%E6%95%B0%E4%BA%8CA%E5%8D%B7", "《高等数学A2》2020—2021 学年度第二学期 A 卷，120 分钟：选择题 30 分、填空题 20 分、计算题 50 分。https://www.scribd.com/document/798381807"]], ["p", "两份卷子的题目几乎一样，考的是：**向量与空间解析几何、多元函数微分（偏导、全微分、复合与隐函数、方向导数、极值、空间曲线的切线、曲面的切平面）、二重积分、三重积分、曲线积分、曲面积分（高斯公式）、幂级数的收敛半径和收敛域**。**两份卷子都没有微分方程**，所以微分方程只放在补充课里，有余力再看。"], ["table", {"headers": ["真题位置", "考的内容", "在哪一课学"], "rows": [["选择：向量夹角、垂直", "向量", "空间1"], ["选择：连续、偏导、可微的关系", "多元函数概念", "第1—3课"], ["选择：二重积分的几何意义、交换次序", "二重积分", "第6—7课、补3"], ["选择：两类曲线积分、路径无关", "曲线积分", "曲线积分课、补9"], ["选择：三重积分表示体积", "三重积分", "第8课"], ["判断/填空：切线、法平面、切平面、法线、方向导数", "多元微分的几何应用", "空间2、第4课"], ["计算：极值、隐函数偏导、复合函数全微分", "多元微分计算", "第2—3、5课、补1—2"], ["计算：二重积分（换次序才能积）", "二重积分", "第6课、补3"], ["计算：三重积分、曲面积分", "三重积分、高斯公式", "第8课、曲面积分课"], ["计算：幂级数收敛域", "幂级数", "第10课、补6"]], "widths": [4, 3, 3]}], ["h3", "按这个顺序来（五步）"], ["bullets", ["**第一步**：上「预备课」预备1—4，把一元函数的求导、积分捡回来。", "**第二步**：上先修课：空间1、第1—7课、空间2、第8课、曲线积分、曲面积分、第9—10课。每课结尾先自己想「看看你会不会」，再点开答案。", "**第三步**：上「真题补漏」和「得分要点」，记住每种题型怎么写步骤才能拿分。", "**第四步**：先做两套湖工商真题，再做自编套卷。答案默认收起，做完再对。", "**第五步**：按「限时模拟」完整走一次 120 分钟，再用左下角「刷题模式」清掉错题本。"]], ["tip", "12·22 到 12·29 之间，只有 **12·26（周六）08:30–10:30 离散数学**和这门课冲突，那天上午不安排高数。"], ["h3", "速通课（链接已检查能打开）"], ["bullets", ["蜂考 · 高数下 3.5 小时速成：https://www.bilibili.com/video/BV16CNTesEFN/ ", "高数下约 4 小时零基础：https://www.bilibili.com/video/BV1TLZGYeEsJ/ ", "高数（下）速通课：https://www.bilibili.com/video/BV1BLZoYGE5x/ ", "补看曲线曲面积分：同济高数 第十一章 曲线积分与曲面积分：https://www.bilibili.com/video/BV11y4y1X7Vy/ ，挑「对弧长」「对坐标」「格林公式」「高斯公式」几集看即可。"]], ["p", "链接在站里显示为网址，点一下就能打开。视频用来配合课程，不能代替自己动手算。"], ["h3", "你的资料"], ["p", "目前你还没有发高等数学（二）的资料。如果你之后补发，会全部加进来，并在「订正与资料使用对照表」里写明每份用在哪里。"]]}, {"id": "pre1", "group": "learn", "nav": "预备1", "title": "预备1 · 函数和极限：先把“变化”说清楚", "kicker": "一元地基", "sub": "约4分钟", "items": [["p", "你还没听过高数课也没关系。先把「函数」想成自动售货机：塞进去一个数 x，吐出来一个数 y。写成 y=f(x)。"], ["p", "极限就是：x 越来越靠近某个值，f(x) 越来越稳住在某个数。记作 lim(x→a) f(x)=L。"], ["tip", "口诀：函数=输入输出机器；极限=无限靠近后的稳定值。"], ["table", {"headers": ["写法", "大白话"], "rows": [["lim(x→0) (sin x)/x = 1", "x 靠近 0 时，这个比靠近 1"], ["lim(x→∞) 1/x = 0", "x 越大，1/x 越接近 0"], ["连续（直观）", "图像能一笔画、不断开"]], "widths": [3, 4]}], ["h3", "看看你会不会"], ["q", "1. lim(x→∞) 1/x 等于？ A. ∞　B. 1　C. 0　D. 不存在"], ["ans", "C。x 越大，1/x 越小，趋向 0。"], ["q", "2. 函数最贴近的生活比喻是？ A. 随机瞎猜　B. 输入决定输出的机器　C. 只能输出 0　D. 与极限无关"], ["ans", "B。"]]}, {"id": "pre2", "group": "learn", "nav": "预备2", "title": "预备2 · 导数：变化有多快、切线有多陡", "kicker": "斜率", "sub": "约5分钟", "items": [["p", "开车速度表就是「位置对时间的变化率」。导数 f'(x) 表示在 x 这一点函数变多快；几何上是切线斜率。"], ["p", "定义（心里有数即可）：f'(x) = lim(h→0) [f(x+h)-f(x)] / h。"], ["h3", "常用求导公式（先背会用）"], ["table", {"headers": ["函数", "导数"], "rows": [["x^n", "n·x^(n-1)"], ["e^x", "e^x"], ["ln x", "1/x"], ["sin x", "cos x"], ["cos x", "-sin x"], ["tan x", "1/cos^2 x"]], "widths": [2, 3]}], ["h3", "三条运算规则"], ["bullets", ["加减：分别求导再加减。", "乘法：(uv)' = u'v + uv'。", "除法：(u/v)' = (u'v - uv') / v^2。", "链式（复合）：外层导 × 内层导。例：(sin(x^2))' = cos(x^2)·2x。"]], ["tip", "口诀：幂降次、e 不变、sin 变 cos；复合题由外到内剥洋葱。"], ["h3", "看看你会不会"], ["q", "1. (x^3)' =？ A. 3x^2　B. x^2　C. 3x　D. x^3"], ["ans", "A。"], ["q", "2. (e^(2x))' =？ A. e^(2x)　B. 2e^(2x)　C. e^x　D. 2x·e^(2x)"], ["ans", "B。链式：外层仍是 e^u，再乘内层导数 2。"]]}, {"id": "pre3", "group": "learn", "nav": "预备3", "title": "预备3 · 不定积分：求导的倒放", "kicker": "逆运算", "sub": "约5分钟", "items": [["p", "求导像「已知路程曲线求速度」；不定积分是反过来：「已知速度，还原路程（差一个常数）」。"], ["p", "写成 ∫ f(x) dx = F(x)+C，其中 F'(x)=f(x)。C 是积分常数。"], ["h3", "常用积分表（与求导表对看）"], ["table", {"headers": ["积分", "结果"], "rows": [["∫ x^n dx (n≠-1)", "x^(n+1)/(n+1) + C"], ["∫ (1/x) dx", "ln|x| + C"], ["∫ e^x dx", "e^x + C"], ["∫ sin x dx", "-cos x + C"], ["∫ cos x dx", "sin x + C"]], "widths": [3, 3]}], ["tip", "口诀：积分是求导的倒带；结果别忘 +C。"], ["h3", "看看你会不会"], ["q", "1. ∫ 2x dx =？ A. x^2 + C　B. 2x^2 + C　C. x + C　D. 2 + C"], ["ans", "A。因为 (x^2)'=2x。"], ["q", "2. 为什么不定积分有常数 C？ A. 好看　B. 导数相同的函数可以差一个常数　C. C 必须是 0　D. 只对三角函数有"], ["ans", "B。"]]}, {"id": "pre4", "group": "learn", "nav": "预备4", "title": "预备4 · 定积分、面积，换元与分部入门", "kicker": "面积", "sub": "约5分钟", "items": [["p", "定积分 ∫[a→b] f(x) dx（当 f≥0）可看成曲线下方从 x=a 到 x=b 的面积。"], ["p", "牛顿-莱布尼茨公式：若 F'=f，则 ∫[a→b] f(x) dx = F(b)-F(a)。先找原函数，再代入上下限相减。"], ["h3", "换元（最常用）"], ["p", "看见复合就设 u=内层。例：∫ 2x cos(x^2) dx，令 u=x^2，则 du=2x dx，变成 ∫ cos u du = sin u + C = sin(x^2)+C。"], ["h3", "分部积分"], ["p", "公式：∫ u dv = u v - ∫ v du。常见记法：优先把「对数 / 反三角 / 幂 / 指数 / 三角」里不好积的放到 u。"], ["p", "例：∫ x e^x dx。令 u=x，dv=e^x dx，则 du=dx，v=e^x，得 x e^x - ∫ e^x dx = e^x(x-1)+C。"], ["tip", "高数二里定积分常作为累次积分的「内层」；换元和分部要熟。"], ["h3", "看看你会不会"], ["q", "1. ∫[0→1] 2x dx =？ A. 0　B. 1　C. 2　D. 1/2"], ["ans", "B。原函数 x^2，F(1)-F(0)=1。"], ["q", "2. 分部积分公式是？ A. ∫u dv = uv - ∫v du　B. ∫u dv = u+v　C. ∫u dv = u/v　D. ∫u dv = u'v'"], ["ans", "A。"]]}, {"id": "v1", "group": "learn", "nav": "空间1 · 向量", "title": "空间1 · 向量：空间里的箭头", "kicker": "先修 · 空间解析几何", "sub": "湖工商真题选择第2、3题、填空叉积 · 约5分钟", "items": [["p", "平面上走路只要前后左右；上楼还要加上高。空间里一个点写成 **(x, y, z)** 三个数，就像「第几排、第几列、第几层」。"], ["h3", "两点之间的距离"], ["p", "从 A(x₁,y₁,z₁) 走到 B(x₂,y₂,z₂)，三个方向各差多少，分别平方相加再开根号："], ["code", "|AB| = √[ (x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)² ]"], ["p", "真题（湖工商 2020—2021 第二学期）：A(−4,0,−1)，B(3,5,−2)。差是 (7, 5, −1)，距离 = √(49+25+1) = √75 = **5√3**。"], ["h3", "向量就是「带方向的箭头」"], ["p", "向量 PQ 是从 P 指向 Q 的箭头，坐标 = 终点减起点。它有长度，也有方向。"], ["table", {"headers": ["要算什么", "公式", "大白话"], "rows": [["长度 |a|", "√(a₁²+a₂²+a₃²)", "箭头有多长"], ["数量积 a·b", "a₁b₁ + a₂b₂ + a₃b₃", "结果是一个数；等于 0 ⇔ 两向量垂直"], ["夹角", "cosθ = a·b / (|a||b|)", "先算数量积，再除以两个长度"], ["向量积 a×b", "(a₂b₃−a₃b₂, a₃b₁−a₁b₃, a₁b₂−a₂b₁)", "结果是一个向量，同时垂直于 a 和 b"], ["平行", "对应分量成比例", "a = λb"]], "widths": [2, 4, 4]}], ["p", "**与 x 轴正向的夹角**：x 轴方向的单位向量是 (1,0,0)，所以 cosα = a₁ / |a|。真题 PQ = (2, −3, √3)，|PQ| = √(4+9+3) = 4，cosα = 2/4 = 1/2，所以 α = **π/3**。"], ["p", "**判断垂直**：a = (1,2,−1)，b = (2,3,8)，a·b = 2 + 6 − 8 = 0，所以 **a ⊥ b**。"], ["p", "**叉积手算**：a = (1,2,−2)，b = (1,−1,2)。第一个分量 = 2·2 − (−2)(−1) = 4 − 2 = 2；第二个分量 = (−2)·1 − 1·2 = −4；第三个分量 = 1·(−1) − 2·1 = −3。所以 a×b = **(2, −4, −3)**。"], ["tip", "口诀：**垂直看数量积是不是 0；平行看分量比是不是一样；叉积是「交叉相乘再相减」。**"], ["h3", "看看你会不会"], ["q", "1. 向量 (0, 3, 4) 的长度是？ A. 5　B. 7　C. √7　D. 12"], ["ans", "A。√(0+9+16) = √25 = 5。"], ["q", "2. a = (1, 2, 3)，b = (2, −1, 0)，它们垂直吗？"], ["ans", "垂直。a·b = 2 − 2 + 0 = 0。"], ["q", "3. a = (1, 0, 0)，b = (0, 1, 0)，求 a×b。"], ["ans", "(0·0 − 0·1, 0·0 − 1·0, 1·1 − 0·0) = (0, 0, 1)。正好是 z 轴方向，垂直于 x 轴和 y 轴。"]]}, {"id": "l1", "group": "learn", "nav": "第1课", "title": "第1课 · 从一张桌子到 z=f(x,y)", "kicker": "生活例子", "sub": "多元函数是什么 · 约4分钟", "items": [["p", "一元函数你可能听过：y=f(x)，一个 x 决定一个 y。比如「温度随时间变」。"], ["p", "现在想象一张桌子上的温度：桌子上每个点有两个坐标 (x,y)，温度是 z。**两个自变量，一个因变量**——这就叫二元函数 z=f(x,y)。"], ["p", "再比如：快递运费可能同时取决于「重量」和「距离」。重量和距离一变，运费跟着变。"], ["h3", "记三个词"], ["table", {"headers": ["词", "大白话", "例子"], "rows": [["定义域", "自变量允许取哪些值", "桌子不能伸出桌面以外"], ["值域", "函数能算出哪些结果", "温度大概在一个范围内"], ["图像", "在空间里是一张「曲面」", "不是平面曲线，是鼓起来的面"]], "widths": [2, 3, 3]}], ["tip", "口诀：**一个 x 是线，两个自变量是面**。z=f(x,y) 的图像是空间中的曲面。"], ["h3", "看看你会不会"], ["q", "1. z=x²+y² 是几元函数？ A. 一元　B. 二元　C. 三元　D. 不是函数"], ["ans", "B。自变量有 x 和 y 两个，因变量是 z，所以是二元函数。"], ["q", "2. 二元函数的图像通常是？ A. 平面上的一条曲线　B. 空间中的一张曲面　C. 一个点　D. 一条直线"], ["ans", "B。两个自变量 + 一个因变量，对应三维空间里的曲面。"]]}, {"id": "l2", "group": "learn", "nav": "第2课", "title": "第2课 · 偏导数：只动一个旋钮", "kicker": "生活例子", "sub": "∂z/∂x 是什么 · 约4分钟", "items": [["p", "你家暖气管有两个旋钮：一个管「客厅温度」、一个管「卧室温度」。如果你**只拧客厅旋钮、卧室不动**，客厅温度怎么变——这种「只动一个、另一个当常数」的变化率，就叫**偏导数**。"], ["p", "对 z=f(x,y)："], ["bullets", ["**∂z/∂x（或 f_x）**：把 y 当成常数，只对 x 求导。", "**∂z/∂y（或 f_y）**：把 x 当成常数，只对 y 求导。"]], ["h3", "手算例子"], ["p", "设 z=x²y + 3y。求 ∂z/∂x：把 y 当常数，得 2xy。求 ∂z/∂y：把 x 当常数，得 x²+3。"], ["table", {"headers": ["函数", "∂/∂x", "∂/∂y"], "rows": [["z=x²+y²", "2x", "2y"], ["z=xy", "y", "x"], ["z=e^{x+y}", "e^{x+y}", "e^{x+y}"], ["z=sin(xy)", "y·cos(xy)", "x·cos(xy)"]], "widths": [3, 2, 2]}], ["tip", "口诀：**偏导=另一变量冻结，当常数求导**。看见 ∂ 就想起「偏一下」。"], ["h3", "看看你会不会"], ["q", "1. z=x³y²，∂z/∂x = ？ A. 3x²y²　B. 2x³y　C. 3x²y　D. x³y²"], ["ans", "A。y 当常数，对 x³ 求导得 3x²，再乘 y²，得 3x²y²。"], ["q", "2. 求偏导时，另一个变量怎么处理？ A. 也一起求导　B. 当成常数　C. 当成 0　D. 忽略不看"], ["ans", "B。偏导数的定义就是「其他变量固定，只对一个变量求导」。"]]}, {"id": "l3", "group": "learn", "nav": "第3课", "title": "第3课 · 全微分：两个旋钮一起拧", "kicker": "生活例子", "sub": "dz = f_x dx + f_y dy · 约4分钟", "items": [["p", "如果客厅和卧室旋钮**同时拧一点点**，总温度变化约等于：客厅贡献 + 卧室贡献。写成式子："], ["p", "**dz = (∂z/∂x) dx + (∂z/∂y) dy**"], ["p", "这叫**全微分**。dx、dy 是自变量的微小改变，dz 是函数值的近似改变。"], ["h3", "近似计算怎么用"], ["p", "已知 f(x,y) 在某点的值和两个偏导，想估计附近点的值：用全微分当「线性近似」。"], ["p", "例：z=x²+y²，在 (1,2) 处，∂z/∂x=2x=2，∂z/∂y=2y=4。若 x 增加 0.1、y 增加 -0.1，则 Δz ≈ 2·0.1 + 4·(-0.1)=0.2-0.4=-0.2。"], ["tip", "口诀：**全微分=偏导加权求和**。两项：x 方向贡献 + y 方向贡献。"], ["h3", "链式法则（复合函数）"], ["p", "如果 x=x(t)，y=y(t)，则 z(t)=f(x(t),y(t))，对 t 求导："], ["p", "**dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt)**"], ["p", "像「两条水管汇到一个龙头」：每条水管的流量 × 阀门开度，再相加。"], ["h3", "看看你会不会"], ["q", "1. 全微分 dz 的公式是？ A. f_x + f_y　B. f_x dx + f_y dy　C. f_x / f_y　D. f_xx + f_yy"], ["ans", "B。dz = f_x dx + f_y dy。"], ["q", "2. z=x²y，在 (1,1) 处，dx=0.1, dy=0.2，dz≈？ A. 0.3　B. 0.4　C. 0.5　D. 0.2"], ["ans", "B。f_x=2xy=2，f_y=x²=1，dz≈2·0.1+1·0.2=0.4。"]]}, {"id": "l4", "group": "learn", "nav": "第4课", "title": "第4课 · 方向导数与梯度：哪边最陡", "kicker": "爬山比喻", "sub": "∇f 指向最陡上升 · 约4分钟", "items": [["p", "爬山时，你面向不同方向，坡度不一样。**方向导数**就是：沿着某个方向走，高度变化有多快。"], ["p", "**梯度** ∇f = (∂f/∂x, ∂f/∂y) 是一个向量。它有两个神奇性质："], ["bullets", ["梯度方向 = **函数上升最快**的方向；", "梯度的模长 = 那个最快方向上的方向导数（最陡坡度）。"]], ["p", "沿单位向量 u=(a,b) 的方向导数 = ∇f · u = f_x a + f_y b。"], ["tip", "口诀：**梯度指山尖，模长是陡度**。考试常考：求梯度、求某方向的方向导数。"], ["h3", "看看你会不会"], ["q", "1. f=x²+y² 在 (1,1) 的梯度是？ A. (1,1)　B. (2,2)　C. (2x,2y) 代入得 (2,2)　D. B 和 C 都对"], ["ans", "D。∇f=(2x,2y)，在 (1,1) 为 (2,2)。"], ["q", "2. 函数下降最快的方向是？ A. 梯度方向　B. 梯度反方向　C. 与梯度垂直　D. 任意方向"], ["ans", "B。梯度是上升最快，反方向就是下降最快。"]]}, {"id": "l5", "group": "learn", "nav": "第5课", "title": "第5课 · 多元极值：最高点最低点", "kicker": "找山顶", "sub": "无条件极值 + 拉格朗日 · 约5分钟", "items": [["p", "一元函数找极值：求导等于 0。多元也类似，但要**两个偏导都等于 0**："], ["p", "**驻点条件**：f_x=0 且 f_y=0。解出的 (x,y) 是候选点。"], ["h3", "怎么判断极大还是极小"], ["p", "算二阶偏导：A=f_xx，B=f_xy，C=f_yy。令 Δ=B²-AC。"], ["table", {"headers": ["条件", "结论"], "rows": [["Δ<0 且 A<0", "极大值"], ["Δ<0 且 A>0", "极小值"], ["Δ>0", "不是极值（鞍点）"], ["Δ=0", "判不出，要另想办法"]], "widths": [3, 3]}], ["h3", "条件极值（绳子拴住你）"], ["p", "若还要满足约束 g(x,y)=0（比如在单位圆上找最大），用**拉格朗日乘数法**："], ["p", "构造 L=f+λg，然后 L_x=0，L_y=0，g=0，三个方程解三个未知数 x,y,λ。"], ["tip", "口诀：**无条件→偏导全零；有条件→拉格朗日凑一层**。"], ["h3", "看看你会不会"], ["q", "1. 求 f(x,y) 无条件极值，第一步通常是？ A. 算积分　B. 令 f_x=f_y=0　C. 令 f=0　D. 画图"], ["ans", "B。先找驻点：两个一阶偏导等于 0。"], ["q", "2. 拉格朗日乘数法用于？ A. 求积分　B. 无约束极值　C. 有约束条件的极值　D. 级数求和"], ["ans", "C。有 g(x,y)=0 这类约束时用。"]]}, {"id": "l6", "group": "learn", "nav": "第6课", "title": "第6课 · 二重积分：切成小竖条再累加", "kicker": "体积直觉", "sub": "∬_D f(x,y) dA · 约5分钟", "items": [["p", "定积分 ∫_a^b f(x)dx 是「曲线下方面积」。**二重积分** ∬_D f(x,y) dA 是「曲面上方面积块的体积」（若 f≥0）：把底面区域 D 切成很多小块，每块面积×高度再相加。"], ["h3", "怎么算：化成累次积分"], ["p", "最常用：先对 y 积、再对 x 积（或反过来）："], ["p", "∬_D f(x,y) dA = ∫_{x=a}^{b} [ ∫_{y=φ1(x)}^{φ2(x)} f(x,y) dy ] dx"], ["p", "内层把 x 当常数，对 y 积分；外层再对 x 积分。"], ["h3", "区域类型"], ["table", {"headers": ["类型", "特征", "写法"], "rows": [["X-型", "左右是竖线 x=a,b；上下是 y=曲线", "先 y 后 x"], ["Y-型", "上下是横线 y=c,d；左右是 x=曲线", "先 x 后 y"]], "widths": [2, 4, 2]}], ["tip", "口诀：**先画区域，再定限；内层变量的上下限可以含外层变量**。"], ["h3", "看看你会不会"], ["q", "1. 二重积分几何上常表示？ A. 弧长　B. 曲面下的体积（f≥0）　C. 斜率　D. 梯度"], ["ans", "B。非负函数的二重积分可看成以 D 为底、f 为高的立体体积。"], ["q", "2. 化累次积分时，内层积分把哪个变量当常数？ A. 积分变量　B. 外层变量　C. 两个都不　D. 随机"], ["ans", "B。内层对一个变量积，另一个（外层）当常数。"]]}, {"id": "l7", "group": "learn", "nav": "第7课", "title": "第7课 · 极坐标：圆域积分的救星", "kicker": "换元", "sub": "x=r cosθ, y=r sinθ · 约4分钟", "items": [["p", "如果积分区域是圆、圆环、扇形，用直角坐标定限很痛苦。换**极坐标**："], ["bullets", ["x = r cosθ，y = r sinθ", "小面积 dA = dx dy 变成 **r dr dθ**（多乘一个 r！）"]], ["p", "例：D: x²+y²≤1，∬_D 1 dA（就是单位圆面积）= ∫_{θ=0}^{2π} ∫_{r=0}^{1} r dr dθ = ∫_0^{2π} (1/2) dθ = π。"], ["tip", "口诀：**圆域用极坐标，别忘乘 r**。忘记乘 r 是期末送分题里的经典错误。"], ["h3", "看看你会不会"], ["q", "1. 极坐标下面积元素是？ A. dr dθ　B. r dr dθ　C. r² dr dθ　D. dx dy"], ["ans", "B。必须乘 r，即 dA = r dr dθ。"], ["q", "2. 单位圆 x²+y²≤1 用极坐标，r 的范围通常是？ A. 0→1　B. -1→1　C. 0→π　D. 1→2"], ["ans", "A。从圆心积到半径 1，r 从 0 到 1；θ 常取 0 到 2π。"]]}, {"id": "g1", "group": "learn", "nav": "空间2 · 切线切平面", "title": "空间2 · 空间曲线的切线、曲面的切平面", "kicker": "先修 · 多元微分的几何应用", "sub": "湖工商真题判断第14、15题、填空第4、5题 · 约5分钟", "items": [["p", "平面上一条曲线在某点有切线。空间里一条曲线也有切线；一张曲面（比如碗面）在某点可以贴一张平的纸，这张纸就是**切平面**，垂直于这张纸的直线叫**法线**。"], ["h3", "空间曲线的切线"], ["p", "曲线用参数写：x = x(t)，y = y(t)，z = z(t)。把三个式子分别对 t 求导，得到的向量 (x′(t), y′(t), z′(t)) 就是**切向量**，也就是切线的方向。"], ["code", "切线：(x − x₀)/x′(t₀) = (y − y₀)/y′(t₀) = (z − z₀)/z′(t₀)\n法平面：x′(t₀)(x − x₀) + y′(t₀)(y − y₀) + z′(t₀)(z − z₀) = 0"], ["p", "真题：x = 2t³ − 3t，y = −3t² + 2t，z = 4t − 1，在 t = 0 处。t = 0 时点是 (0, 0, −1)。导数：x′ = 6t² − 3 → −3；y′ = −6t + 2 → 2；z′ = 4。切向量 (−3, 2, 4)。"], ["p", "切线：**x/(−3) = y/2 = (z+1)/4**。法平面：−3x + 2y + 4(z+1) = 0，即 **−3x + 2y + 4z + 4 = 0**。"], ["note", "2020—2021 那份卷子上手写的切线答案是 x/3 = y/2 = (z+1)/4，方向写成了 (3, 2, 4)，和导数 (−3, 2, 4) 不平行，是手写答案笔误。以导数为准。同一份卷子的法平面答案 −3x+2y+4z+4 = 0 是对的。"], ["h3", "曲面的切平面与法线"], ["p", "曲面写成 z = f(x, y)。在点 (x₀, y₀, z₀) 处，法向量是 **(f_x, f_y, −1)**，两个偏导数在该点的值。"], ["code", "切平面：f_x(x₀,y₀)(x − x₀) + f_y(x₀,y₀)(y − y₀) − (z − z₀) = 0\n法线：(x − x₀)/f_x = (y − y₀)/f_y = (z − z₀)/(−1)"], ["p", "真题：z = x² + y² 在 (1, −2, 2)。z_x = 2x = 2，z_y = 2y = −4，法向量 (2, −4, −1)。"], ["p", "法线：**(x−1)/2 = (y+2)/(−4) = (z−2)/(−1)**，和卷面写的一样。切平面：2(x−1) − 4(y+2) − (z−2) = 0，即 **2x − 4y − z − 8 = 0**。"], ["note", "小瑕疵：点 (1, −2, 2) 其实不在曲面 z = x² + y² 上（那里 z 应该是 5）。卷面照样这样出题，切平面和法线都按点 (1, −2, 2) 来写，答案也对得上。考试遇到照常算即可。"], ["tip", "口诀：**曲线求导得切向量；曲面求偏导，法向量是 (z_x, z_y, −1)。**"], ["h3", "看看你会不会"], ["q", "1. 曲线 x = t，y = t²，z = t³ 在 t = 1 处的切向量是？"], ["ans", "(1, 2t, 3t²) 在 t = 1 为 **(1, 2, 3)**。点是 (1, 1, 1)，切线 (x−1)/1 = (y−1)/2 = (z−1)/3。"], ["q", "2. 曲面 z = x² + y² 在 (0, 0, 0) 处的切平面是？"], ["ans", "z_x = 2x = 0，z_y = 2y = 0，法向量 (0, 0, −1)。切平面 −(z − 0) = 0，即 **z = 0**（就是 xOy 平面，碗底贴着桌面）。"]]}, {"id": "l8", "group": "learn", "nav": "第8课", "title": "第8课 · 三重积分：先切片，再算二重积分", "kicker": "立体里累加", "sub": "湖工商真题选择第10题、计算第22题 · 约6分钟", "items": [["p", "二重积分是在一块平面区域上累加，**三重积分**是在一个立体里累加。比如一块密度不均匀的石头，把每一小块的质量加起来。"], ["h3", "最常用的办法：先对 z 积分（截面法）"], ["bullets", ["看清立体：下面是哪个面，上面是哪个面，投影到 xOy 平面是哪块区域 D。", "先对 z 积分：z 从下面的曲面到上面的曲面。", "剩下的就是 D 上的二重积分，圆域就换极坐标。"]], ["code", "∭_Ω f dV = ∬_D [ ∫_{z下}^{z上} f dz ] dxdy\n柱面坐标：x = r cosθ，y = r sinθ，dV = r dr dθ dz"], ["h3", "真题 1：半球的体积"], ["p", "Ω 由 z = √(1 − x² − y²) 和 z = 0 围成，求 ∭_Ω dxdydz。被积函数是 1，所以就是立体的体积。z = √(1 − x² − y²) 是上半球面，半径 1，半球体积 = (1/2)·(4/3)π = **2π/3**。选 D。"], ["h3", "真题 2：锥面和平面围成的立体"], ["p", "计算 ∭_Ω z dxdydz，Ω 由 x² + y² = z² 及 z = 1 围成。x² + y² = z² 是圆锥面，和 z = 1 围成一个倒放的圆锥（冰淇淋筒），投影 D 是圆 x² + y² ≤ 1。"], ["p", "① 先对 z：在 D 内一点，z 从锥面 z = √(x²+y²) 到 z = 1。∫ z dz = z²/2，得到 (1/2)[1 − (x²+y²)]。", "② 剩下 (1/2) ∬_D [1 − x² − y²] dxdy，换极坐标：x² + y² = r²，乘 r。", "③ (1/2) ∫₀^{2π} dθ ∫₀¹ (1 − r²) r dr = (1/2)·2π·[r²/2 − r⁴/4]₀¹ = π·(1/2 − 1/4) = **π/4**。"], ["note", "「由 x² + y² = z² 及 z = 1 围成」默认取 z ≥ 0 的上半锥。"], ["tip", "口诀：**三重积分先对 z，上下曲面看得清；投影是圆就换极坐标，别忘了乘 r。**"], ["h3", "看看你会不会"], ["q", "1. 柱面坐标的体积元是？ A. dr dθ dz　B. r dr dθ dz　C. dx dy dz"], ["ans", "B。和极坐标一样要乘 r。"], ["q", "2. Ω 是 0 ≤ x ≤ 1，0 ≤ y ≤ 1，0 ≤ z ≤ 1 的立方体，∭_Ω z dV = ？"], ["ans", "∫₀¹ dx ∫₀¹ dy ∫₀¹ z dz = 1·1·(1/2) = **1/2**。"]]}, {"id": "c1", "group": "learn", "nav": "曲线积分 · 两类与格林", "title": "曲线积分 · 沿一条线累加", "kicker": "先修 · 曲线积分", "sub": "湖工商真题选择第6、8、9题、填空闭曲线 · 约6分钟", "items": [["p", "定积分是沿 x 轴的一段累加。**曲线积分**是沿着一条弯弯曲曲的线累加。比如一根粗细不均的铁丝，沿铁丝把每小段的质量加起来，就是第一类曲线积分。"], ["h3", "第一类：对弧长的曲线积分 ∫_L f(x, y) ds"], ["p", "ds 是一小段弧长。做法三步，口诀「**一代、二换、三定限**」："], ["bullets", ["**一代**：把曲线写成参数，x = x(t)，y = y(t)，代入 f。", "**二换**：ds = √[x′(t)² + y′(t)²] dt。", "**三定限**：t 从起点参数积到终点参数，**下限一定小于上限**（弧长没有方向）。"]], ["p", "真题：L 是连接 (0,0) 和 (1,1) 的直线段，求 ∫_L 2x ds。取 x = t，y = t，t 从 0 到 1。ds = √(1+1) dt = √2 dt。∫₀¹ 2t·√2 dt = √2 · t² |₀¹ = **√2**。选 A。"], ["h3", "第二类：对坐标的曲线积分 ∫_L P dx + Q dy"], ["p", "它有方向，比如力沿路径做的功。做法：把曲线写成参数，x、y、dx = x′dt、dy = y′dt 全部换成 t，从**起点参数积到终点参数**（方向反了要变号）。"], ["p", "真题：L 是从 (0,0) 沿 x 轴到 (1,0) 的直线段，求 ∫_L (4x + 2y) dx + 2xy dy。在 x 轴上 y = 0，dy = 0，x 从 0 到 1。积分 = ∫₀¹ 4x dx = 2x² |₀¹ = **2**。选 A。"], ["h3", "格林公式：把闭合曲线积分变成二重积分"], ["p", "如果 L 是**封闭**曲线，方向为正向（逆时针），并且 P、Q 在里面有连续偏导："], ["code", "∮_L P dx + Q dy = ∬_D ( ∂Q/∂x − ∂P/∂y ) dxdy"], ["p", "真题（2020—2021 填空）：L 为圆 x² + y² = 1，正向，求 ∮_L 2xy dx + (x² + y) dy。P = 2xy，Q = x² + y。∂Q/∂x = 2x，∂P/∂y = 2x，相减为 0。所以积分 = ∬_D 0 dA = **0**。"], ["h3", "与路径无关"], ["p", "在单连通区域 D 内，∫_L P dx + Q dy 与路径无关（只看起点终点）的充要条件是 **∂P/∂y = ∂Q/∂x**，也就是 ∂Q/∂x − ∂P/∂y = 0。真题选择第 6 题选 **B**。"], ["tip", "口诀：**弧长积分不看方向，坐标积分要看方向；闭合曲线先想格林，∂Q/∂x 减 ∂P/∂y。**"], ["h3", "看看你会不会"], ["q", "1. L 为从 (0,0) 到 (1,0) 的直线段，∫_L ds = ？"], ["ans", "就是这段线的长度，**1**。"], ["q", "2. L 为圆 x² + y² = 1 正向，∮_L (−y) dx + x dy = ？"], ["ans", "格林：∂Q/∂x = 1，∂P/∂y = −1，差为 2。∬_D 2 dA = 2·π = **2π**。"], ["q", "3. 第一类曲线积分的下限和上限谁大？"], ["ans", "下限小于上限，因为弧长不分方向。"]]}, {"id": "s1", "group": "learn", "nav": "曲面积分 · 高斯公式", "title": "曲面积分 · 在一张曲面上累加", "kicker": "先修 · 曲面积分", "sub": "湖工商真题计算第23题 · 约5分钟", "items": [["p", "曲线积分沿一条线累加，**曲面积分**沿一张面累加。比如一块厚薄不均的铁皮，把每小块质量加起来。真题里考的是**第二类曲面积分**，它有「侧」：球面的外侧或内侧。"], ["h3", "真题长什么样"], ["p", "计算 ∯_Σ x dy dz + y dz dx + z dx dy，Σ 为球面 x² + y² + z² = R² 的**外侧**。直接投影很麻烦，用高斯公式一步变三重积分。"], ["h3", "高斯公式"], ["p", "Σ 是封闭曲面的**外侧**，P、Q、R 在里面有连续偏导："], ["code", "∯_Σ P dydz + Q dzdx + R dxdy = ∭_Ω ( ∂P/∂x + ∂Q/∂y + ∂R/∂z ) dV"], ["p", "这题 P = x，Q = y，R = z，三个偏导都是 1，加起来是 3。所以积分 = ∭_Ω 3 dV = 3 × 球的体积 = 3 × (4/3)πR³ = **4πR³**。"], ["p", "如果题目给的是**内侧**，结果要加负号。如果曲面不封闭，可以补一块平面让它封闭，算出封闭的结果后再减去补的那块。"], ["tip", "口诀：**封闭曲面外侧用高斯，三个偏导加起来，再算三重积分；内侧加负号。**"], ["h3", "看看你会不会"], ["q", "1. ∯_Σ x dydz + y dzdx + z dxdy，Σ 为单位球面 x²+y²+z² = 1 的外侧，等于？"], ["ans", "3 × 单位球体积 = 3 × 4π/3 = **4π**。"], ["q", "2. 同一题如果改成内侧，答案是？"], ["ans", "**−4π**。"]]}, {"id": "l9", "group": "learn", "nav": "第9课", "title": "第9课 · 无穷级数：永远加下去？", "kicker": "无限项求和", "sub": "收敛与发散 · 约5分钟", "items": [["p", "级数就是一串数加起来：s = a1+a2+a3+…。加到无穷，有的能得到有限值（**收敛**），有的越加越大（**发散**）。"], ["h3", "几何级数（送分）"], ["p", "等比级数 Σ arⁿ（从 n=0）：公比 |q|<1 时收敛，和为 a/(1-q)；|q|≥1 发散。"], ["p", "例：1+1/2+1/4+1/8+… = 2。"], ["h3", "常用判别（先会用）"], ["table", {"headers": ["方法", "怎么用", "注意"], "rows": [["必要条件", "通项 a_n 不→0 则必发散", "→0 不能说明收敛"], ["比较/极限比较", "和已知级数比大小", "正项级数"], ["比值审敛 d'Alembert", "看 |a_{n+1}/a_n| 极限 L，L<1 收敛 L>1 发散", "L=1 失效"], ["根值审敛", "看 n√|a_n| 极限", "同上"], ["积分判别", "和 ∫f(x)dx 一起看", "f 正、减、连续"], ["交错级数 Leibniz", "符号正负交替且 |a_n| 递减→0 则收敛", "条件收敛可能"]], "widths": [2, 4, 2]}], ["tip", "口诀：**先看通项趋不趋零；正项用比值/比较；正负交替想 Leibniz**。"], ["h3", "看看你会不会"], ["q", "1. Σ (1/2)^n （n 从 0 到 ∞）收敛吗？和是多少？ A. 发散　B. 收敛到 1　C. 收敛到 2　D. 收敛到 1/2"], ["ans", "C。几何级数 a=1,q=1/2，和=1/(1-1/2)=2。"], ["q", "2. 若 a_n → 0，能否断定 Σ a_n 收敛？ A. 能　B. 不能　C. 仅当正项时能　D. 仅当交错时能"], ["ans", "B。这是必要条件不是充分条件。调和级数 1/n →0 但发散。"]]}, {"id": "l10", "group": "learn", "nav": "第10课", "title": "第10课 · 幂级数与泰勒：用多项式逼近", "kicker": "展开", "sub": "在某点附近用多项式代替 · 约5分钟", "items": [["p", "幂级数长这样：Σ c_n (x-x0)^n。它在某个区间内收敛，区间半径叫**收敛半径 R**。"], ["p", "求 R 常用比值法：L = lim |c_n/c_{n+1}|，则 R=L（在常见写法下）；或对 |a_{n+1}/a_n| 求极限再倒数。"], ["h3", "必须背的麦克劳林展开（x0=0）"], ["table", {"headers": ["函数", "展开（前几项/通项）", "收敛"], "rows": [["e^x", "1 + x + x²/2! + x³/3! + …", "一切 x"], ["sin x", "x - x³/3! + x⁵/5! - …", "一切 x"], ["cos x", "1 - x²/2! + x⁴/4! - …", "一切 x"], ["1/(1-x)", "1 + x + x² + x³ + …", "|x|<1"], ["ln(1+x)", "x - x²/2 + x³/3 - …", "-1<x≤1"]], "widths": [2, 4, 2]}], ["tip", "口诀：**e 全正阶乘、sin 奇减、cos 偶减、几何 1/(1-x)**。考试常考「展开到 xⁿ 项」或「求级数的和函数」。"], ["h3", "看看你会不会"], ["q", "1. e^x 的麦克劳林展开中 x² 的系数是？ A. 1　B. 1/2　C. 1/6　D. 2"], ["ans", "B。x²/2! = x²/2，系数 1/2。"], ["q", "2. 1/(1-x)=Σ x^n 的收敛条件是？ A. 一切 x　B. |x|<1　C. |x|>1　D. x>0"], ["ans", "B。几何级数 |x|<1 时收敛。"]]}, {"id": "l11", "group": "learn", "nav": "第11课", "title": "第11课 · 常微分方程（补充，真题未见）", "kicker": "变化率方程", "sub": "可分离 + 一阶线性 · 约5分钟", "items": [["note", "湖工商 2020—2021、2021—2022 两份第二学期期末卷都没有微分方程。这课放在最后，时间不够可以跳过。"], ["p", "普通方程求的是数；**微分方程**求的是函数。比如 y'=ky 表示「变化率与自身成正比」（人口、利息）。"], ["h3", "可分离变量"], ["p", "形如 dy/dx = g(x)h(y)。把 y 挪一边、x 挪一边：dy/h(y) = g(x) dx，两边积分。"], ["p", "例：dy/dx = 2xy → dy/y = 2x dx → ln|y| = x² + C → y = C e^{x²}（吸收符号）。"], ["h3", "一阶线性"], ["p", "标准形：y' + P(x)y = Q(x)。"], ["p", "乘积分因子 μ = exp(∫P dx)，再写成 (μy)' = μQ，积分即可。"], ["tip", "口诀：**能分离就分离；分离不了看是否线性，线性就找积分因子**。"], ["h3", "看看你会不会"], ["q", "1. dy/dx=y 的通解是？ A. y=x+C　B. y=Ce^x　C. y=C/x　D. y=e^{x²}"], ["ans", "B。可分离：dy/y=dx，ln|y|=x+C1，y=Ce^x。"], ["q", "2. 一阶线性方程标准形是？ A. y'=f(y)　B. y'+P(x)y=Q(x)　C. y''+y=0　D. y²=x"], ["ans", "B。"]]}, {"id": "l12", "group": "learn", "nav": "第12课", "title": "第12课 · 全部学完，考试长什么样", "kicker": "总地图", "sub": "题型对照 · 约3分钟", "items": [["p", "下面按湖工商 2021—2022《高等数学（二）》A 卷的真实结构对照。"], ["table", {"headers": ["部分", "分值", "题型", "回到哪一课"], "rows": [["选择题", "10 题 × 3 = 30", "向量、连续偏导可微、二重积分、曲线积分、三重积分", "空间1、第1—3课、第6课、曲线积分、第8课"], ["判断题", "7 题 × 2 = 14", "二元极限、可微条件、级数、切线、法线、方向导数、收敛半径", "第1课、第4课、空间2、第9—10课"], ["计算题", "7 题 × 8 = 56", "极值、隐函数偏导、复合函数全微分、二重积分、三重积分、曲面积分、幂级数收敛域", "第2—3、5课、第6课、第8课、曲面积分、第10课"]], "widths": [2, 2, 4, 4]}], ["p", "2020—2021 年的卷子把判断题换成了填空题（20 分），计算题 50 分，内容范围相同。"], ["p", "下一步：去「真题补漏」练套路，然后做「真题一」。"], ["h3", "看看你会不会"], ["q", "1. 湖工商这两年的高数（二）期末卷有微分方程吗？"], ["ans", "没有。两份卷子都没有微分方程。"], ["q", "2. 计算题一共多少分？"], ["ans", "2021—2022 卷是 7 题 × 8 分 = 56 分；2020—2021 卷是 5 题 × 10 分 = 50 分。"]]}, {"id": "r1", "group": "round2", "nav": "补1", "title": "补1 · 偏导数与全微分计算三板斧", "kicker": "计算题", "sub": "复合函数、隐函数 · 约5分钟", "items": [["p", "先修课会求「直接写出来的」偏导。卷子里常加两层难度：**复合**与**隐函数**。"], ["h3", "板斧一：直接偏导"], ["p", "逐项求导，别的变量当常数。注意积规则、商规则、链式法则。"], ["h3", "板斧二：复合"], ["p", "z=f(u,v)，u=u(x,y)，v=v(x,y)。则 z_x = f_u u_x + f_v v_x。画依赖树不容易漏项。"], ["h3", "板斧三：隐函数"], ["p", "F(x,y,z)=0 决定 z=z(x,y) 时：z_x = -F_x/F_z，z_y = -F_y/F_z（F_z≠0）。"], ["p", "例：x²+y²+z²=1，z_x = -x/z（在 z≠0 处）。"], ["tip", "口诀：**复合画树，隐函数负号偏导比**。"], ["h3", "看看你会不会"], ["q", "1. F(x,y,z)=x+y+z-1=0，z_x=? A. -1　B. 1　C. 0　D. -x"], ["ans", "A。z_x=-F_x/F_z=-1/1=-1。"], ["q", "2. z=f(x²+y²)，则 z_x=？ A. f'(x²+y²)　B. 2x f'(x²+y²)　C. 2y f'　D. f"], ["ans", "B。令 u=x²+y²，z_x=f'(u)·2x。"]]}, {"id": "r2", "group": "round2", "nav": "补2", "title": "补2 · 极值与拉格朗日整套流程", "kicker": "大题", "sub": "无条件 + 条件 · 约5分钟", "items": [["h3", "无条件极值流程"], ["bullets", ["① 算 f_x,f_y，解 f_x=f_y=0 得驻点；", "② 算 A=f_xx,B=f_xy,C=f_yy，Δ=B²-AC；", "③ 按 Δ 与 A 的符号下结论；", "④ 把点代入 f 得极值。"]], ["p", "例：f=x²+y²-2x。f_x=2x-2=0⇒x=1；f_y=2y=0⇒y=0。A=2,B=0,C=2,Δ=-4<0,A>0⇒极小，f(1,0)=-1。"], ["h3", "条件极值流程"], ["bullets", ["① 写 L=f+λ(g)（约束写成 g=0）；", "② L_x=0,L_y=0,g=0；", "③ 解出候选点，比较 f 值（题目若只要最值，比大小即可）。"]], ["h3", "看看你会不会"], ["q", "1. Δ=B²-AC>0 时？ A. 极大　B. 极小　C. 非极值　D. 一定鞍点且函数无定义"], ["ans", "C。Δ>0 时不是极值（鞍点情形）。"], ["q", "2. 约束 x²+y²=1 上求 f 极值，应？ A. 只令 f_x=f_y=0　B. 用拉格朗日　C. 直接二重积分　D. 泰勒展开"], ["ans", "B。"]]}, {"id": "r3", "group": "round2", "nav": "补3", "title": "补3 · 二重积分定限与计算", "kicker": "计算题", "sub": "X型 Y型 · 约5分钟", "items": [["p", "定限口诀：**先画图 → 判断先积谁 → 写外层常数限 → 写内层函数限**。"], ["p", "例：D 由 y=x、y=0、x=1 围成。X 型：x:0→1，对固定 x，y:0→x。∬_D xy dA = ∫_0^1 ∫_0^x xy dy dx = ∫_0^1 x·(x²/2) dx = ∫_0^1 (x³/2) dx = 1/8。"], ["tip", "交换积分次序：重新画图，把「先 y 后 x」改成「先 x 后 y」，上限下限一起改。"], ["h3", "看看你会不会"], ["q", "1. D: 0≤x≤1, 0≤y≤x，∬ 1 dA =？ A. 1　B. 1/2　C. 1/3　D. 0"], ["ans", "B。就是三角形面积 1/2。"], ["q", "2. 定限前最重要的一步是？ A. 直接猜　B. 画区域　C. 先求偏导　D. 先泰勒"], ["ans", "B。"]]}, {"id": "r4", "group": "round2", "nav": "补4", "title": "补4 · 极坐标与对称性偷懒法", "kicker": "技巧", "sub": "圆域、偶函数 · 约4分钟", "items": [["p", "看见 x²+y² 就考虑极坐标；看见关于原点或坐标轴的对称 + 奇偶性，可以少算一半。"], ["p", "例：∬_{x²+y²≤R²} (x²+y²) dA = ∫_0^{2π} ∫_0^R r² · r dr dθ = ∫_0^{2π} dθ · ∫_0^R r³ dr = 2π·(R⁴/4)= π R⁴/2。"], ["p", "奇偶：若 D 关于 y 轴对称且 f(-x,y)=-f(x,y)（对 x 为奇），则积分为 0。"], ["h3", "看看你会不会"], ["q", "1. 极坐标换元，dx dy 换成？ A. dr dθ　B. r dr dθ　C. r² dr dθ　D. 2r dr dθ"], ["ans", "B。"], ["q", "2. D 单位圆盘，f=x（对 x 为奇且 D 对称），∬ f dA？ A. π　B. 1　C. 0　D. 2π"], ["ans", "C。"]]}, {"id": "r5", "group": "round2", "nav": "补5", "title": "补5 · 级数判别速查卷", "kicker": "填空计算", "sub": "正项/交错 · 约5分钟", "items": [["p", "考场上按顺序排查："], ["bullets", ["通项 →0？不→0 ⇒ 发散；", "像几何/p-级数？直接结论（p-级数 Σ 1/n^p：p>1 收敛）；", "正项：比值/根值/比较；", "交错：Leibniz；", "要绝对收敛还是条件收敛：看 Σ|a_n|。"]], ["p", "例：Σ n/(n+1) 通项→1≠0，发散。Σ (-1)^n /n 条件收敛（交错调和）。"], ["h3", "看看你会不会"], ["q", "1. Σ 1/n² ？ A. 发散　B. 收敛　C. 条件收敛　D. 无法判断"], ["ans", "B。p=2>1 的 p-级数，收敛（且绝对收敛）。"], ["q", "2. 比值法得 L=1 时？ A. 一定收敛　B. 一定发散　C. 失效，换方法　D. 和为 1"], ["ans", "C。"]]}, {"id": "r6", "group": "round2", "nav": "补6", "title": "补6 · 幂级数展开与求和", "kicker": "大题", "sub": "麦克劳林 + 逐项微积分 · 约5分钟", "items": [["p", "展开题：优先往「已知展开」靠——e^x、sin、cos、1/(1-x)、ln(1+x)，再换元或求导积分。"], ["p", "例：求 1/(1-x²) 展开：令 u=x²，得 Σ x^{2n}（|x|<1）。"], ["p", "求和题：认出几何级数，或对已知级数逐项求导/积分。"], ["p", "例：Σ_{n=0}^∞ x^n = 1/(1-x)，两边求导：Σ n x^{n-1} = 1/(1-x)²。"], ["h3", "看看你会不会"], ["q", "1. sin x 展开的第一项是？ A. 1　B. x　C. x²　D. x³/3!"], ["ans", "B。sin x = x - x³/3! + …"], ["q", "2. 由 1/(1-x)=Σ x^n 求 Σ n x^{n-1} 用？ A. 逐项求导　B. 比值法　C. 拉格朗日　D. 极坐标"], ["ans", "A。"]]}, {"id": "r8", "group": "round2", "nav": "补8 · 向量与空间几何", "title": "补8 · 向量、切线、切平面题型清单", "kicker": "真题补漏", "sub": "湖工商真题选择、填空、判断里反复出现", "items": [["table", {"headers": ["题型", "怎么做", "真题出处"], "rows": [["两点距离", "三个坐标差平方相加开根号", "2021 A2 选择1"], ["向量与坐标轴夹角", "cos = 该轴分量 / 长度", "两卷选择2"], ["垂直或平行", "数量积为 0 垂直；分量成比例平行", "两卷选择3"], ["叉积", "交叉相乘再相减", "2021 A2 填空1"], ["空间曲线切线、法平面", "三个式子对 t 求导得切向量", "两卷判断14 / 填空4"], ["曲面切平面、法线", "法向量 (z_x, z_y, −1)", "两卷判断15 / 填空5"]], "widths": [3, 4, 3]}], ["tip", "这些题都是填空、选择、判断，每题 2—3 分，方法固定，是最容易拿满分的部分。"], ["h3", "看看你会不会"], ["q", "1. 求 a = (1, 1, 0) 与 b = (1, 0, 1) 的叉积。"], ["ans", "(1·1 − 0·0, 0·1 − 1·1, 1·0 − 1·1) = **(1, −1, −1)**。检验：与 a 的数量积 1 − 1 + 0 = 0，与 b 的数量积 1 + 0 − 1 = 0。"], ["q", "2. 曲面 z = x² − y² 在 (1, 1, 0) 处的法向量是？"], ["ans", "z_x = 2x = 2，z_y = −2y = −2，法向量 **(2, −2, −1)**。"]]}, {"id": "r9", "group": "round2", "nav": "补9 · 曲线与曲面积分", "title": "补9 · 曲线积分、曲面积分题型清单", "kicker": "真题补漏", "sub": "先认类型，再选方法", "items": [["table", {"headers": ["看到什么", "用什么方法", "关键点"], "rows": [["∫_L f ds（弧长）", "参数化，ds = √(x′²+y′²) dt", "下限小于上限"], ["∫_L P dx + Q dy，曲线不闭合", "参数化，从起点积到终点", "方向反了变号"], ["∮_L P dx + Q dy，闭合曲线", "格林公式 ∬(Q_x − P_y) dA", "正向是逆时针"], ["问是否与路径无关", "检查 P_y = Q_x", "单连通区域"], ["∯_Σ P dydz + Q dzdx + R dxdy，封闭曲面", "高斯公式 ∭(P_x+Q_y+R_z) dV", "外侧为正，内侧加负号"], ["三重积分", "先对 z，投影是圆换极坐标", "柱面坐标乘 r"]], "widths": [4, 4, 3]}], ["h3", "看看你会不会"], ["q", "1. 闭合曲线的第二类曲线积分，第一反应应该是什么公式？"], ["ans", "格林公式：∮ P dx + Q dy = ∬_D (∂Q/∂x − ∂P/∂y) dxdy。"], ["q", "2. 封闭曲面上的第二类曲面积分，第一反应应该是什么公式？"], ["ans", "高斯公式：∯ = ∭_Ω (∂P/∂x + ∂Q/∂y + ∂R/∂z) dV（外侧）。"]]}, {"id": "scoring", "group": "round2", "nav": "得分要点", "title": "得分要点 · 每种题型步骤分怎么写", "kicker": "拿高分", "sub": "常见扣分点", "items": [["p", "阅卷按步骤给分。就算最后答案错，前面正确步骤常能拿到大部分分。下面按题型写「怎么写才得分」。"], ["h3", "偏导数 / 全微分"], ["bullets", ["写出对哪个变量求偏导，并注明另一变量当作常数。", "中间步骤保留积商法则、链式法则展开，不要只写最终式。", "全微分写成 dz = (∂z/∂x) dx + (∂z/∂y) dy，两项都要出现。", "扣分点：漏乘内层导数；符号错；把偏导写成常导不说明。"]], ["h3", "极值 / 拉格朗日"], ["bullets", ["无条件：先写 f_x=0、f_y=0 → 解驻点 → 算 A,B,C 与 Δ → 下结论 → 代入求极值。", "有条件：写 L=f+λg → 三个方程 → 解点 → 比较函数值。", "扣分点：只求驻点不判断；Δ 与 A 结论记反；条件极值不用拉格朗日也不代入约束。"]], ["h3", "二重积分"], ["bullets", ["先画（或文字描述）区域，再写累次积分限。", "计算过程保留内层积分结果，再做外层。", "极坐标：写出 x=r cosθ, y=r sinθ，并写 dA = r dr dθ（乘 r 必须出现在卷面上）。", "扣分点：限写反；极坐标漏 r；交换次序不改限。"]], ["h3", "级数"], ["bullets", ["先检查通项是否→0；再选判别法并写出极限过程。", "幂级数：写收敛半径计算；端点单独讨论（若题目要求）。", "展开题：写明用了哪个标准展开，再换元。", "扣分点：把必要条件当充分；比值法 L=1 仍下结论；展开不写收敛范围。"]], ["h3", "微分方程（补充，真题未见）"], ["bullets", ["先判断类型（可分离 / 一阶线性）。", "可分离：分离 → 两边积分 → 写出通解（含 C）。", "线性：写成标准形 → 写积分因子 μ=e^{∫P dx} → 写成 (μy)'=… → 积分。", "扣分点：不写类型；丢 C；积分因子公式写错。"]], ["h3", "向量与空间几何（选择、填空）"], ["bullets", ["距离、夹角写出公式再代数字。", "叉积三个分量都要写，注意第二个分量有负号。", "切线、法平面写出点和方向向量。"]], ["h3", "曲线积分与曲面积分"], ["bullets", ["先写明用参数法、格林公式还是高斯公式。", "参数化时写清参数范围和方向。", "格林、高斯要写出偏导数并相减或相加。", "最后若化成了二重或三重积分，把积分算完。"]], ["h3", "三重积分"], ["bullets", ["写清 z 的上下曲面和投影区域。", "换成极坐标时写出乘 r。"]], ["h3", "隐函数与复合函数"], ["bullets", ["隐函数先写 F(x,y,z) = 0 和三个偏导。", "复合函数写链式法则的每一项，再代回中间变量。"]], ["h3", "看看你会不会"], ["q", "1. 极坐标二重积分卷面上最容易漏写、却常占步骤分的是？"], ["ans", "面积元里的 r（dA=r dr dθ）。漏写往往整题步骤分大减。"], ["q", "2. 无条件极值只求出驻点就停笔，通常会怎样？"], ["ans", "丢掉「判断极大/极小」和「代入求值」的步骤分，即使驻点对也拿不全分。"]]}, {"id": "r7", "group": "round2", "nav": "补7", "title": "补7 · 微分方程题型清单（补充，真题未见）", "kicker": "计算题", "sub": "可分离、线性、可降阶 · 约5分钟", "items": [["table", {"headers": ["题型", "识别", "做法"], "rows": [["可分离", "y'=g(x)h(y)", "变量分离两边积分"], ["一阶线性", "y'+P y=Q", "积分因子 μ=e^{∫Pdx}"], ["齐次", "y'=f(y/x)", "令 u=y/x"], ["可降阶", "缺 y 或缺 x", "换元降低阶数（了解）"]], "widths": [2, 3, 3]}], ["p", "例：y'+y=e^x。P=1，μ=e^{∫dx}=e^x。(e^x y)'=e^{2x}，e^x y = (1/2)e^{2x}+C，y=(1/2)e^x + C e^{-x}。"], ["h3", "看看你会不会"], ["q", "1. y'+2y=0 的积分因子？ A. e^{2x}　B. e^{-2x}　C. 2x　D. e^x"], ["ans", "A。P=2，μ=e^{∫2dx}=e^{2x}。"], ["q", "2. dy/dx=x/y 属于？ A. 一阶线性　B. 可分离　C. 二阶常系数　D. 偏微方程"], ["ans", "B。y dy = x dx。"]]}, {"id": "zt1", "group": "papers", "nav": "真题一 · 2022 高数（二）", "title": "真题一 · 湖南工商大学 2021—2022 学年第二学期《高等数学（二）》A 卷", "kicker": "湖工商真题", "sub": "选择30 + 判断14 + 计算56 ｜ 120 分钟 ｜ 先限时做完再看答案", "items": [["p", "**来源：** 湖南工商大学课程考核试卷（A 卷），课程名称《高等数学（二）》，2021—2022 学年度第 2 学期，2021 级相关本科专业，闭卷，120 分钟。公开页面：https://www.scribd.com/document/827624755/1-2022%E5%B9%B4%E6%98%A5%E9%AB%98%E6%95%B0%E4%BA%8CA%E5%8D%B7 。题目按原卷录入，**答案和步骤是本站自己做的**，原卷没有附答案。"], ["tip", "做法：手机倒计时 120 分钟，全部做在纸上。做完再逐题点开答案，按「得分要点」给自己打分。"], ["h3", "一、选择题（每小题 3 分，共 30 分）"], ["q", "1. z = ∛(x³ + y³)，则在点 (0, 0) 处，下列说法错误的是（　）。 A. 连续　B. 偏导存在　C. 连续且偏导存在　D. 全微分存在"], ["ans", "**D**。① 连续：|(x³+y³)^{1/3}| ≤ (2)^{1/3}·max(|x|,|y|) → 0，连续。② 偏导：固定 y = 0，z = ∛(x³) = x，所以 z_x(0,0) = 1；同理 z_y(0,0) = 1。③ 全微分：若可微，应有 [z(x,y) − z(0,0) − x − y]/√(x²+y²) → 0。沿 y = x 走，分子 = ∛(2x³) − 2x = x(∛2 − 2)，除以 |x|√2 得到常数 (∛2 − 2)/√2 ≠ 0。所以**全微分不存在**，错误的是 D。这也说明：连续且偏导存在，不一定可微。"], ["q", "2. 向量 PQ = (2, −3, √3) 与 x 轴正向的夹角为（　）。 A. π/2　B. π/3　C. π/4　D. π/6"], ["ans", "**B**。|PQ| = √(4 + 9 + 3) = √16 = 4。cosα = 2/4 = 1/2，α = π/3。"], ["q", "3. 若 a = (1, 2, −1)，b = (2, 3, 8)，则有（　）。 A. a ∥ b　B. a = λb（λ 为非零常数）　C. a ⊥ b　D. a + b = 0"], ["ans", "**C**。a·b = 1·2 + 2·3 + (−1)·8 = 2 + 6 − 8 = 0，所以垂直。分量不成比例，不平行。"], ["q", "4. 设 D = {(x, y) | x² + y² ≤ 4，x > 0}，则二重积分 ∬_D dxdy =（　）。 A. π　B. 2π　C. 3π　D. 4π"], ["ans", "**B**。被积函数是 1，积分就是 D 的面积。D 是半径 2 的圆的右半边，面积 = (1/2)·π·2² = 2π。"], ["q", "5. lim_{(x,y)→(0,0)} xy / (√(xy + 1) − 1) =（　）。 A. 4　B. 2　C. 不存在　D. ∞"], ["ans", "**B**。分子分母同乘 √(xy+1) + 1：xy·(√(xy+1)+1) / (xy + 1 − 1) = √(xy+1) + 1 → √1 + 1 = 2。"], ["q", "6. 单连通区域 D 内 P(x, y)、Q(x, y) 有一阶连续偏导数，则 ∫_L P dx + Q dy 在 D 内与路径无关的充要条件是在 D 内恒有（　）。 A. Q_x + P_y = 0　B. Q_x − P_y = 0　C. P_x + Q_y = 0　D. P_x − Q_y = 0"], ["ans", "**B**。充要条件是 ∂P/∂y = ∂Q/∂x，即 Q_x − P_y = 0。"], ["q", "7. 设 f(x, y) 是连续函数，交换二次积分 ∫₀¹ dy ∫_{y²}^{y} f(x, y) dx 的积分次序（　）。 A. ∫₀¹ dx ∫_{x²}^{x} f dy　B. ∫₀¹ dx ∫_{√x}^{x} f dy　C. ∫₀¹ dx ∫_x^{√x} f dy　D. ∫₀¹ dx ∫_x^{x²} f dy"], ["ans", "**C**。区域：0 ≤ y ≤ 1，y² ≤ x ≤ y，也就是抛物线 x = y² 和直线 x = y 之间。换成先对 y：x 从 0 到 1；对固定的 x，y 要满足 y ≥ x（来自 x ≤ y）且 y ≤ √x（来自 x ≥ y²），所以 x ≤ y ≤ √x。即 ∫₀¹ dx ∫_x^{√x} f dy。"], ["q", "8. 曲线 L 为连接 (0, 0) 和 (1, 1) 两点的直线段，则 ∫_L 2x ds =（　）。 A. √2　B. √3　C. 1　D. 2"], ["ans", "**A**。x = t，y = t，t：0 → 1，ds = √2 dt。∫₀¹ 2t√2 dt = √2。"], ["q", "9. 设 L 为从 (0, 0) 点到 (1, 0) 点的直线段，则 ∫_L (4x + 2y) dx + 2xy dy =（　）。 A. 2　B. 4　C. 1　D. 0"], ["ans", "**A**。在 x 轴上 y = 0，dy = 0，x 从 0 到 1。∫₀¹ 4x dx = 2。"], ["q", "10. 设 Ω 为由 z = √(1 − x² − y²) 和 z = 0 围成的立体，则 ∭_Ω dxdydz =（　）。 A. π　B. 2π　C. π/3　D. 2π/3"], ["ans", "**D**。被积函数为 1，就是体积。上半球，半径 1，体积 = (2/3)π·1³ = 2π/3。"], ["h3", "二、判断题（正确的写 A，错误写 B，每小题 2 分，共 14 分）"], ["q", "11. 极限 lim_{(x,y)→(0,0)} xy/(x² + y²) 不存在。（　）"], ["ans", "**A（正确）**。沿 y = 0：值为 0。沿 y = x：x²/(x²+x²) = 1/2。两条路得到不同的值，所以极限不存在。"], ["q", "12. 二元函数在某点连续且偏导数存在，则该二元函数在这点可微。（　）"], ["ans", "**B（错误）**。第 1 题的 z = ∛(x³+y³) 在 (0,0) 连续且偏导存在，但不可微。可微要求更高：偏导连续才能保证可微。"], ["q", "13. 由级数 Σ u_n 收敛，可以推得 Σ u_n² 收敛。（　）"], ["ans", "**B（错误）**。反例：u_n = (−1)^n/√n，Σ u_n 是交错级数，收敛；但 u_n² = 1/n，Σ 1/n 发散。若题目说的是正项级数，结论才成立。"], ["q", "14. 曲线 x = 2t³ − 3t，y = −3t² + 2t，z = 4t − 1 在 t = 0 处切线方程为 x/(−3) = y/2 = (z+1)/4。（　）"], ["ans", "**A（正确）**。t = 0 时点为 (0, 0, −1)。x′ = 6t² − 3 = −3，y′ = −6t + 2 = 2，z′ = 4。切向量 (−3, 2, 4)，切线正是 x/(−3) = y/2 = (z+1)/4。"], ["q", "15. 曲面 z = x² + y² 在点 (1, −2, 2) 的法线方程为 (x−1)/2 = (y+2)/(−4) = (z−2)/(−1)。（　）"], ["ans", "**B（错误）**。法线方向 (z_x, z_y, −1) = (2, −4, −1) 没问题，但点 (1, −2, 2) 不在曲面上：x = 1，y = −2 时 z = 1 + 4 = 5。曲面上对应的点是 (1, −2, 5)，法线应为 (x−1)/2 = (y+2)/(−4) = (z−5)/(−1)。所以这句话错。注意：2020—2021 那份卷子的填空题直接给点 (1, −2, 2) 求切平面，答案按这个点写，两份卷子在这里不一致，考试时按题目给的点算。"], ["q", "16. z = x²y 在点 P(1, 0) 处沿点 P(1, 0) 到 Q(2, −1) 的方向导数为 √2/2。（　）"], ["ans", "**B（错误）**。方向 PQ = (1, −1)，单位向量 (1/√2, −1/√2)。z_x = 2xy = 0，z_y = x² = 1（在 P 点）。方向导数 = 0·(1/√2) + 1·(−1/√2) = **−√2/2**。符号相反，所以错。"], ["q", "17. 幂级数 Σ_{n=1}^{∞} xⁿ/[n(n+1)] 的收敛半径为 1。（　）"], ["ans", "**A（正确）**。R = lim |a_n/a_{n+1}| = lim (n+1)(n+2)/[n(n+1)] = 1。"], ["h3", "三、计算题（每小题 8 分，共 56 分）"], ["q", "18. 求函数 f(x, y) = x³ − y³ + 3x² + 3y² − 9x 的极值。"], ["ans", "① 求偏导：f_x = 3x² + 6x − 9 = 3(x + 3)(x − 1)，f_y = −3y² + 6y = 3y(2 − y)。\n② 令它们为 0：x = 1 或 x = −3；y = 0 或 y = 2。驻点：(1, 0)、(1, 2)、(−3, 0)、(−3, 2)。\n③ 二阶偏导：A = f_xx = 6x + 6，B = f_xy = 0，C = f_yy = −6y + 6。\n④ 逐点判断：\n(1, 0)：A = 12，C = 6，AC − B² = 72 > 0，A > 0，**极小值** f(1, 0) = 1 + 3 − 9 = **−5**。\n(1, 2)：A = 12，C = −6，AC − B² = −72 < 0，不是极值。\n(−3, 0)：A = −12，C = 6，AC − B² = −72 < 0，不是极值。\n(−3, 2)：A = −12，C = −6，AC − B² = 72 > 0，A < 0，**极大值** f(−3, 2) = −27 − 8 + 27 + 12 + 27 = **31**。\n得分点：驻点找全（2 分）、二阶偏导（2 分）、四点逐一判断（3 分）、极值写对（1 分）。"], ["q", "19. 设 x(1 + yz) = 1 − e^{x+y+z}，求 ∂z/∂x，∂z/∂y。"], ["ans", "① 移项写成 F(x, y, z) = 0：F = x(1 + yz) − 1 + e^{x+y+z} = x + xyz − 1 + e^{x+y+z}。\n② F_x = 1 + yz + e^{x+y+z}；F_y = xz + e^{x+y+z}；F_z = xy + e^{x+y+z}。\n③ 公式 z_x = −F_x/F_z，z_y = −F_y/F_z：\n**∂z/∂x = −(1 + yz + e^{x+y+z}) / (xy + e^{x+y+z})**\n**∂z/∂y = −(xz + e^{x+y+z}) / (xy + e^{x+y+z})**\n另一做法：两边直接对 x 求导，把 z 看成 x 的函数，再解出 z_x，结果一样。"], ["q", "20. 设 z = u sin v，而 u 和 v 是中间变量：u = xy，v = x² + y²，求 dz。"], ["ans", "① z_x = (∂z/∂u)·u_x + (∂z/∂v)·v_x = sin v · y + u cos v · 2x。\n② z_y = sin v · x + u cos v · 2y。\n③ 代回 u = xy，v = x² + y²：\n**dz = [y sin(x²+y²) + 2x²y cos(x²+y²)] dx + [x sin(x²+y²) + 2xy² cos(x²+y²)] dy**。\n也可以先代入：z = xy·sin(x²+y²)，用乘积法则直接求偏导，结果相同。"], ["q", "21. 求 ∬_D e^{−y²} dxdy，其中 D 以 O(0, 0)、A(1, 1)、B(0, 1) 为顶点的三角形闭区域。"], ["ans", "① e^{−y²} 对 y 积不出来（没有初等原函数），所以**先对 x 积分**。\n② 区域：左边 x = 0，斜边 y = x，上边 y = 1。写成 0 ≤ y ≤ 1，0 ≤ x ≤ y。\n③ ∫₀¹ dy ∫₀^y e^{−y²} dx = ∫₀¹ y e^{−y²} dy = −(1/2) e^{−y²} |₀¹ = −(1/2)(e^{−1} − 1) = **(1 − e^{−1})/2**。"], ["q", "22. 计算三重积分 ∭_Ω z dxdydz，其中 Ω 是由曲面 x² + y² = z² 及 z = 1 所围成的闭区域。"], ["ans", "① 圆锥面 z = √(x²+y²)（取上半部分）与 z = 1 围成，投影 D：x² + y² ≤ 1。\n② 先对 z：√(x²+y²) ≤ z ≤ 1。∫ z dz = (1/2)[1 − (x²+y²)]。\n③ (1/2) ∬_D [1 − x² − y²] dxdy，极坐标：(1/2) ∫₀^{2π} dθ ∫₀¹ (r − r³) dr = (1/2)·2π·(1/2 − 1/4) = **π/4**。"], ["q", "23. 计算 ∯_Σ x dydz + y dzdx + z dxdy，其中 Σ 为球面 x² + y² + z² = R² 的外侧。"], ["ans", "① 球面封闭，取外侧，用高斯公式。\n② ∂P/∂x + ∂Q/∂y + ∂R/∂z = 1 + 1 + 1 = 3。\n③ 积分 = ∭_Ω 3 dV = 3 × (4/3)πR³ = **4πR³**。"], ["q", "24. 求幂级数 Σ_{n=1}^{∞} (2x − 1)ⁿ/√n 的收敛域。"], ["ans", "① 令 t = 2x − 1，看 Σ tⁿ/√n。ρ = lim |a_{n+1}/a_n| = lim √n/√(n+1) = 1，所以 |t| < 1 时收敛，即 0 < x < 1。\n② 端点 t = 1（x = 1）：Σ 1/√n 是 p = 1/2 的 p 级数，发散。\n③ 端点 t = −1（x = 0）：Σ (−1)ⁿ/√n，交错级数，1/√n 单调趋于 0，收敛。\n④ 收敛域：**[0, 1)**。得分点：半径、两个端点分别讨论、最后写成区间。"]]}, {"id": "zt2", "group": "papers", "nav": "真题二 · 2021 高数A2", "title": "真题二 · 湖南工商大学 2020—2021 学年第二学期《高等数学A2》A 卷", "kicker": "湖工商真题", "sub": "选择30 + 填空20 + 计算50 ｜ 120 分钟 ｜ 与真题一题目大量相同", "items": [["p", "**来源：** 湖南工商大学课程考核试卷 A 卷，课程名称《高等数学A2》，2020—2021 学年度第二学期，闭卷，120 分钟。公开页面：https://www.scribd.com/document/798381807 。这门课是旧名称，题目和第 2 年的《高等数学（二）》卷几乎一样，说明这两年范围稳定。卷面上有手写答案，个别手写答案有笔误，下面逐题注明。"], ["h3", "一、选择题（每小题 3 分，共 30 分）"], ["q", "1. 两点 A(−4, 0, −1) 和 B(3, 5, −2) 的距离为（　）。 A. 5√2　B. 2√5　C. 5√3　D. 3√5"], ["ans", "**C**。差 (7, 5, −1)，√(49 + 25 + 1) = √75 = 5√3。卷面手写标注的是 B，但 √75 不等于 2√5，手写标注有误。"], ["q", "2. 向量 PQ = (2, −3, √3) 与 x 轴正向的夹角为（　）。 A. π/2　B. π/3　C. π/4　D. π/6"], ["ans", "**B**。|PQ| = 4，cosα = 1/2，α = π/3。与真题一第 2 题相同。"], ["q", "3. 若 a = (1, 2, −1)，b = (2, 3, 8)，则有（　）。 A. a ∥ b　B. a = λb　C. a ⊥ b　D. a + b = 0"], ["ans", "**C**。a·b = 0。与真题一第 3 题相同。"], ["q", "4. 设 D = {(x, y) | x² + y² ≤ 4，x > 0}，则 ∬_D dxdy =（　）。 A. π　B. 2π　C. 3π　D. 4π"], ["ans", "**B**。右半圆面积 2π。与真题一第 4 题相同。"], ["q", "5. lim_{(x,y)→(0,0)} xy/(√(xy+1) − 1) =（　）。 A. 4　B. 2　C. 不存在　D. ∞"], ["ans", "**B**。有理化后得 √(xy+1) + 1 → 2。"], ["q", "6. 单连通区域 D 内 P、Q 有一阶连续偏导数，则 ∫_L P dx + Q dy 在 D 内与路径无关的充要条件是在 D 内恒有（　）。 A. Q_x + P_y = 0　B. Q_x − P_y = 0　C. P_x + Q_y = 0　D. P_x − Q_y = 0"], ["ans", "**B**。∂P/∂y = ∂Q/∂x。"], ["q", "7. 交换二次积分 ∫₀¹ dy ∫_{y²}^{y} f(x, y) dx 的积分次序（　）。 A. ∫₀¹ dx ∫_{x²}^{x} f dy　B. ∫₀¹ dx ∫_{√x}^{x} f dy　C. ∫₀¹ dx ∫_x^{√x} f dy　D. ∫₀¹ dx ∫_x^{x²} f dy"], ["ans", "**C**。区域 y² ≤ x ≤ y，换成 x ≤ y ≤ √x。"], ["q", "8. 曲线 L 为连接 (0, 0) 和 (1, 1) 两点的直线段，则 ∫_L 2x ds =（　）。 A. √2　B. √3　C. 1　D. 2"], ["ans", "**A**。√2。"], ["q", "9. 设 L 为从 (0, 0) 点沿 x 轴到 (1, 0) 点的直线段，则 ∫_L (4x + 2y) dx + 2xy dy =（　）。 A. 2　B. 4　C. 1　D. 0"], ["ans", "**A**。2。"], ["q", "10. 设 Ω 为由 z = √(1 − x² − y²) 和 z = 0 围成的立体，则 ∭_Ω dxdydz =（　）。 A. π　B. 2π　C. π/3　D. 2π/3"], ["ans", "**D**。半球体积 2π/3。"], ["h3", "二、填空题（每小空 2 分，共 20 分）"], ["q", "1. 已知 a = (1, 2, −2)，b = (1, −1, 2)，则 a×b = ____。"], ["ans", "**(2, −4, −3)**。第一分量 2·2 − (−2)(−1) = 2；第二分量 (−2)·1 − 1·2 = −4；第三分量 1·(−1) − 2·1 = −3。与卷面一致。"], ["q", "2. 函数 z = x²y + 2x + y² 在点 (1, 1) 处的全微分 dz = ____。"], ["ans", "**4 dx + 3 dy**。z_x = 2xy + 2，在 (1,1) 为 4；z_y = x² + 2y，在 (1,1) 为 3。卷面手写处只看到一个「7」，全微分应该是含 dx、dy 的式子；如果题目意思是 dx = dy = 1 时的值，4 + 3 = 7 也对得上。答题时写 4dx + 3dy。"], ["q", "3. 设 xy + z² − 4z = 0，则 ∂z/∂x = ____。"], ["ans", "**y/(4 − 2z)**。F = xy + z² − 4z，F_x = y，F_z = 2z − 4。z_x = −y/(2z − 4) = y/(4 − 2z)。与卷面一致。"], ["q", "4. 曲线 x = 2t³ − 3t，y = −3t² + 2t，z = 4t − 1 在 t = 0 处的切线方程为 ____，法平面方程为 ____。"], ["ans", "切线 **x/(−3) = y/2 = (z+1)/4**；法平面 **−3x + 2y + 4z + 4 = 0**。点 (0, 0, −1)，切向量 (−3, 2, 4)。卷面手写切线为 x/3 = y/2 = (z+1)/4，与导数方向不平行，是笔误；法平面与卷面一致。"], ["q", "5. 曲面 z = x² + y² 在点 (1, −2, 2) 的切平面方程为 ____，法线方程为 ____。"], ["ans", "切平面 **2x − 4y − z − 8 = 0**；法线 **(x−1)/2 = (y+2)/(−4) = (z−2)/(−1)**。法向量 (2x, 2y, −1) = (2, −4, −1)，按题目给的点 (1, −2, 2) 写方程。与卷面一致。"], ["q", "6. 函数 z = x²y 在点 P(1, 0) 处沿从点 P(1, 0) 到点 Q(2, −1) 的方向的方向导数为 ____。"], ["ans", "**−√2/2**。与卷面「负二分之根号二」一致。"], ["q", "7. 幂级数 Σ_{n=1}^{∞} xⁿ/[n(n+1)] 的收敛半径为 ____。"], ["ans", "**1**。"], ["q", "8. 曲线 L 为圆 x² + y² = 1，方向为正向，则 ∮_L 2xy dx + (x² + y) dy = ____。"], ["ans", "**0**。格林公式：∂Q/∂x − ∂P/∂y = 2x − 2x = 0。"], ["h3", "三、计算题（每小题 10 分，共 50 分）"], ["q", "1. 求函数 f(x, y) = x³ − y³ + 3x² + 3y² − 9x 的极值。"], ["ans", "驻点 (1, 0)、(1, 2)、(−3, 0)、(−3, 2)。极小值 f(1, 0) = **−5**；极大值 f(−3, 2) = **31**；另外两点不是极值。完整步骤见「真题一」第 18 题。"], ["q", "2. 设 z = u sin v，而 u 和 v 是中间变量：u = xy，v = x² + y²，求 ∂z/∂x，∂z/∂y。"], ["ans", "**∂z/∂x = y sin(x²+y²) + 2x²y cos(x²+y²)**；**∂z/∂y = x sin(x²+y²) + 2xy² cos(x²+y²)**。推导见「真题一」第 20 题。"], ["q", "3. 求 ∬_D e^{x²+y²} dxdy，其中 D 为圆盘 x² + y² ≤ 1 位于第一象限的部分。"], ["ans", "① 圆域，换极坐标：x² + y² = r²，dA = r dr dθ。第一象限：θ 从 0 到 π/2，r 从 0 到 1。\n② ∫₀^{π/2} dθ ∫₀¹ e^{r²}·r dr = (π/2) · (1/2) e^{r²} |₀¹ = (π/4)(e − 1)。\n答案 **π(e − 1)/4**。注意乘 r 之后才能用凑微分 ∫ e^{r²} r dr = (1/2)e^{r²}。"], ["q", "4. 计算三重积分 ∭_Ω z dxdydz，其中 Ω 是由曲面 x² + y² = z² 及 z = 1 所围成的闭区域。"], ["ans", "**π/4**。步骤见「真题一」第 22 题。"], ["q", "5. 求幂级数 Σ_{n=1}^{∞} (2x − 1)ⁿ/√n 的收敛域。"], ["ans", "**[0, 1)**。步骤见「真题一」第 24 题。"]]}, {"id": "p4", "group": "papers", "nav": "套卷四 · 期末模拟", "title": "套卷四 · 期末结构模拟（按湖工商真题结构自编，限时 120 分钟）", "kicker": "先想再看", "sub": "选择30 + 判断14 + 计算56 ｜ 题型与真题一一对应 ｜ 题目全新", "items": [["p", "**性质：自编模拟。** 结构照湖工商 2021—2022《高等数学（二）》A 卷：选择题 10 题每题 3 分，判断题 7 题每题 2 分，计算题 7 题每题 8 分。每个位置考的题型和真题同一位置相同，但题目是新的。两套真题做完后再做这一套，检验是不是真会。"], ["h3", "一、选择题（每小题 3 分，共 30 分）"], ["q", "1. z = √(x² + y²)，则在点 (0, 0) 处（　）。 A. 偏导数存在　B. 连续但偏导数不存在　C. 可微　D. 不连续"], ["ans", "**B**。连续：√(x²+y²) → 0。偏导：固定 y = 0，z = √(x²) = |x|，|x| 在 x = 0 处左边导数 −1、右边导数 1，不可导。所以连续但偏导不存在。"], ["q", "2. 向量 a = (1, 1, √2) 与 z 轴正向的夹角为（　）。 A. π/6　B. π/4　C. π/3　D. π/2"], ["ans", "**B**。|a| = √(1 + 1 + 2) = 2，与 z 轴夹角的余弦 cosγ = √2/2，所以 γ = π/4。"], ["q", "3. 若 a = (2, −1, 2)，b = (1, 2, 0)，则（　）。 A. a ∥ b　B. a ⊥ b　C. a = b　D. |a| = |b|"], ["ans", "**B**。a·b = 2 − 2 + 0 = 0，垂直。|a| = 3，|b| = √5，不相等。"], ["q", "4. 设 D = {(x, y) | x² + y² ≤ 9，y ≥ 0}，则 ∬_D dxdy =（　）。 A. 9π　B. 9π/2　C. 3π　D. 9"], ["ans", "**B**。半径 3 的上半圆，面积 = (1/2)·π·9 = 9π/2。"], ["q", "5. lim_{(x,y)→(0,0)} (e^{xy} − 1)/(xy) =（　）。 A. 0　B. 1　C. e　D. 不存在"], ["ans", "**B**。令 t = xy → 0，(e^t − 1)/t → 1。"], ["q", "6. 曲线积分 ∫_L P dx + Q dy 与路径无关时，沿闭曲线的积分（　）。 A. 等于 1　B. 等于 0　C. 不一定　D. 等于区域面积"], ["ans", "**B**。与路径无关时，从一点出发再回到同一点，积分等于 0。"], ["q", "7. 交换 ∫₀¹ dx ∫₀^x f(x, y) dy 的积分次序得（　）。 A. ∫₀¹ dy ∫₀^y f dx　B. ∫₀¹ dy ∫_y¹ f dx　C. ∫₀¹ dy ∫₀¹ f dx　D. ∫₀¹ dy ∫₀^x f dx"], ["ans", "**B**。区域 0 ≤ x ≤ 1，0 ≤ y ≤ x，是直线 y = x 下方的三角形。换成先对 x：y 从 0 到 1，x 从直线 x = y 到 x = 1。"], ["q", "8. L 为连接 (0, 0) 和 (1, 1) 的直线段，∫_L ds =（　）。 A. 1　B. √2　C. 2　D. 1/2"], ["ans", "**B**。被积函数是 1 时，∫_L ds 就是 L 的长度 √2。"], ["q", "9. L 为从 (0, 0) 沿 y 轴到 (0, 1) 的直线段，∫_L y dy =（　）。 A. 0　B. 1　C. 1/2　D. 2"], ["ans", "**C**。y 从 0 到 1，∫₀¹ y dy = 1/2。"], ["q", "10. Ω 为球体 x² + y² + z² ≤ 1，∭_Ω dV =（　）。 A. π　B. 2π/3　C. 4π/3　D. 4π"], ["ans", "**C**。球体积 (4/3)πR³ = 4π/3。"], ["h3", "二、判断题（正确的写 A，错误写 B，每小题 2 分，共 14 分）"], ["q", "11. 极限 lim_{(x,y)→(0,0)} xy/(x² + y²) 存在且等于 0。（　）"], ["ans", "**B（错误）**。沿 y = x 得到 1/2，沿 y = 0 得到 0，极限不存在。"], ["q", "12. 若 f(x, y) 在一点的两个偏导数都连续，则 f 在该点可微。（　）"], ["ans", "**A（正确）**。偏导数连续是可微的充分条件。"], ["q", "13. 若 Σ |u_n| 收敛，则 Σ u_n 收敛。（　）"], ["ans", "**A（正确）**。绝对收敛一定收敛，反过来不一定。"], ["q", "14. 曲线 x = t，y = t²，z = t³ 在 t = 1 处的切向量为 (1, 2, 3)。（　）"], ["ans", "**A（正确）**。导数 (1, 2t, 3t²) 在 t = 1 为 (1, 2, 3)。"], ["q", "15. 曲面 z = xy 在点 (1, 1, 1) 处的法向量可以取 (1, 1, −1)。（　）"], ["ans", "**A（正确）**。z_x = y = 1，z_y = x = 1，法向量 (z_x, z_y, −1) = (1, 1, −1)。"], ["q", "16. 函数在一点的梯度方向是该点方向导数最大的方向。（　）"], ["ans", "**A（正确）**。方向导数 = |∇f|·cosθ，沿梯度方向 θ = 0 时最大。"], ["q", "17. 幂级数 Σ_{n=1}^{∞} n·xⁿ 的收敛半径为 1。（　）"], ["ans", "**A（正确）**。R = lim n/(n+1) = 1。"], ["h3", "三、计算题（每小题 8 分，共 56 分）"], ["q", "18. 求函数 f(x, y) = x³ + y³ − 3xy 的极值。"], ["ans", "① f_x = 3x² − 3y = 0 ⇒ y = x²；f_y = 3y² − 3x = 0 ⇒ x = y²。\n② 代入：x = x⁴，x(x³ − 1) = 0，x = 0 或 1。驻点 (0, 0)、(1, 1)。\n③ A = 6x，B = −3，C = 6y。\n(0, 0)：AC − B² = 0 − 9 < 0，不是极值。\n(1, 1)：A = 6 > 0，AC − B² = 36 − 9 = 27 > 0，**极小值** f(1, 1) = 1 + 1 − 3 = **−1**。"], ["q", "19. 设 e^z − xyz = 1，求 ∂z/∂x，∂z/∂y。"], ["ans", "① F = e^z − xyz − 1。F_x = −yz，F_y = −xz，F_z = e^z − xy。\n② z_x = −F_x/F_z，z_y = −F_y/F_z：**∂z/∂x = yz/(e^z − xy)**，**∂z/∂y = xz/(e^z − xy)**。"], ["q", "20. 设 z = e^u sin v，u = xy，v = x + y，求 dz。"], ["ans", "① z_x = e^u sin v·u_x + e^u cos v·v_x = e^{xy}[y sin(x+y) + cos(x+y)]。\n② z_y = e^{xy}[x sin(x+y) + cos(x+y)]。\n③ **dz = e^{xy}[y sin(x+y) + cos(x+y)] dx + e^{xy}[x sin(x+y) + cos(x+y)] dy**。"], ["q", "21. 求 ∬_D e^{−x²} dxdy，其中 D 以 (0, 0)、(1, 0)、(1, 1) 为顶点的三角形闭区域。"], ["ans", "① e^{−x²} 对 x 积不出，所以**先对 y 积分**。\n② 区域：0 ≤ x ≤ 1，0 ≤ y ≤ x（在直线 y = x 下方，右边到 x = 1）。\n③ ∫₀¹ dx ∫₀^x e^{−x²} dy = ∫₀¹ x e^{−x²} dx = −(1/2) e^{−x²} |₀¹ = **(1 − e^{−1})/2**。"], ["q", "22. 计算三重积分 ∭_Ω z dxdydz，其中 Ω 由 z = x² + y² 与 z = 1 围成。"], ["ans", "① 旋转抛物面与平面 z = 1 围成，投影 D：x² + y² ≤ 1。\n② 先对 z：x² + y² ≤ z ≤ 1。∫_{x²+y²}^{1} z dz = (1/2)[1 − (x²+y²)²]。\n③ (1/2) ∬_D [1 − (x²+y²)²] dxdy = (1/2) ∫₀^{2π} dθ ∫₀¹ (1 − r⁴) r dr = π [r²/2 − r⁶/6]₀¹ = π(1/2 − 1/6) = **π/3**。"], ["q", "23. 计算 ∯_Σ x dydz + y dzdx + z dxdy，其中 Σ 为球面 x² + y² + z² = 4 的外侧。"], ["ans", "① 高斯公式：偏导之和 1 + 1 + 1 = 3。\n② 3 × 球体积，半径 R = 2，体积 (4/3)π·8 = 32π/3。\n③ 3 × 32π/3 = **32π**。（一般地答案是 4πR³，这里 R = 2。）"], ["q", "24. 求幂级数 Σ_{n=1}^{∞} (x − 1)ⁿ/(n·2ⁿ) 的收敛域。"], ["ans", "① 令 t = (x − 1)/2。半径：lim |a_n/a_{n+1}| 对应 |t| < 1，即 |x − 1| < 2，−1 < x < 3。\n② x = 3：t = 1，Σ 1/n 发散。\n③ x = −1：t = −1，Σ (−1)ⁿ/n 收敛。\n④ 收敛域 **[−1, 3)**。"]]}, {"id": "p1", "group": "papers", "nav": "套卷一", "title": "套卷一 · 基础过关卷（自编模拟）", "kicker": "先想再看", "sub": "填空选择计算 ｜ 自编模拟 ｜ 约 10 题", "items": [["note", "自编练习。里面若有微分方程题，属于补充内容，湖工商这两年真题没有考。"], ["p", "**性质：自编模拟。** 覆盖偏导、全微分、简单二重积分、几何级数。大题请对照步骤。答案默认收起。"], ["h3", "一、填空"], ["q", "1. z=x²y+y³，则 ∂z/∂x = ____，∂z/∂y = ____。"], ["ans", "∂z/∂x = 2xy；∂z/∂y = x² + 3y²。"], ["q", "2. 幂级数 Σ_{n=0}^∞ x^n 的收敛区间是 ____，和函数是 ____。"], ["ans", "收敛域是开区间 (-1,1)；和函数是 1/(1-x)。步骤：这是公比为 x 的几何级数。当 |x|<1 时收敛，和为 1/(1-x)。当 x=1 时变成 1+1+1+… 发散；当 x=-1 时变成 1-1+1-1+… 发散。所以两端点都不收进收敛域，收敛域就是 (-1,1)。"], ["h3", "二、计算"], ["q", "3. 求 z = e^{xy} 的全微分 dz。"], ["ans", "z_x = y e^{xy}，z_y = x e^{xy}，故 dz = y e^{xy} dx + x e^{xy} dy。"], ["q", "4. 设 D 为 0≤x≤1，0≤y≤1 的正方形，求 ∬_D (x+y) dA。"], ["ans", "∫_0^1 ∫_0^1 (x+y) dy dx = ∫_0^1 [xy + y²/2]_0^1 dx = ∫_0^1 (x + 1/2) dx = [x²/2 + x/2]_0^1 = 1。"], ["q", "5. 判断级数 Σ_{n=1}^∞ 1/(n(n+1)) 的收敛性并求和（提示：裂项）。"], ["ans", "1/(n(n+1))=1/n-1/(n+1)，部分和 1-1/(n+1)→1，收敛，和为 1。"], ["q", "6. 解微分方程 dy/dx = 2x / y（y>0），求通解。"], ["ans", "y dy = 2x dx，积分得 y²/2 = x² + C1，y² = 2x² + C（C=2C1）。"], ["h3", "三、选择"], ["q", "7. 梯度 ∇f 的方向表示？ A. 下降最快　B. 上升最快　C. 等高　D. 随机"], ["ans", "B。"], ["q", "8. 极坐标下 dA =？ A. dr dθ　B. r dr dθ　C. r² dr dθ　D. 2πr"], ["ans", "B。"], ["q", "9. f_x=f_y=0 的点称为？ A. 拐点　B. 驻点（候选极值点）　C. 鞍点必然　D. 间断点"], ["ans", "B。"], ["q", "10. 一阶线性方程 y'+P(x)y=Q(x) 的积分因子是？ A. e^{∫Q dx}　B. e^{∫P dx}　C. P/Q　D. 1/P"], ["ans", "B。"]]}, {"id": "p2", "group": "papers", "nav": "套卷二", "title": "套卷二 · 计算强化卷（自编模拟）", "kicker": "先想再看", "sub": "偏导复合 · 极值 · 极坐标 ｜ 自编模拟", "items": [["note", "自编练习。里面若有微分方程题，属于补充内容，湖工商这两年真题没有考。"], ["p", "**性质：自编模拟。** 难度略升：复合偏导、无条件极值、极坐标二重积分、麦克劳林。"], ["q", "1. 设 z=f(u,v)，u=x+y，v=xy，写出 z_x（用 f_u,f_v 表示）。"], ["ans", "z_x = f_u · u_x + f_v · v_x = f_u · 1 + f_v · y = f_u + y f_v。"], ["q", "2. 求 f(x,y)=x²+xy+y²-3x 的极值。"], ["ans", "f_x=2x+y-3=0，f_y=x+2y=0。由第二式 x=-2y 代入：-4y+y-3=0⇒-3y=3⇒y=-1，x=2。A=f_xx=2，B=f_xy=1，C=f_yy=2，Δ=1-4=-3<0，A>0⇒极小。f(2,-1)=4-2+1-6=-3。"], ["q", "3. D: x²+y²≤4，求 ∬_D (x²+y²) dA。"], ["ans", "极坐标：∫_0^{2π}∫_0^2 r²·r dr dθ = ∫_0^{2π}dθ ∫_0^2 r³ dr = 2π·(4)=8π。"], ["q", "4. 写出 e^x 的麦克劳林展开到 x³ 项（含余项写法也可）。"], ["ans", "e^x = 1 + x + x²/2! + x³/3! + o(x³) = 1+x+x²/2+x³/6+…"], ["q", "5. 用拉格朗日乘数法：在 x²+y²=1 上求 f=x+y 的最大值。"], ["ans", "L=x+y+λ(x²+y²-1)。L_x=1+2λx=0，L_y=1+2λy=0，x²+y²=1。得 x=y，2x²=1，x=±√2/2。最大值在 (√2/2,√2/2)，f=√2；最小在反方向为 -√2。"], ["q", "6. 解 y'+y=e^x。"], ["ans", "μ=e^x，(e^x y)'=e^{2x}，e^x y=e^{2x}/2+C，y=e^x/2 + C e^{-x}。"], ["q", "7. 判断 Σ (-1)^{n+1}/n 的收敛性（绝对/条件）。"], ["ans", "交错调和级数，Leibniz 条件满足⇒收敛；Σ 1/n 发散⇒条件收敛（非绝对）。"], ["q", "8. 隐函数：x²+y²+z²=9，求 ∂z/∂x。"], ["ans", "F=x²+y²+z²-9，z_x=-F_x/F_z=-x/z（z≠0）。"]]}, {"id": "p3", "group": "papers", "nav": "套卷三", "title": "套卷三 · 综合模拟卷（自编模拟）", "kicker": "先想再看", "sub": "混合题型 ｜ 自编模拟 ｜ 接近期末份量", "items": [["note", "自编练习。里面若有微分方程题，属于补充内容，湖工商这两年真题没有考。"], ["p", "**性质：自编模拟。** 按常见期末份量拼题：概念 + 计算大题。建议限时 90 分钟先做再对答案。"], ["h3", "一、选择题"], ["q", "1. 若 Σ a_n 收敛，则 a_n →？ A. 1　B. ∞　C. 0　D. 不一定"], ["ans", "C。收敛⇒通项趋于 0（必要）。"], ["q", "2. 二重积分换极坐标时漏乘 r，结果会？ A. 一定对　B. 一般错误　C. 只影响符号　D. 只影响收敛性"], ["ans", "B。"], ["h3", "二、计算题"], ["q", "3. z=ln(x²+y²)，求 z_x,z_y 以及在点 (1,0) 的梯度。"], ["ans", "z_x=2x/(x²+y²)，z_y=2y/(x²+y²)。在 (1,0)：∇z=(2,0)。"], ["q", "4. D 由 y=√x、y=0、x=1 围成，∬_D x dA。"], ["ans", "∫_0^1 ∫_0^{√x} x dy dx = ∫_0^1 x·√x dx = ∫_0^1 x^{3/2} dx = [ (2/5)x^{5/2} ]_0^1 = 2/5。"], ["q", "5. 求级数 Σ_{n=0}^∞ (x-1)^n / 2^n 的收敛域与和函数。"], ["ans", "几何级数，公比 q=(x-1)/2，|q|<1 ⇒ |x-1|<2 ⇒ -1<x<3。和 = 1/(1-q)=1/(1-(x-1)/2)=2/(3-x)。"], ["q", "6. 求 f=x³+y³-3xy 的驻点并判断。"], ["ans", "f_x=3x²-3y=0⇒y=x²；f_y=3y²-3x=0⇒x=y²。得 (0,0) 与 (1,1)。A=6x,B=-3,C=6y。在 (0,0)：Δ=9-0>0⇒非极值。在 (1,1)：A=6,C=6,Δ=9-36<0,A>0⇒极小，f(1,1)=-1。"], ["q", "7. 解微分方程 dy/dx = y/x（x>0,y>0），求通解，并写出完整步骤。"], ["ans", "步骤：① 这是可分离变量方程。② 分离：dy/y = dx/x。③ 两边积分：ln y = ln x + C1。④ 写成 y = C x（令 C=e^{C1}>0；若允许更一般，常写 y=Cx，C≠0）。通解 y=Cx。检验：y'=C，而 y/x=C，相等。"]]}, {"id": "formulas", "group": "appendix", "nav": "公式模板", "title": "第二轮再看 · 公式模板（考试可直接套）", "kicker": "背下来", "sub": "向量 · 偏导 · 积分 · 曲线曲面 · 级数", "items": [["h3", "多元微分"], ["table", {"headers": ["名称", "公式"], "rows": [["偏导", "∂z/∂x：y 当常数对 x 导"], ["全微分", "dz = z_x dx + z_y dy"], ["链式（z=f(x(t),y(t))）", "dz/dt = z_x x' + z_y y'"], ["梯度", "∇f = (f_x, f_y)"], ["方向导数", "∇f · u（u 为单位向量）"], ["隐函数 F=0", "z_x = -F_x/F_z，z_y = -F_y/F_z"]], "widths": [2, 5]}], ["h3", "极值"], ["code", "驻点: f_x=0, f_y=0\nA=f_xx, B=f_xy, C=f_yy, Δ=B²-AC\nΔ<0,A<0 → 极大; Δ<0,A>0 → 极小; Δ>0 → 非极值; Δ=0 → 待定\n条件极值: L=f+λg,  ∇L=0 且 g=0"], ["h3", "二重积分"], ["code", "∬_D f dA = ∫_a^b ∫_{φ1(x)}^{φ2(x)} f dy dx\n极坐标: x=r cosθ, y=r sinθ, dA = r dr dθ"], ["h3", "级数"], ["code", "几何: Σ ar^n = a/(1-r), |r|<1\np-级数: Σ 1/n^p 收敛 ⇔ p>1\n比值: L=lim|a_{n+1}/a_n|; L<1 收敛, L>1 发散, L=1 失效"], ["h3", "麦克劳林（必背）"], ["code", "e^x = Σ x^n/n!\nsin x = x - x³/3! + x⁵/5! - …\ncos x = 1 - x²/2! + x⁴/4! - …\n1/(1-x) = Σ x^n  (|x|<1)\nln(1+x) = x - x²/2 + x³/3 - …"], ["h3", "微分方程（补充）"], ["code", "可分离: dy/h(y) = g(x) dx\n一阶线性 y'+Py=Q: μ=e^{∫P dx}, (μy)'=μQ"], ["h3", "向量与空间几何"], ["code", "距离 √[(x2−x1)²+(y2−y1)²+(z2−z1)²]\na·b = a1b1+a2b2+a3b3；=0 ⇔ 垂直\ncosα = a1/|a|（与 x 轴夹角）\na×b = (a2b3−a3b2, a3b1−a1b3, a1b2−a2b1)\n曲线切向量 (x′, y′, z′)\n曲面 z=f(x,y) 法向量 (z_x, z_y, −1)"], ["h3", "曲线积分、曲面积分、三重积分"], ["code", "弧长：ds = √(x′²+y′²) dt\n格林：∮ P dx + Q dy = ∬ (Q_x − P_y) dA\n高斯：∯ P dydz + Q dzdx + R dxdy = ∭ (P_x + Q_y + R_z) dV\n柱面坐标：dV = r dr dθ dz\n球体积 4πR³/3，半球 2πR³/3"], ["h3", "看看你会不会"], ["q", "1. 极坐标面积元？"], ["ans", "r dr dθ"], ["q", "2. 积分因子公式？"], ["ans", "μ = exp(∫ P(x) dx)"]]}, {"id": "hands", "group": "appendix", "nav": "手算步骤", "title": "第二轮再看 · 必会手算（步骤版）", "kicker": "照着算一遍", "sub": "每题完整步骤", "items": [["h3", "题1 · 偏导"], ["p", "求 z=x² sin y + e^{xy} 的 z_x, z_y。"], ["ans", "步骤：① 对 x：y 当常数 → 2x sin y + y e^{xy}。② 对 y：x 当常数 → x² cos y + x e^{xy}。"], ["h3", "题2 · 无条件极值"], ["p", "f=x²+y²-xy。"], ["ans", "① f_x=2x-y=0，f_y=2y-x=0 ⇒ x=y=0。② A=2,B=-1,C=2，Δ=1-4=-3<0，A>0 ⇒ 极小。③ f(0,0)=0。"], ["h3", "题3 · 二重积分"], ["p", "D: 0≤x≤1, x≤y≤1，∬ y dA。"], ["ans", "∫_0^1 ∫_x^1 y dy dx = ∫_0^1 (1/2 - x²/2) dx = [x/2 - x³/6]_0^1 = 1/2-1/6=1/3。"], ["h3", "题4 · 极坐标"], ["p", "D: x²+y²≤1，∬ (x²+y²) dA。"], ["ans", "∫_0^{2π}∫_0^1 r²·r dr dθ = 2π · (1/4) = π/2。"], ["h3", "题5 · 一阶线性微分方程（补充）"], ["p", "y'-y=e^{2x}。"], ["ans", "P=-1，μ=e^{-x}。(e^{-x} y)'=e^x，e^{-x} y = e^x + C，y = e^{2x} + C e^{x}。"], ["h3", "题6 · 三重积分（真题一第22题）"], ["p", "∭_Ω z dV，Ω 由 x² + y² = z² 与 z = 1 围成。"], ["ans", "① 投影 D：x²+y² ≤ 1，z 从 √(x²+y²) 到 1。② 对 z 积分得 (1/2)[1 − x² − y²]。③ 极坐标 (1/2)∫₀^{2π}dθ∫₀¹(r − r³)dr = π(1/2 − 1/4) = π/4。"], ["h3", "题7 · 曲面积分（真题一第23题）"], ["p", "∯_Σ x dydz + y dzdx + z dxdy，Σ 为球面 x²+y²+z² = R² 外侧。"], ["ans", "① 高斯公式，偏导之和 3。② 3 × 4πR³/3 = 4πR³。"], ["h3", "题8 · 曲线积分（真题一第8题）"], ["p", "L 为 (0,0) 到 (1,1) 的直线段，∫_L 2x ds。"], ["ans", "① x = t，y = t，t 从 0 到 1。② ds = √2 dt。③ ∫₀¹ 2t√2 dt = √2。"], ["h3", "看看你会不会"], ["q", "1. 上面题4（单位圆盘上 ∬(x^2+y^2)dA）若极坐标漏乘 r，错误计算会得到什么？"], ["ans", "正解应是 ∫_0^{2π}∫_0^1 r^2 · r dr dθ = ∫_0^{2π}∫_0^1 r^3 dr dθ = 2π·(1/4)=π/2。若漏乘 r，变成 ∫_0^{2π}∫_0^1 r^2 dr dθ = 2π·(1/3)=2π/3，这是错的。"]]}, {"id": "timed", "group": "appendix", "nav": "限时模拟", "title": "限时模拟 · 按 120 分钟走完整场", "kicker": "考前必做", "sub": "计时·对答案·订正", "items": [["p", "真实考试 15:00–17:00 共 120 分钟。至少完整模拟 1 次（建议 12·27 或 12·28）。"], ["h3", "怎么计时"], ["bullets", ["手机倒计时 120 分钟，中途不暂停、不看答案、不查手机公式（只许一张草稿纸）。", "建议分配：选择填空 25 分钟 → 中等计算 55 分钟 → 大题 30 分钟 → 检查 10 分钟。", "做不完也先把会的步骤写完整（步骤分）。"]], ["h3", "用哪一套"], ["p", "第一次限时用「真题一」，第二次用「套卷四 · 期末结构模拟」。两套结构相同，可以比较分数。"], ["h3", "怎么对答案、怎么订正"], ["bullets", ["先自己打分：答案对但步骤乱，按「半对」计。", "每道错题在错题本标记，并回对应先修课/补漏课重看 1 遍。", "订正本上重写一遍完整步骤（不是只改最后数字）。", "隔半天只做错题，不再整卷刷第二次（时间紧）。"]], ["h3", "考场提醒"], ["tip", "带齐证件与文具；选择题蒙也要写；大题空着不如写公式与第一步。"], ["h3", "看看你会不会"], ["q", "1. 模拟时可不可以边做边看本站答案？"], ["ans", "不可以。必须先限时独立做完，再对答案，否则测不出真实速度与步骤习惯。"]]}, {"id": "schedule", "group": "appendix", "nav": "时间安排", "title": "按天时间安排（12·22—12·29）", "kicker": "避开离散", "sub": "按时段安排 · 含真题和限时模拟", "items": [["p", "考试：**12·29（周二）15:00–17:00，追光楼3401**。只有 **12·26（周六）上午离散数学**冲突。每个时段大约 2—3 小时，累了就休息 10 分钟。"], ["table", {"headers": ["日期", "上午", "下午", "晚上"], "rows": [["12·22 周二", "预备1—4", "空间1（向量）+ 第1—3课", "第4—5课；刷题 15 题"], ["12·23 周三", "第6—7课（二重积分）+ 空间2（切线切平面）", "第8课（三重积分）+ 曲线积分 + 曲面积分", "第9—10课（级数）；回看不会的课"], ["12·24 周四", "补1—6、补8—9 + 得分要点", "**真题一**（限时 120 分钟，先做再对）", "订正真题一，错题进错题本"], ["12·25 周五", "**真题二**（限时 120 分钟）", "订正真题二；弱项回对应课", "**今晚起主要复习离散**"], ["12·26 周六", "**08:30–10:30 离散数学考试**", "休息", "套卷一、套卷二（自编练习）"], ["12·27 周日", "**套卷四**期末结构模拟（限时 120 分钟）", "对答案、订正，重写错题步骤", "公式模板 + 错题本"], ["12·28 周一", "必背清单 + 公式", "只做错题本，不开新内容", "早睡"], ["12·29 周二", "轻看必背清单和错题", "**15:00–17:00 考试**", "—"]], "widths": [2, 3, 3, 3]}], ["tip", "12·25 晚上到 12·26 上午把时间留给离散；高数从 12·26 晚上接着做。"], ["h3", "看看你会不会"], ["q", "1. 哪两套卷子是湖工商真题，应该最先限时做？"], ["ans", "「真题一 · 2022 高数（二）」和「真题二 · 2021 高数A2」。"]]}, {"id": "teacher", "group": "exam", "nav": "范围重点", "title": "范围与重点说明（按湖工商真题）", "kicker": "真题核实", "sub": "读完心里有数", "items": [["h3", "核实到的"], ["bullets", ["考试：2026-12-29 15:00–17:00，追光楼3401。", "湖工商 2021—2022 学年度第 2 学期《高等数学（二）》A 卷：https://www.scribd.com/document/827624755/1-2022%E5%B9%B4%E6%98%A5%E9%AB%98%E6%95%B0%E4%BA%8CA%E5%8D%B7", "湖工商 2020—2021 学年度第二学期《高等数学A2》A 卷：https://www.scribd.com/document/798381807", "两份卷子题目高度重合，可以当作这门课的范围依据。"]], ["h3", "各板块的重要程度"], ["table", {"headers": ["板块", "真题中的位置", "重要程度"], "rows": [["向量与空间解析几何", "选择、填空", "必考"], ["偏导、全微分、复合与隐函数", "选择、填空、计算", "必考"], ["方向导数、切线、切平面", "判断、填空", "必考"], ["极值", "计算", "必考大题"], ["二重积分（含交换次序、极坐标）", "选择、计算", "必考"], ["三重积分", "选择、计算", "必考"], ["曲线积分、格林公式", "选择、填空", "必考"], ["曲面积分、高斯公式", "计算", "常考大题"], ["幂级数收敛半径、收敛域", "判断、计算", "必考"], ["微分方程", "两份卷子都没有", "补充"]], "widths": [4, 3, 2]}], ["note", "卷面个别手写答案有笔误：2021 A2 选择第 1 题标注 B，计算应为 C（5√3）；填空第 4 题切线方向写反。站内按正确计算给出答案并注明。"], ["h3", "看看你会不会"], ["q", "1. 三重积分和曲面积分需要学吗？"], ["ans", "需要。两份真题的计算题里都有三重积分，2021—2022 卷还有一道曲面积分。"]]}, {"id": "must", "group": "exam", "nav": "考前必背", "title": "考前必背清单", "kicker": "进考场前", "sub": "公式 · 口诀 · 易错", "items": [["h3", "考前必背"], ["bullets", ["距离：三个坐标差的平方和开根号。垂直：数量积为 0。", "偏导：其他变量当常数。全微分 dz = z_x dx + z_y dy。", "隐函数：z_x = −F_x/F_z。", "方向导数：梯度点乘单位方向向量。", "曲线切向量：(x′, y′, z′)。曲面法向量：(z_x, z_y, −1)。", "极值：驻点 → A、B、C → AC − B² > 0 且 A > 0 极小，A < 0 极大；AC − B² < 0 不是极值。", "极坐标：dA = r dr dθ。", "三重积分：先对 z；投影是圆换极坐标。", "格林：∮ P dx + Q dy = ∬(Q_x − P_y) dA。路径无关：P_y = Q_x。", "高斯：∯ = ∭(P_x + Q_y + R_z) dV，球面外侧结果常是 4πR³。", "幂级数：先求半径，再单独检查两个端点。"]], ["h3", "易错清单"], ["table", {"headers": ["易错", "正确"], "rows": [["极坐标忘乘 r", "dA = r dr dθ"], ["方向导数忘把方向化成单位向量", "先除以方向的长度"], ["e^{−y²} 先对 y 积分积不出", "换次序，先对 x"], ["收敛域不讨论端点", "两个端点分别判断"], ["判断题里点不在曲面上", "先检查点是否满足曲面方程"]], "widths": [3, 3]}], ["h3", "看看你会不会"], ["q", "1. 曲面积分遇到封闭曲面外侧，用什么公式？"], ["ans", "高斯公式。"]]}, {"id": "fix", "group": "exam", "nav": "资料对照", "title": "订正与资料使用对照表", "kicker": "铁律1", "sub": "出处写清楚", "items": [["h3", "你提供的资料"], ["p", "**你目前还没有提供高等数学（二）的资料。** 所以本站内容全部来自下面的网上资料。如果你之后补发高数资料，会全部加入，并在这张表里写明用在哪一课、哪一节。"], ["h3", "资料使用对照表"], ["table", {"headers": ["资料", "出处", "用在哪里"], "rows": [["湖工商《高等数学（二）》2021—2022 第 2 学期 A 卷", "Scribd 真题页面：https://www.scribd.com/document/827624755/1-2022%E5%B9%B4%E6%98%A5%E9%AB%98%E6%95%B0%E4%BA%8CA%E5%8D%B7 ", "使用说明的范围、「真题一」全卷及完整解答、套卷四的结构、范围说明"], ["湖工商《高等数学A2》2020—2021 第二学期 A 卷", "Scribd 真题页面：https://www.scribd.com/document/798381807 ", "「真题二」全卷及解答、空间1 的距离和叉积、空间2 的切线切平面"], ["湖工商计算机学院 2025 版培养方案", "https://cee.hutb.edu.cn/upload/history/u/cms/jsjxy/202510/261026187lfo.pdf", "确认课程名称，方案里没有逐章考纲"], ["同类高校《高等数学（二）》教学大纲", "https://sx.xxu.edu.cn/10DSgaodengshuxue2-1-110854.pdf", "对照章节：空间解析几何与向量、多元微分、重积分、曲线曲面积分、级数"], ["速通课视频", "BV16CNTesEFN、BV1TLZGYeEsJ、BV1BLZoYGE5x、BV11y4y1X7Vy（曲线曲面积分）", "使用说明、时间安排"], ["自编练习", "本站自编", "预备课、先修课小测、套卷一至套卷四、刷题"]], "widths": [3, 3, 4]}], ["h3", "本轮订正"], ["bullets", ["范围改正：原来把三重积分、曲线积分、曲面积分当作「了解」，把微分方程当作常考。按真题改为：三重积分、曲线积分、曲面积分必学，微分方程改为补充。", "加入两套湖工商真题，每题配完整步骤。", "套卷四按真题结构重写，题目全部换新。", "使用说明里去掉了内部文件夹路径。"]], ["h3", "看看你会不会"], ["q", "1. 「真题一」和「真题二」是湖工商的卷子吗？"], ["ans", "是。分别是 2021—2022《高等数学（二）》A 卷和 2020—2021《高等数学A2》A 卷。答案是本站做的。套卷一至套卷四是自编练习。"]]}]};
+;
+const SECTIONS = DATA.sections;
+const SEC_BY_ID = {};
+SECTIONS.forEach(s => SEC_BY_ID[s.id] = s);
+
+/* ---------- 本地存储（容错：沙箱里 localStorage 不可用时退回内存） ---------- */
+const mem = {};
+const K = { prog: 'gaoshu2Site.progress.v1', quiz: 'gaoshu2Site.quiz.v1', last: 'gaoshu2Site.last.v1' };
+function lsGet(k){
+  try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; }
+  catch(e){ return mem[k] ?? null; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch(e){ mem[k] = v; }
+}
+function lsLoad(k, d){ try { const v = JSON.parse(lsGet(k)); return v || d; } catch(e){ return d; } }
+
+let progress = lsLoad(K.prog, {});     // sid -> true
+let quizState = lsLoad(K.quiz, {});    // qid -> 'ok' | 'no'
+let lastId = lsGet(K.last) || '';
+
+/* ---------- 文本工具 ---------- */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function md(s){
+  return esc(s)
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hl">$1</span>')
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]"'\]])/g, '<a class="ext" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+
+/* ---------- 讲义 DSL -> HTML ---------- */
+function renderTable(spec){
+  const ws = spec.widths || [];
+  const tot = ws.reduce((a,b)=>a+b,0) || 1;
+  const cg = ws.length ? '<colgroup>' + ws.map(w=>`<col style="width:${(w/tot*100).toFixed(1)}%">`).join('') + '</colgroup>' : '';
+  const ncol = spec.headers ? spec.headers.length : ((spec.rows && spec.rows[0]) ? spec.rows[0].length : 0);
+  const hd = spec.headers ? '<thead><tr>' + spec.headers.map(h=>`<th>${md(h)}</th>`).join('') + '</tr></thead>' : '';
+  const rows = (spec.rows || []).map(r => '<tr>' + r.map(c=>`<td>${md(c)}</td>`).join('') + '</tr>').join('');
+  return `<div class="tablewrap"><table class="${ncol>=5?'wide':''}">${cg}${hd}<tbody>${rows}</tbody></table></div>`;
+}
+function ansBox(text){
+  return `<div class="answrap"><button type="button" class="btn-reveal" data-act="reveal" aria-expanded="false">显示答案</button>` +
+         `<div class="ansbody" hidden><span class="tag">答案</span>${md(text)}</div></div>`;
+}
+function renderItem(it, i){
+  const k = it[0], v = it[1];
+  switch(k){
+    case 'h3': return `<h3 id="h-${i}">${md(v)}</h3>`;
+    case 'p': return `<p>${md(v)}</p>`;
+    case 'pn': return `<p class="pn">${md(v)}</p>`;
+    case 'q': return `<p class="q">${md(v)}</p>`;
+    case 'ans': return ansBox(v);
+    case 'note': return `<div class="note"><span class="tag">订正</span>${md(v)}</div>`;
+    case 'tip': return `<div class="tip"><span class="tag">记牢</span>${md(v)}</div>`;
+    case 'code': return `<pre class="code"><code>${esc(v)}</code></pre>`;
+    case 'table': return renderTable(v);
+    case 'bullets': return `<ul class="bl">${v.map(b=>`<li>${md(b)}</li>`).join('')}</ul>`;
+    case 'space': return '';
+    default: return '';
+  }
+}
+
+/* ---------- 题目索引（供刷题 / 错题本使用） ---------- */
+const QUESTIONS = [];
+const QUESTION_COUNTS = {};
+SECTIONS.forEach(s => {
+  const items = s.items;
+  let topic = '';
+  let cnt = 0;
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    if(it[0]==='h3'){ topic = it[1]; continue; }
+    if(it[0]!=='q') continue;
+    let j = i+1, extras = [];
+    while(j<items.length && !['ans','q','h3','h1','h2'].includes(items[j][0])){ extras.push(items[j]); j++; }
+    let ans = null;
+    if(j<items.length && items[j][0]==='ans'){ ans = items[j][1]; }
+    if(ans === null) continue;
+    const qid = s.id + '#' + (cnt++);
+    QUESTIONS.push({
+      qid, sid: s.id, sec: s.nav, secTitle: s.title,
+      topic: topic.replace(/^[一二三四五六七八九十]+、/, ''),
+      q: it[1], extras, ans
+    });
+    i = j;
+  }
+  QUESTION_COUNTS[s.id] = cnt;
+});
+const TOTAL_Q = QUESTIONS.length;
+function countWrong(){ return QUESTIONS.filter(q=>quizState[q.qid]==='no').length; }
+function countOk(){ return QUESTIONS.filter(q=>quizState[q.qid]==='ok').length; }
+
+/* ---------- 状态 ---------- */
+const state = { route: 'home', sid: null };
+const quizUI = { filter: 'all', sec: 'all', qid: null, revealed: false, finished: false };
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if(!parts.length) return { route: 'home' };
+  if(parts[0] === 's') return { route: 's', sid: parts[1] };
+  if(parts[0] === 'quiz') return { route: 'quiz' };
+  if(parts[0] === 'wrong') return { route: 'wrong' };
+  return { route: 'home' };
+}
+function handleRoute(){
+  const r = parseHash();
+  state.route = r.route; state.sid = r.sid || null;
+  if(state.route === 's' && SEC_BY_ID[state.sid]){
+    lastId = state.sid; lsSet(K.last, lastId);
+  } else if(state.route === 's'){
+    state.route = 'home';
+  }
+  window.scrollTo(0,0);
+  renderMain(); updateSidebar();
+}
+
+/* ---------- 侧边栏 ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  const learn = SECTIONS.filter(s=>s.group==='learn');
+  const round2 = SECTIONS.filter(s=>s.group==='round2');
+  const papers = SECTIONS.filter(s=>s.group==='papers');
+  const appendix = SECTIONS.filter(s=>s.group==='appendix');
+  const exam = SECTIONS.filter(s=>s.group==='exam');
+  const item = s => {
+    let tail = '';
+    if((s.group === 'learn' || s.group === 'round2') && s.title.includes('·')) tail = s.title.split('·').slice(1).join('·').trim();
+    const qn = (s.group === 'papers') ? `<span class="cnt">${QUESTION_COUNTS[s.id]||0}题</span>` : '';
+    return `<a class="navitem" href="#/s/${s.id}" data-nav="${s.id}"><span class="nt">${esc(s.nav)}</span>` +
+           (tail?`<span class="ns">${esc(tail)}</span>`:'') +
+           `<span class="nright">${qn}<span class="tick">✓</span></span></a>`;
+  };
+  sb.innerHTML = `
+    <div class="brand"><div class="logo">数</div><div><div class="bname">高数二复习站</div><div class="bsub">高等数学（二） · 期末冲刺</div></div></div>
+    <div class="side-prog"><div class="sp-row"><span>学习进度</span><span id="spText">0 / ${SECTIONS.length} 节</span></div><div class="sp-bar"><div class="sp-fill" id="spFill"></div></div></div>
+    <nav>
+      <div class="ngroup">跟着学</div>${learn.map(item).join('')}
+      <div class="ngroup">真题补漏</div>${round2.map(item).join('')}
+      <div class="ngroup">真题与模拟卷</div>${papers.map(item).join('')}
+      <div class="ngroup">第二轮再看</div>${appendix.map(item).join('')}
+      <div class="ngroup">考前</div>${exam.map(item).join('')}
+    </nav>
+    <div class="side-actions">
+      <a class="btn-quiz" href="#/quiz" data-nav="quiz"><span>刷题模式</span><span class="aq">${TOTAL_Q} 题</span></a>
+      <a class="btn-wrong" href="#/wrong" data-nav="wrong"><span>错题本</span><span class="aw" id="wrongCnt">0</span></a>
+    </div>`;
+}
+function updateSidebar(){
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const active = (state.route === 's' && id === state.sid) || (state.route === 'quiz' && id === 'quiz') || (state.route === 'wrong' && id === 'wrong');
+    el.classList.toggle('active', !!active);
+    if(el.classList.contains('navitem')) el.classList.toggle('done', !!progress[id]);
+  });
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const spT = document.getElementById('spText'), spF = document.getElementById('spFill');
+  if(spT) spT.textContent = done + ' / ' + total + ' 节';
+  if(spF) spF.style.width = (total ? done/total*100 : 0) + '%';
+  const wc = document.getElementById('wrongCnt');
+  if(wc){ const n = countWrong(); wc.textContent = n; wc.classList.toggle('zero', n === 0); }
+  document.querySelectorAll('.navitem[data-nav]').forEach(el=>{
+    const id = el.getAttribute('data-nav');
+    const c = el.querySelector('.cnt');
+    if(c && progress[id]) c.style.color = '#6ee7a8';
+  });
+}
+
+/* ---------- 视图：章节 ---------- */
+function viewSection(id){
+  const s = SEC_BY_ID[id];
+  if(!s) return viewHome();
+  const idx = SECTIONS.findIndex(x=>x.id === id);
+  const done = !!progress[id];
+  const toc = [];
+  let body = '';
+  s.items.forEach((it,i)=>{
+    if(it[0] === 'h3') toc.push({ id: 'h-'+i, t: it[1] });
+    body += renderItem(it, i);
+  });
+  const tocHtml = toc.length >= 3
+    ? `<div class="toc"><span class="toc-t">本节内容</span>${toc.map(t=>`<button type="button" class="toc-chip" data-act="jump" data-target="${t.id}">${esc(t.t)}</button>`).join('')}</div>`
+    : '';
+  const prev = SECTIONS[idx-1], next = SECTIONS[idx+1];
+  return `
+    <div class="crumb"><span>高数二复习站</span><span>/</span><b>${esc(s.nav)}</b></div>
+    <div class="sec-head">
+      <div class="kicker">${esc(s.kicker)}</div>
+      <h1 class="sec-title">${esc(s.title)}</h1>
+      <div class="sec-sub">${esc(s.sub)}</div>
+      <div class="sec-rule"></div>
+    </div>
+    <article class="article">
+      ${tocHtml}
+      ${body}
+      <div class="pager">
+        <div>${prev?`<a class="btn-line" href="#/s/${prev.id}">← ${esc(prev.nav)}</a>`:''}</div>
+        <div class="pager-r">
+          <button type="button" class="btn-done ${done?'done':''}" data-act="toggle-done" data-id="${id}">${done?'✓ 已学完':'标记为已学'}</button>
+          ${next?`<a class="btn-next" href="#/s/${next.id}">${esc(next.nav)} →</a>`:''}
+        </div>
+      </div>
+    </article>`;
+}
+
+/* ---------- 视图：首页 ---------- */
+function viewHome(){
+  const done = SECTIONS.filter(s=>progress[s.id]).length;
+  const total = SECTIONS.length;
+  const pct = Math.round(done/total*100);
+  const C = 2*Math.PI*54;
+  const ring = `<div class="ring"><svg viewBox="0 0 128 128"><circle class="rbg" cx="64" cy="64" r="54"/>` +
+    `<circle class="rfg" cx="64" cy="64" r="54" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(1)}"/></svg>` +
+    `<div class="ring-in"><div class="ring-num">${pct}%</div><div class="ring-lab">学习进度</div></div></div>`;
+
+  const cont = (lastId && SEC_BY_ID[lastId]) ? SEC_BY_ID[lastId] : SEC_BY_ID['l1'];
+  const contLabel = (lastId && SEC_BY_ID[lastId]) ? ('继续学习 · ' + cont.nav) : '从第1课开始';
+  const okN = countOk(), noN = countWrong(), todoN = TOTAL_Q - okN - noN;
+
+  const learns = SECTIONS.filter(s=>s.group==='learn' && s.id!=='start');
+  const road = learns.map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">STEP ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title)}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const rounds = SECTIONS.filter(s=>s.group==='round2').map((s,i)=>`
+    <a class="rcard ${progress[s.id]?'done':''}" href="#/s/${s.id}">
+      <div class="num">补漏 ${String(i+1).padStart(2,'0')}</div>
+      <div class="rt">${esc(s.title.replace(/^补\d+ · /,''))}</div>
+      <div class="rs">${esc(s.sub)}</div>
+      <div class="state"><i></i>${progress[s.id]?'已学完':'未开始'}</div>
+    </a>`).join('');
+
+  const papers = SECTIONS.filter(s=>s.group==='papers').map(s=>{
+    const parts = s.sub.split('｜').map(x=>x.trim());
+    const pages = parts.find(x=>x.includes('原卷')) || '';
+    const kinds = parts.filter(x=>!x.includes('原卷')).join(' ｜ ');
+    return `
+    <a class="pcard" href="#/s/${s.id}">
+      <div class="pbadge">${esc(s.nav.replace('套卷','卷'))}</div>
+      <div>
+        <div class="pt">${esc(s.title.split('·').slice(1).join('·').trim())}</div>
+        <div class="pk">${esc(kinds)}</div>
+        <div class="pp">${QUESTION_COUNTS[s.id]||0} 道题 ｜ ${esc(pages)}</div>
+      </div>
+    </a>`;
+  }).join('');
+
+  const barOk = TOTAL_Q ? okN/TOTAL_Q*100 : 0;
+  const barNo = TOTAL_Q ? noN/TOTAL_Q*100 : 0;
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">期末冲刺 · 零基础友好</div>
+        <h1>《高等数学（二）》<br><em>复习站</em></h1>
+        <p class="lead">给完全没学过的你：先上预备课打牢一元微积分，再上空间几何、多元微分、重积分、曲线与曲面积分、级数的先修课（全是大白话，每课都有小测），再用「真题补漏」把常考题型补齐，然后做两套湖工商真题和四套自编模拟卷，最后用刷题模式把不会的刷到会。</p>
+        <div class="hero-cta">
+          <a class="btn amber" href="#/s/${cont.id}">${contLabel} →</a>
+          <a class="btn outline" href="#/quiz">去刷题（${TOTAL_Q} 题）</a>
+        </div>
+      </div>
+      ${ring}
+    </section>
+
+    <a class="startbar" href="#/s/start"><span class="sb-ic">i</span><span><b>第一次来？</b>　先花一分钟看这个站怎么用、按什么顺序学</span><span class="sb-arrow">→</span></a>
+
+    <div class="block">
+      <div class="block-head"><h2>第一轮 · 零基础先修课</h2><span>预备课 + 先修课，每课约 3—6 分钟，学完一课标一课</span></div>
+      <div class="road">${road}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第二轮 · 真题补漏</h2><span>对照湖工商真题补考点 ｜ 每节都有小测</span></div>
+      <div class="road">${rounds}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>第三轮 · 过真题</h2><span>两套湖工商真题 + 四套自编模拟 ｜ 答案默认收起，先想再看</span></div>
+      <div class="papers">${papers}</div>
+    </div>
+
+    <div class="duo">
+      <div class="panel">
+        <h3>考前速查</h3>
+        <a class="qlink" href="#/s/teacher"><b>范围与重点说明</b>　核实到的范围 + 推断说明<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/must"><b>考前必背清单</b>　公式 · 口诀 · 易错点<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/fix"><b>订正与资料对照</b>　资料出处 · 自编说明<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/hands"><b>第二轮 · 手算步骤</b>　偏导 · 极值 · 二重积分 · 级数<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/formulas"><b>第二轮 · 公式模板</b>　考试能直接套的公式卡<span class="arr">→</span></a>
+        <a class="qlink" href="#/s/schedule"><b>按天时间安排</b>　12·22—12·29，避开离散；含限时模拟<span class="arr">→</span></a>
+      </div>
+      <div class="panel">
+        <h3>刷题数据</h3>
+        <div class="stat-nums">
+          <div><b>${okN}</b><span>已经会了</span></div>
+          <div><b>${noN}</b><span>还不熟</span></div>
+          <div><b>${todoN}</b><span>还没做</span></div>
+        </div>
+        <div class="mini-bar"><i class="mb-ok" style="width:${barOk}%"></i><i class="mb-no" style="width:${barNo}%"></i></div>
+        <a class="btn navy" href="#/quiz">继续刷题 →</a>
+        ${noN?`　<a class="btn ghostline" href="#/wrong">看错题本（${noN}）</a>`:''}
+      </div>
+    </div>`;
+}
+
+/* ---------- 视图：刷题 ---------- */
+function quizList(){
+  return QUESTIONS.filter(q=>{
+    if(quizUI.sec !== 'all' && q.sid !== quizUI.sec) return false;
+    const st = quizState[q.qid];
+    if(quizUI.filter === 'ok') return st === 'ok';
+    if(quizUI.filter === 'no') return st === 'no';
+    if(quizUI.filter === 'todo') return !st;
+    return true;
+  });
+}
+function quizCard(q, pos, len){
+  const st = quizState[q.qid];
+  const extras = q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('');
+  return `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="badge">${esc(q.sec)}</span>
+        ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+        ${st?`<span class="stchip ${st}">${st==='ok'?'已会':'还不熟'}</span>`:''}
+        <span class="qnum">${pos+1} / ${len}</span>
+      </div>
+      <div class="qbody">${md(q.q)}</div>
+      ${extras}
+      ${quizUI.revealed ? `<div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>` : ''}
+      <div class="qactions">
+        ${!quizUI.revealed
+          ? `<button type="button" class="btn2 amber" data-act="quiz-reveal">显示答案 <kbd>空格</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">先跳过 →</button>`
+          : `<button type="button" class="btn2 ok" data-act="quiz-mark" data-v="ok">会了 <kbd>1</kbd></button>
+             <button type="button" class="btn2 no" data-act="quiz-mark" data-v="no">还不熟 <kbd>2</kbd></button>
+             <button type="button" class="btn2 ghost" data-act="quiz-skip">下一题 →</button>`}
+      </div>
+    </div>
+    <div class="quiz-hint">快捷键：空格 显示答案 ｜ 1 会了 ｜ 2 还不熟</div>`;
+}
+function viewQuiz(){
+  const list = quizList();
+  let curPos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(curPos < 0 && !quizUI.finished){
+    quizUI.qid = list.length ? list[0].qid : null;
+    curPos = 0; quizUI.revealed = false;
+  }
+
+  const base = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+  const cnt = { all: base.length, todo: 0, no: 0, ok: 0 };
+  base.forEach(q=>{ const st = quizState[q.qid]; if(st === 'ok') cnt.ok++; else if(st === 'no') cnt.no++; else cnt.todo++; });
+
+  const filters = [['all','全部'],['todo','未做'],['no','还不熟'],['ok','已会']];
+  const seg = `<div class="seg">${filters.map(([v,label])=>`<button type="button" class="${quizUI.filter===v?'on':''}" data-act="qfilter" data-v="${v}">${label}<i>${cnt[v]}</i></button>`).join('')}</div>`;
+
+  const secs = SECTIONS.filter(s=>(QUESTION_COUNTS[s.id]||0) > 0);
+  const opts = `<option value="all">全部范围（${TOTAL_Q} 题）</option>` +
+    secs.map(s=>`<option value="${s.id}" ${quizUI.sec===s.id?'selected':''}>${esc(s.nav)}（${QUESTION_COUNTS[s.id]} 题）</option>`).join('');
+  const sel = `<select class="select" id="qsec" aria-label="选择题库范围">${opts}</select>`;
+
+  let body = '';
+  if(quizUI.finished){
+    const baseAll = QUESTIONS.filter(q=>(quizUI.sec === 'all' || q.sid === quizUI.sec));
+    const ok = baseAll.filter(q=>quizState[q.qid]==='ok').length;
+    const no = baseAll.filter(q=>quizState[q.qid]==='no').length;
+    const todo = baseAll.length - ok - no;
+    const scope = quizUI.sec === 'all' ? '全部范围' : (SEC_BY_ID[quizUI.sec] ? SEC_BY_ID[quizUI.sec].nav : '');
+    body = `<div class="qcard done-card">
+      <div class="done-ic">✓</div>
+      <h2>这一轮刷完了</h2>
+      <p>${scope}共 ${baseAll.length} 题：已经会了 <b>${ok}</b> 题，还不熟 <b>${no}</b> 题，还没做 <b>${todo}</b> 题。</p>
+      <div class="qactions">
+        <button type="button" class="btn2 amber" data-act="quiz-restart">按当前范围再刷一轮</button>
+        ${no?`<button type="button" class="btn2 no" data-act="quiz-goto-no">只看还不熟的（${no}）</button>`:''}
+      </div>
+    </div>`;
+  } else if(!list.length){
+    const msg = quizUI.filter === 'no' ? '错题本是空的 —— 说明还没有标记为「还不熟」的题。'
+      : quizUI.filter === 'ok' ? '还没有标记为「会了」的题，先去刷几题吧。'
+      : '这个范围里暂时没有题。';
+    body = `<div class="qcard empty-card"><div class="big">这里空空的</div><p>${msg}</p><button type="button" class="btn2 amber" data-act="qfilter" data-v="all">看全部题目</button></div>`;
+  } else {
+    const q = list[curPos];
+    const pct = Math.round((curPos) / list.length * 100);
+    body = `<div class="qbar"><i style="width:${Math.max(pct,2)}%"></i></div>` + quizCard(q, curPos, list.length);
+  }
+
+  return `
+    <div class="crumb"><span>高数二复习站</span><span>/</span><b>刷题模式</b></div>
+    <div class="sec-head">
+      <div class="kicker">先想，再看，再自评</div>
+      <h1 class="sec-title">刷题模式</h1>
+      <div class="sec-sub">共 ${TOTAL_Q} 题：真题、模拟卷 + 每课小测。看题 → 心里作答 → 显示答案 → 老实点「会了 / 还不熟」，不会的自动进错题本。</div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="quiz-top">${seg}${sel}</div>
+    ${body}`;
+}
+
+/* ---------- 视图：错题本 ---------- */
+function viewWrong(){
+  const list = QUESTIONS.filter(q=>quizState[q.qid] === 'no');
+  let inner = '';
+  if(!list.length){
+    inner = `<div class="qcard empty-card"><div class="done-ic" style="background:#e3f4e9;color:#23684a">✓</div><div class="big">错题本空了</div><p>刷题时点「还不熟」的题会出现在这里。现在没有，去刷几题吧。</p><a class="btn navy" href="#/quiz">去刷题 →</a></div>`;
+  } else {
+    inner = list.map(q=>`
+      <div class="wrong-item qcard">
+        <div class="qmeta">
+          <span class="badge">${esc(q.sec)}</span>
+          ${q.topic?`<span class="qtopic" title="${esc(q.topic)}">${esc(q.topic)}</span>`:''}
+          <span class="stchip no">还不熟</span>
+        </div>
+        <div class="qbody">${md(q.q)}</div>
+        ${q.extras.map((it,i)=>renderItem(it, 'x'+i)).join('')}
+        <div class="ansbody"><span class="tag">答案</span>${md(q.ans)}</div>
+        <div class="wrong-tools">
+          <button type="button" class="btn2 ok" data-act="wrong-ok" data-qid="${q.qid}">会了，移出错题本</button>
+          <a class="btn2 ghost" href="#/quiz" data-act="wrong-quiz" data-qid="${q.qid}">去刷题</a>
+        </div>
+      </div>`).join('');
+  }
+  return `
+    <div class="crumb"><span>高数二复习站</span><span>/</span><b>错题本</b></div>
+    <div class="sec-head">
+      <div class="kicker">专门盯住不会的</div>
+      <h1 class="sec-title">错题本</h1>
+      <div class="sec-sub">这里是你标过「还不熟」的题，答案直接展开，方便反复看。看懂了就点「会了，移出错题本」。</div>
+      <div class="sec-rule"></div>
+    </div>
+    ${inner}`;
+}
+
+/* ---------- 渲染 ---------- */
+function renderMain(){
+  const main = document.getElementById('main');
+  let html = '';
+  if(state.route === 's') html = viewSection(state.sid);
+  else if(state.route === 'quiz') html = viewQuiz();
+  else if(state.route === 'wrong') html = viewWrong();
+  else html = viewHome();
+  main.innerHTML = `<div class="page">${html}</div>`;
+}
+
+/* ---------- 交互 ---------- */
+function onReveal(btn){
+  const wrap = btn.closest('.answrap');
+  if(!wrap) return;
+  const body = wrap.querySelector('.ansbody');
+  const willOpen = body.hasAttribute('hidden');
+  if(willOpen){ body.removeAttribute('hidden'); btn.textContent = '收起答案'; btn.setAttribute('aria-expanded','true'); }
+  else { body.setAttribute('hidden',''); btn.textContent = '显示答案'; btn.setAttribute('aria-expanded','false'); }
+}
+function quizReveal(){
+  if(!quizUI.revealed){ quizUI.revealed = true; renderMain(); }
+}
+function quizMark(val){
+  if(!quizUI.qid) return;
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  const next = (pos >= 0 && list[pos+1]) ? list[pos+1].qid : null;
+  quizState[quizUI.qid] = val;
+  lsSet(K.quiz, JSON.stringify(quizState));
+  if(next){ quizUI.qid = next; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain(); updateSidebar();
+  window.scrollTo(0,0);
+}
+function quizSkip(){
+  const list = quizList();
+  const pos = list.findIndex(q=>q.qid === quizUI.qid);
+  if(pos >= 0 && list[pos+1]){ quizUI.qid = list[pos+1].qid; quizUI.revealed = false; }
+  else { quizUI.qid = null; quizUI.revealed = false; quizUI.finished = true; }
+  renderMain();
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.getAttribute('data-act');
+  if(act === 'reveal'){ onReveal(t); }
+  else if(act === 'jump'){
+    const el = document.getElementById(t.getAttribute('data-target'));
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  else if(act === 'toggle-done'){
+    const id = t.getAttribute('data-id');
+    if(progress[id]) delete progress[id]; else progress[id] = true;
+    lsSet(K.prog, JSON.stringify(progress));
+    t.classList.toggle('done', !!progress[id]);
+    t.textContent = progress[id] ? '✓ 已学完' : '标记为已学';
+    updateSidebar();
+  }
+  else if(act === 'quiz-reveal'){ quizReveal(); }
+  else if(act === 'quiz-skip'){ quizSkip(); }
+  else if(act === 'quiz-mark'){ quizMark(t.getAttribute('data-v')); }
+  else if(act === 'quiz-restart'){ quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'quiz-goto-no'){ quizUI.filter = 'no'; quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'qfilter'){ quizUI.filter = t.getAttribute('data-v'); quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false; renderMain(); window.scrollTo(0,0); }
+  else if(act === 'wrong-ok'){
+    const qid = t.getAttribute('data-qid');
+    quizState[qid] = 'ok';
+    lsSet(K.quiz, JSON.stringify(quizState));
+    renderMain(); updateSidebar();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id === 'qsec'){
+    quizUI.sec = e.target.value;
+    quizUI.qid = null; quizUI.finished = false; quizUI.revealed = false;
+    renderMain(); window.scrollTo(0,0);
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(state.route !== 'quiz') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if(!quizUI.revealed && quizUI.qid) quizReveal();
+  } else if(quizUI.revealed && quizUI.qid && (e.key === '1' || e.key === '2')){
+    e.preventDefault();
+    quizMark(e.key === '1' ? 'ok' : 'no');
+  }
+});
+
+window.addEventListener('hashchange', handleRoute);
+
+/* ---------- 启动 ---------- */
+buildSidebar();
+handleRoute();
+
+</script>
+</body>
+</html>
