@@ -21,3 +21,23 @@
 ## 本地使用
 
 克隆仓库后直接用浏览器打开 `index.html` 即可离线复习，无需构建或安装依赖。
+
+## 开发历程
+
+这个合集里的复习站大多在 2026-12-22 凌晨集中制作，当天发布；线性代数刷题站更早，来自 12-13 至 12-17 的版本。
+
+- [开发历程](docs/development-history.md)
+
+**设计文档**
+
+- [复习站的共用结构与各科目差异](docs/design/review-site-structure.md)
+
+**验证记录**
+
+- [内容校对与订正记录摘要](docs/verification/content-corrections.md)
+
+**有意思的小部分**
+
+- [线性代数真题的转录与校对](docs/parts/linear-algebra-transcription.md)
+- [三轮复习结构](docs/parts/three-round-review.md)
+
